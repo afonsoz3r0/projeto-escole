@@ -1,0 +1,207 @@
+id: limites-rn
+order: 8
+chapter: 5
+section: '5.3'
+title: 'Limites e continuidade em ℝⁿ'
+short: 'Limites e continuidade'
+minutes: 50
+peso: '≈ 1,5 a 2,5 valores'
+oneLiner: 'Em duas variáveis há **infinitos caminhos** para chegar a um ponto. Se por dois caminhos diferentes o limite der valores diferentes, **o limite não existe**. É assim que se resolvem quase todos os exercícios do teste.'
+
+intuition:
+  analogy: |-
+    Numa função de uma variável, só chegas a um ponto **pela esquerda ou pela direita**. Numa função de duas variáveis, chegas ao ponto $(a,b)$ de **qualquer direção**: em linha reta, em curva, em espiral…
+
+    Se o limite existe, **todos** os caminhos têm de dar o mesmo valor. Por isso:
+    - Se encontras **dois caminhos com resultados diferentes**, provaste que o limite **não existe**.
+    - Se todos os caminhos que tentaste dão o mesmo, **não provaste nada** (o limite pode existir ou não). Só a definição prova que existe.
+  diagram:
+    type: plot
+    x: [-1, 3]
+    y: [-0.5, 3.5]
+    fns:
+      - { expr: '2 + 0*(x-1)', label: 'y − 2 = 0·(x − 1)', color: accent }
+      - { expr: '2 + 1*(x-1)', label: 'y − 2 = 1·(x − 1)', color: accent2 }
+      - { expr: '2 - 1*(x-1)', label: 'y − 2 = −1·(x − 1)', color: good }
+    points: [{ x: 1, y: 2, label: '(1, 2)' }]
+    caption: 'Várias retas $y-b=m(x-a)$ a passar pelo mesmo ponto: são os "caminhos" mais usados.'
+
+theory:
+  - kind: def
+    title: 'Limite e caminhos'
+    body: |-
+      $\lim_{(x,y)\to(a,b)}f(x,y)=L$ quer dizer que $f(x,y)$ fica tão perto de $L$ quanto quisermos, desde que $(x,y)$ esteja perto de $(a,b)$, **venha de onde vier**.
+
+      O limite, se existe, é **único**. Os caminhos mais usados para testar são:
+      - as **retas** que passam no ponto: $y-b=m(x-a)$, com $m\in\R$ (e a vertical $x=a$);
+      - as **parábolas**: $y-b=m(x-a)^2$ ou $x-a=m(y-b)^2$.
+  - kind: theorem
+    title: 'Como concluir'
+    body: |-
+      - Se o limite ao longo das retas **depende de $m$**, então **não existe** limite.
+      - Se dois caminhos quaisquer dão valores diferentes, **não existe** limite.
+      - Se todos os caminhos testados dão $k$: **nada se conclui** (só se pode garantir pela definição).
+  - kind: note
+    title: 'Primeiro, substitui!'
+    body: 'Se, ao substituir o ponto, **não** dá indeterminação, o limite é simplesmente esse valor (a função é contínua lá). Só usas caminhos quando dá $\frac00$.'
+  - kind: def
+    title: 'Continuidade num ponto'
+    body: |-
+      $f$ é contínua em $a$ se **existe** $\lim_{X\to a}f(X)$ e é **igual** a $f(a)$.
+
+      Uma função definida por uma única expressão é contínua no seu domínio. Só tens de estudar a continuidade nos pontos onde uma função **por ramos** muda de expressão.
+  - kind: def
+    title: 'Prolongamento por continuidade'
+    body: 'Se $a$ não está no domínio mas existe $\lim_{X\to a}f(X)=L$, podemos "tapar o buraco" definindo $g(a)=L$. Diz-se que $f$ é **prolongável por continuidade** a $a$.'
+
+method:
+  quando: '"Determine, caso exista, $\lim_{(x,y)\to(a,b)}f(x,y)$" ou "estude a continuidade de $f$ no ponto $(a,b)$".'
+  passos:
+    - titulo: 'Substitui o ponto'
+      faz: 'Se der um número, é esse o limite. Se der $\frac00$, continua.'
+    - titulo: 'Limite ao longo das retas $y-b=m(x-a)$'
+      faz: 'Substitui $y=b+m(x-a)$ na função. Fica uma função só de $x$; calcula o limite quando $x\to a$. Normalmente o fator $(x-a)$ corta-se em cima e em baixo.'
+      armadilha: 'Substitui o $y$ em **todo** o lado, incluindo dentro de parênteses e potências.'
+    - titulo: 'O resultado depende de $m$?'
+      faz: 'Se sim (ex.: $\frac{1+m}{2-m}$), escreve: "o limite depende da reta, logo não existe". Mostra dois valores concretos (ex.: $m=0$ e $m=1$).'
+    - titulo: 'Para a continuidade, compara com $f(a)$'
+      faz: 'Se o limite não existe, ou existe mas é diferente de $f(a)$: **não é contínua**. Se existe e é igual: é contínua.'
+
+example:
+  statement: 'Calcule $\displaystyle\lim_{(x,y)\to(3,1)}\frac{4-x-y}{9-3xy}$. *(Teste B 2025/26, pergunta 3)*'
+  steps:
+    - title: 'Substituir'
+      body: 'Em cima: $4-3-1=0$. Em baixo: $9-3\cdot3\cdot1=0$. Indeterminação $\frac00$.'
+      why: 'Não podemos concluir só por substituição.'
+    - title: 'Retas que passam em $(3,1)$'
+      body: '$y-1=m(x-3)$, ou seja, $y=1+m(x-3)$.'
+      why: 'São os caminhos mais simples até ao ponto.'
+    - title: 'Numerador ao longo da reta'
+      body: '$4-x-1-m(x-3)=(3-x)-m(x-3)=-(x-3)-m(x-3)=-(1+m)(x-3)$.'
+      why: 'Pomos $(x-3)$ em evidência para o cortar depois.'
+    - title: 'Denominador ao longo da reta'
+      body: '$9-3x\left(1+m(x-3)\right)=9-3x-3mx(x-3)=-3(x-3)-3mx(x-3)=-3(x-3)(1+mx)$.'
+      why: '$9-3x=-3(x-3)$.'
+    - title: 'Cortar e calcular'
+      body: '$\dfrac{-(1+m)(x-3)}{-3(x-3)(1+mx)}=\dfrac{1+m}{3(1+mx)}\ \xrightarrow{x\to3}\ \dfrac{1+m}{3(1+3m)}$.'
+      why: 'Já não há indeterminação: substituímos $x=3$.'
+    - title: 'Depende de $m$'
+      body: 'Com $m=0$ dá $\frac13$; com $m=1$ dá $\frac{2}{12}=\frac16$. Valores diferentes.'
+      why: 'Dois caminhos com limites diferentes: o limite não pode existir (seria único).'
+  answer: 'O limite ao longo das retas $y-1=m(x-3)$ é $\frac{1+m}{3(1+3m)}$, que depende de $m$. Logo **não existe** $\lim_{(x,y)\to(3,1)}\frac{4-x-y}{9-3xy}$.'
+
+mistakes:
+  - wrong: '"Ao longo de $y=1$ dá $\frac13$, logo o limite é $\frac13$."'
+    right: 'Um caminho (ou vários iguais) não prova que o limite existe. Só prova que **não** existe quando há dois diferentes.'
+  - wrong: 'Esquecer o caminho vertical $x=a$, que não é da forma $y-b=m(x-a)$.'
+    right: 'Se as retas não chegarem, experimenta também $x=a$ e as parábolas.'
+  - wrong: 'Dizer que $f$ é contínua porque $f(a)$ existe.'
+    right: 'É preciso que o **limite** exista e seja igual a $f(a)$.'
+
+quiz:
+  - q: 'Ao longo de $y=0$ o limite dá 2 e ao longo de $y=x$ dá 2. O que concluis?'
+    options: ['O limite é 2', 'O limite não existe', 'Nada (pode ou não existir)']
+    correct: 2
+    explain: 'Caminhos iguais não provam a existência.'
+  - q: 'Ao longo das retas $y=mx$ o limite dá $\frac{m}{1+m^2}$. O que concluis?'
+    options: ['O limite é 0', 'O limite não existe', 'Nada']
+    correct: 1
+    explain: 'Depende de $m$ (ex.: $m=0$ dá 0, $m=1$ dá $\frac12$): não existe.'
+  - q: 'Quanto é $\lim_{(x,y)\to(1,2)}\frac{x^2y+3}{x+y}$?'
+    options: ['$\frac53$', 'não existe', '$\frac00$']
+    correct: 0
+    explain: 'Substituindo dá $\frac{2+3}{3}=\frac53$: não há indeterminação.'
+
+exercises:
+  - id: lr-1
+    level: 1
+    source: 'Novo (aquecimento)'
+    statement: 'Calcule $\displaystyle\lim_{(x,y)\to(1,2)}\frac{x^2y+3}{x+y}$.'
+    hint1: 'Experimenta substituir primeiro.'
+    hint2: 'O denominador dá $3\neq0$.'
+    solution:
+      - 'Substituindo: $\dfrac{1\cdot2+3}{1+2}=\dfrac53$. Não há indeterminação, a função é contínua em $(1,2)$.'
+    answer: '$\frac53$'
+  - id: lr-2
+    level: 2
+    source: 'Ficha 5, ex. 4'
+    statement: 'Determine, caso exista, $\displaystyle\lim_{(x,y)\to(1,2)}\frac{x+y-3}{2x-y}$.'
+    hint1: 'Dá $\frac00$. Usa as retas $y=2+m(x-1)$.'
+    hint2: 'Numerador: $(1+m)(x-1)$. Denominador: $(2-m)(x-1)$.'
+    solution:
+      - 'Substituindo dá $\frac{0}{0}$.'
+      - 'Ao longo de $y=2+m(x-1)$: numerador $x+2+m(x-1)-3=(1+m)(x-1)$; denominador $2x-2-m(x-1)=(2-m)(x-1)$.'
+      - 'Limite: $\dfrac{1+m}{2-m}$ (para $m\neq2$). Com $m=0$ dá $\frac12$, com $m=1$ dá $2$.'
+      - 'Depende de $m$, logo o limite não existe.'
+    answer: 'Não existe.'
+  - id: lr-3
+    level: 2
+    source: 'Ficha 5, ex. 6'
+    statement: 'Seja $f(x,y)=\dfrac{\sqrt{y+x}-2}{x-y}$. Calcule $\lim_{(x,y)\to(2,2)}f(x,y)$ segundo a reta $y=2$ e segundo a reta $y=2x-2$. Que pode concluir?'
+    hint1: 'Segundo $y=2$: $\frac{\sqrt{x+2}-2}{x-2}$, que dá $\frac00$ (usa L’Hôpital ou multiplica pelo conjugado).'
+    hint2: 'Segundo $y=2x-2$: $\frac{\sqrt{3x-2}-2}{2-x}$.'
+    solution:
+      - 'Segundo $y=2$: $\lim_{x\to2}\dfrac{\sqrt{x+2}-2}{x-2}\stackrel{\text{L’H}}{=}\lim_{x\to2}\dfrac{\frac{1}{2\sqrt{x+2}}}{1}=\dfrac14$.'
+      - 'Segundo $y=2x-2$: $x-y=2-x$ e $y+x=3x-2$, logo $\lim_{x\to2}\dfrac{\sqrt{3x-2}-2}{2-x}\stackrel{\text{L’H}}{=}\lim_{x\to2}\dfrac{\frac{3}{2\sqrt{3x-2}}}{-1}=-\dfrac34$.'
+      - '$\frac14\neq-\frac34$: dois caminhos com limites diferentes, logo **não existe** limite.'
+    answer: '$\frac14$ e $-\frac34$: o limite não existe.'
+  - id: lr-4
+    level: 3
+    source: 'Ficha 5, ex. 7'
+    statement: |-
+      Estude a continuidade no ponto $(0,1)$ da função
+      $$f(x,y)=\begin{cases}5 & \text{se }(x,y)=(0,1)\\[4pt] \dfrac{3x^3+5(y-1)^2}{x^2+(y-1)^2} & \text{se }(x,y)\neq(0,1)\end{cases}$$
+    hint1: 'Retas por $(0,1)$: $y-1=mx$.'
+    hint2: 'Ao longo dessas retas fica $\frac{x^2(3x+5m^2)}{x^2(1+m^2)}$.'
+    solution:
+      - 'Ao longo de $y-1=mx$: $\dfrac{3x^3+5m^2x^2}{x^2+m^2x^2}=\dfrac{3x+5m^2}{1+m^2}\ \xrightarrow{x\to0}\ \dfrac{5m^2}{1+m^2}$.'
+      - 'Com $m=0$ dá $0$; com $m=1$ dá $\frac52$. Depende de $m$.'
+      - 'Logo não existe $\lim_{(x,y)\to(0,1)}f(x,y)$ e $f$ **não é contínua** em $(0,1)$.'
+    answer: 'Não é contínua em $(0,1)$ (o limite não existe).'
+  - id: lr-5
+    level: 3
+    source: 'Exame Época de Recurso 2025/26, pergunta 6'
+    statement: |-
+      Estude a continuidade no ponto $(0,1)$ da função
+      $$f(x,y)=\begin{cases}1 & \text{se }(x,y)=(0,1)\\[4pt] \dfrac{(x+1)(y-1)-x}{x+y-1} & \text{se }(x,y)\neq(0,1)\end{cases}$$
+    hint1: 'Ao longo de $y-1=mx$: numerador $(x+1)mx-x$, denominador $x+mx$.'
+    hint2: 'Põe $x$ em evidência em cima e em baixo.'
+    solution:
+      - 'Ao longo de $y-1=mx$ (com $m\neq-1$): $\dfrac{(x+1)mx-x}{x(1+m)}=\dfrac{m(x+1)-1}{1+m}\ \xrightarrow{x\to0}\ \dfrac{m-1}{m+1}$.'
+      - 'Com $m=0$ dá $-1$; com $m=1$ dá $0$. Depende de $m$.'
+      - 'O limite não existe, logo $f$ **não é contínua** em $(0,1)$.'
+    answer: 'Não é contínua em $(0,1)$.'
+  - id: lr-6
+    level: 3
+    source: 'Ficha 5, ex. 11 c)'
+    statement: 'Seja $f(x,y)=\sqrt{x^2-y}+\dfrac{y}{x+y}$. Verifique se existe $\lim_{(x,y)\to(0,0)}f(x,y)$, calculando o limite pelos caminhos $x=0$ e $y=0$.'
+    hint1: 'Em $x=0$ só podes usar $y<0$ (por causa da raiz): $f(0,y)=\sqrt{-y}+1$.'
+    hint2: 'Em $y=0$: $f(x,0)=\sqrt{x^2}=|x|$.'
+    solution:
+      - 'Caminho $x=0$ (com $y<0$, dentro do domínio): $f(0,y)=\sqrt{-y}+\frac{y}{y}=\sqrt{-y}+1\to1$.'
+      - 'Caminho $y=0$: $f(x,0)=|x|+0\to0$.'
+      - '$1\neq0$: o limite não existe.'
+    answer: 'Não existe (dá $1$ por $x=0$ e $0$ por $y=0$).'
+  - id: lr-7
+    level: 2
+    source: 'Ficha 5, ex. 1 b)'
+    statement: 'Seja $f(x,y)=\dfrac{y+\sqrt{x-1}}{x+y-1}$. Determine, caso exista, $\lim_{(x,y)\to(1,0)}f(x,y)$.'
+    hint1: 'Experimenta o caminho $x=1$ (com $y\neq0$).'
+    hint2: 'E o caminho $y=0$ (com $x>1$).'
+    solution:
+      - 'Caminho $x=1$: $f(1,y)=\dfrac{y+0}{y}=1\to1$.'
+      - 'Caminho $y=0$, $x\to1^+$: $f(x,0)=\dfrac{\sqrt{x-1}}{x-1}=\dfrac{1}{\sqrt{x-1}}\to+\infty$.'
+      - 'Os caminhos dão resultados diferentes: o limite não existe.'
+    answer: 'Não existe.'
+  - id: lr-8
+    level: 2
+    source: 'Ficha 5, ex. 5'
+    statement: 'Determine, caso exista, $\displaystyle\lim_{(x,y)\to(1,2)}\frac{3-x-y}{2x-y}$.'
+    hint1: 'Substituindo dá $\frac00$. Usa as retas pelo ponto: $y=2+m(x-1)$.'
+    hint2: 'Numerador: $-(1+m)(x-1)$. Denominador: $(2-m)(x-1)$.'
+    solution:
+      - 'Substituindo: $\dfrac{3-1-2}{2-2}=\dfrac00$. Indeterminação: testa caminhos.'
+      - 'Ao longo de $y=2+m(x-1)$: numerador $3-x-2-m(x-1)=(1-x)-m(x-1)=-(1+m)(x-1)$; denominador $2x-2-m(x-1)=(2-m)(x-1)$.'
+      - 'Corta o $(x-1)$: o limite é $-\dfrac{1+m}{2-m}$ (para $m\neq2$). Com $m=0$ dá $-\frac12$, com $m=1$ dá $-2$.'
+      - 'O resultado depende de $m$, logo o limite **não existe**.'
+    answer: 'Não existe.'

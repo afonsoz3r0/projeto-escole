@@ -1,0 +1,297 @@
+id: gradiente
+order: 10
+chapter: 5
+section: '5.3–5.4'
+title: 'Gradiente, derivada direcional e diferencial'
+short: 'Gradiente e derivada direcional'
+minutes: 50
+peso: '≈ 3 a 4 valores (sai sempre)'
+oneLiner: 'O **gradiente** $\nabla f$ é o vetor das derivadas parciais. Aponta para onde a função **sobe mais depressa**. Com ele calculas a **derivada direcional** (quanto $f$ varia numa direção qualquer) com uma conta simples: $f''_{\vec v}=\nabla f\cdot\frac{\vec v}{\|\vec v\|}$.'
+
+intuition:
+  analogy: |-
+    Estás numa montanha com nevoeiro e só sentes o chão debaixo dos pés. O **gradiente** é uma seta que aponta para o lado **mais a subir**, e o seu comprimento diz **quão íngreme** é essa subida.
+
+    Se quiseres andar noutra direção $\vec v$ (por exemplo, para Nordeste), a inclinação que vais sentir é a **derivada direcional**: é a "parte" do gradiente que aponta nessa direção (produto escalar com o vetor unitário).
+
+    Se andares **perpendicular** ao gradiente, não sobes nem desces: estás a andar ao longo de uma linha de nível.
+  diagram:
+    type: contour
+    x: [-2.6, 2.6]
+    y: [-1.8, 1.8]
+    expr: 'x^2 + 2*y^2'
+    levels: [0.5, 1.5, 3, 4.5, 6]
+    arrows: [{ x: 1, y: 0.6, dx: 0.8, dy: 0.96, label: '∇f' }]
+    points: [{ x: 1, y: 0.6 }]
+    caption: 'Linhas de nível de $f=x^2+2y^2$. O gradiente em $(1;0{,}6)$ é perpendicular à linha de nível e aponta para fora (onde $f$ cresce).'
+
+theory:
+  - kind: def
+    title: 'Vetor gradiente'
+    body: |-
+      $$\nabla f(X_0)=\left(\frac{\partial f}{\partial x_1}(X_0),\ \dots,\ \frac{\partial f}{\partial x_n}(X_0)\right)$$
+      Em duas variáveis: $\nabla f=(f_x,f_y)$; em três: $\nabla f=(f_x,f_y,f_z)$.
+  - kind: def
+    title: 'Derivada direcional'
+    body: |-
+      A derivada de $f$ no ponto $X_0$ segundo a direção do vetor $\vec v$ é
+      $$f'_{\vec v}(X_0)=\lim_{h\to0}\frac{f(X_0+h\vec v)-f(X_0)}{h\,\|\vec v\|}$$
+      Mede a **taxa de variação** de $f$ quando sais de $X_0$ na direção de $\vec v$. Só depende da direção e do sentido de $\vec v$, não do comprimento (por isso divide por $\|\vec v\|$).
+  - kind: theorem
+    title: 'Fórmula prática (f diferenciável, por ex. de classe $C^1$)'
+    body: |-
+      $$f'_{\vec v}(X_0)=\nabla f(X_0)\cdot\frac{\vec v}{\|\vec v\|},\qquad \|\vec v\|=\sqrt{v_1^2+\dots+v_n^2}$$
+      O "$\cdot$" é o produto escalar: multiplicas coordenada a coordenada e somas.
+  - kind: theorem
+    title: 'Significado do gradiente (Teorema 5.7)'
+    body: |-
+      Se $\nabla f(X_0)\neq\vec 0$:
+      - $\nabla f(X_0)$ tem a **direção e o sentido de máximo crescimento** de $f$ em $X_0$;
+      - a **taxa máxima** de variação é $\|\nabla f(X_0)\|$;
+      - $f'_{\vec v}(X_0)=0$ se $\vec v\perp\nabla f(X_0)$;
+      - o sentido de **máximo decrescimento** é $-\nabla f(X_0)$.
+  - kind: def
+    title: 'Diferencial e aproximações'
+    body: |-
+      $$df(a,b)=\frac{\partial f}{\partial x}(a,b)\,dx+\frac{\partial f}{\partial y}(a,b)\,dy$$
+      Para $(x,y)$ perto de $(a,b)$, com $dx=x-a$ e $dy=y-b$: $\ f(x,y)\approx f(a,b)+df(a,b)$. Serve para estimar valores "difíceis" sem calculadora.
+  - kind: extra
+    title: 'Diferenciabilidade'
+    body: 'Se $f$ é de classe $C^1$ num aberto $U$, então é diferenciável em $U$ (Teorema 5.5), e aí as derivadas direcionais existem todas e calculam-se com o gradiente (Teorema 5.6).'
+
+method:
+  quando: '"Usando o gradiente, calcule a derivada direcional de $f$ no ponto $A$ segundo o vetor $\vec v$" e "indique o vetor de maior crescimento".'
+  passos:
+    - titulo: 'Calcula as derivadas parciais'
+      faz: '$f_x$, $f_y$ (e $f_z$) em geral.'
+    - titulo: 'Substitui o ponto: gradiente em $A$'
+      faz: '$\nabla f(A)=(f_x(A),f_y(A),f_z(A))$.'
+      porque: 'Se te pedem "o vetor segundo o qual a taxa de variação é máxima" ou "a direção de maior crescimento", a resposta é este vetor.'
+    - titulo: 'Norma do vetor $\vec v$'
+      faz: '$\|\vec v\|=\sqrt{v_1^2+v_2^2+v_3^2}$.'
+      armadilha: 'Esquecer de dividir pela norma é o erro mais comum. Só não precisas se $\|\vec v\|=1$.'
+    - titulo: 'Produto escalar e divide'
+      faz: '$f''_{\vec v}(A)=\dfrac{\nabla f(A)\cdot\vec v}{\|\vec v\|}=\dfrac{f_x v_1+f_y v_2+f_z v_3}{\|\vec v\|}$.'
+    - titulo: 'Interpreta o sinal'
+      faz: 'Positivo: $f$ cresce nessa direção. Negativo: decresce. Zero: direção tangente à linha de nível.'
+
+example:
+  statement: 'Considere $f(x,y)=\dfrac{\ln(xy-1)}{y}$ e o ponto $A(2,1)$. a) Determine o gradiente de $f$ em $A$. Qual o seu significado? b) Calcule a derivada direcional de $f$ em $A$ segundo o vetor $(-6,8)$. *(Exame Época Normal 2025/26, pergunta 7 a) b))*'
+  steps:
+    - title: '$f_x$'
+      body: |-
+        $f_x=\dfrac1y\cdot\dfrac{y}{xy-1}=\dfrac{1}{xy-1}$. Em $A$: $\dfrac{1}{2-1}=1$.
+
+        >> Constante a multiplicar + $\ln$ com cadeia (em ordem a $x$)
+        >> - $f=\dfrac{1}{y}\ln(xy-1)$: o $\frac1y$ é constante em ordem a $x$, fica de fora.
+        >> - $(\ln u)_x=\dfrac{u_x}{u}$ com $u=xy-1$ e $u_x=y$.
+        >> - $\dfrac1y\cdot\dfrac{y}{xy-1}=\dfrac{1}{xy-1}$.
+      why: 'O $\frac1y$ é constante em ordem a $x$; $(\ln u)''_x=\frac{u_x}{u}$ com $u_x=y$.'
+    - title: '$f_y$'
+      body: |-
+        $f_y=\dfrac{\frac{x}{xy-1}\cdot y-\ln(xy-1)}{y^2}$. Em $A$: $\dfrac{\frac{2}{1}\cdot1-\ln 1}{1}=2$.
+
+        >> Regra do quociente $\left(\dfrac{u}{v}\right)'=\dfrac{u'v-uv'}{v^2}$ (em ordem a $y$)
+        >> - $u=\ln(xy-1)$: $u_y=\dfrac{x}{xy-1}$ ($\ln$ com cadeia; a derivada de $xy-1$ em ordem a $y$ é $x$).
+        >> - $v=y$: $v_y=1$.
+        >> - $\dfrac{u_yv-uv_y}{v^2}=\dfrac{\frac{x}{xy-1}\cdot y-\ln(xy-1)\cdot1}{y^2}$.
+      why: 'Regra do quociente; $\ln 1=0$.'
+    - title: 'Gradiente e significado'
+      body: '$\nabla f(2,1)=(1,2)$. É a direção e o sentido em que $f$ cresce mais depressa a partir de $A$; a taxa máxima é $\|(1,2)\|=\sqrt5$.'
+      why: 'Teorema 5.7.'
+    - title: 'Norma de $\vec v$'
+      body: '$\|(-6,8)\|=\sqrt{36+64}=10$.'
+      why: 'Precisamos do vetor unitário $\frac{\vec v}{\|\vec v\|}$.'
+    - title: 'Derivada direcional'
+      body: |-
+        $f'_{(-6,8)}(A)=\dfrac{(1,2)\cdot(-6,8)}{10}=\dfrac{-6+16}{10}=1$.
+
+        >> Fórmula da derivada direcional: $f'_{\vec v}(A)=\dfrac{\nabla f(A)\cdot\vec v}{\|\vec v\|}$
+        >> - Produto escalar: multiplicas coordenada a coordenada e somas.
+        >> - Divides pela norma, para o vetor ter comprimento 1.
+      why: 'Produto escalar: $1\cdot(-6)+2\cdot8=10$.'
+  answer: 'a) $\nabla f(2,1)=(1,2)$: direção e sentido de máximo crescimento de $f$ em $A$ (taxa $\sqrt5$). b) $f''_{(-6,8)}(2,1)=1$.'
+
+mistakes:
+  - wrong: '$f''_{\vec v}(A)=\nabla f(A)\cdot\vec v$ sem dividir pela norma.'
+    right: 'Divide sempre por $\|\vec v\|$ (a não ser que o vetor já tenha norma 1).'
+  - wrong: 'Dar como "direção de maior crescimento" o vetor $\vec v$ do enunciado.'
+    right: 'É sempre o **gradiente** no ponto.'
+  - wrong: 'Escrever o gradiente como um número.'
+    right: 'O gradiente é um **vetor** com uma coordenada por variável.'
+
+quiz:
+  - q: 'Se $\nabla f(A)=(3,4)$, qual é a taxa máxima de variação de $f$ em $A$?'
+    options: ['$7$', '$5$', '$25$']
+    correct: 1
+    explain: '$\|(3,4)\|=\sqrt{9+16}=5$.'
+  - q: 'Se $\nabla f(A)=(3,4)$, quanto é $f''_{(4,-3)}(A)$?'
+    options: ['$0$', '$24$', '$\frac{24}{5}$']
+    correct: 0
+    explain: '$(3,4)\cdot(4,-3)=12-12=0$: a direção é perpendicular ao gradiente.'
+  - q: 'Qual é o sentido de máximo **decrescimento** de $f$ em $A$?'
+    options: ['$\nabla f(A)$', '$-\nabla f(A)$', 'qualquer perpendicular a $\nabla f(A)$']
+    correct: 1
+    explain: 'O oposto do gradiente.'
+  - type: input
+    q: 'Quanto é $\|(2,1,-2)\|$?'
+    answer: ['3']
+    explain: '$\sqrt{4+1+4}=\sqrt9=3$.'
+
+exercises:
+  - id: gr-1
+    level: 1
+    source: 'Slides, Exemplos 5.13 e 5.14'
+    statement: 'Considere $f(x,y)=\ln(-x^2-y^2+9)$. a) Calcule o vetor gradiente de $f$. b) Determine a derivada direcional de $f$ no ponto $(1,1)$ segundo a direção do vetor $(1,2)$.'
+    hint1: '$f_x=\frac{-2x}{9-x^2-y^2}$.'
+    hint2: 'Em $(1,1)$: $9-1-1=7$. $\|(1,2)\|=\sqrt5$.'
+    solution:
+      - |-
+        $\nabla f=\left(\dfrac{-2x}{9-x^2-y^2},\ \dfrac{-2y}{9-x^2-y^2}\right)$.
+
+        >> $\ln$ com cadeia: $(\ln u)'=\dfrac{u'}{u}$, com $u=9-x^2-y^2$
+        >> - Em ordem a $x$ (o $y$ é constante): $u_x=-2x$.
+        >> - Em ordem a $y$ (o $x$ é constante): $u_y=-2y$.
+        >> - Cada componente do gradiente é $\dfrac{u_x}{u}$ e $\dfrac{u_y}{u}$.
+      - '$\nabla f(1,1)=\left(-\frac27,-\frac27\right)$.'
+      - '$f''_{(1,2)}(1,1)=\dfrac{-\frac27\cdot1-\frac27\cdot2}{\sqrt5}=\dfrac{-6/7}{\sqrt5}=-\dfrac{6}{7\sqrt5}=-\dfrac{6\sqrt5}{35}$.'
+    answer: 'a) $\nabla f=\left(\frac{-2x}{9-x^2-y^2},\frac{-2y}{9-x^2-y^2}\right)$ b) $-\frac{6\sqrt5}{35}$'
+    value: { f: 'log(-x**2-y**2+9)', at: [1, 1], v: [1, 2], dv: '-6*sqrt(5)/35' }
+  - id: gr-2
+    level: 2
+    source: 'Ficha 5, ex. 13 a) b)'
+    statement: 'Seja $f(x,y,z)=xe^{xy}+yz^2$. a) Determine o vetor gradiente de $f$. b) Calcule $f''_{(0,3,4)}(1,0,1)$.'
+    hint1: '$f_x=e^{xy}+xye^{xy}=(1+xy)e^{xy}$.'
+    hint2: '$\nabla f(1,0,1)=(1,2,0)$ e $\|(0,3,4)\|=5$.'
+    solution:
+      - |-
+        $\nabla f=\left((1+xy)e^{xy},\ x^2e^{xy}+z^2,\ 2yz\right)$.
+
+        >> Regra do produto + exponencial com cadeia
+        >> - $f_x$: $xe^{xy}$ é um produto, $(x)'e^{xy}+x\,(e^{xy})_x=e^{xy}+x\cdot y\,e^{xy}=(1+xy)e^{xy}$. O $yz^2$ não tem $x$: dá 0.
+        >> - $f_y$: o $x$ da frente é constante, $x\cdot(e^{xy})_y=x\cdot x\,e^{xy}=x^2e^{xy}$; e $(yz^2)_y=z^2$.
+        >> - $f_z$: só $yz^2$ tem $z$: $(yz^2)_z=y\cdot2z=2yz$.
+      - 'Em $(1,0,1)$: $\left((1+0)e^0,\ 1+1,\ 0\right)=(1,2,0)$.'
+      - '$f''_{(0,3,4)}(1,0,1)=\dfrac{1\cdot0+2\cdot3+0\cdot4}{5}=\dfrac65$.'
+    answer: 'a) $\left((1+xy)e^{xy},\,x^2e^{xy}+z^2,\,2yz\right)$ b) $\frac65$'
+    value: { f: 'x*exp(x*y)+y*z**2', at: [1, 0, 1], v: [0, 3, 4], dv: '6/5' }
+  - id: gr-3
+    level: 2
+    source: 'Ficha 5, ex. 8 b)'
+    statement: 'Seja $f(x,y,z)=\dfrac{y+z}{x}+\ln(x^2+y)$. Usando o gradiente, calcule a derivada direcional de $f$ segundo o vetor $(1,0,-1)$ no ponto $A(1,1,1)$.'
+    hint1: 'Já calculaste no tema anterior: $\nabla f(A)=\left(-1,\frac32,1\right)$.'
+    hint2: '$\|(1,0,-1)\|=\sqrt2$.'
+    solution:
+      - '$\nabla f(1,1,1)=\left(-1,\frac32,1\right)$.'
+      - '$f''_{(1,0,-1)}(A)=\dfrac{-1\cdot1+\frac32\cdot0+1\cdot(-1)}{\sqrt2}=\dfrac{-2}{\sqrt2}=-\sqrt2$.'
+    answer: '$-\sqrt2$'
+    value: { f: '(y+z)/x+log(x**2+y)', at: [1, 1, 1], v: [1, 0, -1], dv: '-sqrt(2)' }
+  - id: gr-4
+    level: 2
+    source: 'Ficha 5, ex. 9 b) c) d)'
+    statement: 'Considere $f(x,y,z)=\dfrac{z}{y}\,x\ln x$. a) Determine o vetor gradiente. b) Determine um vetor com a direção e sentido de maior crescimento de $f$ no ponto $(e,1,1)$. c) Calcule $f''_{(1,-1,1)}(e,1,1)$.'
+    hint1: '$f_x=\frac zy(\ln x+1)$ (derivada de $x\ln x$ é $\ln x+1$).'
+    hint2: 'Em $(e,1,1)$: $\ln e=1$.'
+    solution:
+      - |-
+        $\nabla f=\left(\dfrac{z(\ln x+1)}{y},\ -\dfrac{xz\ln x}{y^2},\ \dfrac{x\ln x}{y}\right)$.
+
+        >> Regra do produto (em $x$) + potência negativa (em $y$)
+        >> - $f_x$: $\frac zy$ é constante; $(x\ln x)'=1\cdot\ln x+x\cdot\frac1x=\ln x+1$ (**produto**).
+        >> - $f_y$: $zx\ln x$ é constante; $(y^{-1})'=-y^{-2}$, logo $-\dfrac{xz\ln x}{y^2}$.
+        >> - $f_z$: $\frac{x\ln x}{y}$ é constante e $(z)'=1$.
+      - '$\nabla f(e,1,1)=(2,-e,e)$: é o vetor de maior crescimento.'
+      - '$\|(1,-1,1)\|=\sqrt3$, logo $f''_{(1,-1,1)}=\dfrac{2+e+e}{\sqrt3}=\dfrac{2+2e}{\sqrt3}=\dfrac{2\sqrt3(1+e)}{3}$.'
+    answer: 'b) $(2,-e,e)$ c) $\frac{2\sqrt3(1+e)}{3}$'
+    value: { f: 'z/y*x*log(x)', at: ['E', 1, 1], v: [1, -1, 1], dv: '2*sqrt(3)*(1+E)/3' }
+  - id: gr-5
+    level: 3
+    source: 'Exame Época de Recurso 2025/26, pergunta 7 a) b)'
+    statement: 'Considere $f(x,y,z)=x^3+2y\sen(xz)-z^2$, com $f\in C^1(\R^3)$. Determine: a) o vetor segundo o qual a taxa de variação de $f$ no ponto $(1,1,0)$ é máxima; b) a derivada direcional de $f$ no ponto $(1,1,0)$ na direção do vetor $(2,0,1)$.'
+    hint1: '$f_x=3x^2+2yz\cos(xz)$, $f_y=2\sen(xz)$, $f_z=2xy\cos(xz)-2z$.'
+    hint2: 'Em $(1,1,0)$: $\sen0=0$, $\cos0=1$.'
+    solution:
+      - |-
+        $\nabla f(1,1,0)=(3+0,\ 0,\ 2-0)=(3,0,2)$. É o vetor de taxa de variação máxima.
+
+        >> Potência + seno com cadeia $(\sen u)'=u'\cos u$
+        >> - $f_x=3x^2+2y\cos(xz)\cdot z$ (em $\sen(xz)$, a derivada de dentro em ordem a $x$ é $z$). Em $(1,1,0)$: $3+0=3$.
+        >> - $f_y=2\sen(xz)$ (o $\sen(xz)$ é constante em ordem a $y$). Em $(1,1,0)$: $2\sen0=0$.
+        >> - $f_z=2y\cos(xz)\cdot x-2z$. Em $(1,1,0)$: $2\cdot1\cdot1-0=2$.
+      - '$\|(2,0,1)\|=\sqrt5$.'
+      - '$f''_{(2,0,1)}(1,1,0)=\dfrac{3\cdot2+0+2\cdot1}{\sqrt5}=\dfrac{8}{\sqrt5}=\dfrac{8\sqrt5}{5}$.'
+    answer: 'a) $(3,0,2)$ b) $\frac{8\sqrt5}{5}$'
+    value: { f: 'x**3+2*y*sin(x*z)-z**2', at: [1, 1, 0], v: [2, 0, 1], dv: '8*sqrt(5)/5' }
+  - id: gr-6
+    level: 3
+    source: 'Teste B 2025/26, pergunta 4 b)'
+    statement: 'Considere $f(x,y,z)=e^{x-z}(xy-1)^2$ e o ponto $A(1,0,1)$. Usando o gradiente, calcule a derivada direcional de $f$ em $A$ segundo o vetor $(0,3,4)$.'
+    hint1: 'Em $A$: $e^{x-z}=e^0=1$ e $xy-1=-1$.'
+    hint2: '$\nabla f(A)=(1,-2,-1)$.'
+    solution:
+      - |-
+        $f_x=e^{x-z}(xy-1)^2+2ye^{x-z}(xy-1)$; em $A$: $1+0=1$.
+
+        >> Regra do produto + exponencial com cadeia + potência com cadeia
+        >> - $(e^{x-z})_x=e^{x-z}$ e $\left((xy-1)^2\right)_x=2(xy-1)\cdot y$.
+        >> - Produto: $e^{x-z}(xy-1)^2+e^{x-z}\cdot2y(xy-1)$.
+      - |-
+        $f_y=2xe^{x-z}(xy-1)$; em $A$: $2\cdot1\cdot1\cdot(-1)=-2$.
+
+        >> Em ordem a $y$: $e^{x-z}$ é constante
+        >> - $\left((xy-1)^2\right)_y=2(xy-1)\cdot x$ (**potência com cadeia**).
+      - |-
+        $f_z=-e^{x-z}(xy-1)^2$; em $A$: $-1$.
+
+        >> Em ordem a $z$: $(xy-1)^2$ é constante
+        >> - $(e^{x-z})_z=-e^{x-z}$ (a derivada de $x-z$ em ordem a $z$ é $-1$).
+      - '$f''_{(0,3,4)}(A)=\dfrac{0-6-4}{5}=-2$.'
+    answer: '$-2$'
+    value: { f: 'exp(x-z)*(x*y-1)**2', at: [1, 0, 1], v: [0, 3, 4], dv: '-2' }
+  - id: gr-7
+    level: 2
+    source: 'Ficha 5, ex. 12 c)'
+    statement: 'Seja $f(x,y,z)=\ln(x+z^2)+\dfrac{2y}{x+z^2}$. Usando o gradiente, calcule a derivada direcional de $f$ segundo o vetor $(2,1,-1)$ no ponto $A(1,-1,-1)$.'
+    hint1: 'No tema das derivadas parciais viste que $\nabla f(A)=(1,1,-2)$.'
+    hint2: '$\|(2,1,-1)\|=\sqrt6$.'
+    solution:
+      - '$\nabla f(A)=(1,1,-2)$.'
+      - '$f''_{(2,1,-1)}(A)=\dfrac{2+1+2}{\sqrt6}=\dfrac{5}{\sqrt6}=\dfrac{5\sqrt6}{6}$.'
+    answer: '$\frac{5\sqrt6}{6}$'
+    value: { f: 'log(x+z**2)+2*y/(x+z**2)', at: [1, -1, -1], v: [2, 1, -1], dv: '5*sqrt(6)/6' }
+  - id: gr-8
+    level: 2
+    source: 'Slides, Exemplo 5.15'
+    statement: 'Usando o diferencial de $f(x,y)=x^y$, estime o valor de $(1{,}02)^{3{,}01}$.'
+    hint1: 'Usa o ponto "fácil" $(a,b)=(1,3)$, com $dx=0{,}02$ e $dy=0{,}01$.'
+    hint2: '$f_x=yx^{y-1}$ e $f_y=x^y\ln x$.'
+    solution:
+      - '$f(1,3)=1^3=1$.'
+      - |-
+        $f_x(1,3)=3\cdot1^2=3$; $f_y(1,3)=1^3\ln1=0$.
+
+        >> $x^y$: potência em ordem a $x$, exponencial em ordem a $y$
+        >> - Em ordem a $x$, o $y$ é um número fixo: **regra da potência** $(x^n)'=nx^{n-1}$, logo $f_x=y\,x^{y-1}$. Em $(1,3)$: $3\cdot1^2=3$.
+        >> - Em ordem a $y$, o $x$ é um número fixo: **exponencial de base $a$**, $(a^y)'=a^y\ln a$, logo $f_y=x^y\ln x$. Em $(1,3)$: $1\cdot\ln1=0$.
+      - '$df=3\cdot0{,}02+0\cdot0{,}01=0{,}06$.'
+      - '$(1{,}02)^{3{,}01}\approx f(1,3)+df=1{,}06$.'
+    answer: '$\approx1{,}06$ (o valor exato é $1{,}0614\ldots$)'
+  - id: gr-9
+    level: 3
+    source: 'Ficha 5, ex. 14'
+    statement: 'Considere o campo escalar $f(x,y,z)=2x\,\sqrt[3]{yz-1}+x^2z^3$. a) Determine o vetor gradiente de $f$. b) Indique um vetor com a direção e sentido de maior crescimento de $f$ no ponto $(1,0,-1)$ e calcule $f''_{(-2,1,1)}(1,0,-1)$.'
+    hint1: 'Escreve a raiz como potência: $\sqrt[3]{yz-1}=(yz-1)^{1/3}$, e a derivada é $\frac13(yz-1)^{-2/3}$ vezes a derivada de dentro.'
+    hint2: 'Em $(1,0,-1)$: $yz-1=-1$, $\sqrt[3]{-1}=-1$ e $(yz-1)^{2/3}=1$.'
+    solution:
+      - |-
+        $\nabla f=\left(2\sqrt[3]{yz-1}+2xz^3,\ \ \dfrac{2xz}{3\sqrt[3]{(yz-1)^2}},\ \ \dfrac{2xy}{3\sqrt[3]{(yz-1)^2}}+3x^2z^2\right)$.
+
+        >> Raiz cúbica = potência $\frac13$ + regra da cadeia
+        >> - $f_x$: em $x$, a raiz é constante: $(2x)'=2$ e $(x^2z^3)'=2xz^3$.
+        >> - $f_y$: $\left((yz-1)^{1/3}\right)'=\frac13(yz-1)^{-2/3}\cdot z$ (a derivada de dentro, em ordem a $y$, é $z$).
+        >> - $f_z$: o mesmo, mas a derivada de dentro é $y$; e $(x^2z^3)'=3x^2z^2$.
+      - 'Em $(1,0,-1)$: $f_x=2(-1)+2\cdot1\cdot(-1)=-4$; $\ f_y=\dfrac{2\cdot1\cdot(-1)}{3\cdot1}=-\dfrac23$; $\ f_z=0+3\cdot1\cdot1=3$.'
+      - '$\nabla f(1,0,-1)=\left(-4,-\frac23,3\right)$: é o vetor de maior crescimento (ou um múltiplo positivo, como $(-12,-2,9)$).'
+      - '$\|(-2,1,1)\|=\sqrt{4+1+1}=\sqrt6$.'
+      - '$f''_{(-2,1,1)}(1,0,-1)=\dfrac{(-4)(-2)+\left(-\frac23\right)(1)+3\cdot1}{\sqrt6}=\dfrac{31/3}{\sqrt6}=\dfrac{31}{3\sqrt6}=\dfrac{31\sqrt6}{18}$.'
+    answer: 'b) $\left(-4,-\frac23,3\right)$; $\ f''_{(-2,1,1)}(1,0,-1)=\frac{31\sqrt6}{18}\approx4{,}22$'

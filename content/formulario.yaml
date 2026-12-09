@@ -1,0 +1,85 @@
+# Formulário. As secções com ★ não vêm no formulário oficial do teste (tens de as saber).
+- title: 'Regras de derivação'
+  items:
+    - { label: 'Soma, produto, quociente', tex: "(u\\pm v)'=u'\\pm v' \\qquad (uv)'=u'v+uv' \\qquad \\left(\\frac uv\\right)'=\\frac{u'v-uv'}{v^2}" }
+    - { label: 'Potência e constante', tex: "(k)'=0 \\qquad (ku)'=ku' \\qquad (u^k)'=k\\,u^{k-1}u'" }
+    - { label: 'Potência com expoente variável', tex: "(u^v)'=v\\,u^{v-1}u'+u^v\\ln u\\;v'" }
+    - { label: 'Exponenciais', tex: "(e^u)'=u'e^u \\qquad (a^u)'=u'a^u\\ln a" }
+    - { label: 'Logaritmos', tex: "(\\ln u)'=\\frac{u'}{u} \\qquad (\\log_a u)'=\\frac{u'}{u\\ln a}" }
+    - { label: 'Seno e cosseno', tex: "(\\sen u)'=u'\\cos u \\qquad (\\cos u)'=-u'\\sen u" }
+    - { label: 'Tangente e cotangente', tex: "(\\tg u)'=\\frac{u'}{\\cos^2u}=u'\\sec^2u \\qquad (\\cotg u)'=-\\frac{u'}{\\sen^2u}" }
+    - { label: 'Arco seno e arco cosseno', tex: "(\\arcsen u)'=\\frac{u'}{\\sqrt{1-u^2}} \\qquad (\\arccos u)'=-\\frac{u'}{\\sqrt{1-u^2}}" }
+    - { label: 'Arco tangente e arco cotangente', tex: "(\\arctg u)'=\\frac{u'}{1+u^2} \\qquad (\\arccotg u)'=-\\frac{u'}{1+u^2}" }
+- title: 'Derivadas base, só com $x$ ★'
+  items:
+    - { label: 'Constante e potência', tex: "(k)'=0 \\qquad (x)'=1 \\qquad (x^n)'=n\\,x^{n-1}" }
+    - { label: 'Raiz e inverso (são potências)', tex: "(\\sqrt x)'=(x^{1/2})'=\\frac{1}{2\\sqrt x} \\qquad \\left(\\frac1x\\right)'=(x^{-1})'=-\\frac{1}{x^2}" }
+    - { label: 'Exponencial e logaritmo', tex: "(e^x)'=e^x \\qquad (a^x)'=a^x\\ln a \\qquad (\\ln x)'=\\frac1x" }
+    - { label: 'Trigonométricas', tex: "(\\sen x)'=\\cos x \\qquad (\\cos x)'=-\\sen x \\qquad (\\tg x)'=\\frac{1}{\\cos^2x}" }
+    - { label: 'Inversas', tex: "(\\arcsen x)'=\\frac{1}{\\sqrt{1-x^2}} \\qquad (\\arccos x)'=-\\frac{1}{\\sqrt{1-x^2}} \\qquad (\\arctg x)'=\\frac{1}{1+x^2}" }
+- title: 'Regra da cadeia e derivadas parciais ★'
+  items:
+    - { label: 'Regra da cadeia (uma variável)', tex: "\\big(f(u)\\big)'=f'(u)\\cdot u' \\qquad \\text{ex.: } \\big(\\sen(x^2)\\big)'=\\cos(x^2)\\cdot2x" }
+    - { label: 'Derivada parcial', tex: "f_x:\\ \\text{derivas em } x \\text{ e o } y \\text{ fica constante} \\qquad (x^2y^3)_x=2xy^3,\\ (x^2y^3)_y=3x^2y^2" }
+    - { label: 'Regra da cadeia (várias variáveis)', tex: "\\frac{\\partial f}{\\partial u}=\\frac{\\partial f}{\\partial x}\\frac{\\partial x}{\\partial u}+\\frac{\\partial f}{\\partial y}\\frac{\\partial y}{\\partial u}+\\frac{\\partial f}{\\partial z}\\frac{\\partial z}{\\partial u}" }
+    - { label: 'Em L’Hôpital', tex: "\\lim\\frac{f}{g}=\\lim\\frac{f'}{g'} \\quad \\text{(cima e baixo em separado, não é a regra do quociente)}" }
+- title: 'Fórmulas trigonométricas'
+  items:
+    - { label: 'Fundamental', tex: '\sen^2x+\cos^2x=1 \qquad 1+\tg^2x=\frac{1}{\cos^2x} \qquad 1+\cotg^2x=\frac{1}{\sen^2x}' }
+    - { label: 'Definições', tex: '\tg x=\frac{\sen x}{\cos x} \qquad \cotg x=\frac{1}{\tg x} \qquad \sec x=\frac{1}{\cos x} \qquad \cosec x=\frac{1}{\sen x}' }
+    - { label: 'Ângulo duplo', tex: '\sen 2x=2\sen x\cos x \qquad \cos 2x=\cos^2x-\sen^2x \qquad \tg 2x=\frac{2\tg x}{1-\tg^2x}' }
+    - { label: 'Potências', tex: '\sen^2x=\frac{1-\cos 2x}{2} \qquad \cos^2x=\frac{1+\cos 2x}{2}' }
+    - { label: 'Soma de ângulos', tex: '\sen(x\pm y)=\sen x\cos y\pm\cos x\sen y \qquad \cos(x\pm y)=\cos x\cos y\mp\sen x\sen y' }
+    - { label: 'Tangente da soma', tex: '\tg(x+y)=\frac{\tg x+\tg y}{1-\tg x\,\tg y}' }
+- title: 'Valores que tens de saber ★'
+  topic: arcsen-arccos
+  items:
+    - { label: 'Seno', tex: '\sen 0=0,\ \sen\tfrac{\pi}{6}=\tfrac12,\ \sen\tfrac{\pi}{4}=\tfrac{\sqrt2}{2},\ \sen\tfrac{\pi}{3}=\tfrac{\sqrt3}{2},\ \sen\tfrac{\pi}{2}=1' }
+    - { label: 'Cosseno', tex: '\cos 0=1,\ \cos\tfrac{\pi}{6}=\tfrac{\sqrt3}{2},\ \cos\tfrac{\pi}{4}=\tfrac{\sqrt2}{2},\ \cos\tfrac{\pi}{3}=\tfrac12,\ \cos\tfrac{\pi}{2}=0' }
+    - { label: 'Tangente', tex: '\tg\tfrac{\pi}{6}=\tfrac{\sqrt3}{3},\ \tg\tfrac{\pi}{4}=1,\ \tg\tfrac{\pi}{3}=\sqrt3' }
+- title: 'Funções trigonométricas inversas ★'
+  topic: arcsen-arccos
+  items:
+    - { label: 'Arco seno', tex: '\arcsen:[-1,1]\to\left[-\tfrac{\pi}{2},\tfrac{\pi}{2}\right],\quad \arcsen(-x)=-\arcsen x' }
+    - { label: 'Arco cosseno', tex: '\arccos:[-1,1]\to[0,\pi],\quad \arccos(-x)=\pi-\arccos x' }
+    - { label: 'Arco tangente', tex: '\arctg:\R\to\left]-\tfrac{\pi}{2},\tfrac{\pi}{2}\right[,\quad \arctg(-x)=-\arctg x' }
+    - { label: 'Arco cotangente', tex: '\arccotg:\R\to\,]0,\pi[,\quad \arccotg(-x)=\pi-\arccotg x' }
+    - { label: 'Compostas', tex: '\cos(\arcsen a)=\sen(\arccos a)=\sqrt{1-a^2},\quad \cos(\arctg a)=\tfrac{1}{\sqrt{1+a^2}}' }
+- title: 'Derivação implícita e tangente ★'
+  topic: implicita
+  items:
+    - { label: 'Derivar com $y=f(x)$', tex: "\\frac{d}{dx}\\,g(y)=g'(y)\\,y' \\qquad \\frac{d}{dx}(xy)=y+xy'" }
+    - { label: 'Reta tangente em $(a,b)$', tex: "y-b=y'(a)\\,(x-a)" }
+    - { label: 'Derivada da inversa', tex: "(f^{-1})'(y)=\\frac{1}{f'(x)},\\quad y=f(x)" }
+- title: 'Rolle e Bolzano ★'
+  topic: rolle-bolzano
+  items:
+    - { label: 'Bolzano (existe zero)', tex: 'f \text{ contínua em }[a,b],\ f(a)f(b)<0\ \Rightarrow\ \exists c\in]a,b[:\ f(c)=0' }
+    - { label: 'Corolário III de Rolle (no máximo um)', tex: "f'(x)\\neq0\\ \\ \\forall x\\in]a,b[\\ \\Rightarrow\\ \\text{no máximo um zero em }]a,b[" }
+- title: 'Regra de L’Hôpital ★'
+  topic: lhopital
+  items:
+    - { label: 'Para $\frac00$ ou $\frac{\infty}{\infty}$', tex: "\\lim\\frac{f}{g}=\\lim\\frac{f'}{g'}" }
+    - { label: '$0\cdot\infty$', tex: 'f\,g=\frac{f}{1/g}=\frac{g}{1/f}' }
+    - { label: '$1^\infty,\ 0^0,\ \infty^0$', tex: '\lim f^{\,g}=e^{\lim g\ln f}' }
+    - { label: 'Ordem de grandeza ($x\to+\infty$)', tex: '\ln x\ \ll\ x^n\ \ll\ e^x' }
+- title: 'Potências e logaritmos ★'
+  items:
+    - { label: 'Potências', tex: 'a^{x+y}=a^xa^y,\quad \frac{a^x}{a^y}=a^{x-y},\quad (a^x)^y=a^{xy},\quad \sqrt[n]{a^m}=a^{m/n}' }
+    - { label: 'Logaritmos', tex: '\ln(xy)=\ln x+\ln y,\quad \ln\frac xy=\ln x-\ln y,\quad \ln x^k=k\ln x,\quad e^{\ln x}=x' }
+- title: 'Cálculo diferencial em ℝⁿ ★'
+  topic: gradiente
+  items:
+    - { label: 'Gradiente', tex: '\nabla f=\left(\frac{\partial f}{\partial x},\frac{\partial f}{\partial y},\frac{\partial f}{\partial z}\right)' }
+    - { label: 'Derivada direcional', tex: "f'_{\\vec v}(X_0)=\\nabla f(X_0)\\cdot\\frac{\\vec v}{\\|\\vec v\\|},\\quad \\|\\vec v\\|=\\sqrt{v_1^2+v_2^2+v_3^2}" }
+    - { label: 'Máximo crescimento', tex: '\text{direção }\nabla f(X_0),\quad \text{taxa } \|\nabla f(X_0)\|' }
+    - { label: 'Diferencial', tex: 'df=f_x\,dx+f_y\,dy,\qquad f(x,y)\approx f(a,b)+df(a,b)' }
+    - { label: 'Regra da cadeia', tex: '\frac{\partial f}{\partial u}=\frac{\partial f}{\partial x}\frac{\partial x}{\partial u}+\frac{\partial f}{\partial y}\frac{\partial y}{\partial u}+\frac{\partial f}{\partial z}\frac{\partial z}{\partial u}' }
+    - { label: 'Limites: retas pelo ponto', tex: 'y-b=m(x-a):\ \text{se o limite depende de } m,\ \text{não existe}' }
+- title: 'Extremos ★'
+  topic: extremos-livres
+  items:
+    - { label: 'Pontos críticos', tex: 'f_x=0\ \wedge\ f_y=0' }
+    - { label: 'Hessiana', tex: 'H=\begin{pmatrix}f_{xx}&f_{xy}\\f_{yx}&f_{yy}\end{pmatrix},\quad d_1=f_{xx},\ d_2=\det H' }
+    - { label: 'Classificação', tex: 'd_2<0:\text{ sela};\quad d_2>0,\ d_1>0:\text{ mínimo};\quad d_2>0,\ d_1<0:\text{ máximo}' }
+    - { label: 'Lagrange', tex: '\nabla f+\lambda\nabla g=\vec 0,\quad g=0' }

@@ -1,0 +1,19 @@
+# Dependências e build (o GitHub volta a criá-los)
+node_modules
+dist
+*.tsbuildinfo
+
+# Base de dados: contas e progresso de cada pessoa. NUNCA vai para o GitHub.
+data/
+
+# Segredos e coisas só deste Mac
+.env
+.env.*
+CONTAS-DE-TESTE.md
+*.pem
+id_*
+am_deploy*
+
+# Lixo do sistema / ficheiros soltos
+.DS_Store
+tabel.html

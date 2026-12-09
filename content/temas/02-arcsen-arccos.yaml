@@ -1,0 +1,272 @@
+id: arcsen-arccos
+order: 2
+chapter: 1
+section: '1.2'
+title: 'Arco seno e arco cosseno'
+short: 'Arcsen e arccos'
+minutes: 60
+peso: '≈ 3 valores (sai sempre)'
+oneLiner: 'O **arco seno** responde à pergunta "que ângulo tem este seno?". É a função inversa do seno, mas só no intervalo $[-\frac{\pi}{2},\frac{\pi}{2}]$. No teste sai quase sempre: **domínio, contradomínio e função inversa** de uma função com arcsen ou arccos.'
+
+intuition:
+  analogy: |-
+    O seno é uma máquina: entra um **ângulo**, sai um **número** entre $-1$ e $1$. Por exemplo, $\sen\frac{\pi}{6}=\frac12$.
+
+    O **arco seno** é a máquina ao contrário: entra o **número**, sai o **ângulo**. $\arcsen\frac12=\frac{\pi}{6}$ lê-se "o ângulo cujo seno é ½".
+
+    Há um problema: muitos ângulos têm o mesmo seno ($\frac{\pi}{6}$, $\frac{5\pi}{6}$, $\frac{13\pi}{6}$, …). Para a máquina ao contrário dar **uma só** resposta, combinou-se escolher sempre o ângulo entre $-\frac{\pi}{2}$ e $\frac{\pi}{2}$ (a "restrição principal").
+
+    Com o arco cosseno é igual, mas o ângulo escolhido está sempre entre $0$ e $\pi$.
+  diagram:
+    type: plot
+    x: [-1.6, 1.6]
+    y: [-1.9, 3.5]
+    fns:
+      - { expr: 'asin(x)', label: 'arcsen x', color: accent }
+      - { expr: 'acos(x)', label: 'arccos x', color: accent2 }
+    ticks: { x: [[-1, '−1'], [1, '1']], y: [[-1.5708, '−π/2'], [1.5708, 'π/2'], [3.1416, 'π']] }
+    caption: 'Arcsen: de $[-1,1]$ para $[-\frac{\pi}{2},\frac{\pi}{2}]$, sempre a subir. Arccos: de $[-1,1]$ para $[0,\pi]$, sempre a descer.'
+
+theory:
+  - kind: def
+    title: 'Arco seno'
+    body: |-
+      $$y=\arcsen x \iff x=\sen y \quad\text{com}\quad x\in[-1,1],\ \ y\in\left[-\tfrac{\pi}{2},\tfrac{\pi}{2}\right]$$
+      - **Domínio:** $[-1,1]$ (o seno nunca dá mais do que 1 nem menos do que −1).
+      - **Contradomínio:** $\left[-\frac{\pi}{2},\frac{\pi}{2}\right]$.
+      - É **estritamente crescente** e é ímpar: $\arcsen(-x)=-\arcsen x$.
+      - Derivada: $(\arcsen u)'=\dfrac{u'}{\sqrt{1-u^2}}$.
+  - kind: def
+    title: 'Arco cosseno'
+    body: |-
+      $$y=\arccos x \iff x=\cos y \quad\text{com}\quad x\in[-1,1],\ \ y\in[0,\pi]$$
+      - **Domínio:** $[-1,1]$. **Contradomínio:** $[0,\pi]$.
+      - É **estritamente decrescente**, e $\arccos(-x)=\pi-\arccos x$.
+      - Derivada: $(\arccos u)'=-\dfrac{u'}{\sqrt{1-u^2}}$.
+  - kind: note
+    title: 'A tabela que tens de saber de cor'
+    body: 'Quase todas as contas usam estes valores. Lê-se de baixo para cima para o arcsen e o arccos: por exemplo, $\cos\frac{\pi}{3}=\frac12$, logo $\arccos\frac12=\frac{\pi}{3}$.'
+    diagram:
+      type: table
+      head: ['', '$0$', '$\frac{\pi}{6}$', '$\frac{\pi}{4}$', '$\frac{\pi}{3}$', '$\frac{\pi}{2}$', '$\pi$']
+      rows:
+        - ['$\sen$', '$0$', '$\frac12$', '$\frac{\sqrt2}{2}$', '$\frac{\sqrt3}{2}$', '$1$', '$0$']
+        - ['$\cos$', '$1$', '$\frac{\sqrt3}{2}$', '$\frac{\sqrt2}{2}$', '$\frac12$', '$0$', '$-1$']
+      caption: 'Para negativos: $\arcsen(-a)=-\arcsen a$ e $\arccos(-a)=\pi-\arccos a$.'
+  - kind: theorem
+    title: 'Compor com a inversa'
+    body: |-
+      - $\sen(\arcsen x)=x$ **sempre** (para $x\in[-1,1]$).
+      - $\arcsen(\sen x)=x$ **só se** $x\in\left[-\frac{\pi}{2},\frac{\pi}{2}\right]$. Por exemplo, $\arcsen(\sen\frac{3\pi}{4})=\frac{\pi}{4}$, não $\frac{3\pi}{4}$.
+      - O mesmo para o cosseno, com o intervalo $[0,\pi]$.
+  - kind: theorem
+    title: 'Truque do triângulo: $\cos(\arcsen a)$, $\tg(\arccos a)$, …'
+    body: |-
+      Chama $\theta=\arcsen a$. Então $\sen\theta=a$ e, como $\theta\in[-\frac{\pi}{2},\frac{\pi}{2}]$, o cosseno é positivo:
+      $$\cos(\arcsen a)=\sqrt{1-a^2}\qquad \sen(\arccos a)=\sqrt{1-a^2}$$
+      (vem de $\sen^2\theta+\cos^2\theta=1$). Depois, $\tg=\frac{\sen}{\cos}$.
+
+method:
+  quando: '"Determine o domínio, o contradomínio e a função inversa de $f(x)=A+B\arcsen(Cx+D)$" (ou com arccos). Sai em quase todos os testes e exames.'
+  passos:
+    - titulo: 'Domínio: o que está dentro do arcsen/arccos fica entre −1 e 1'
+      faz: 'Resolve $-1\le Cx+D\le 1$ em ordem a $x$.'
+      armadilha: 'Se dividires por um número negativo, **troca os sinais** das desigualdades.'
+    - titulo: 'Contradomínio: parte do intervalo do arco e transforma'
+      faz: 'Arcsen dá valores em $[-\frac{\pi}{2},\frac{\pi}{2}]$; arccos em $[0,\pi]$. Multiplica pelo $B$ (se $B<0$, troca os extremos) e soma o $A$.'
+      porque: 'O $Cx+D$ lá dentro só muda o domínio, não os valores que o arco consegue dar.'
+    - titulo: 'Inversa: escreve $y=f(x)$ e isola o arco'
+      faz: 'Passa o $A$ e o $B$ para o outro lado: $\arcsen(Cx+D)=\dfrac{y-A}{B}$.'
+    - titulo: 'Tira o arco aplicando o seno (ou o cosseno)'
+      faz: '$Cx+D=\sen\left(\dfrac{y-A}{B}\right)$. Depois isola o $x$.'
+      porque: '$\sen(\arcsen u)=u$: o seno "desfaz" o arcsen.'
+    - titulo: 'Troca os nomes e indica o domínio da inversa'
+      faz: 'Escreve $f^{-1}(x)=\dots$. O domínio de $f^{-1}$ é o contradomínio de $f$ (e o contradomínio de $f^{-1}$ é o domínio de $f$).'
+      armadilha: 'Esquecer de dizer o domínio de $f^{-1}$ tira pontos. Escreve sempre: $f^{-1}:D''_f\to D_f$.'
+
+example:
+  statement: 'Considere a f.r.v.r. definida por $f(x)=\arcsen(4x)-\dfrac{5\pi}{6}$. Determine: a) o domínio e a função inversa de $f$; b) $f(0)-f\left(-\dfrac{\sqrt2}{8}\right)$. *(Teste A 2025/26, pergunta 1)*'
+  steps:
+    - title: 'Domínio'
+      body: '$-1\le 4x\le 1 \iff -\frac14\le x\le\frac14$. Logo $D_f=\left[-\frac14,\frac14\right]$.'
+      why: 'O arcsen só aceita valores entre −1 e 1. Dividimos tudo por 4 (positivo, os sinais ficam iguais).'
+    - title: 'Contradomínio'
+      body: '$-\frac{\pi}{2}\le\arcsen(4x)\le\frac{\pi}{2}$. Subtraindo $\frac{5\pi}{6}$: $-\frac{\pi}{2}-\frac{5\pi}{6}\le f(x)\le\frac{\pi}{2}-\frac{5\pi}{6}$, ou seja, $D''_f=\left[-\frac{4\pi}{3},-\frac{\pi}{3}\right]$.'
+      why: '$-\frac{3\pi}{6}-\frac{5\pi}{6}=-\frac{8\pi}{6}=-\frac{4\pi}{3}$ e $\frac{3\pi}{6}-\frac{5\pi}{6}=-\frac{2\pi}{6}=-\frac{\pi}{3}$.'
+    - title: 'Isolar o arcsen'
+      body: '$y=\arcsen(4x)-\frac{5\pi}{6}\iff \arcsen(4x)=y+\frac{5\pi}{6}$.'
+      why: 'Queremos o arcsen sozinho de um lado para o "desfazer".'
+    - title: 'Aplicar o seno'
+      body: '$4x=\sen\left(y+\frac{5\pi}{6}\right)\iff x=\frac14\sen\left(y+\frac{5\pi}{6}\right)$.'
+      why: '$\sen(\arcsen u)=u$.'
+    - title: 'Escrever a inversa'
+      body: '$f^{-1}:\left[-\frac{4\pi}{3},-\frac{\pi}{3}\right]\to\left[-\frac14,\frac14\right]$, $\ f^{-1}(x)=\frac14\sen\left(x+\frac{5\pi}{6}\right)$.'
+      why: 'Trocamos o nome da variável para $x$. O domínio da inversa é o contradomínio de $f$.'
+    - title: 'Alínea b)'
+      body: '$f(0)=\arcsen 0-\frac{5\pi}{6}=-\frac{5\pi}{6}$. $\ f\left(-\frac{\sqrt2}{8}\right)=\arcsen\left(-\frac{\sqrt2}{2}\right)-\frac{5\pi}{6}=-\frac{\pi}{4}-\frac{5\pi}{6}$.'
+      why: '$4\cdot\left(-\frac{\sqrt2}{8}\right)=-\frac{\sqrt2}{2}$ e $\arcsen\frac{\sqrt2}{2}=\frac{\pi}{4}$ (tabela), com o sinal de fora.'
+    - title: 'Subtrair'
+      body: '$f(0)-f\left(-\frac{\sqrt2}{8}\right)=-\frac{5\pi}{6}+\frac{\pi}{4}+\frac{5\pi}{6}=\frac{\pi}{4}$.'
+      why: 'Os $\frac{5\pi}{6}$ cancelam-se.'
+  answer: 'a) $D_f=\left[-\frac14,\frac14\right]$, $D''_f=\left[-\frac{4\pi}{3},-\frac{\pi}{3}\right]$ e $f^{-1}(x)=\frac14\sen\left(x+\frac{5\pi}{6}\right)$. b) $\frac{\pi}{4}$.'
+
+mistakes:
+  - wrong: '$\arcsen\frac12=30$.'
+    right: 'Em Análise usam-se **radianos**: $\arcsen\frac12=\frac{\pi}{6}$.'
+  - wrong: '$\arccos\left(-\frac12\right)=-\frac{\pi}{3}$.'
+    right: 'O arccos dá sempre valores em $[0,\pi]$: $\arccos\left(-\frac12\right)=\pi-\frac{\pi}{3}=\frac{2\pi}{3}$.'
+  - wrong: '$\arcsen(\sen\frac{5\pi}{6})=\frac{5\pi}{6}$.'
+    right: '$\frac{5\pi}{6}\notin[-\frac{\pi}{2},\frac{\pi}{2}]$. O ângulo nesse intervalo com o mesmo seno é $\frac{\pi}{6}$.'
+  - wrong: 'Na inversa, aplicar o seno só a um bocado: $\arcsen(4x)=y+\frac{5\pi}{6}\Rightarrow 4x=\sen y+\frac{5\pi}{6}$.'
+    right: 'O seno aplica-se ao lado **todo**: $4x=\sen\left(y+\frac{5\pi}{6}\right)$.'
+
+quiz:
+  - q: 'Quanto é $\arcsen(-1)$?'
+    options: ['$\pi$', '$-\frac{\pi}{2}$', '$\frac{3\pi}{2}$', '$-1$']
+    correct: 1
+    explain: 'O ângulo em $[-\frac{\pi}{2},\frac{\pi}{2}]$ com seno $-1$ é $-\frac{\pi}{2}$.'
+  - q: 'Quanto é $\arccos 0$?'
+    options: ['$0$', '$\frac{\pi}{2}$', '$\pi$']
+    correct: 1
+    explain: '$\cos\frac{\pi}{2}=0$ e $\frac{\pi}{2}\in[0,\pi]$.'
+  - q: 'Qual é o domínio de $f(x)=\arcsen(2x-1)$?'
+    options: ['$[-1,1]$', '$[0,1]$', '$[-\frac12,\frac12]$', '$\R$']
+    correct: 1
+    explain: '$-1\le 2x-1\le1\iff 0\le 2x\le 2\iff 0\le x\le1$.'
+  - q: 'Qual é o contradomínio de $f(x)=\frac{\pi}{2}-\arccos(x-3)$?'
+    options: ['$[0,\pi]$', '$[-\frac{\pi}{2},\frac{\pi}{2}]$', '$[\frac{\pi}{2},\frac{3\pi}{2}]$']
+    correct: 1
+    explain: '$\arccos\in[0,\pi]$, logo $-\arccos\in[-\pi,0]$, e somando $\frac{\pi}{2}$ fica $[-\frac{\pi}{2},\frac{\pi}{2}]$.'
+  - q: 'Quanto é $\cos(\arcsen\frac35)$?'
+    options: ['$\frac35$', '$\frac45$', '$-\frac45$']
+    correct: 1
+    explain: '$\cos(\arcsen a)=\sqrt{1-a^2}=\sqrt{1-\frac{9}{25}}=\frac45$.'
+
+exercises:
+  - id: ar-1
+    level: 1
+    source: 'Ficha 1, ex. 1 a)–d)'
+    statement: |-
+      Calcule:
+
+      a) $\arcsen(1)+\arcsen(-1)$  b) $\arcsen\frac12-2\arcsen(0)$  c) $\arcsen\frac{\sqrt2}{2}+\frac12\arcsen\left(-\frac{\sqrt3}{2}\right)$  d) $\arcsen\left(-\frac12\right)+\arcsen\frac{\sqrt2}{2}$
+    hint1: 'Para cada número, pergunta: "que ângulo entre $-\frac{\pi}{2}$ e $\frac{\pi}{2}$ tem este seno?"'
+    hint2: 'Usa $\arcsen(-a)=-\arcsen a$ para os negativos.'
+    solution:
+      - 'a) $\frac{\pi}{2}+\left(-\frac{\pi}{2}\right)=0$.'
+      - 'b) $\frac{\pi}{6}-2\cdot 0=\frac{\pi}{6}$.'
+      - 'c) $\frac{\pi}{4}+\frac12\left(-\frac{\pi}{3}\right)=\frac{\pi}{4}-\frac{\pi}{6}=\frac{3\pi-2\pi}{12}=\frac{\pi}{12}$.'
+      - 'd) $-\frac{\pi}{6}+\frac{\pi}{4}=\frac{-2\pi+3\pi}{12}=\frac{\pi}{12}$.'
+    answer: 'a) $0$ b) $\frac{\pi}{6}$ c) $\frac{\pi}{12}$ d) $\frac{\pi}{12}$'
+    value: [['asin(1)+asin(-1)', '0'], ['asin(1/2)-2*asin(0)', 'pi/6'], ['asin(sqrt(2)/2)+asin(-sqrt(3)/2)/2', 'pi/12'], ['asin(-1/2)+asin(sqrt(2)/2)', 'pi/12']]
+  - id: ar-2
+    level: 2
+    source: 'Ficha 1, ex. 1 e)–g)'
+    statement: |-
+      Calcule:
+
+      a) $\sen\left(\arcsen\frac13\right)+\arcsen\left(\sen\left(-\frac{\pi}{8}\right)\right)$  b) $\cos\left(\arcsen\frac{5}{13}\right)$  c) $\tg\left(\arcsen\left(-\frac56\right)\right)$
+    hint1: 'a) Repara que $-\frac{\pi}{8}\in[-\frac{\pi}{2},\frac{\pi}{2}]$.'
+    hint2: 'b) e c): chama $\theta$ ao arcsen e usa $\cos\theta=\sqrt{1-\sen^2\theta}$.'
+    solution:
+      - 'a) $\sen(\arcsen\frac13)=\frac13$ e, como $-\frac{\pi}{8}$ está no intervalo principal, $\arcsen(\sen(-\frac{\pi}{8}))=-\frac{\pi}{8}$. Total: $\frac13-\frac{\pi}{8}$.'
+      - 'b) Seja $\theta=\arcsen\frac{5}{13}$: $\sen\theta=\frac{5}{13}$, $\cos\theta=\sqrt{1-\frac{25}{169}}=\sqrt{\frac{144}{169}}=\frac{12}{13}$.'
+      - 'c) Seja $\theta=\arcsen(-\frac56)$: $\sen\theta=-\frac56$, $\cos\theta=\sqrt{1-\frac{25}{36}}=\frac{\sqrt{11}}{6}$.'
+      - '$\tg\theta=\dfrac{-5/6}{\sqrt{11}/6}=-\dfrac{5}{\sqrt{11}}=-\dfrac{5\sqrt{11}}{11}$.'
+    answer: 'a) $\frac13-\frac{\pi}{8}$ b) $\frac{12}{13}$ c) $-\frac{5\sqrt{11}}{11}$'
+    value: [['sin(asin(1/3))+asin(sin(-pi/8))', '1/3-pi/8'], ['cos(asin(5/13))', '12/13'], ['tan(asin(-5/6))', '-5*sqrt(11)/11']]
+  - id: ar-3
+    level: 1
+    source: 'Ficha 1, ex. 6'
+    statement: |-
+      Calcule:
+
+      a) $\arccos(1)+\arccos(-1)$  b) $\arccos\frac12+\arccos 0$  c) $\arccos\frac{\sqrt2}{2}-\frac13\arccos\left(-\frac{\sqrt3}{2}\right)$  d) $\cos\left(\arccos\left(-\frac17\right)\right)+\arccos\left(\cos\frac{6\pi}{7}\right)$  e) $\sen\left(\arccos\frac23\right)$
+    hint1: 'O arccos dá sempre um ângulo em $[0,\pi]$. Para negativos: $\arccos(-a)=\pi-\arccos a$.'
+    hint2: 'd) $\frac{6\pi}{7}\in[0,\pi]$. e) $\sen(\arccos a)=\sqrt{1-a^2}$.'
+    solution:
+      - 'a) $0+\pi=\pi$.'
+      - 'b) $\frac{\pi}{3}+\frac{\pi}{2}=\frac{5\pi}{6}$.'
+      - 'c) $\arccos(-\frac{\sqrt3}{2})=\pi-\frac{\pi}{6}=\frac{5\pi}{6}$. Então $\frac{\pi}{4}-\frac13\cdot\frac{5\pi}{6}=\frac{\pi}{4}-\frac{5\pi}{18}=\frac{9\pi-10\pi}{36}=-\frac{\pi}{36}$.'
+      - 'd) $-\frac17+\frac{6\pi}{7}=\frac{6\pi-1}{7}$.'
+      - 'e) $\sqrt{1-\frac49}=\frac{\sqrt5}{3}$.'
+    answer: 'a) $\pi$ b) $\frac{5\pi}{6}$ c) $-\frac{\pi}{36}$ d) $\frac{6\pi-1}{7}$ e) $\frac{\sqrt5}{3}$'
+    value: [['acos(1)+acos(-1)', 'pi'], ['acos(1/2)+acos(0)', '5*pi/6'], ['acos(sqrt(2)/2)-acos(-sqrt(3)/2)/3', '-pi/36'], ['cos(acos(-1/7))+acos(cos(6*pi/7))', '(6*pi-1)/7'], ['sin(acos(2/3))', 'sqrt(5)/3']]
+  - id: ar-4
+    level: 2
+    source: 'Ficha 1, ex. 3 a) b)'
+    statement: 'Considere $f(x)=\arcsen(1+3x)-\dfrac{\pi}{6}$. a) Determine o domínio e os zeros de $f$. b) Determine a função inversa $f^{-1}$ e o contradomínio de $f$.'
+    hint1: 'Domínio: $-1\le 1+3x\le 1$. Zeros: $\arcsen(1+3x)=\frac{\pi}{6}$.'
+    hint2: 'Inversa: $\arcsen(1+3x)=y+\frac{\pi}{6}$, aplica o seno.'
+    solution:
+      - '$-1\le 1+3x\le1\iff -2\le 3x\le 0\iff -\frac23\le x\le 0$. $D_f=\left[-\frac23,0\right]$.'
+      - 'Zeros: $\arcsen(1+3x)=\frac{\pi}{6}\iff 1+3x=\sen\frac{\pi}{6}=\frac12\iff x=-\frac16$ (está no domínio).'
+      - 'Contradomínio: $\arcsen\in[-\frac{\pi}{2},\frac{\pi}{2}]$, menos $\frac{\pi}{6}$: $D''_f=\left[-\frac{2\pi}{3},\frac{\pi}{3}\right]$.'
+      - 'Inversa: $1+3x=\sen\left(y+\frac{\pi}{6}\right)\iff x=\frac13\left(-1+\sen\left(y+\frac{\pi}{6}\right)\right)$.'
+      - '$f^{-1}:\left[-\frac{2\pi}{3},\frac{\pi}{3}\right]\to\left[-\frac23,0\right]$, $f^{-1}(x)=\frac13\left(-1+\sen\left(x+\frac{\pi}{6}\right)\right)$.'
+    answer: '$D_f=[-\frac23,0]$, zero $x=-\frac16$; $D''_f=[-\frac{2\pi}{3},\frac{\pi}{3}]$; $f^{-1}(x)=\frac13\left(-1+\sen\left(x+\frac{\pi}{6}\right)\right)$.'
+    value: { f: 'asin(1+3*x)-pi/6', finv: '(-1+sin(x+pi/6))/3', dom: ['-2/3', '0'], img: ['-2*pi/3', 'pi/3'], zero: '-1/6' }
+  - id: ar-5
+    level: 2
+    source: 'Ficha 1, ex. 4'
+    statement: 'Considere $f(x)=\dfrac{2\pi}{3}+\arcsen(1-3x)$. a) Determine o domínio de $f$ e resolva $f(x)=\dfrac{5\pi}{6}$. b) Determine $f^{-1}$ e o contradomínio de $f$.'
+    hint1: 'Ao resolver $-1\le 1-3x\le1$ vais dividir por $-3$: troca os sinais.'
+    hint2: '$f(x)=\frac{5\pi}{6}\iff\arcsen(1-3x)=\frac{\pi}{6}$.'
+    solution:
+      - '$-1\le1-3x\le1\iff-2\le-3x\le0\iff 0\le x\le\frac23$. $D_f=\left[0,\frac23\right]$.'
+      - '$\arcsen(1-3x)=\frac{5\pi}{6}-\frac{2\pi}{3}=\frac{\pi}{6}\iff 1-3x=\frac12\iff x=\frac16$.'
+      - 'Contradomínio: $\frac{2\pi}{3}-\frac{\pi}{2}=\frac{\pi}{6}$ até $\frac{2\pi}{3}+\frac{\pi}{2}=\frac{7\pi}{6}$: $D''_f=\left[\frac{\pi}{6},\frac{7\pi}{6}\right]$.'
+      - 'Inversa: $1-3x=\sen\left(y-\frac{2\pi}{3}\right)\iff x=\frac13\left(1-\sen\left(y-\frac{2\pi}{3}\right)\right)$.'
+    answer: '$D_f=[0,\frac23]$, $x=\frac16$; $f^{-1}(x)=\frac13\left(1-\sen\left(x-\frac{2\pi}{3}\right)\right)$, $D''_f=[\frac{\pi}{6},\frac{7\pi}{6}]$.'
+    value: { f: '2*pi/3+asin(1-3*x)', finv: '(1-sin(x-2*pi/3))/3', dom: ['0', '2/3'], img: ['pi/6', '7*pi/6'] }
+  - id: ar-6
+    level: 2
+    source: 'Ficha 1, ex. 7'
+    statement: 'Considere $f(x)=\arccos\left(\dfrac{1-x}{2}\right)-\dfrac{\pi}{2}$. a) Determine o domínio, o contradomínio e a função inversa. b) Determine os zeros de $f$.'
+    hint1: 'Domínio: $-1\le\frac{1-x}{2}\le1$ (multiplica por 2 primeiro).'
+    hint2: 'Arccos dá $[0,\pi]$; menos $\frac{\pi}{2}$ dá $[-\frac{\pi}{2},\frac{\pi}{2}]$.'
+    solution:
+      - '$-1\le\frac{1-x}{2}\le1\iff-2\le1-x\le2\iff-3\le-x\le1\iff-1\le x\le3$. $D_f=[-1,3]$.'
+      - '$D''_f=\left[0-\frac{\pi}{2},\pi-\frac{\pi}{2}\right]=\left[-\frac{\pi}{2},\frac{\pi}{2}\right]$.'
+      - 'Inversa: $\arccos\frac{1-x}{2}=y+\frac{\pi}{2}\iff\frac{1-x}{2}=\cos\left(y+\frac{\pi}{2}\right)\iff x=1-2\cos\left(y+\frac{\pi}{2}\right)$.'
+      - 'Zeros: $\arccos\frac{1-x}{2}=\frac{\pi}{2}\iff\frac{1-x}{2}=\cos\frac{\pi}{2}=0\iff x=1$.'
+    answer: '$D_f=[-1,3]$, $D''_f=[-\frac{\pi}{2},\frac{\pi}{2}]$, $f^{-1}(x)=1-2\cos\left(x+\frac{\pi}{2}\right)$; zero $x=1$.'
+    value: { f: 'acos((1-x)/2)-pi/2', finv: '1-2*cos(x+pi/2)', dom: ['-1', '3'], img: ['-pi/2', 'pi/2'], zero: '1' }
+  - id: ar-7
+    level: 3
+    source: 'Exame Época Normal 2025/26, pergunta 1'
+    statement: 'Determine o domínio, a função inversa e o contradomínio da f.r.v.r. definida por $f(x)=\dfrac{\pi}{2}-\arccos(x-3)$.'
+    hint1: 'Domínio: $-1\le x-3\le 1$.'
+    hint2: 'Para a inversa: $\arccos(x-3)=\frac{\pi}{2}-y$ e aplica o cosseno. Repara que $\cos\left(\frac{\pi}{2}-y\right)=\sen y$.'
+    solution:
+      - '$-1\le x-3\le1\iff 2\le x\le4$. $D_f=[2,4]$.'
+      - '$0\le\arccos(x-3)\le\pi\Rightarrow-\pi\le-\arccos(x-3)\le0\Rightarrow-\frac{\pi}{2}\le f(x)\le\frac{\pi}{2}$. $D''_f=\left[-\frac{\pi}{2},\frac{\pi}{2}\right]$.'
+      - '$y=\frac{\pi}{2}-\arccos(x-3)\iff\arccos(x-3)=\frac{\pi}{2}-y\iff x-3=\cos\left(\frac{\pi}{2}-y\right)=\sen y$.'
+      - '$f^{-1}:\left[-\frac{\pi}{2},\frac{\pi}{2}\right]\to[2,4]$, $f^{-1}(x)=3+\sen x$.'
+    answer: '$D_f=[2,4]$, $D''_f=[-\frac{\pi}{2},\frac{\pi}{2}]$, $f^{-1}(x)=3+\sen x$.'
+    value: { f: 'pi/2-acos(x-3)', finv: '3+sin(x)', dom: ['2', '4'], img: ['-pi/2', 'pi/2'] }
+  - id: ar-8
+    level: 3
+    source: 'Exame Época de Recurso 2025/26, pergunta 1'
+    statement: 'Determine o domínio, a função inversa e o contradomínio da função definida por $f(x)=\dfrac{\pi}{6}+\arcsen(2x-1)$.'
+    hint1: '$-1\le 2x-1\le1$.'
+    hint2: 'Contradomínio: $\frac{\pi}{6}\pm\frac{\pi}{2}$.'
+    solution:
+      - '$-1\le2x-1\le1\iff0\le2x\le2\iff0\le x\le1$. $D_f=[0,1]$.'
+      - '$D''_f=\left[\frac{\pi}{6}-\frac{\pi}{2},\frac{\pi}{6}+\frac{\pi}{2}\right]=\left[-\frac{\pi}{3},\frac{2\pi}{3}\right]$.'
+      - '$\arcsen(2x-1)=y-\frac{\pi}{6}\iff 2x-1=\sen\left(y-\frac{\pi}{6}\right)\iff x=\frac{1+\sen\left(y-\frac{\pi}{6}\right)}{2}$.'
+      - '$f^{-1}:\left[-\frac{\pi}{3},\frac{2\pi}{3}\right]\to[0,1]$, $f^{-1}(x)=\frac12+\frac12\sen\left(x-\frac{\pi}{6}\right)$.'
+    answer: '$D_f=[0,1]$, $D''_f=[-\frac{\pi}{3},\frac{2\pi}{3}]$, $f^{-1}(x)=\frac12+\frac12\sen\left(x-\frac{\pi}{6}\right)$.'
+    value: { f: 'pi/6+asin(2*x-1)', finv: '1/2+sin(x-pi/6)/2', dom: ['0', '1'], img: ['-pi/3', '2*pi/3'] }
+  - id: ar-9
+    level: 3
+    source: 'Ficha 1, ex. 9'
+    statement: 'Considere $f(x)=\arccos(2-4x)+\dfrac{\pi}{3}$. Determine o seu domínio, a expressão da função inversa e o contradomínio.'
+    hint1: '$-1\le2-4x\le1$: ao dividir por $-4$ trocam os sinais.'
+    hint2: '$2-4x=\cos\left(y-\frac{\pi}{3}\right)$.'
+    solution:
+      - '$-1\le2-4x\le1\iff-3\le-4x\le-1\iff\frac14\le x\le\frac34$. $D_f=\left[\frac14,\frac34\right]$.'
+      - '$D''_f=\left[0+\frac{\pi}{3},\pi+\frac{\pi}{3}\right]=\left[\frac{\pi}{3},\frac{4\pi}{3}\right]$.'
+      - '$\arccos(2-4x)=y-\frac{\pi}{3}\iff2-4x=\cos\left(y-\frac{\pi}{3}\right)\iff x=\frac12-\frac14\cos\left(y-\frac{\pi}{3}\right)$.'
+    answer: '$D_f=[\frac14,\frac34]$, $f^{-1}(x)=\frac12-\frac14\cos\left(x-\frac{\pi}{3}\right)$, $D''_f=[\frac{\pi}{3},\frac{4\pi}{3}]$.'
+    value: { f: 'acos(2-4*x)+pi/3', finv: '1/2-cos(x-pi/3)/4', dom: ['1/4', '3/4'], img: ['pi/3', '4*pi/3'] }

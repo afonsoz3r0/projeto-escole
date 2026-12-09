@@ -1,0 +1,154 @@
+intro: |-
+  Este programa leva-te do zero até ao **Teste A**, por blocos de 45 minutos a 2 horas. Faz **um ou dois blocos por dia**, pela ordem, e marca cada um como feito: o progresso fica guardado na tua conta.
+
+  Em cada tema segue sempre a mesma ordem: **ideia → teoria → método → exemplo resolvido (no caderno!) → mini-quiz → exercícios**. Os exercícios são o mais importante: só aprendes Análise a fazer contas.
+
+sessoes:
+  - id: s01
+    titulo: 'Revisões: domínios e derivadas'
+    tempo: '1h'
+    temas: [estudo-funcao]
+    objetivo: 'Voltar a dominar domínios e regras de derivação. Tudo o resto depende disto.'
+    tarefas:
+      - 'Lê a teoria e decora as **4 coisas proibidas** do domínio.'
+      - 'Faz os exercícios 1, 2 e 5 (domínios e derivadas) sem ver a resolução.'
+      - 'Abre o **Formulário** e deriva 5 funções à tua escolha usando só o formulário.'
+  - id: s02
+    titulo: 'Arco seno e arco cosseno'
+    tempo: '2h'
+    temas: [arcsen-arccos]
+    objetivo: 'A pergunta que sai sempre: **domínio, contradomínio e função inversa**.'
+    tarefas:
+      - 'Decora a tabela de valores (seno e cosseno de $0$, $\frac{\pi}{6}$, $\frac{\pi}{4}$, $\frac{\pi}{3}$, $\frac{\pi}{2}$).'
+      - 'Faz o exemplo resolvido (Teste A 2025/26) no caderno, passo a passo.'
+      - 'Faz os exercícios 1 a 6. Os 7, 8 e 9 são de exame: deixa-os para o fim.'
+  - id: s03
+    titulo: 'Arco tangente e arco cotangente'
+    tempo: '1h'
+    temas: [arctg-arccotg]
+    objetivo: 'O mesmo método do arcsen, mas com contradomínio **aberto**.'
+    tarefas:
+      - 'Faz os exercícios 1, 2 e 4.'
+      - 'Tenta o exercício 6 (é o mais difícil: atenção ao valor que o contradomínio perde).'
+  - id: s04
+    titulo: 'Derivação implícita e reta tangente'
+    tempo: '1h'
+    temas: [implicita]
+    objetivo: 'Calcular $y''$ sem saber quem é $y$, e daí a reta tangente.'
+    tarefas:
+      - 'Faz o exemplo (Teste A 2025/26, pergunta 2).'
+      - 'Faz todos os exercícios. No fim, compara a tua resolução com a do site.'
+  - id: s05
+    titulo: 'Rolle e Bolzano: contar zeros'
+    tempo: '45 min'
+    temas: [rolle-bolzano]
+    objetivo: 'Saber quando se usa cada teorema e escrever a justificação completa.'
+    tarefas:
+      - 'Copia para o caderno o quadro "Qual usar?".'
+      - 'Faz os exercícios 1, 3 e 6.'
+  - id: s06
+    titulo: 'Regra de L’Hôpital'
+    tempo: '1h30'
+    temas: [lhopital]
+    objetivo: 'Resolver qualquer indeterminação: $\frac00$, $\frac{\infty}{\infty}$, $0\cdot\infty$, $1^\infty$, $0^0$, $\infty^0$.'
+    tarefas:
+      - 'Faz os exercícios 1 a 4 (os mais diretos).'
+      - 'Depois os 5, 6 e 7 (com o truque do $e^{\ln}$). Não te esqueças do $e$ no fim!'
+  - id: s07
+    titulo: 'Teste A do ano passado (capítulo 1)'
+    tempo: '40 min'
+    temas: []
+    prova: a-2526
+    objetivo: 'Ver se o capítulo 1 já está seguro, nas condições do teste.'
+    tarefas:
+      - 'Faz o teste **com cronómetro** e sem ver nada além do formulário.'
+      - 'No fim dá nota a cada alínea. Volta ao tema das alíneas em que erraste.'
+  - id: s08
+    titulo: 'Funções de várias variáveis: domínios'
+    tempo: '1h'
+    temas: [dominios-rn]
+    objetivo: 'Escrever e **desenhar** o domínio de $f(x,y)$.'
+    tarefas:
+      - 'Faz os exercícios 1 a 4 desenhando sempre o domínio no caderno; depois compara com o desenho do site.'
+      - 'Revê as curvas que tens de saber desenhar: retas, parábolas e circunferências.'
+  - id: s09
+    titulo: 'Limites e continuidade em ℝⁿ'
+    tempo: '1h'
+    temas: [limites-rn]
+    objetivo: 'Provar que um limite não existe usando caminhos.'
+    tarefas:
+      - 'Faz o exemplo (Teste B 2025/26) com as retas $y-b=m(x-a)$.'
+      - 'Faz os exercícios 2, 4 e 5.'
+  - id: s10
+    titulo: 'Derivadas parciais'
+    tempo: '45 min'
+    temas: [derivadas-parciais]
+    objetivo: 'Derivar em ordem a uma variável com as outras "congeladas".'
+    tarefas:
+      - 'Faz todos os exercícios. São rápidos e preparam os dois blocos seguintes.'
+  - id: s11
+    titulo: 'Gradiente e derivada direcional'
+    tempo: '1h15'
+    temas: [gradiente]
+    objetivo: 'A pergunta mais certa do capítulo 5: gradiente, significado e derivada direcional.'
+    tarefas:
+      - 'Escreve de cor: $f''_{\vec v}=\nabla f\cdot\frac{\vec v}{\|\vec v\|}$.'
+      - 'Faz os exercícios 1, 2, 4, 5 e 6.'
+  - id: s12
+    titulo: 'Regra da cadeia'
+    tempo: '1h'
+    temas: [regra-cadeia]
+    objetivo: 'Derivada da função composta num ponto, sem te enganares no ponto.'
+    tarefas:
+      - 'Em cada exercício, escreve primeiro o ponto $(x_0,y_0,z_0)$ correspondente.'
+      - 'Faz os exercícios 1 a 5.'
+  - id: s13
+    titulo: 'Extremos livres'
+    tempo: '1h15'
+    temas: [extremos-livres]
+    objetivo: 'Pontos críticos + hessiana + classificação.'
+    tarefas:
+      - 'Copia o "Resumo para 2 variáveis" para o caderno.'
+      - 'Faz os exercícios 1 a 5 e o 7.'
+  - id: s14
+    titulo: 'Extremos condicionados'
+    tempo: '1h'
+    temas: [extremos-condicionados]
+    objetivo: 'Substituição e multiplicadores de Lagrange.'
+    tarefas:
+      - 'Faz o exemplo e os exercícios 1, 2 e 3.'
+  - id: s15
+    titulo: 'Perguntas antigas do capítulo 5'
+    tempo: '1h30'
+    temas: []
+    prova: b-2526
+    objetivo: 'Treinar o capítulo 5 com perguntas reais.'
+    tarefas:
+      - 'Faz o **Teste B 2025/26** (capítulo 5) com cronómetro.'
+      - 'Depois, em modo estudo, as perguntas do **Exame Época Normal** e do **Exame de Recurso**.'
+  - id: s16
+    titulo: 'Simulação 1 do Teste A'
+    tempo: '1h15'
+    temas: []
+    prova: sim-a1
+    objetivo: 'Um teste completo, como se fosse a sério.'
+    tarefas:
+      - 'Faz a simulação com cronómetro, no papel, só com o formulário.'
+      - 'Corrige cada alínea e revê os temas onde perdeste pontos.'
+  - id: s17
+    titulo: 'Revisão final + Simulação 2'
+    tempo: '1h30'
+    temas: []
+    prova: sim-a2
+    objetivo: 'Confirmar que estás pronto.'
+    tarefas:
+      - 'Revê os "Erros que tiram pontos" de todos os temas (10 minutos).'
+      - 'Faz a Simulação 2 com cronómetro. Se tiveres mais de 9,5, estás no bom caminho!'
+
+dicas:
+  - 'Lê o teste todo primeiro e começa pelas perguntas que sabes fazer melhor (normalmente a inversa com arcsen e o gradiente).'
+  - 'Escreve **sempre** as justificações: "pelo Corolário III do Teorema de Rolle", "pelo Corolário de Bolzano", "indeterminação $\frac00$", "pela regra da cadeia".'
+  - 'Na função inversa, não te esqueças de indicar o **domínio** de $f^{-1}$ (é o contradomínio de $f$).'
+  - 'Na derivada direcional, divide pela **norma** do vetor.'
+  - 'Na regra da cadeia, calcula primeiro o **ponto correspondente** $(x_0,y_0,z_0)$.'
+  - 'Se uma conta estiver a ficar enorme, para e confirma a derivada: quase sempre o erro está lá.'

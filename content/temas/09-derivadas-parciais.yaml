@@ -1,0 +1,285 @@
+id: derivadas-parciais
+order: 9
+chapter: 5
+section: '5.3'
+title: 'Derivadas parciais'
+short: 'Derivadas parciais'
+minutes: 45
+peso: 'base do resto do capítulo'
+oneLiner: 'Para derivar $f(x,y)$ **em ordem a $x$**, finges que o $y$ é um número fixo (uma constante) e derivas como sempre. É só isto. Tudo o que vem a seguir (gradiente, regra da cadeia, extremos) usa derivadas parciais.'
+
+intuition:
+  analogy: |-
+    Imagina que estás numa montanha e a altura é $f(x,y)$. Se andares **só para Este** (só muda o $x$, o $y$ fica parado), a inclinação que sentes é $\frac{\partial f}{\partial x}$. Se andares **só para Norte** (só muda o $y$), sentes $\frac{\partial f}{\partial y}$.
+
+    Por isso, para calcular $\frac{\partial f}{\partial x}$, **o $y$ é tratado como um número**: $\frac{\partial}{\partial x}(x^2y^3)=2x\,y^3$ (o $y^3$ é como se fosse um 5).
+  diagram:
+    type: boxes
+    items:
+      - { label: '$\frac{\partial}{\partial x}(x^2y^3)$', body: '$y^3$ é constante: $2x\,y^3$' }
+      - { label: '$\frac{\partial}{\partial y}(x^2y^3)$', body: '$x^2$ é constante: $3x^2y^2$' }
+      - { label: '$\frac{\partial}{\partial x}(e^{xy})$', body: 'regra da cadeia, $u=xy$, $u_x=y$: $y\,e^{xy}$' }
+      - { label: '$\frac{\partial}{\partial y}\ln(x+y^2)$', body: '$\frac{u_y}{u}=\frac{2y}{x+y^2}$' }
+
+theory:
+  - kind: def
+    title: 'Derivada parcial de 1.ª ordem'
+    body: |-
+      $$\frac{\partial f}{\partial x}(a,b)=\lim_{h\to0}\frac{f(a+h,b)-f(a,b)}{h},\qquad \frac{\partial f}{\partial y}(a,b)=\lim_{h\to0}\frac{f(a,b+h)-f(a,b)}{h}$$
+      Notações: $\frac{\partial f}{\partial x}=f'_x=f_x$. Na prática usas as **regras de derivação** com as outras variáveis fixas. A definição com o limite só se usa em funções por ramos, no ponto onde a expressão muda.
+  - kind: def
+    title: 'Derivadas de 2.ª ordem'
+    body: |-
+      Derivas outra vez as derivadas de 1.ª ordem. Com duas variáveis há **quatro**:
+      $$f_{xx}=\frac{\partial^2 f}{\partial x^2},\quad f_{xy}=\frac{\partial^2 f}{\partial y\,\partial x},\quad f_{yx}=\frac{\partial^2 f}{\partial x\,\partial y},\quad f_{yy}=\frac{\partial^2 f}{\partial y^2}$$
+      $f_{xy}$ quer dizer: primeiro em ordem a $x$, depois em ordem a $y$. Com $k$ variáveis há $k^n$ derivadas de ordem $n$ (ex.: $2^3=8$ de 3.ª ordem).
+  - kind: theorem
+    title: 'Teorema de Schwarz'
+    body: 'Se $f$ é de **classe $C^2$** (derivadas até à 2.ª ordem contínuas), então $f_{xy}=f_{yx}$: a ordem não importa. Em geral, se $f\in C^k$, a ordem de derivação é indiferente até à ordem $k$. Para as funções "normais" dos exercícios isto acontece sempre, e serve para **verificares as contas**.'
+  - kind: def
+    title: 'Classe $C^k$'
+    body: '$f$ é de classe $C^k$ num aberto $U$ se tem derivadas parciais contínuas até à ordem $k$ em $U$. Polinómios, exponenciais, logaritmos, senos, … combinados são $C^\infty$ dentro do domínio.'
+
+method:
+  quando: '"Calcule $\frac{\partial f}{\partial x}(A)$", "determine as derivadas parciais de 1.ª ordem no ponto $A$", "calcule as derivadas de 2.ª ordem".'
+  passos:
+    - titulo: 'Escolhe a variável e "congela" as outras'
+      faz: 'Para $\frac{\partial f}{\partial x}$, escreve por cima das outras letras "é um número" se ajudar.'
+    - titulo: 'Deriva termo a termo com as regras do formulário'
+      faz: 'Termos sem a variável derivam-se para $0$. Produtos, quocientes e regra da cadeia funcionam como sempre.'
+      armadilha: 'Em $\frac{y+z}{x}$, derivar em ordem a $y$ dá $\frac1x$ (o $x$ é constante no denominador); em ordem a $x$ dá $-\frac{y+z}{x^2}$.'
+    - titulo: 'Substitui o ponto no fim'
+      faz: 'Primeiro a expressão geral, depois os números. Simplifica.'
+    - titulo: 'Verifica com Schwarz (2.ª ordem)'
+      faz: 'Se calculaste $f_{xy}$ e $f_{yx}$, devem dar igual.'
+
+example:
+  statement: 'Calcule as derivadas parciais de 1.ª e de 2.ª ordem de $f(x,y)=x^4-3x^2y^2+y^4$. *(Slides, Exemplo 5.12)*'
+  steps:
+    - title: '$f_x$'
+      body: |-
+        $f_x=4x^3-6xy^2$.
+
+        >> Derivada parcial em ordem a $x$ (o $y$ é constante) + regra da potência
+        >> - **Derivada parcial:** derivas em ordem a uma letra e tratas as outras como **números fixos (constantes)**.
+        >> - $(x^4)_x=4x^3$ (**potência**).
+        >> - $(-3x^2y^2)_x$: o $-3y^2$ é uma constante a multiplicar, fica de fora: $-3y^2\cdot(x^2)'=-3y^2\cdot2x=-6xy^2$.
+        >> - $(y^4)_x=0$: não tem $x$, é uma constante.
+      why: '$y$ é constante: $(x^4)''=4x^3$, $(-3x^2y^2)''=-3y^2\cdot2x$, e $y^4$ deriva-se para 0.'
+    - title: '$f_y$'
+      body: |-
+        $f_y=-6x^2y+4y^3$.
+
+        >> Derivada parcial em ordem a $y$ (o $x$ é constante) + regra da potência
+        >> - $(x^4)_y=0$: não tem $y$.
+        >> - $(-3x^2y^2)_y=-3x^2\cdot(y^2)'=-3x^2\cdot2y=-6x^2y$.
+        >> - $(y^4)_y=4y^3$.
+      why: 'Agora $x$ é constante: $x^4\to0$, $-3x^2y^2\to-3x^2\cdot2y$, $y^4\to4y^3$.'
+    - title: '$f_{xx}$ e $f_{yy}$'
+      body: |-
+        $f_{xx}=12x^2-6y^2$ e $f_{yy}=-6x^2+12y^2$.
+
+        >> Derivar outra vez (2.ª ordem): mesma regra da potência
+        >> - $f_{xx}=(4x^3-6xy^2)_x=12x^2-6y^2$ (o $y^2$ é constante: $(6xy^2)_x=6y^2$).
+        >> - $f_{yy}=(-6x^2y+4y^3)_y=-6x^2+12y^2$.
+      why: 'Derivamos $f_x$ em ordem a $x$ e $f_y$ em ordem a $y$.'
+    - title: 'Derivadas cruzadas'
+      body: |-
+        $f_{xy}=\frac{\partial}{\partial y}(4x^3-6xy^2)=-12xy$ e $f_{yx}=\frac{\partial}{\partial x}(-6x^2y+4y^3)=-12xy$.
+
+        >> Derivadas cruzadas: derivas $f_x$ em ordem a $y$ (e $f_y$ em ordem a $x$)
+        >> - $(4x^3)_y=0$ e $(-6xy^2)_y=-6x\cdot2y=-12xy$.
+        >> - $(-6x^2y)_x=-6y\cdot2x=-12xy$ e $(4y^3)_x=0$.
+      why: 'Iguais, como garante o Teorema de Schwarz (é um polinómio, logo $C^2$).'
+  answer: |-
+    $f_x=4x^3-6xy^2$, $\ f_y=-6x^2y+4y^3$
+
+    $f_{xx}=12x^2-6y^2$, $\ f_{xy}=f_{yx}=-12xy$, $\ f_{yy}=-6x^2+12y^2$
+
+mistakes:
+  - wrong: '$\frac{\partial}{\partial x}(x^2y)=2xy+x^2$.'
+    right: 'O $y$ é constante, não é um produto de duas funções de $x$: $\frac{\partial}{\partial x}(x^2y)=2xy$.'
+  - wrong: '$\frac{\partial}{\partial y}e^{xy}=e^{xy}$.'
+    right: 'Regra da cadeia: $\frac{\partial}{\partial y}e^{xy}=x\,e^{xy}$.'
+  - wrong: 'Substituir o ponto antes de derivar.'
+    right: 'Se substituíres $y=1$ antes de derivar em ordem a $y$, perdes a variável. Deriva primeiro, substitui depois.'
+
+quiz:
+  - q: 'Quanto é $\frac{\partial}{\partial y}(x^3+5xy^2)$?'
+    options: ['$3x^2+5y^2$', '$10xy$', '$3x^2+10xy$']
+    correct: 1
+    explain: '$x^3$ não tem $y$: dá 0. $5x\cdot(y^2)''=10xy$.'
+  - q: 'Quanto é $\frac{\partial}{\partial x}\left(\frac{y}{x}\right)$?'
+    options: ['$\frac1x$', '$-\frac{y}{x^2}$', '$\frac{y}{x^2}$']
+    correct: 1
+    explain: '$\frac yx=y\cdot x^{-1}$ e $(x^{-1})''=-x^{-2}$.'
+  - q: 'Quantas derivadas parciais de 2.ª ordem tem uma função de 3 variáveis?'
+    options: ['6', '9', '3']
+    correct: 1
+    explain: '$3^2=9$ (embora, por Schwarz, só 6 sejam diferentes).'
+
+exercises:
+  - id: dp-1
+    level: 1
+    source: 'Novo (aquecimento)'
+    statement: 'Calcule $f_x$, $f_y$, $f_{xy}$ e $f_{yx}$ para $f(x,y)=x^3y^2-2xy$ e confirme o Teorema de Schwarz.'
+    hint1: '$f_x=3x^2y^2-2y$.'
+    hint2: '$f_y=2x^3y-2x$.'
+    solution:
+      - |-
+        $f_x=3x^2y^2-2y$ e $f_y=2x^3y-2x$.
+
+        >> Derivadas parciais + regra da potência
+        >> - **Derivada parcial:** derivas em ordem a uma letra e tratas as outras como **números fixos (constantes)**.
+        >> - $f_x$: $(x^3y^2)_x=y^2\cdot3x^2$ e $(-2xy)_x=-2y\cdot(x)'=-2y$.
+        >> - $f_y$: $(x^3y^2)_y=x^3\cdot2y$ e $(-2xy)_y=-2x$.
+      - |-
+        $f_{xy}=\frac{\partial}{\partial y}(3x^2y^2-2y)=6x^2y-2$.
+
+        >> Derivar $f_x$ em ordem a $y$ (o $x$ é constante)
+        >> - $(3x^2y^2)_y=3x^2\cdot2y=6x^2y$ e $(-2y)_y=-2$.
+      - |-
+        $f_{yx}=\frac{\partial}{\partial x}(2x^3y-2x)=6x^2y-2$.
+
+        >> Derivar $f_y$ em ordem a $x$ (o $y$ é constante)
+        >> - $(2x^3y)_x=2y\cdot3x^2=6x^2y$ e $(-2x)_x=-2$.
+      - 'São iguais, como diz o Teorema de Schwarz.'
+    answer: '$f_{xy}=f_{yx}=6x^2y-2$'
+    value: { f: 'x**3*y**2-2*x*y', fx: '3*x**2*y**2-2*y', fy: '2*x**3*y-2*x', fxy: '6*x**2*y-2' }
+  - id: dp-2
+    level: 2
+    source: 'Ficha 5, ex. 3 c)'
+    statement: 'Seja $f(x,y)=\ln(-x^2+y)+\dfrac{xy}{\sqrt{2-y-x}}$. Calcule $\frac{\partial f}{\partial x}(A)$ com $A(0,1)$.'
+    hint1: '$\frac{\partial}{\partial x}\ln(-x^2+y)=\frac{-2x}{-x^2+y}$.'
+    hint2: 'Para o segundo termo usa a regra do quociente, com $(\sqrt{2-y-x})''_x=\frac{-1}{2\sqrt{2-y-x}}$.'
+    solution:
+      - |-
+        1.º termo: $\dfrac{-2x}{-x^2+y}$, que em $(0,1)$ dá $0$.
+
+        >> $\ln$ com cadeia: $(\ln u)'=\dfrac{u'}{u}$, em ordem a $x$
+        >> - $u=-x^2+y$; derivando em ordem a $x$ (o $y$ é constante): $u_x=-2x$.
+        >> - Dá $\dfrac{-2x}{-x^2+y}$.
+      - |-
+        2.º termo: $\dfrac{y\sqrt{2-y-x}-xy\cdot\frac{-1}{2\sqrt{2-y-x}}}{2-y-x}$.
+
+        >> Regra do quociente $\left(\dfrac{u}{v}\right)'=\dfrac{u'v-uv'}{v^2}$ + raiz com cadeia
+        >> - $u=xy$, logo $u_x=y$ (o $y$ é constante).
+        >> - $v=\sqrt{2-y-x}=(2-y-x)^{1/2}$. **Potência com cadeia:** $v_x=\frac12(2-y-x)^{-1/2}\cdot(-1)=\dfrac{-1}{2\sqrt{2-y-x}}$ (a derivada de dentro em ordem a $x$ é $-1$).
+        >> - $v^2=2-y-x$.
+        >> - Substituis na fórmula: $\dfrac{y\sqrt{2-y-x}-xy\cdot\frac{-1}{2\sqrt{2-y-x}}}{2-y-x}$.
+      - 'Em $(0,1)$: $\sqrt{2-1-0}=1$, logo dá $\dfrac{1\cdot1-0}{1}=1$.'
+      - '$\frac{\partial f}{\partial x}(0,1)=0+1=1$.'
+    answer: '$1$'
+    value: { f: 'log(-x**2+y)+x*y/sqrt(2-y-x)', at: [0, 1], fx: '1' }
+  - id: dp-3
+    level: 2
+    source: 'Ficha 5, ex. 8 b)'
+    statement: 'Seja $f(x,y,z)=\dfrac{y+z}{x}+\ln(x^2+y)$. Determine as derivadas parciais de 1.ª ordem no ponto $A(1,1,1)$.'
+    hint1: 'Cada derivada tem dois bocados: o da fração e o do logaritmo.'
+    hint2: '$\frac{\partial}{\partial z}$: o logaritmo não tem $z$.'
+    solution:
+      - |-
+        $f_x=-\dfrac{y+z}{x^2}+\dfrac{2x}{x^2+y}$; em $A$: $-2+1=-1$.
+
+        >> Potência negativa + $\ln$ com cadeia, em ordem a $x$
+        >> - $\dfrac{y+z}{x}=(y+z)\,x^{-1}$: o $(y+z)$ é constante e $(x^{-1})'=-x^{-2}$, logo dá $-\dfrac{y+z}{x^2}$.
+        >> - $(\ln(x^2+y))_x=\dfrac{u_x}{u}$ com $u=x^2+y$, $u_x=2x$: dá $\dfrac{2x}{x^2+y}$.
+      - |-
+        $f_y=\dfrac1x+\dfrac{1}{x^2+y}$; em $A$: $1+\frac12=\frac32$.
+
+        >> Em ordem a $y$ ($x$ e $z$ constantes)
+        >> - $\left(\dfrac{y+z}{x}\right)_y=\dfrac1x\cdot(y+z)_y=\dfrac1x\cdot1$.
+        >> - $(\ln(x^2+y))_y=\dfrac{u_y}{u}$ com $u_y=1$: dá $\dfrac{1}{x^2+y}$.
+      - |-
+        $f_z=\dfrac1x$; em $A$: $1$.
+
+        >> Em ordem a $z$ ($x$ e $y$ constantes)
+        >> - $\left(\dfrac{y+z}{x}\right)_z=\dfrac1x\cdot1=\dfrac1x$.
+        >> - $\ln(x^2+y)$ não tem $z$: derivada $0$.
+    answer: '$f_x(A)=-1$, $f_y(A)=\frac32$, $f_z(A)=1$'
+    value: { f: '(y+z)/x+log(x**2+y)', at: [1, 1, 1], grad: ['-1', '3/2', '1'] }
+  - id: dp-4
+    level: 2
+    source: 'Ficha 5, ex. 10 b)'
+    statement: 'Seja $f(x,y,z)=\dfrac{e^{x+\frac1y}}{x-z}$ e $A(1,-1,-1)$. Determine as derivadas parciais de 1.ª ordem de $f$ no ponto $A$.'
+    hint1: 'Em $A$: $x+\frac1y=0$, logo $e^{0}=1$, e $x-z=2$.'
+    hint2: '$f_x$ usa a regra do quociente; $f_y$ só derivas a exponencial ($u_y=-\frac{1}{y^2}$); $f_z$: $\frac{\partial}{\partial z}\frac{1}{x-z}=\frac{1}{(x-z)^2}$.'
+    solution:
+      - |-
+        $f_x=\dfrac{e^{x+1/y}(x-z)-e^{x+1/y}}{(x-z)^2}$; em $A$: $\dfrac{2-1}{4}=\dfrac14$.
+
+        >> Regra do quociente $\left(\dfrac{u}{v}\right)'=\dfrac{u'v-uv'}{v^2}$ + exponencial com cadeia
+        >> - $u=e^{x+1/y}$: $(e^w)'=w'e^w$ com $w=x+\frac1y$, $w_x=1$, logo $u_x=e^{x+1/y}$.
+        >> - $v=x-z$, logo $v_x=1$.
+        >> - $\dfrac{u_xv-uv_x}{v^2}=\dfrac{e^{x+1/y}(x-z)-e^{x+1/y}\cdot1}{(x-z)^2}$.
+      - |-
+        $f_y=\dfrac{-\frac{1}{y^2}e^{x+1/y}}{x-z}$; em $A$: $\dfrac{-1}{2}$.
+
+        >> Exponencial com cadeia (o denominador é constante em ordem a $y$)
+        >> - $x-z$ não tem $y$: é uma constante a dividir, fica como está.
+        >> - $w=x+\frac1y=x+y^{-1}$, logo $w_y=-y^{-2}=-\dfrac{1}{y^2}$ (**potência**).
+        >> - $(e^w)_y=w_y\,e^w=-\dfrac{1}{y^2}e^{x+1/y}$.
+      - |-
+        $f_z=\dfrac{e^{x+1/y}}{(x-z)^2}$; em $A$: $\dfrac14$.
+
+        >> Potência negativa com cadeia (o numerador é constante em ordem a $z$)
+        >> - Escreves $f=e^{x+1/y}\cdot(x-z)^{-1}$, onde $e^{x+1/y}$ é constante.
+        >> - $\left((x-z)^{-1}\right)_z=-1\cdot(x-z)^{-2}\cdot(x-z)_z=-(x-z)^{-2}\cdot(-1)=\dfrac{1}{(x-z)^2}$.
+        >> - Logo $f_z=\dfrac{e^{x+1/y}}{(x-z)^2}$.
+    answer: '$f_x(A)=\frac14$, $f_y(A)=-\frac12$, $f_z(A)=\frac14$'
+    value: { f: 'exp(x+1/y)/(x-z)', at: [1, -1, -1], grad: ['1/4', '-1/2', '1/4'] }
+  - id: dp-5
+    level: 2
+    source: 'Ficha 5, ex. 12 b)'
+    statement: 'Seja $f(x,y,z)=\ln(x+z^2)+\dfrac{2y}{x+z^2}$ e $A(1,-1,-1)$. Determine as derivadas parciais de 1.ª ordem de $f$ em $A$.'
+    hint1: 'Em $A$: $x+z^2=2$.'
+    hint2: '$\frac{\partial}{\partial z}(x+z^2)=2z$.'
+    solution:
+      - |-
+        $f_x=\dfrac{1}{x+z^2}-\dfrac{2y}{(x+z^2)^2}$; em $A$: $\frac12+\frac24=1$.
+
+        >> $\ln$ com cadeia + potência negativa com cadeia, em ordem a $x$
+        >> - $(\ln(x+z^2))_x=\dfrac{1}{x+z^2}$ (a derivada de dentro em ordem a $x$ é 1).
+        >> - $\dfrac{2y}{x+z^2}=2y\,(x+z^2)^{-1}$: $2y$ é constante; $\left((x+z^2)^{-1}\right)_x=-(x+z^2)^{-2}\cdot1$.
+        >> - Dá $-\dfrac{2y}{(x+z^2)^2}$.
+      - |-
+        $f_y=\dfrac{2}{x+z^2}$; em $A$: $1$.
+
+        >> Em ordem a $y$
+        >> - $\ln(x+z^2)$ não tem $y$: dá $0$.
+        >> - $\dfrac{2y}{x+z^2}$: o denominador é constante, $(2y)_y=2$. Dá $\dfrac{2}{x+z^2}$.
+      - |-
+        $f_z=\dfrac{2z}{x+z^2}-\dfrac{2y\cdot2z}{(x+z^2)^2}$; em $A$: $\frac{-2}{2}-\frac{4}{4}=-2$.
+
+        >> Em ordem a $z$ (cadeia: a derivada de dentro é $(x+z^2)_z=2z$)
+        >> - $(\ln(x+z^2))_z=\dfrac{2z}{x+z^2}$.
+        >> - $\left(2y(x+z^2)^{-1}\right)_z=2y\cdot\left(-(x+z^2)^{-2}\right)\cdot2z=-\dfrac{2y\cdot2z}{(x+z^2)^2}$.
+    answer: '$f_x(A)=1$, $f_y(A)=1$, $f_z(A)=-2$'
+    value: { f: 'log(x+z**2)+2*y/(x+z**2)', at: [1, -1, -1], grad: ['1', '1', '-2'] }
+  - id: dp-6
+    level: 3
+    source: 'Teste B 2025/26, pergunta 4 a)'
+    statement: 'Considere $f(x,y,z)=e^{x-z}(xy-1)^2$. Mostre que $\dfrac{\partial f}{\partial x}+\dfrac{\partial f}{\partial y}+\dfrac{\partial f}{\partial z}=2e^{x-z}(xy-1)(x+y)$.'
+    hint1: '$f_x$ é um produto: $(e^{x-z})''_x=e^{x-z}$ e $((xy-1)^2)''_x=2(xy-1)y$.'
+    hint2: '$f_z=-e^{x-z}(xy-1)^2$ cancela com um bocado de $f_x$.'
+    solution:
+      - |-
+        $f_x=e^{x-z}(xy-1)^2+e^{x-z}\cdot2(xy-1)y$.
+
+        >> Regra do produto $(uv)'=u'v+uv'$, em ordem a $x$
+        >> - $u=e^{x-z}$: $u_x=1\cdot e^{x-z}=e^{x-z}$ (**exponencial com cadeia**).
+        >> - $v=(xy-1)^2$: **potência com cadeia**, $v_x=2(xy-1)\cdot(xy-1)_x=2(xy-1)\cdot y$.
+        >> - $u_xv+uv_x=e^{x-z}(xy-1)^2+e^{x-z}\cdot2(xy-1)y$.
+      - |-
+        $f_y=e^{x-z}\cdot2(xy-1)x$.
+
+        >> Em ordem a $y$: $e^{x-z}$ é constante
+        >> - Só derivas $(xy-1)^2$: $2(xy-1)\cdot(xy-1)_y=2(xy-1)\cdot x$ (**potência com cadeia**).
+      - |-
+        $f_z=-e^{x-z}(xy-1)^2$.
+
+        >> Em ordem a $z$: $(xy-1)^2$ é constante
+        >> - $(e^{x-z})_z=(x-z)_z\,e^{x-z}=-e^{x-z}$ (**exponencial com cadeia**, a derivada de dentro é $-1$).
+      - 'Somando, o 1.º termo de $f_x$ cancela com $f_z$: $2e^{x-z}(xy-1)y+2e^{x-z}(xy-1)x=2e^{x-z}(xy-1)(x+y)$. $\blacksquare$'
+    answer: 'Verificado: a soma é $2e^{x-z}(xy-1)(x+y)$.'
+    value: { f: 'exp(x-z)*(x*y-1)**2', sum: '2*exp(x-z)*(x*y-1)*(x+y)' }

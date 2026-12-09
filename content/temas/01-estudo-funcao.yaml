@@ -1,0 +1,313 @@
+id: estudo-funcao
+order: 1
+chapter: 1
+section: '1.1'
+title: 'Revisão: estudar uma função'
+short: 'Estudo de uma função'
+minutes: 45
+peso: 'base de tudo'
+oneLiner: 'Estudar uma função é responder sempre às mesmas perguntas: **onde existe** (domínio), **onde vale zero**, **onde sobe e desce** (derivada) e **para que lado curva** (2.ª derivada). É a base de todo o capítulo 1.'
+
+intuition:
+  analogy: |-
+    Imagina que a função é uma **estrada de montanha** vista de lado. Estudar a função é descrever a estrada a alguém que não a vê:
+
+    - **Domínio:** onde é que a estrada existe (há sítios onde caiu uma ponte, ou seja, a função não está definida).
+    - **Zeros:** onde a estrada está ao nível do mar ($f(x)=0$).
+    - **Monotonia:** onde sobe e onde desce. Quem diz isso é a **derivada** $f'$: se $f'>0$ sobe, se $f'<0$ desce.
+    - **Extremos:** os cumes (máximos) e os vales (mínimos), onde a estrada passa de subir para descer ou o contrário.
+    - **Concavidade:** se a curva é como um sorriso ∪ ou como uma tristeza ∩. Quem diz isso é a **2.ª derivada** $f''$.
+  diagram:
+    type: plot
+    x: [-2.6, 2.6]
+    y: [-3, 3]
+    fns: [{ expr: 'x^3 - 3*x', label: '$f(x)=x^3-3x$' }]
+    points: [{ x: -1, y: 2, label: 'máximo' }, { x: 1, y: -2, label: 'mínimo' }, { x: 0, y: 0, label: 'inflexão' }]
+    caption: 'Sobe até $x=-1$, desce até $x=1$ e volta a subir. Em $x=0$ muda de "tristeza" ∩ para "sorriso" ∪.'
+
+theory:
+  - kind: def
+    title: 'Domínio: onde a função existe'
+    body: |-
+      O domínio $D_f$ é o conjunto dos $x$ onde consegues calcular $f(x)$. Só há **4 coisas proibidas** (é só isto que procuras):
+
+      - **Dividir por zero:** em $\dfrac{A(x)}{B(x)}$ exige-se $B(x)\neq 0$.
+      - **Raiz de índice par de um negativo:** em $\sqrt{A(x)}$ exige-se $A(x)\ge 0$.
+      - **Logaritmo de algo $\le 0$:** em $\ln A(x)$ exige-se $A(x)>0$.
+      - **Tangente onde o cosseno é zero:** em $\tg A(x)$ exige-se $A(x)\neq \frac{\pi}{2}+k\pi$ (e na cotangente $A(x)\neq k\pi$).
+
+      Polinómios, $e^x$, $a^x$, $\sen x$, $\cos x$ e raízes de índice **ímpar** ($\sqrt[3]{x}$) não têm restrições: domínio $\R$.
+  - kind: def
+    title: 'Zeros, sinal e contradomínio'
+    body: |-
+      - **Zeros:** os $x\in D_f$ com $f(x)=0$.
+      - **Sinal:** onde $f(x)>0$ (positiva) e onde $f(x)<0$ (negativa). Faz-se num **quadro de sinais**.
+      - **Contradomínio** $D'_f$: todos os valores $y$ que a função consegue dar.
+      - **Injetiva:** valores de $x$ diferentes dão sempre valores de $f$ diferentes. Só as funções injetivas têm inversa.
+  - kind: def
+    title: 'Derivada'
+    body: |-
+      A derivada $f'(x_0)$ é o **declive da reta tangente** ao gráfico em $x_0$:
+      $$f'(x_0)=\lim_{h\to 0}\frac{f(x_0+h)-f(x_0)}{h}$$
+      Na prática usas as **regras de derivação do formulário** (está no teste). Só usas a definição com o limite em funções definidas por ramos, no ponto onde a expressão muda.
+
+      A **reta tangente** ao gráfico no ponto $(a,f(a))$ é $y-f(a)=f'(a)(x-a)$.
+  - kind: theorem
+    title: 'Monotonia e extremos (com $f''$)'
+    body: |-
+      - Se $f'(x)>0$ num intervalo, $f$ é **estritamente crescente** lá. Se $f'(x)<0$, é **estritamente decrescente**.
+      - Os **candidatos a extremos** são os pontos onde $f'(x)=0$, onde $f'$ não existe e as extremidades do domínio.
+      - Se $f'$ passa de $+$ para $-$ em $c$: **máximo** em $c$. Se passa de $-$ para $+$: **mínimo**.
+  - kind: theorem
+    title: 'Concavidade e pontos de inflexão (com $f''''$)'
+    body: |-
+      - $f''(x)>0$: concavidade **voltada para cima** ∪ (sorriso).
+      - $f''(x)<0$: concavidade **voltada para baixo** ∩.
+      - Se $f''$ **muda de sinal** em $c$ (e $c\in D_f$), $c$ é **ponto de inflexão**.
+  - kind: note
+    title: 'Regras de derivação que mais usas'
+    body: |-
+      Estão no formulário, mas tens de as saber aplicar de olhos fechados:
+      $$(u\,v)'=u'v+uv' \qquad \left(\frac{u}{v}\right)'=\frac{u'v-uv'}{v^2} \qquad (u^k)'=k\,u^{k-1}u'$$
+      $$(e^u)'=u'e^u \qquad (\ln u)'=\frac{u'}{u} \qquad (\sen u)'=u'\cos u \qquad (\cos u)'=-u'\sen u$$
+      O $u'$ que aparece em todas é a **regra da cadeia**: derivas "por fora" e multiplicas pela derivada "de dentro".
+  - kind: note
+    title: 'Guia: que regra de derivação usar?'
+    body: |-
+      Olha para a expressão e pergunta, **por esta ordem**:
+
+      1. **É uma soma ou diferença?** Derivas cada parcela em separado: $(u\pm v)'=u'\pm v'$.
+      2. **Há uma constante a multiplicar?** Fica de fora: $(5x^3)'=5\cdot3x^2=15x^2$. Uma constante sozinha dá $0$.
+      3. **São duas funções de $x$ a multiplicar?** Regra do **produto**: $(uv)'=u'v+uv'$. Ex.: $(x^2e^x)'=2x\,e^x+x^2e^x$.
+      4. **É uma fração com $x$ em cima e em baixo?** Regra do **quociente**: $\left(\frac uv\right)'=\frac{u'v-uv'}{v^2}$. Se só houver $x$ em baixo, é mais rápido escrever como potência negativa: $\frac{3}{x^2}=3x^{-2}$.
+      5. **Dentro da função está outra coisa que não só $x$?** (por ex. $\ln(x^2)$, $e^{3x}$, $\sen(x+1)$, $(2x-1)^5$) É uma **função composta**: usas a regra da cadeia, derivas a de fora e **multiplicas pela derivada da de dentro**.
+
+      Exemplo completo: $\left(x^2\ln(3x)\right)'$ é um **produto** ($u=x^2$, $v=\ln(3x)$):
+      - $u'=2x$ (**potência**);
+      - $v'=\frac{3}{3x}=\frac1x$ (**$\ln$ com cadeia**, de dentro $3x$, derivada $3$);
+      - $u'v+uv'=2x\ln(3x)+x^2\cdot\frac1x=2x\ln(3x)+x$.
+
+      Nas resoluções do site, cada derivada tem uma caixa **📐 Regra usada** que diz a regra e mostra a conta passo a passo.
+
+method:
+  quando: 'Sempre que te pedem para estudar uma função, a monotonia, os extremos ou a concavidade.'
+  passos:
+    - titulo: 'Domínio'
+      faz: 'Procura as 4 coisas proibidas (divisão por zero, raiz par de negativo, log de não-positivo, tangente). Escreve $D_f$ em intervalos.'
+      porque: 'Tudo o resto (zeros, monotonia, extremos) só faz sentido dentro do domínio.'
+    - titulo: 'Deriva: $f''(x)$'
+      faz: 'Usa as regras do formulário. Simplifica até ficar como produto ou fração, porque é mais fácil ver o sinal.'
+    - titulo: 'Zeros de $f''$ e quadro de sinais'
+      faz: 'Resolve $f''(x)=0$. Faz um quadro com esses pontos e os pontos fora do domínio, e vê o sinal de $f''$ em cada intervalo (experimenta um número de cada intervalo).'
+      armadilha: 'Um ponto que não está no domínio **nunca** é máximo nem mínimo, mesmo que $f''$ mude de sinal lá.'
+    - titulo: 'Conclui monotonia e extremos'
+      faz: '$+$ é ↗ (cresce), $-$ é ↘ (decresce). Onde passa de ↗ para ↘ há máximo; de ↘ para ↗ há mínimo. Calcula o valor $f(c)$.'
+    - titulo: 'Concavidade: repete com $f''''$'
+      faz: 'Deriva outra vez, faz o quadro de sinais de $f''''$: $+$ é ∪, $-$ é ∩. Onde muda de sinal (e está no domínio) há inflexão.'
+
+example:
+  statement: 'Estude a monotonia, os extremos e a concavidade de $f(x)=x^3-3x$.'
+  steps:
+    - title: 'Domínio'
+      body: 'É um polinómio: não há nada proibido. $D_f=\R$.'
+      why: 'Polinómios não têm divisões, raízes pares nem logaritmos.'
+    - title: 'Derivar'
+      body: |-
+        $f'(x)=3x^2-3=3(x^2-1)=3(x-1)(x+1)$.
+
+        >> Regra da potência $(x^n)'=n\,x^{n-1}$ + regra da soma
+        >> - $(x^3)'=3x^{3-1}=3x^2$ (o expoente desce a multiplicar e baixa 1).
+        >> - $(3x)'=3\cdot(x)'=3\cdot1=3$ (a constante a multiplicar fica de fora e $(x)'=1$).
+        >> - **Regra da soma/diferença:** derivas cada parcela separadamente, por isso $f'(x)=3x^2-3$.
+        >> - Depois já não é derivar, é só fatorizar: pões o 3 em evidência e usas $x^2-1=(x-1)(x+1)$.
+      why: 'Fatorizar ajuda muito a ver o sinal: é o produto de dois fatores simples.'
+    - title: 'Zeros da derivada'
+      body: '$f''(x)=0 \iff x=-1 \ \text{ou}\ x=1$.'
+      why: 'São os candidatos a extremos (dentro de $\R$, onde $f''$ existe sempre).'
+    - title: 'Quadro de sinais de $f''$'
+      body: 'Experimenta um número em cada intervalo: $f''(-2)=9>0$, $f''(0)=-3<0$, $f''(2)=9>0$.'
+      why: 'Entre dois zeros seguidos o sinal não muda, por isso basta um número por intervalo.'
+      diagram:
+        type: signs
+        xs: ['-\infty', '-1', '1', '+\infty']
+        rows:
+          - { label: "f'(x)", cells: ['', '+', '0', '-', '0', '+', ''] }
+          - { label: 'f(x)', cells: ['', '↗', 'máx 2', '↘', 'mín −2', '↗', ''] }
+    - title: 'Extremos'
+      body: 'Máximo em $x=-1$: $f(-1)=-1+3=2$. Mínimo em $x=1$: $f(1)=1-3=-2$.'
+      why: 'Em $-1$ passa de subir para descer (cume); em $1$ passa de descer para subir (vale).'
+    - title: 'Concavidade com $f''''$'
+      body: |-
+        $f''(x)=6x$. É negativa para $x<0$ (∩) e positiva para $x>0$ (∪). Muda de sinal em $x=0$, logo $(0,f(0))=(0,0)$ é ponto de inflexão.
+
+        >> Regra da potência + derivada de uma constante
+        >> - Derivas $f'(x)=3x^2-3$ outra vez.
+        >> - $(3x^2)'=3\cdot 2x=6x$ (a constante 3 fica de fora; $(x^2)'=2x$).
+        >> - $(3)'=0$: a derivada de uma constante é sempre zero.
+        >> - Logo $f''(x)=6x$.
+      why: 'O sinal de $f''''$ diz para que lado a curva "abre".'
+  answer: |-
+    - Crescente em $]-\infty,-1]$ e em $[1,+\infty[$; decrescente em $[-1,1]$.
+    - Máximo relativo $f(-1)=2$; mínimo relativo $f(1)=-2$.
+    - Concavidade para baixo em $]-\infty,0[$, para cima em $]0,+\infty[$; ponto de inflexão em $(0,0)$.
+  finalDiagram:
+    type: plot
+    x: [-2.6, 2.6]
+    y: [-3, 3]
+    fns: [{ expr: 'x^3 - 3*x' }]
+    points: [{ x: -1, y: 2, label: '(−1, 2)' }, { x: 1, y: -2, label: '(1, −2)' }, { x: 0, y: 0 }]
+
+mistakes:
+  - wrong: 'Esquecer o domínio e dizer que $\ln(x^2)$ tem um mínimo em $x=0$.'
+    right: '$x=0$ não está no domínio de $\ln(x^2)$. Um ponto fora do domínio nunca é extremo.'
+  - wrong: '$(e^{2x})''=e^{2x}$.'
+    right: '$(e^{u})''=u''e^{u}$, logo $(e^{2x})''=2e^{2x}$. Não te esqueças da derivada "de dentro".'
+  - wrong: 'Dizer que há máximo só porque $f''(c)=0$.'
+    right: 'Tens de ver se $f''$ **muda de sinal**. Em $f(x)=x^3$, $f''(0)=0$ mas não há extremo.'
+  - wrong: 'Em $\sqrt{A(x)}$ escrever $A(x)>0$.'
+    right: 'Na raiz pode ser zero: $A(x)\ge 0$. Só no denominador ou no logaritmo é que o zero fica de fora.'
+
+quiz:
+  - q: 'Qual é o domínio de $f(x)=\ln(x-2)$?'
+    options: ['$x\ge 2$', '$x>2$', '$x\neq 2$', '$\R$']
+    correct: 1
+    explain: 'O logaritmo exige o que está lá dentro **estritamente positivo**: $x-2>0$.'
+  - q: 'Qual é o domínio de $f(x)=\sqrt[3]{x-5}$?'
+    options: ['$x\ge 5$', '$\R$', '$x>5$']
+    correct: 1
+    explain: 'Raiz de índice **ímpar** aceita negativos: não há restrição.'
+  - q: 'Se $f''(x)<0$ em $]1,4[$, então em $]1,4[$ a função…'
+    options: ['é crescente', 'é decrescente', 'tem concavidade para baixo']
+    correct: 1
+    explain: 'O sinal da **1.ª** derivada dá a monotonia: negativa é decrescente. (A concavidade vem da 2.ª.)'
+  - q: 'Qual é a derivada de $e^{-x^2}$?'
+    options: ['$e^{-x^2}$', '$-2x\,e^{-x^2}$', '$-x^2e^{-x^2-1}$']
+    correct: 1
+    explain: '$(e^u)''=u''e^u$ com $u=-x^2$, $u''=-2x$.'
+  - type: input
+    q: 'A reta tangente ao gráfico de $f$ em $x=a$ é $y-f(a)=m(x-a)$. Quem é $m$? (escreve com símbolos, ex.: f(a))'
+    answer: ["f'(a)", 'f’(a)', "f'a"]
+    explain: 'O declive da tangente é a derivada no ponto: $m=f''(a)$.'
+
+exercises:
+  - id: ef-1
+    level: 1
+    source: 'Slides, Exemplo 1.1'
+    statement: |-
+      Determine o domínio das funções:
+
+      a) $f(x)=\dfrac{x+1}{x^2+1}$  b) $g(x)=\sqrt{x^2-1}$  c) $h(x)=e^{1/x}$
+    hint1: 'Para cada uma, pergunta: há divisão? raiz par? logaritmo?'
+    hint2: 'Em b) resolve $x^2-1\ge0$: é uma parábola virada para cima com zeros em $\pm1$.'
+    solution:
+      - 'a) Há divisão: $x^2+1\neq 0$. Mas $x^2+1\ge 1>0$ sempre, nunca é zero. Logo $D_f=\R$.'
+      - 'b) Raiz quadrada: $x^2-1\ge 0\iff x^2\ge 1\iff x\le -1 \ \vee\ x\ge 1$. Logo $D_g=\,]-\infty,-1]\cup[1,+\infty[$.'
+      - 'c) No expoente há $1/x$: só é proibido $x=0$. Logo $D_h=\R\setminus\{0\}$.'
+    answer: '$D_f=\R$; $D_g=\,]-\infty,-1]\cup[1,+\infty[$; $D_h=\R\setminus\{0\}$.'
+  - id: ef-2
+    level: 1
+    source: 'Slides, Exemplo 1.1'
+    statement: 'Determine o domínio de $f(x)=\ln(x^3)$ e de $g(x)=\ln(x^2)$. São iguais?'
+    hint1: 'O logaritmo exige o argumento estritamente positivo.'
+    hint2: '$x^3>0$ só para $x>0$; $x^2>0$ para todo o $x\neq0$.'
+    solution:
+      - '$f$: $x^3>0\iff x>0$, logo $D_f=\,]0,+\infty[$.'
+      - '$g$: $x^2>0\iff x\neq0$, logo $D_g=\R\setminus\{0\}$.'
+      - 'Não são iguais: $g$ também existe para $x$ negativos (porque $x^2$ é positivo).'
+    answer: '$D_f=\,]0,+\infty[$ e $D_g=\R\setminus\{0\}$. São diferentes.'
+  - id: ef-3
+    level: 2
+    source: 'Slides, Exemplos 1.5 e 1.6'
+    statement: 'Estude a monotonia, os extremos e a concavidade de $g(x)=\ln(x^2)$.'
+    hint1: '$g''(x)=\dfrac{2x}{x^2}=\dfrac{2}{x}$.'
+    hint2: 'Não te esqueças de que $x=0$ não está no domínio.'
+    solution:
+      - '$D_g=\R\setminus\{0\}$ (exercício anterior).'
+      - |-
+        $g'(x)=\dfrac{(x^2)'}{x^2}=\dfrac{2x}{x^2}=\dfrac{2}{x}$. Nunca é zero.
+
+        >> Derivada do $\ln$ com a regra da cadeia: $(\ln u)'=\dfrac{u'}{u}$
+        >> - Dentro do $\ln$ não está só $x$, está $x^2$: é uma **função composta**. Chamas $u=x^2$.
+        >> - Derivas o de dentro com a **regra da potência**: $u'=(x^2)'=2x^{2-1}=2x$.
+        >> - Aplicas a fórmula: $g'(x)=\dfrac{u'}{u}=\dfrac{2x}{x^2}$.
+        >> - Simplificas, cortando um $x$ (pode-se, porque $x\neq0$): $\dfrac{2}{x}$.
+      - 'Para $x<0$: $g''<0$ (decrescente). Para $x>0$: $g''>0$ (crescente). Não há extremos, porque $x=0$ não pertence ao domínio.'
+      - |-
+        $g''(x)=-\dfrac{2}{x^2}<0$ em todo o domínio: concavidade sempre para baixo, sem pontos de inflexão.
+
+        >> Regra da potência com expoente negativo: $(x^n)'=n\,x^{n-1}$
+        >> - Reescreves: $g'(x)=\dfrac{2}{x}=2x^{-1}$.
+        >> - A constante 2 fica de fora: $(2x^{-1})'=2\cdot(x^{-1})'$.
+        >> - Potência com $n=-1$: $(x^{-1})'=-1\cdot x^{-1-1}=-x^{-2}$.
+        >> - Logo $g''(x)=2\cdot(-x^{-2})=-\dfrac{2}{x^2}$.
+        >> - *Outra forma:* **regra do quociente** $\left(\frac{u}{v}\right)'=\frac{u'v-uv'}{v^2}$ com $u=2$ ($u'=0$) e $v=x$ ($v'=1$): $\dfrac{0\cdot x-2\cdot1}{x^2}=-\dfrac{2}{x^2}$.
+    answer: 'Decrescente em $]-\infty,0[$, crescente em $]0,+\infty[$, sem extremos; concavidade para baixo em todo o domínio, sem inflexão.'
+    value: { f: 'log(x**2)', d1: '2/x', d2: '-2/x**2' }
+  - id: ef-4
+    level: 2
+    source: 'Slides, Exemplo 1.5'
+    statement: 'Estude a monotonia de $h(x)=e^{1/x}$. Tem extremos?'
+    hint1: '$(e^u)''=u''e^u$ com $u=1/x$, $u''=-1/x^2$.'
+    hint2: '$e^{1/x}>0$ e $x^2>0$: o sinal de $h''$ é sempre o mesmo.'
+    solution:
+      - '$D_h=\R\setminus\{0\}$.'
+      - |-
+        $h'(x)=-\dfrac{1}{x^2}\,e^{1/x}$.
+
+        >> Derivada da exponencial com a regra da cadeia: $(e^u)'=u'\,e^u$
+        >> - No expoente está $\frac1x$, não só $x$: chamas $u=\dfrac1x=x^{-1}$.
+        >> - Derivas o de dentro com a **regra da potência**: $u'=-1\cdot x^{-2}=-\dfrac{1}{x^2}$.
+        >> - A exponencial "copia-se" e multiplica pela derivada de dentro: $h'(x)=-\dfrac{1}{x^2}\,e^{1/x}$.
+      - '$e^{1/x}>0$ e $x^2>0$, logo $h''(x)<0$ em todo o domínio.'
+      - '$h$ é estritamente decrescente em $]-\infty,0[$ e em $]0,+\infty[$. Não tem extremos.'
+    answer: 'Estritamente decrescente em $]-\infty,0[$ e em $]0,+\infty[$; sem extremos.'
+    value: { f: 'exp(1/x)', d1: '-exp(1/x)/x**2' }
+  - id: ef-5
+    level: 2
+    source: 'Ficha de revisões de derivadas'
+    statement: 'Calcule a derivada de $y=x^2e^{-x}$ e de $y=\ln\left(\dfrac{1+e^x}{1-e^x}\right)$.'
+    hint1: 'A primeira é um produto: $(uv)''=u''v+uv''$.'
+    hint2: 'Na segunda, usa $\ln\frac{a}{b}=\ln a-\ln b$ antes de derivar: fica muito mais fácil.'
+    solution:
+      - |-
+        $(x^2e^{-x})'=2x\,e^{-x}+x^2\cdot(-e^{-x})=(2x-x^2)e^{-x}$.
+
+        >> Regra do produto: $(u\,v)'=u'v+u\,v'$
+        >> - $u=x^2$, logo $u'=2x$ (**regra da potência**).
+        >> - $v=e^{-x}$, logo $v'=(e^{-x})'=(-1)\,e^{-x}=-e^{-x}$ (**exponencial com cadeia** $(e^w)'=w'e^w$, com $w=-x$ e $w'=-1$).
+        >> - Juntas: $u'v+uv'=2x\,e^{-x}+x^2\cdot(-e^{-x})$.
+        >> - Pões $e^{-x}$ em evidência: $(2x-x^2)e^{-x}$.
+      - |-
+        $\ln\dfrac{1+e^x}{1-e^x}=\ln(1+e^x)-\ln(1-e^x)$.
+
+        >> Propriedade do logaritmo (antes de derivar): $\ln\dfrac{a}{b}=\ln a-\ln b$
+        >> - Não é uma regra de derivação, mas poupa-te a regra do quociente dentro do $\ln$.
+        >> - Ficas com dois $\ln$ simples para derivar, cada um com $(\ln u)'=\dfrac{u'}{u}$.
+      - |-
+        Derivada: $\dfrac{e^x}{1+e^x}-\dfrac{-e^x}{1-e^x}=\dfrac{e^x}{1+e^x}+\dfrac{e^x}{1-e^x}$.
+
+        >> Derivada do $\ln$ com a regra da cadeia: $(\ln u)'=\dfrac{u'}{u}$ (duas vezes)
+        >> - 1.º $\ln$: $u=1+e^x$, $u'=0+e^x=e^x$ (a constante 1 dá 0 e $(e^x)'=e^x$). Dá $\dfrac{e^x}{1+e^x}$.
+        >> - 2.º $\ln$: $u=1-e^x$, $u'=0-e^x=-e^x$. Dá $\dfrac{-e^x}{1-e^x}$.
+        >> - **Regra da diferença:** subtrais as duas. Menos com menos dá mais: $\dfrac{e^x}{1+e^x}+\dfrac{e^x}{1-e^x}$.
+      - 'Mesmo denominador: $\dfrac{e^x(1-e^x)+e^x(1+e^x)}{(1+e^x)(1-e^x)}=\dfrac{2e^x}{1-e^{2x}}$.'
+    answer: '$(2x-x^2)e^{-x}$ e $\dfrac{2e^x}{1-e^{2x}}$.'
+    value: [['x**2*exp(-x)', '(2*x-x**2)*exp(-x)'], ['log((1+exp(x))/(1-exp(x)))', '2*exp(x)/(1-exp(2*x))']]
+  - id: ef-6
+    level: 1
+    source: 'Ficha de revisões de derivadas, 3a'
+    statement: 'Determine a equação da reta tangente ao gráfico de $y=e^{x^2-2x}$ no ponto $(2,1)$.'
+    hint1: 'Precisas do declive $m=y''(2)$.'
+    hint2: '$y''=(2x-2)e^{x^2-2x}$.'
+    solution:
+      - |-
+        $y'=(2x-2)\,e^{x^2-2x}$ (regra $(e^u)'=u'e^u$).
+
+        >> Derivada da exponencial com a regra da cadeia: $(e^u)'=u'\,e^u$
+        >> - No expoente está $u=x^2-2x$.
+        >> - Derivas o de dentro (**potência** + **soma**): $u'=2x-2$.
+        >> - A exponencial copia-se e multiplica por $u'$: $y'=(2x-2)\,e^{x^2-2x}$.
+      - '$m=y''(2)=(4-2)e^{0}=2$.'
+      - 'Reta: $y-1=2(x-2)\iff y=2x-3$.'
+    answer: '$y=2x-3$'
+    value: { f: 'exp(x**2-2*x)', x0: 2, m: 2, b: -3 }

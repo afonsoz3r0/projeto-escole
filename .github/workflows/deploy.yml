@@ -1,0 +1,66 @@
+# Sempre que há um commit (push) na main, o GitHub faz isto sozinho:
+#   1. descarrega o código   2. instala as dependências   3. verifica o conteúdo
+#   4. faz o build           5. envia para a VPS           6. reinicia o site
+name: Deploy para a VPS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # botão "Run workflow" no separador Actions, para publicar à mão
+
+# Se fizeres dois pushes seguidos, o segundo espera que o primeiro acabe.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VPS_HOST: ${{ vars.VPS_HOST }}
+      APP_DIR: /opt/am-estudo/app
+      SITE_URL: ${{ vars.SITE_URL }}
+    steps:
+      - name: Descarregar o código
+        uses: actions/checkout@v4
+
+      - name: Instalar o Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Verificar o conteúdo (YAML, fórmulas, ligações)
+        run: npm run check
+
+      - name: Build
+        run: npm run build
+
+      - name: Preparar a chave SSH
+        env:
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          KNOWN_HOSTS: ${{ vars.VPS_KNOWN_HOSTS }}
+        run: |
+          if [ -z "$SSH_KEY" ]; then
+            echo "::error::Falta o segredo VPS_SSH_KEY (Settings → Secrets and variables → Actions)."
+            exit 1
+          fi
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Enviar para a VPS
+        # Só substitui dist/, server/ e package.json. A base de dados (data/) não é tocada.
+        run: rsync -az --delete -e "ssh -i ~/.ssh/deploy" dist server package.json "am@$VPS_HOST:$APP_DIR/"
+
+      - name: Reiniciar o site
+        run: ssh -i ~/.ssh/deploy "am@$VPS_HOST" "pm2 restart am-estudo"
+
+      - name: Confirmar que o site responde
+        run: |
+          sleep 3
+          curl -fsS -o /dev/null -w "O site respondeu %{http_code}\n" "$SITE_URL/"

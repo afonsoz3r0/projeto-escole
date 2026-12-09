@@ -1,0 +1,221 @@
+id: rolle-bolzano
+order: 5
+chapter: 1
+section: '1.4'
+title: 'Teoremas de Rolle e de Bolzano: contar zeros'
+short: 'Rolle e Bolzano'
+minutes: 40
+peso: '≈ 1 a 1,5 valores'
+oneLiner: 'Dois teoremas para responder a "quantos zeros tem a função?". **Bolzano** garante que **existe** pelo menos um zero (a função muda de sinal). O **corolário de Rolle** garante que há **no máximo um** (a derivada nunca se anula). Juntos dão "exatamente um zero".'
+
+intuition:
+  analogy: |-
+    **Bolzano:** se estás abaixo do nível do mar e, mais à frente, estás acima, então algures **atravessaste** o nível do mar, desde que o caminho seja contínuo (sem saltos). Em contas: se $f(a)$ e $f(b)$ têm sinais diferentes, há um zero entre $a$ e $b$.
+
+    **Rolle (corolário III):** se o caminho está **sempre a subir** (ou sempre a descer), só podes atravessar o nível do mar **uma vez**. Para cruzar duas vezes terias de subir e depois descer, e nesse ponto de viragem a derivada seria zero.
+  diagram:
+    type: plot
+    x: [-0.3, 1.3]
+    y: [-1.6, 4]
+    fns: [{ expr: '-4 + 2*x + exp(-2*x+2)' }]
+    points: [{ x: 0, y: 3.389, label: 'f(0) > 0' }, { x: 1, y: -1, label: 'f(1) < 0' }]
+    caption: '$f(x)=-4+2x+e^{-2x+2}$: positiva em 0, negativa em 1 e sempre a descer. Logo corta o eixo exatamente uma vez.'
+
+theory:
+  - kind: theorem
+    title: 'Teorema de Rolle'
+    body: 'Se $f$ é **contínua** em $[a,b]$, **derivável** em $]a,b[$ e $f(a)=f(b)$, então existe $c\in]a,b[$ com $f''(c)=0$.'
+  - kind: theorem
+    title: 'Corolários do Teorema de Rolle'
+    body: |-
+      Com $f$ contínua em $[a,b]$ e derivável em $]a,b[$:
+      - **Corolário I:** entre dois zeros de $f$ há pelo menos um zero de $f'$.
+      - **Corolário II:** entre dois zeros consecutivos de $f'$ há no máximo um zero de $f$.
+      - **Corolário III (o que mais sai):** se $f'(x)\neq 0$ para todo o $x\in]a,b[$, então $f$ tem **no máximo um zero** em $]a,b[$.
+  - kind: theorem
+    title: 'Teorema de Bolzano (valores intermédios)'
+    body: |-
+      Se $f$ é contínua em $[a,b]$ e $d$ está entre $f(a)$ e $f(b)$, existe $c\in]a,b[$ com $f(c)=d$.
+
+      **Corolário:** se $f$ é contínua em $[a,b]$ e $f(a)\cdot f(b)<0$, então existe $c\in]a,b[$ com $f(c)=0$.
+  - kind: note
+    title: 'Qual usar?'
+    body: |-
+      - "Determine o **número máximo** de zeros" → só o **Corolário III de Rolle** (mostra $f'\neq0$).
+      - "Mostre que **existe** um zero" → só **Bolzano** (mostra $f(a)\cdot f(b)<0$).
+      - "Mostre que tem **exatamente um** zero" → **os dois**.
+
+method:
+  quando: '"Determine o n.º máximo de zeros de $f$ em $]a,b[$" ou "Mostre que $f$ tem exatamente um zero em $[a,b]$".'
+  passos:
+    - titulo: 'Justifica continuidade e derivabilidade'
+      faz: 'Escreve: "$f$ é contínua em $[a,b]$ e derivável em $]a,b[$ por ser soma/produto/composição de funções contínuas e deriváveis (polinómios, exponenciais, …)".'
+      porque: 'São as hipóteses dos teoremas. Sem elas a resposta não vale tudo.'
+    - titulo: 'Para "no máximo um zero": mostra que $f''\neq0$'
+      faz: 'Calcula $f''(x)$ e mostra que é sempre positiva (ou sempre negativa) em $]a,b[$. Conclui com o Corolário III do Teorema de Rolle.'
+      armadilha: 'Não chega calcular $f''$ num ponto: tens de justificar para **todos** os $x$ do intervalo (ex.: "$e^{\dots}>0$ e $x>0$, logo $f''(x)>0$").'
+    - titulo: 'Para "existe um zero": Bolzano'
+      faz: 'Calcula $f(a)$ e $f(b)$, mostra que têm sinais contrários ($f(a)\cdot f(b)<0$) e conclui com o Corolário do Teorema de Bolzano.'
+    - titulo: 'Conclusão'
+      faz: 'Existe (Bolzano) + no máximo um (Rolle) = **exatamente um** zero.'
+
+example:
+  statement: 'Considere $f(x)=-4+2x+e^{-2x+2}$. Mostre que $f$ tem exatamente um zero no intervalo $[0,1]$. *(Ficha 1, ex. 23 · Exame Época Normal 2023/24)*'
+  steps:
+    - title: 'Hipóteses'
+      body: '$f$ é soma de um polinómio com uma exponencial: é contínua e derivável em $\R$, logo contínua em $[0,1]$ e derivável em $]0,1[$.'
+      why: 'Os dois teoremas precisam disto.'
+    - title: 'Bolzano: sinais nas pontas'
+      body: '$f(0)=-4+0+e^2\approx3{,}39>0$ e $f(1)=-4+2+e^0=-1<0$. Logo $f(0)\cdot f(1)<0$.'
+      why: '$e^2\approx7{,}39$, por isso $-4+e^2>0$.'
+    - title: 'Existe um zero'
+      body: 'Pelo Corolário do Teorema de Bolzano, existe $c\in]0,1[$ com $f(c)=0$.'
+      why: 'A função contínua passou de positiva a negativa.'
+    - title: 'Derivada'
+      body: |-
+        $f'(x)=2-2e^{-2x+2}$.
+
+        >> Regra da soma + exponencial com cadeia $(e^u)'=u'e^u$
+        >> - $(-4)'=0$ (constante) e $(2x)'=2$.
+        >> - $e^{-2x+2}$: o expoente é $u=-2x+2$, logo $u'=-2$. Dá $-2e^{-2x+2}$.
+        >> - Somando: $f'(x)=0+2-2e^{-2x+2}$.
+      why: '$(e^u)''=u''e^u$ com $u=-2x+2$, $u''=-2$.'
+    - title: 'A derivada nunca se anula em $]0,1[$'
+      body: 'Para $x\in]0,1[$: $-2x+2\in]0,2[$, logo $e^{-2x+2}>e^0=1$ e $f''(x)=2-2e^{-2x+2}<0$.'
+      why: 'A exponencial é crescente e $e^0=1$.'
+    - title: 'No máximo um zero'
+      body: 'Como $f''(x)\neq0$ em $]0,1[$, pelo Corolário III do Teorema de Rolle, $f$ tem no máximo um zero em $]0,1[$.'
+      why: 'Sempre a descer: só corta o eixo uma vez.'
+  answer: 'Pelo Corolário de Bolzano há pelo menos um zero e pelo Corolário III de Rolle há no máximo um: $f$ tem **exatamente um** zero em $[0,1]$.'
+
+mistakes:
+  - wrong: 'Usar Bolzano para concluir "no máximo um zero".'
+    right: 'Bolzano só garante que **existe**. Para "no máximo um" precisas de $f''\neq0$ (Rolle).'
+  - wrong: 'Esquecer de dizer que a função é contínua.'
+    right: 'Começa sempre por justificar a continuidade (e a derivabilidade, para Rolle).'
+  - wrong: 'Concluir "no máximo um zero" porque $f''(c)\neq0$ num ponto $c$.'
+    right: 'Tem de ser $f''(x)\neq0$ **para todo** o $x$ do intervalo aberto.'
+
+quiz:
+  - q: '$f$ é contínua em $[1,3]$, $f(1)=-2$ e $f(3)=5$. O que podes garantir?'
+    options: ['$f$ tem exatamente um zero em $]1,3[$', '$f$ tem pelo menos um zero em $]1,3[$', '$f$ não tem zeros']
+    correct: 1
+    explain: 'Bolzano: muda de sinal, logo há pelo menos um zero. Para "exatamente um" faltava a derivada.'
+  - q: 'Se $f''(x)>0$ em todo o $]a,b[$, quantos zeros pode ter $f$ em $]a,b[$?'
+    options: ['nenhum ou um', 'exatamente um', 'pelo menos dois']
+    correct: 0
+    explain: 'Corolário III de Rolle: no máximo um. Pode até não ter nenhum.'
+  - q: 'Qual é a conclusão do Teorema de Rolle?'
+    options: ['existe $c$ com $f(c)=0$', 'existe $c$ com $f''(c)=0$', '$f$ é constante']
+    correct: 1
+    explain: 'Se $f(a)=f(b)$, algures a tangente é horizontal: $f''(c)=0$.'
+
+exercises:
+  - id: rb-1
+    level: 1
+    source: 'Ficha 1, ex. 21'
+    statement: 'Determine o número máximo de zeros de $f(x)=e^{x^2}+3x^2-10$ no intervalo $]1,2[$.'
+    hint1: 'Calcula $f''(x)$.'
+    hint2: '$f''(x)=2xe^{x^2}+6x=2x(e^{x^2}+3)$. Qual é o sinal em $]1,2[$?'
+    solution:
+      - '$f$ é contínua e derivável em $\R$ (soma de exponencial com polinómio).'
+      - |-
+        $f'(x)=2xe^{x^2}+6x=2x\left(e^{x^2}+3\right)$.
+
+        >> Exponencial com cadeia + potência + constante
+        >> - $(e^{x^2})'=u'e^u$ com $u=x^2$, $u'=2x$: dá $2x\,e^{x^2}$.
+        >> - $(3x^2)'=3\cdot2x=6x$ (**potência**, com a constante de fora).
+        >> - $(-10)'=0$.
+        >> - Por fim pões $2x$ em evidência: $2xe^{x^2}+6x=2x\left(e^{x^2}+3\right)$.
+      - 'Em $]1,2[$: $2x>0$ e $e^{x^2}+3>0$, logo $f''(x)>0$, ou seja, $f''(x)\neq0$.'
+      - 'Pelo Corolário III do Teorema de Rolle, $f$ tem no máximo um zero em $]1,2[$.'
+    answer: 'No máximo **um** zero.'
+  - id: rb-2
+    level: 1
+    source: 'Ficha 1, ex. 22'
+    statement: 'Determine o n.º máximo de zeros de $f(x)=\dfrac{x^2}{2}-\ln x$ em $]1,+\infty[$.'
+    hint1: '$f''(x)=x-\frac1x$.'
+    hint2: 'Escreve $f''(x)=\frac{x^2-1}{x}$. Para $x>1$, o numerador e o denominador são positivos.'
+    solution:
+      - '$f$ é contínua e derivável em $]0,+\infty[$, logo em $]1,+\infty[$.'
+      - |-
+        $f'(x)=x-\frac1x=\frac{x^2-1}{x}$.
+
+        >> Constante a multiplicar + potência + derivada do $\ln$
+        >> - $\left(\dfrac{x^2}{2}\right)'=\dfrac12\cdot(x^2)'=\dfrac12\cdot2x=x$.
+        >> - $(\ln x)'=\dfrac1x$ (derivada base do logaritmo).
+        >> - Logo $f'(x)=x-\dfrac1x$. Para estudar o sinal, juntas numa só fração: $\dfrac{x^2-1}{x}$.
+      - 'Para $x>1$: $x^2-1>0$ e $x>0$, logo $f''(x)>0$.'
+      - 'Pelo Corolário III do Teorema de Rolle, há no máximo um zero em $]1,+\infty[$.'
+    answer: 'No máximo **um** zero.'
+  - id: rb-3
+    level: 2
+    source: 'Exame Época Normal 2025/26, pergunta 2 a)'
+    statement: 'Seja $f(x)=\ln(x-1)-x$. Sabendo que $f$ é contínua e derivável no seu domínio, determine o n.º máximo de zeros de $f$ no intervalo $]2,3[$.'
+    hint1: '$f''(x)=\frac{1}{x-1}-1$.'
+    hint2: 'Põe tudo com o mesmo denominador: $f''(x)=\frac{2-x}{x-1}$.'
+    solution:
+      - '$D_f=]1,+\infty[$, que contém $[2,3]$.'
+      - |-
+        $f'(x)=\frac{1}{x-1}-1=\frac{1-(x-1)}{x-1}=\frac{2-x}{x-1}$.
+
+        >> Derivada do $\ln$ com cadeia: $(\ln u)'=\dfrac{u'}{u}$
+        >> - $u=x-1$, logo $u'=1$. Dá $\dfrac{1}{x-1}$.
+        >> - $(x)'=1$, por isso $-x$ dá $-1$.
+        >> - Juntas tudo numa fração (denominador comum $x-1$): $\dfrac{1-(x-1)}{x-1}=\dfrac{2-x}{x-1}$.
+      - 'Para $x\in]2,3[$: $2-x<0$ e $x-1>0$, logo $f''(x)<0$, isto é, $f''(x)\neq0$.'
+      - 'Pelo Corolário III do Teorema de Rolle, $f$ tem no máximo um zero em $]2,3[$.'
+    answer: 'No máximo **um** zero.'
+  - id: rb-4
+    level: 2
+    source: 'Ficha 1, ex. 12 d)'
+    statement: 'Seja $g(x)=x+3\arctg(x-1)$. Determine o n.º máximo de zeros de $g$ em $]-1,1[$.'
+    hint1: '$(\arctg u)''=\frac{u''}{1+u^2}$.'
+    hint2: '$g''(x)=1+\frac{3}{1+(x-1)^2}$: soma de positivos.'
+    solution:
+      - '$g$ é contínua e derivável em $\R$.'
+      - |-
+        $g'(x)=1+\dfrac{3}{1+(x-1)^2}$.
+
+        >> Derivada do arctg com cadeia: $(\arctg u)'=\dfrac{u'}{1+u^2}$
+        >> - $(x)'=1$.
+        >> - $3\arctg(x-1)$: a constante 3 fica de fora; $u=x-1$, $u'=1$.
+        >> - Dá $3\cdot\dfrac{1}{1+(x-1)^2}$.
+        >> - Somando: $g'(x)=1+\dfrac{3}{1+(x-1)^2}$.
+      - '$1>0$ e $\frac{3}{1+(x-1)^2}>0$, logo $g''(x)>0$ para todo o $x$.'
+      - 'Pelo Corolário III do Teorema de Rolle, $g$ tem no máximo um zero em $]-1,1[$.'
+    answer: 'No máximo **um** zero.'
+  - id: rb-5
+    level: 2
+    source: 'Ficha 1, ex. 13 d)'
+    statement: 'Seja $g(x)=x+2\arcsen\left(\frac{x}{2}\right)$. Determine o n.º máximo de zeros de $g$ em $]-1,1[$.'
+    hint1: '$(\arcsen u)''=\frac{u''}{\sqrt{1-u^2}}$ com $u=\frac x2$, $u''=\frac12$.'
+    hint2: 'A raiz é positiva em $]-1,1[$.'
+    solution:
+      - '$g$ é contínua em $[-2,2]$ e derivável em $]-2,2[$, que contém $]-1,1[$.'
+      - |-
+        $g'(x)=1+2\cdot\dfrac{1/2}{\sqrt{1-\frac{x^2}{4}}}=1+\dfrac{1}{\sqrt{1-\frac{x^2}{4}}}>0$.
+
+        >> Derivada do arcsen com cadeia: $(\arcsen u)'=\dfrac{u'}{\sqrt{1-u^2}}$
+        >> - $(x)'=1$.
+        >> - $2\arcsen\frac{x}{2}$: a constante 2 fica de fora; $u=\dfrac x2$, logo $u'=\dfrac12$ e $u^2=\dfrac{x^2}{4}$.
+        >> - Dá $2\cdot\dfrac{1/2}{\sqrt{1-\frac{x^2}{4}}}=\dfrac{1}{\sqrt{1-\frac{x^2}{4}}}$.
+      - 'Pelo Corolário III do Teorema de Rolle, $g$ tem no máximo um zero em $]-1,1[$.'
+    answer: 'No máximo **um** zero.'
+  - id: rb-6
+    level: 3
+    source: 'Novo (tipo teste)'
+    statement: 'Mostre que a equação $x^3+x-1=0$ tem exatamente uma solução no intervalo $[0,1]$.'
+    hint1: 'Chama $f(x)=x^3+x-1$ e aplica Bolzano em $[0,1]$.'
+    hint2: '$f''(x)=3x^2+1$ nunca é zero.'
+    solution:
+      - '$f(x)=x^3+x-1$ é um polinómio: contínua e derivável em $\R$.'
+      - '$f(0)=-1<0$ e $f(1)=1>0$, logo $f(0)f(1)<0$. Pelo Corolário de Bolzano existe $c\in]0,1[$ com $f(c)=0$.'
+      - |-
+        $f'(x)=3x^2+1\ge1>0$, logo $f'(x)\neq0$. Pelo Corolário III de Rolle há no máximo um zero.
+
+        >> Regra da potência + soma + constante
+        >> - $(x^3)'=3x^2$, $(x)'=1$, $(-1)'=0$.
+        >> - Logo $f'(x)=3x^2+1$.
+      - 'Logo há exatamente uma solução em $[0,1]$.'
+    answer: 'Exatamente uma solução (Bolzano + Corolário III de Rolle).'

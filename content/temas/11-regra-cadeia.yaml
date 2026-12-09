@@ -1,0 +1,243 @@
+id: regra-cadeia
+order: 11
+chapter: 5
+section: '5.4'
+title: 'Regra da cadeia (derivada da função composta)'
+short: 'Regra da cadeia'
+minutes: 50
+peso: '≈ 1,5 a 3 valores (sai sempre)'
+oneLiner: 'Quando $f$ depende de $x,y,z$ e cada um deles depende de $u$ e $v$, para obter $\frac{\partial f}{\partial u}$ somas os caminhos: $\frac{\partial f}{\partial x}\frac{\partial x}{\partial u}+\frac{\partial f}{\partial y}\frac{\partial y}{\partial u}+\frac{\partial f}{\partial z}\frac{\partial z}{\partial u}$. No teste dão-te sempre **um ponto**, e as contas ficam só com números.'
+
+intuition:
+  analogy: |-
+    Imagina uma **árvore de dependências**: $f$ está no topo e depende de $x$, $y$ e $z$; por sua vez, cada um deles depende de $u$ e $v$.
+
+    Para saber quanto $f$ muda quando mexes no $u$, segues **todos os caminhos** de $f$ até $u$ (passando por $x$, por $y$ e por $z$) e somas. Em cada caminho multiplicas as derivadas que vais encontrando.
+  diagram:
+    type: table
+    head: ['Caminho', 'Contribuição']
+    rows:
+      - ['$f\to x\to u$', '$\dfrac{\partial f}{\partial x}\cdot\dfrac{\partial x}{\partial u}$']
+      - ['$f\to y\to u$', '$\dfrac{\partial f}{\partial y}\cdot\dfrac{\partial y}{\partial u}$']
+      - ['$f\to z\to u$', '$\dfrac{\partial f}{\partial z}\cdot\dfrac{\partial z}{\partial u}$']
+    caption: '$\frac{\partial f}{\partial u}$ é a soma das três linhas.'
+
+theory:
+  - kind: theorem
+    title: 'Regra da cadeia (duas variáveis intermédias)'
+    body: |-
+      Se $z=F(u,v)$ com $u=\varphi(x,y)$ e $v=\psi(x,y)$, todas de classe $C^1$:
+      $$\frac{\partial z}{\partial x}=\frac{\partial z}{\partial u}\frac{\partial u}{\partial x}+\frac{\partial z}{\partial v}\frac{\partial v}{\partial x},\qquad \frac{\partial z}{\partial y}=\frac{\partial z}{\partial u}\frac{\partial u}{\partial y}+\frac{\partial z}{\partial v}\frac{\partial v}{\partial y}$$
+  - kind: theorem
+    title: 'Versão com três variáveis (a que mais sai)'
+    body: |-
+      Se $f(x,y,z)$ com $x,y,z$ funções de $(u,v)$:
+      $$\frac{\partial f}{\partial u}=\frac{\partial f}{\partial x}\frac{\partial x}{\partial u}+\frac{\partial f}{\partial y}\frac{\partial y}{\partial u}+\frac{\partial f}{\partial z}\frac{\partial z}{\partial u}=\nabla f\cdot\left(\frac{\partial x}{\partial u},\frac{\partial y}{\partial u},\frac{\partial z}{\partial u}\right)$$
+  - kind: note
+    title: 'ATENÇÃO aos pontos: são dois pontos diferentes!'
+    body: |-
+      Dão-te o ponto $(u_0,v_0)$. As derivadas de $f$ calculam-se no ponto $(x_0,y_0,z_0)$ **correspondente**, que obténs substituindo $(u_0,v_0)$ nas expressões de $x$, $y$ e $z$. As derivadas $\frac{\partial x}{\partial u}$, … calculam-se em $(u_0,v_0)$.
+      $$\frac{\partial f}{\partial u}(u_0,v_0)=\frac{\partial f}{\partial x}(x_0,y_0,z_0)\,\frac{\partial x}{\partial u}(u_0,v_0)+\dots$$
+
+method:
+  quando: '"Supondo $x=\dots$, $y=\dots$, $z=\dots$, determine $\frac{\partial f}{\partial u}$ no ponto $(u,v)=(\dots)$, usando a regra da cadeia".'
+  passos:
+    - titulo: 'Calcula o ponto $(x_0,y_0,z_0)$'
+      faz: 'Substitui $(u_0,v_0)$ nas fórmulas de $x$, $y$ e $z$.'
+      armadilha: 'Repara na ordem do enunciado: às vezes o ponto é dado como $(u,t)$ ou $(t,s)$. Confirma qual é qual!'
+    - titulo: 'Gradiente de $f$ nesse ponto'
+      faz: 'Calcula $f_x$, $f_y$, $f_z$ e substitui $(x_0,y_0,z_0)$. (Muitas vezes já o calculaste numa alínea anterior.)'
+    - titulo: 'Derivadas de $x$, $y$, $z$ em ordem à variável pedida'
+      faz: 'Por exemplo, $\frac{\partial x}{\partial u}$, $\frac{\partial y}{\partial u}$, $\frac{\partial z}{\partial u}$, e substitui $(u_0,v_0)$.'
+    - titulo: 'Soma os produtos'
+      faz: '$\frac{\partial f}{\partial u}=f_x\cdot x_u+f_y\cdot y_u+f_z\cdot z_u$. Escreve a fórmula antes de pôr os números.'
+      porque: 'A fórmula escrita vale pontos mesmo que te enganes numa conta.'
+
+example:
+  statement: 'Considere $f(x,y,z)=e^{x-z}(xy-1)^2$. Supondo que $x=vu$, $y=u\ln v$ e $z=\cos(u-1)$, determine $\frac{\partial f}{\partial v}(1,1)$ usando a regra da função composta. *(Teste B 2025/26, pergunta 4 c))*'
+  steps:
+    - title: 'Ponto correspondente'
+      body: 'Com $(u,v)=(1,1)$: $x=1\cdot1=1$, $y=1\cdot\ln1=0$, $z=\cos0=1$. Ponto $(1,0,1)$.'
+      why: 'As derivadas de $f$ calculam-se neste ponto, não em $(1,1)$.'
+    - title: 'Gradiente de $f$ em $(1,0,1)$'
+      body: '$\nabla f(1,0,1)=(1,-2,-1)$.'
+      why: 'Calculado no exercício do gradiente (Teste B, 4 b)): $f_x=1$, $f_y=-2$, $f_z=-1$.'
+    - title: 'Derivadas em ordem a $v$'
+      body: |-
+        $\frac{\partial x}{\partial v}=u=1$, $\ \frac{\partial y}{\partial v}=\frac uv=1$, $\ \frac{\partial z}{\partial v}=0$.
+
+        >> Derivadas parciais das mudanças de variável (em ordem a $v$, o $u$ é constante)
+        >> - $x=vu$: $(vu)_v=u$.
+        >> - $y=u\ln v$: $u\cdot(\ln v)'=u\cdot\dfrac1v$.
+        >> - $z=\cos(u-1)$ não tem $v$: dá $0$.
+      why: '$z=\cos(u-1)$ não depende de $v$.'
+    - title: 'Regra da cadeia'
+      body: |-
+        $\frac{\partial f}{\partial v}=f_x\frac{\partial x}{\partial v}+f_y\frac{\partial y}{\partial v}+f_z\frac{\partial z}{\partial v}=1\cdot1+(-2)\cdot1+(-1)\cdot0=-1$.
+
+        >> Regra da cadeia em várias variáveis
+        >> $$\frac{\partial f}{\partial v}=\frac{\partial f}{\partial x}\frac{\partial x}{\partial v}+\frac{\partial f}{\partial y}\frac{\partial y}{\partial v}+\frac{\partial f}{\partial z}\frac{\partial z}{\partial v}$$
+        >> - Para cada variável intermédia ($x$, $y$, $z$): derivada de $f$ nessa variável **vezes** a derivada dessa variável em ordem a $v$. Depois somas tudo.
+      why: 'Soma dos três caminhos.'
+  answer: '$\frac{\partial f}{\partial v}(1,1)=-1$.'
+
+mistakes:
+  - wrong: 'Calcular $f_x$ no ponto $(u_0,v_0)$ dado no enunciado.'
+    right: 'As derivadas de $f$ calculam-se no ponto $(x_0,y_0,z_0)$ correspondente.'
+  - wrong: 'Esquecer um dos caminhos (por exemplo, o do $z$).'
+    right: 'Há um termo por cada variável intermédia. Se uma não depende de $u$, o termo dá 0, mas escreve-o.'
+  - wrong: 'Trocar $(u,t)=(0,1)$ e usar $u=1$, $t=0$.'
+    right: 'Lê com atenção a ordem das variáveis no enunciado.'
+
+quiz:
+  - q: 'Se $f(x,y)$, $x=u^2$, $y=uv$, quanto é $\frac{\partial f}{\partial v}$?'
+    options: ['$f_x\cdot2u+f_y\cdot v$', '$f_y\cdot u$', '$f_x+f_y$']
+    correct: 1
+    explain: '$\frac{\partial x}{\partial v}=0$ e $\frac{\partial y}{\partial v}=u$: só sobra $f_y\cdot u$.'
+  - q: 'Com $(u,v)=(0,e)$, $x=2(uv-1)^2$, $y=\ln v$: em que ponto calculas $\nabla f$?'
+    options: ['$(0,e)$', '$(2,1)$', '$(1,2)$']
+    correct: 1
+    explain: '$x=2(0-1)^2=2$ e $y=\ln e=1$.'
+  - q: 'Se $\nabla f(x_0,y_0,z_0)=(2,-1,3)$ e $\left(\frac{\partial x}{\partial u},\frac{\partial y}{\partial u},\frac{\partial z}{\partial u}\right)=(1,4,0)$, quanto é $\frac{\partial f}{\partial u}$?'
+    options: ['$-2$', '$6$', '$2$']
+    correct: 0
+    explain: '$2\cdot1+(-1)\cdot4+3\cdot0=2-4+0=-2$.'
+
+exercises:
+  - id: rc-1
+    level: 2
+    source: 'Exame Época Normal 2025/26, pergunta 7 c)'
+    statement: 'Seja $f(x,y)=\dfrac{\ln(xy-1)}{y}$. Supondo $x=2(uv-1)^2$ e $y=\ln v$, determine $\frac{\partial f}{\partial v}$ no ponto $(u,v)=(0,e)$, usando a regra da função composta.'
+    hint1: 'Ponto: $x=2$, $y=1$. Já sabes que $\nabla f(2,1)=(1,2)$.'
+    hint2: '$\frac{\partial x}{\partial v}=4(uv-1)u$, que dá 0 com $u=0$.'
+    solution:
+      - 'Ponto correspondente: $x=2(0-1)^2=2$, $y=\ln e=1$. $\nabla f(2,1)=(1,2)$.'
+      - |-
+        $\frac{\partial x}{\partial v}=2\cdot2(uv-1)\cdot u=0$ (porque $u=0$); $\frac{\partial y}{\partial v}=\frac1v=\frac1e$.
+
+        >> Potência com cadeia $(w^n)'=n\,w^{n-1}w'$ + derivada do $\ln$
+        >> - $x=2(uv-1)^2$: $w=uv-1$, $w_v=u$. Dá $2\cdot2(uv-1)\cdot u$.
+        >> - $y=\ln v$: $(\ln v)'=\dfrac1v$.
+      - '$\frac{\partial f}{\partial v}=1\cdot0+2\cdot\frac1e=\frac2e$.'
+    answer: '$\frac{2}{e}$'
+    value: { f: 'log(x*y-1)/y', vars: { x: '2*(u*v-1)**2', y: 'log(v)' }, wrt: 'v', at: { u: 0, v: 'E' }, res: '2*exp(-1)' }
+  - id: rc-2
+    level: 2
+    source: 'Ficha 5, ex. 8 c)'
+    statement: 'Seja $f(x,y,z)=\dfrac{y+z}{x}+\ln(x^2+y)$. Supondo $x=-\frac ts$, $y=t^2+\ln s$ e $z=e^{s+t}$, determine $\frac{\partial f}{\partial t}$ no ponto $(t,s)=(-1,1)$.'
+    hint1: 'Ponto: $x=1$, $y=1$, $z=1$, e $\nabla f(1,1,1)=\left(-1,\frac32,1\right)$.'
+    hint2: '$\frac{\partial x}{\partial t}=-\frac1s$, $\frac{\partial y}{\partial t}=2t$, $\frac{\partial z}{\partial t}=e^{s+t}$.'
+    solution:
+      - 'Ponto: $x=-\frac{-1}{1}=1$, $y=1+\ln1=1$, $z=e^{0}=1$.'
+      - |-
+        $\frac{\partial x}{\partial t}=-1$, $\frac{\partial y}{\partial t}=-2$, $\frac{\partial z}{\partial t}=1$.
+
+        >> Derivadas em ordem a $t$ (o $s$ é constante)
+        >> - $x=-\frac ts=-\frac1s\cdot t$: dá $-\frac1s=-1$ (em $s=1$).
+        >> - $y=t^2+\ln s$: $(t^2)'=2t=-2$ (em $t=-1$) e $\ln s$ é constante.
+        >> - $z=e^{s+t}$: **exponencial com cadeia**, $(s+t)_t=1$, logo $e^{s+t}=e^0=1$.
+        >> - O gradiente $\nabla f(1,1,1)=\left(-1,\frac32,1\right)$ vem do exercício dp-3 das derivadas parciais.
+      - '$\frac{\partial f}{\partial t}=(-1)(-1)+\frac32(-2)+1\cdot1=1-3+1=-1$.'
+    answer: '$-1$'
+    value: { f: '(y+z)/x+log(x**2+y)', vars: { x: '-t/s', y: 't**2+log(s)', z: 'exp(s+t)' }, wrt: 't', at: { t: -1, s: 1 }, res: '-1' }
+  - id: rc-3
+    level: 2
+    source: 'Ficha 5, ex. 9 e)'
+    statement: 'Seja $f(x,y,z)=\dfrac zy\,x\ln x$. Supondo $x=e^{t+u}$, $y=2t^2-t$ e $z=-tu+1$, determine $\frac{\partial f}{\partial u}$ no ponto $(u,t)=(0,1)$.'
+    hint1: 'Atenção à ordem: $u=0$, $t=1$. Ponto: $(e,1,1)$, onde $\nabla f=(2,-e,e)$.'
+    hint2: '$\frac{\partial x}{\partial u}=e^{t+u}$, $\frac{\partial y}{\partial u}=0$, $\frac{\partial z}{\partial u}=-t$.'
+    solution:
+      - 'Ponto: $x=e^{1}=e$, $y=2-1=1$, $z=0+1=1$. $\nabla f(e,1,1)=(2,-e,e)$.'
+      - |-
+        $\frac{\partial x}{\partial u}=e$, $\frac{\partial y}{\partial u}=0$, $\frac{\partial z}{\partial u}=-1$.
+
+        >> Derivadas em ordem a $u$ (o $t$ é constante)
+        >> - $x=e^{t+u}$: **exponencial com cadeia**, $(t+u)_u=1$, logo $e^{t+u}=e^1=e$.
+        >> - $y=2t^2-t$ não tem $u$: dá $0$.
+        >> - $z=-tu+1$: $(-tu)_u=-t=-1$.
+      - '$\frac{\partial f}{\partial u}=2e+0-e=e$.'
+    answer: '$e$'
+    value: { f: 'z/y*x*log(x)', vars: { x: 'exp(t+u)', y: '2*t**2-t', z: '-t*u+1' }, wrt: 'u', at: { u: 0, t: 1 }, res: 'E' }
+  - id: rc-4
+    level: 3
+    source: 'Exame Época de Recurso 2025/26, pergunta 7 c)'
+    statement: 'Seja $f(x,y,z)=x^3+2y\sen(xz)-z^2$. Determine $\frac{\partial f}{\partial v}$ no ponto $(u,v)=(1,e)$, supondo $x=e^{(u-1)v^2}$, $y=u^2$ e $z=u\ln v-1$.'
+    hint1: 'Ponto: $x=e^0=1$, $y=1$, $z=\ln e-1=0$. $\nabla f(1,1,0)=(3,0,2)$.'
+    hint2: '$\frac{\partial x}{\partial v}=2(u-1)v\,e^{(u-1)v^2}=0$ com $u=1$.'
+    solution:
+      - 'Ponto $(1,1,0)$ e $\nabla f(1,1,0)=(3,0,2)$.'
+      - |-
+        $\frac{\partial x}{\partial v}=2(u-1)v\,e^{(u-1)v^2}=0$, $\frac{\partial y}{\partial v}=0$, $\frac{\partial z}{\partial v}=\frac uv=\frac1e$.
+
+        >> Exponencial com cadeia + $\ln$ (em ordem a $v$)
+        >> - $x=e^{(u-1)v^2}$: $w=(u-1)v^2$, $w_v=(u-1)\cdot2v$, logo $x_v=2(u-1)v\,e^{(u-1)v^2}$, que dá $0$ em $u=1$.
+        >> - $y=u^2$ não tem $v$: dá $0$.
+        >> - $z=u\ln v-1$: $u\cdot\dfrac1v$.
+      - '$\frac{\partial f}{\partial v}=3\cdot0+0\cdot0+2\cdot\frac1e=\frac2e$.'
+    answer: '$\frac{2}{e}$'
+    value: { f: 'x**3+2*y*sin(x*z)-z**2', vars: { x: 'exp((u-1)*v**2)', y: 'u**2', z: 'u*log(v)-1' }, wrt: 'v', at: { u: 1, v: 'E' }, res: '2*exp(-1)' }
+  - id: rc-5
+    level: 3
+    source: 'Ficha 5, ex. 13 c)'
+    statement: 'Seja $f(x,y,z)=xe^{xy}+yz^2$. Supondo $x=1+\arcsen u$, $y=2t$ e $z=u(t^2+1)$, determine $\frac{\partial f}{\partial u}$ no ponto $(u,t)=(0,1)$.'
+    hint1: 'Ponto: $x=1$, $y=2$, $z=0$.'
+    hint2: '$\nabla f(1,2,0)=(3e^2,\ e^2,\ 0)$.'
+    solution:
+      - 'Ponto: $x=1+0=1$, $y=2$, $z=0$.'
+      - '$\nabla f=\left((1+xy)e^{xy},\ x^2e^{xy}+z^2,\ 2yz\right)$, logo $\nabla f(1,2,0)=(3e^2,e^2,0)$.'
+      - |-
+        $\frac{\partial x}{\partial u}=\frac{1}{\sqrt{1-u^2}}=1$, $\frac{\partial y}{\partial u}=0$, $\frac{\partial z}{\partial u}=t^2+1=2$.
+
+        >> Derivada do arcsen + derivadas parciais (em ordem a $u$)
+        >> - $x=1+\arcsen u$: $(\arcsen u)'=\dfrac{1}{\sqrt{1-u^2}}$, que em $u=0$ dá $1$.
+        >> - $y=2t$ não tem $u$: dá $0$.
+        >> - $z=u(t^2+1)$: $(t^2+1)$ é constante, logo dá $t^2+1=2$.
+      - '$\frac{\partial f}{\partial u}=3e^2\cdot1+e^2\cdot0+0\cdot2=3e^2$.'
+    answer: '$3e^2$'
+    value: { f: 'x*exp(x*y)+y*z**2', vars: { x: '1+asin(u)', y: '2*t', z: 'u*(t**2+1)' }, wrt: 'u', at: { u: 0, t: 1 }, res: '3*exp(2)' }
+  - id: rc-6
+    level: 3
+    source: 'Ficha 5, ex. 12 d)'
+    statement: 'Seja $f(x,y,z)=\ln(x+z^2)+\dfrac{2y}{x+z^2}$. Supondo $x=\dfrac{u+1}{v^2}-\sen(\pi v)$, $y=u^2-v$ e $z=(v-2)(u+1)$, determine $\frac{\partial f}{\partial v}$ no ponto $(u,v)=(0,1)$.'
+    hint1: 'Ponto: $x=1-\sen\pi=1$, $y=-1$, $z=-1$. $\nabla f(1,-1,-1)=(1,1,-2)$.'
+    hint2: '$\frac{\partial x}{\partial v}=-\frac{2(u+1)}{v^3}-\pi\cos(\pi v)$, que em $(0,1)$ dá $-2+\pi$.'
+    solution:
+      - 'Ponto $(1,-1,-1)$ e $\nabla f=(1,1,-2)$.'
+      - |-
+        $\frac{\partial x}{\partial v}=-2+\pi$, $\frac{\partial y}{\partial v}=-1$, $\frac{\partial z}{\partial v}=u+1=1$.
+
+        >> Potência negativa + seno com cadeia (em ordem a $v$)
+        >> - $\dfrac{u+1}{v^2}=(u+1)v^{-2}$: $(v^{-2})'=-2v^{-3}$, logo $-2(u+1)v^{-3}=-2$ em $(0,1)$.
+        >> - $(\sen(\pi v))'=\pi\cos(\pi v)$; com o menos à frente: $-\pi\cos\pi=-\pi\cdot(-1)=+\pi$.
+        >> - $y=u^2-v$: dá $-1$.
+        >> - $z=(v-2)(u+1)$: $(u+1)$ é constante, logo dá $u+1=1$.
+      - '$\frac{\partial f}{\partial v}=1\cdot(\pi-2)+1\cdot(-1)+(-2)\cdot1=\pi-5$.'
+    answer: '$\pi-5$'
+    value: { f: 'log(x+z**2)+2*y/(x+z**2)', vars: { x: '(u+1)/v**2-sin(pi*v)', y: 'u**2-v', z: '(v-2)*(u+1)' }, wrt: 'v', at: { u: 0, v: 1 }, res: 'pi-5' }
+  - id: rc-7
+    level: 2
+    source: 'Slides, Exemplo 5.16'
+    statement: 'Seja $f(x,y)=\ln(-x^2-y^2+9)$. Supondo $x=e^{uv}$ e $y=\cos(u+v)$, determine $\frac{\partial f}{\partial u}$ e $\frac{\partial f}{\partial v}$ no ponto $(u,v)=(0,\pi)$.'
+    hint1: 'Ponto: $x=e^0=1$, $y=\cos\pi=-1$. $\nabla f(1,-1)=\left(-\frac27,\frac27\right)$.'
+    hint2: '$\frac{\partial x}{\partial u}=ve^{uv}$, $\frac{\partial y}{\partial u}=-\sen(u+v)$, que em $(0,\pi)$ dá $0$.'
+    solution:
+      - |-
+        Ponto $(1,-1)$: $9-1-1=7$, $\nabla f(1,-1)=\left(\frac{-2}{7},\frac{2}{7}\right)$.
+
+        >> Gradiente com $\ln$ e cadeia (como no exercício gr-1)
+        >> - $f_x=\dfrac{-2x}{9-x^2-y^2}$ e $f_y=\dfrac{-2y}{9-x^2-y^2}$.
+        >> - Em $(1,-1)$: $\left(\dfrac{-2}{7},\dfrac{2}{7}\right)$.
+      - |-
+        $\frac{\partial x}{\partial u}=ve^{uv}=\pi$, $\frac{\partial y}{\partial u}=-\sen\pi=0$: $\frac{\partial f}{\partial u}=-\frac27\pi+0=-\frac{2\pi}{7}$.
+
+        >> Exponencial com cadeia + cosseno com cadeia (em ordem a $u$)
+        >> - $x=e^{uv}$: $(uv)_u=v$, logo $v\,e^{uv}$.
+        >> - $y=\cos(u+v)$: $(\cos w)'=-w'\sen w$ com $w_u=1$, logo $-\sen(u+v)$.
+      - |-
+        $\frac{\partial x}{\partial v}=ue^{uv}=0$, $\frac{\partial y}{\partial v}=-\sen\pi=0$: $\frac{\partial f}{\partial v}=0$.
+
+        >> Em ordem a $v$ (o $u$ é constante)
+        >> - $x=e^{uv}$: $(uv)_v=u$, logo $u\,e^{uv}$.
+        >> - $y=\cos(u+v)$: $-\sen(u+v)\cdot1$.
+    answer: '$\frac{\partial f}{\partial u}=-\frac{2\pi}{7}$, $\frac{\partial f}{\partial v}=0$'
+    value: { f: 'log(-x**2-y**2+9)', vars: { x: 'exp(u*v)', y: 'cos(u+v)' }, wrt: 'u', at: { u: 0, v: 'pi' }, res: '-2*pi/7' }

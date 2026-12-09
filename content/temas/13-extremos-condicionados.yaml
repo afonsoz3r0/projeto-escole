@@ -1,0 +1,207 @@
+id: extremos-condicionados
+order: 13
+chapter: 5
+section: '5.5'
+title: 'Extremos condicionados (Lagrange)'
+short: 'Extremos condicionados'
+minutes: 55
+peso: '≈ 2 valores'
+oneLiner: 'Às vezes não procuras o máximo de $f$ em todo o lado, mas só **sobre uma curva ou superfície** (a "condição", ou "ligação", $g=0$). Há dois métodos: **substituir** a condição na função (se der para isolar uma variável) ou **multiplicadores de Lagrange**.'
+
+intuition:
+  analogy: |-
+    Imagina que andas numa montanha mas **só podes andar num trilho** (a condição $g(x,y)=0$). Não te interessa o pico da montanha, interessa o ponto **mais alto do trilho**.
+
+    No ponto mais alto do trilho, o trilho é **tangente** a uma linha de nível da montanha. Isso quer dizer que os gradientes de $f$ e de $g$ são **paralelos**: $\nabla f=-\lambda\nabla g$. Daí vêm as equações de Lagrange.
+
+    Mais simples: se o trilho for, por exemplo, $z=x^2-4y$, **substitui** o $z$ em $f$ e ficas com um problema de extremos livres em menos variáveis.
+  diagram:
+    type: contour
+    x: [-1.9, 1.9]
+    y: [-1.4, 1.4]
+    expr: 'x^2 - y^2'
+    levels: [-1, -0.5, 0.5, 1]
+    points: [{ x: 1, y: 0, label: 'máx (1, 0)' }, { x: -1, y: 0, label: 'máx' }, { x: 0, y: 1, label: 'mín (0, 1)' }, { x: 0, y: -1, label: 'mín' }]
+    caption: 'Linhas de nível de $f=x^2-y^2$. Sobre a circunferência $x^2+y^2=1$, o máximo (1) está em $(\pm1,0)$ e o mínimo (−1) em $(0,\pm1)$, onde a circunferência toca as linhas de nível $\pm1$.'
+
+theory:
+  - kind: def
+    title: 'Problema de extremos condicionados'
+    body: 'Procurar os extremos de $f(x_1,\dots,x_n)$ **sujeita a** uma ou mais condições $g_1=0,\ \dots,\ g_k=0$. Ex.: máximo do volume de uma caixa $f=xyz$ sujeita a gastar uma certa área de chapa.'
+  - kind: theorem
+    title: 'Método de redução de variáveis (substituição)'
+    body: 'Se consegues isolar uma variável na condição (ex.: $z=x^2-4y$), substitui-a em $f$. Ficas com uma função com menos variáveis e **sem condição**: resolves como extremos livres (pontos críticos + hessiana). No fim calculas a variável que eliminaste.'
+  - kind: theorem
+    title: 'Multiplicadores de Lagrange (Teorema 5.10)'
+    body: |-
+      Para $f$ sujeita a $g=0$, forma-se $F=f+\lambda g$. Os candidatos a extremos são as soluções do sistema
+      $$\begin{cases}\dfrac{\partial f}{\partial x}+\lambda\dfrac{\partial g}{\partial x}=0\\[6pt]\dfrac{\partial f}{\partial y}+\lambda\dfrac{\partial g}{\partial y}=0\\[6pt]g(x,y)=0\end{cases}$$
+      (com mais variáveis, uma equação por variável). $\lambda$ chama-se **multiplicador de Lagrange**. O teorema só dá **candidatos**: para classificar, compara valores ou usa outro argumento.
+  - kind: theorem
+    title: 'Teorema de Weierstrass (Teorema 5.11)'
+    body: 'Uma função **contínua** num conjunto **fechado e limitado** (ex.: uma circunferência, um círculo com a fronteira) tem **máximo e mínimo** nesse conjunto. Por isso, numa circunferência, basta calcular $f$ em todos os candidatos: o maior valor é o máximo e o menor é o mínimo.'
+
+method:
+  quando: '"Determine os extremos de $f$ sujeita à condição …" ou "mostre que $P$ é ponto crítico de $f$ sujeita a … e classifique-o".'
+  passos:
+    - titulo: 'Dá para isolar uma variável na condição?'
+      faz: 'Se sim (ex.: $z=\dots$ ou $y=\dots$), usa a **substituição**: é mais rápido e permite classificar com a hessiana.'
+    - titulo: 'Substituição: extremos livres da nova função'
+      faz: 'Substitui, calcula os pontos críticos da função reduzida e classifica com $d_1$, $d_2$. Depois recupera a variável eliminada.'
+    - titulo: 'Se não der (ex.: $x^2+y^2=1$): Lagrange'
+      faz: 'Escreve o sistema $f_x+\lambda g_x=0$, $f_y+\lambda g_y=0$, $g=0$ e resolve-o.'
+      armadilha: 'Nas equações do tipo $x(1+\lambda)=0$ há **dois casos**: $x=0$ **ou** $\lambda=-1$. Estuda os dois.'
+    - titulo: 'Classifica'
+      faz: 'Se o conjunto da condição é fechado e limitado (Weierstrass), calcula $f$ em todos os candidatos: o maior é o máximo e o menor é o mínimo.'
+
+example:
+  statement: 'Determine os valores extremos de $f(x,y)=x^2-y^2$ ao longo da circunferência de raio 1 centrada na origem. *(Slides, Exemplo 5.19)*'
+  steps:
+    - title: 'Condição'
+      body: '$g(x,y)=x^2+y^2-1=0$.'
+      why: 'Circunferência de centro $(0,0)$ e raio 1.'
+    - title: 'Sistema de Lagrange'
+      body: |-
+        $\begin{cases}2x+2\lambda x=0\\-2y+2\lambda y=0\\x^2+y^2=1\end{cases}\iff\begin{cases}x(1+\lambda)=0\\y(\lambda-1)=0\\x^2+y^2=1\end{cases}$
+
+        >> Sistema de Lagrange: $\nabla f+\lambda\nabla g=\vec0$ e $g=0$
+        >> - $f_x=(x^2)'=2x$ e $f_y=(-y^2)'=-2y$ (**potência**).
+        >> - $g_x=2x$ e $g_y=2y$.
+        >> - Cada equação é $f_x+\lambda g_x=0$ e $f_y+\lambda g_y=0$. Depois pões $x$ e $y$ em evidência.
+      why: '$f_x=2x$, $f_y=-2y$, $g_x=2x$, $g_y=2y$.'
+    - title: 'Caso $x=0$'
+      body: 'Então $y^2=1$, $y=\pm1$, e da 2.ª equação $\lambda=1$. Candidatos $(0,1)$ e $(0,-1)$.'
+      why: 'Com $y\neq0$, a 2.ª equação obriga a $\lambda=1$.'
+    - title: 'Caso $\lambda=-1$'
+      body: 'A 2.ª equação fica $-2y=0$, logo $y=0$ e $x=\pm1$. Candidatos $(1,0)$ e $(-1,0)$.'
+      why: 'Estudamos sempre os dois casos de $x(1+\lambda)=0$.'
+    - title: 'Comparar valores (Weierstrass)'
+      body: '$f(\pm1,0)=1$ e $f(0,\pm1)=-1$.'
+      why: 'A circunferência é fechada e limitada e $f$ é contínua: tem máximo e mínimo, e estão entre os candidatos.'
+  answer: 'Sobre a circunferência, o **máximo** é $1$ (em $(\pm1,0)$) e o **mínimo** é $-1$ (em $(0,\pm1)$).'
+
+mistakes:
+  - wrong: 'De $x(1+\lambda)=0$ concluir só $\lambda=-1$.'
+    right: 'Também pode ser $x=0$. Perder um caso é perder pontos críticos.'
+  - wrong: 'Classificar os candidatos de Lagrange com a hessiana de $f$.'
+    right: 'A hessiana de $f$ não serve (ignora a condição). Usa a substituição ou compara valores (Weierstrass).'
+  - wrong: 'Esquecer a própria condição $g=0$ no sistema.'
+    right: 'O sistema tem uma equação por variável **mais** a condição.'
+
+quiz:
+  - q: 'Para $f$ sujeita a $z+4y-x^2=0$, o método mais simples é…'
+    options: ['Lagrange', 'substituir $z=x^2-4y$', 'hessiana de $f$']
+    correct: 1
+    explain: 'O $z$ isola-se facilmente: substitui e faz extremos livres.'
+  - q: 'Na equação $y(\lambda-1)=0$ tens de considerar…'
+    options: ['só $\lambda=1$', 'só $y=0$', '$y=0$ ou $\lambda=1$']
+    correct: 2
+    explain: 'Um produto é zero quando um dos fatores é zero.'
+  - q: 'Porque é que numa circunferência basta comparar os valores dos candidatos?'
+    options: ['porque $\lambda>0$', 'pelo Teorema de Weierstrass (conjunto fechado e limitado)', 'porque $f$ é um polinómio']
+    correct: 1
+    explain: 'Função contínua em conjunto fechado e limitado tem máximo e mínimo.'
+
+exercises:
+  - id: ec-1
+    level: 1
+    source: 'Ficha 5, ex. 26'
+    statement: 'Determine os extremos da função $f(x,y)=x$ sujeita à condição $x^2+y^2=4$.'
+    hint1: 'Lagrange: $1+2\lambda x=0$ e $2\lambda y=0$.'
+    hint2: 'Da 1.ª, $\lambda\neq0$; logo a 2.ª dá $y=0$.'
+    solution:
+      - |-
+        Sistema: $1+2\lambda x=0$, $2\lambda y=0$, $x^2+y^2=4$.
+
+        >> Sistema de Lagrange: $\nabla f+\lambda\nabla g=\vec0$
+        >> - $f=x$: $f_x=1$, $f_y=0$.
+        >> - $g=x^2+y^2-4$: $g_x=2x$, $g_y=2y$.
+      - 'Da 1.ª, $\lambda\neq0$, por isso $y=0$, e então $x^2=4$, $x=\pm2$.'
+      - 'A circunferência é fechada e limitada: $f(2,0)=2$ é o **máximo** e $f(-2,0)=-2$ é o **mínimo**.'
+    answer: 'Máximo $2$ em $(2,0)$; mínimo $-2$ em $(-2,0)$.'
+  - id: ec-2
+    level: 2
+    source: 'Exame Época Normal 2025/26, pergunta 8'
+    statement: 'Considere $f(x,y,z)=x^2+y^2+z^2$. Mostre que $(0,0,0)$ é ponto crítico de $f$ quando sujeita à condição $2z-x^2-y^2=0$, e classifique-o.'
+    hint1: 'Isola o $z$: $z=\frac{x^2+y^2}{2}$.'
+    hint2: 'Substitui: $h(x,y)=x^2+y^2+\frac{(x^2+y^2)^2}{4}$.'
+    solution:
+      - 'O ponto cumpre a condição: $2\cdot0-0-0=0$. ✓'
+      - 'Substituindo $z=\frac{x^2+y^2}{2}$: $h(x,y)=x^2+y^2+\frac{(x^2+y^2)^2}{4}$.'
+      - |-
+        $h_x=2x+x(x^2+y^2)$ e $h_y=2y+y(x^2+y^2)$: ambas se anulam em $(0,0)$, logo $(0,0,0)$ é ponto crítico.
+
+        >> Potência com cadeia $(u^n)'=n\,u^{n-1}u'$
+        >> - $(x^2+y^2)_x=2x$.
+        >> - $\left(\dfrac{(x^2+y^2)^2}{4}\right)_x=\dfrac14\cdot2(x^2+y^2)\cdot2x=x(x^2+y^2)$.
+        >> - Igual para $y$, com $2y$ no lugar de $2x$.
+      - |-
+        Hessiana de $h$ em $(0,0)$: $\begin{pmatrix}2&0\\0&2\end{pmatrix}$, $d_1=2>0$, $d_2=4>0$: **mínimo**, $f(0,0,0)=0$.
+
+        >> 2.ª ordem (regra do produto)
+        >> - $h_{xx}=\left(2x+x(x^2+y^2)\right)_x=2+(x^2+y^2)+x\cdot2x$. Em $(0,0)$ dá $2$.
+        >> - $h_{xy}=\left(x(x^2+y^2)\right)_y=x\cdot2y$. Em $(0,0)$ dá $0$.
+        >> - $h_{yy}$ dá $2$ pela mesma conta.
+      - '(Com Lagrange: $2x-2\lambda x=0$, $2y-2\lambda y=0$, $2z+2\lambda=0$ e a condição são satisfeitas por $(0,0,0)$ com $\lambda=0$.)'
+    answer: '$(0,0,0)$ é ponto crítico condicionado e é um **mínimo** ($f=0$).'
+  - id: ec-3
+    level: 3
+    source: 'Ficha 5, ex. 16'
+    statement: 'Considere $f(x,y,z)=xz+y^2$. Mostre que $\left(\frac83,\frac{16}{3},-\frac{128}{9}\right)$ é ponto crítico de $f$ quando sujeita à condição $z+4y-x^2=0$, e classifique-o.'
+    hint1: 'Isola $z=x^2-4y$ e substitui: $h(x,y)=x^3-4xy+y^2$.'
+    hint2: '$h_x=3x^2-4y$, $h_y=-4x+2y$.'
+    solution:
+      - '$h(x,y)=x(x^2-4y)+y^2=x^3-4xy+y^2$.'
+      - |-
+        $h_y=0\iff y=2x$; $h_x=3x^2-8x=0\iff x=0\vee x=\frac83$. Com $x=\frac83$: $y=\frac{16}{3}$ e $z=\frac{64}{9}-\frac{64}{3}=-\frac{128}{9}$. ✓
+
+        >> Derivadas parciais de $h=x^3-4xy+y^2$
+        >> - $h_x=3x^2-4y$ e $h_y=-4x+2y$.
+        >> - $h_y=0$ dá $y=2x$; substituindo em $h_x$: $3x^2-8x=0$.
+      - |-
+        $H=\begin{pmatrix}6x&-4\\-4&2\end{pmatrix}$; em $x=\frac83$: $d_1=16>0$, $d_2=32-16=16>0$.
+
+        >> 2.ª ordem
+        >> - $h_{xx}=6x$, $h_{xy}=-4$, $h_{yy}=2$.
+      - 'É um **mínimo** condicionado.'
+    answer: 'É ponto crítico condicionado e é um **mínimo**.'
+    value: { f: 'x**3-4*x*y+y**2', crit: [[['8/3', '16/3'], 'min'], [[0, 0], 'sela']] }
+  - id: ec-4
+    level: 3
+    source: 'Ficha 5, ex. 18'
+    statement: 'Considere $f(x,y,z)=x^3-yz$. Determine os pontos críticos de $f$ quando sujeita à condição $z+4x-y=0$, e classifique-os.'
+    hint1: 'Isola $z=y-4x$: $h(x,y)=x^3-y^2+4xy$.'
+    hint2: '$h_y=-2y+4x=0\iff y=2x$.'
+    solution:
+      - '$h(x,y)=x^3-y(y-4x)=x^3-y^2+4xy$.'
+      - |-
+        $h_y=0\iff y=2x$; $h_x=3x^2+4y=3x^2+8x=0\iff x=0\vee x=-\frac83$.
+
+        >> Derivadas parciais de $h=x^3-y^2+4xy$
+        >> - $h_x=3x^2+4y$ e $h_y=-2y+4x$, que dá $y=2x$.
+      - 'Pontos: $(0,0,0)$ e $\left(-\frac83,-\frac{16}{3},\frac{16}{3}\right)$ (com $z=y-4x$).'
+      - |-
+        $H=\begin{pmatrix}6x&4\\4&-2\end{pmatrix}$. Em $(0,0)$: $d_2=-16<0$: **sela**. Em $x=-\frac83$: $d_1=-16<0$, $d_2=32-16=16>0$: **máximo**.
+
+        >> 2.ª ordem
+        >> - $h_{xx}=6x$, $h_{xy}=4$, $h_{yy}=-2$.
+    answer: '$(0,0,0)$ é ponto de sela; $\left(-\frac83,-\frac{16}{3},\frac{16}{3}\right)$ é um máximo condicionado.'
+    value: { f: 'x**3-y**2+4*x*y', crit: [[[0, 0], 'sela'], [['-8/3', '-16/3'], 'max']] }
+  - id: ec-5
+    level: 3
+    source: 'Ficha 5, ex. 25'
+    statement: 'Determine os extremos da função $f(x,y)=x^2y$ sujeita à condição $x^2+y^2=1$.'
+    hint1: 'Lagrange: $2xy+2\lambda x=0$, $x^2+2\lambda y=0$.'
+    hint2: 'Da 1.ª: $x=0$ ou $\lambda=-y$. No 2.º caso, $x^2=2y^2$.'
+    solution:
+      - |-
+        Caso $x=0$: $y=\pm1$, $f=0$.
+
+        >> Sistema de Lagrange para $f=x^2y$ e $g=x^2+y^2-1$
+        >> - $f_x=2xy$ (o $y$ é constante), $f_y=x^2$; $g_x=2x$, $g_y=2y$.
+        >> - $2xy+2\lambda x=0\iff2x(y+\lambda)=0$, logo $x=0$ ou $\lambda=-y$.
+        >> - $x^2+2\lambda y=0$ e $x^2+y^2=1$.
+      - 'Caso $\lambda=-y$: $x^2-2y^2=0\iff x^2=2y^2$. Com a condição: $3y^2=1$, $y=\pm\frac{\sqrt3}{3}$, $x^2=\frac23$.'
+      - '$f=x^2y=\frac23y$: para $y=\frac{\sqrt3}{3}$ dá $\frac{2\sqrt3}{9}$; para $y=-\frac{\sqrt3}{3}$ dá $-\frac{2\sqrt3}{9}$.'
+      - 'Weierstrass (circunferência): **máximo** $\frac{2\sqrt3}{9}$ em $\left(\pm\frac{\sqrt6}{3},\frac{\sqrt3}{3}\right)$; **mínimo** $-\frac{2\sqrt3}{9}$ em $\left(\pm\frac{\sqrt6}{3},-\frac{\sqrt3}{3}\right)$.'
+    answer: 'Máximo $\frac{2\sqrt3}{9}$, mínimo $-\frac{2\sqrt3}{9}$.'

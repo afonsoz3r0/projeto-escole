@@ -1,0 +1,304 @@
+id: extremos-livres
+order: 12
+chapter: 5
+section: '5.5'
+title: 'Extremos livres (pontos críticos e matriz hessiana)'
+short: 'Extremos livres'
+minutes: 55
+peso: '≈ 2 a 3 valores (sai sempre)'
+oneLiner: 'Para encontrar máximos e mínimos de $f(x,y)$: **(1)** resolve $f_x=0$ e $f_y=0$ (pontos críticos); **(2)** em cada um, calcula a **matriz hessiana** e os seus "menores" $d_1$, $d_2$; **(3)** pelos sinais decides se é mínimo, máximo ou ponto de sela.'
+
+intuition:
+  analogy: |-
+    No topo de um monte ou no fundo de um vale o chão é **plano**: não sobe para lado nenhum. Isso quer dizer que **todas** as derivadas parciais são zero. Esses pontos chamam-se **pontos críticos**.
+
+    Mas há pontos planos que não são nem topo nem fundo: o **ponto de sela** (como uma sela de cavalo, ou um "Pringle"): numa direção é um mínimo e na outra é um máximo.
+
+    Para distinguir os três casos usa-se a **2.ª derivada**, organizada numa matriz: a **hessiana**.
+  diagram:
+    type: contour
+    x: [-2.2, 2.2]
+    y: [-1.6, 1.6]
+    expr: 'x^2 - y^2'
+    levels: [-2, -1, -0.3, 0.3, 1, 2]
+    points: [{ x: 0, y: 0, label: 'sela' }]
+    caption: 'Linhas de nível de $x^2-y^2$ à volta de um ponto de sela: sobe na direção do eixo dos $x$ e desce na direção do eixo dos $y$.'
+
+theory:
+  - kind: def
+    title: 'Ponto crítico'
+    body: 'Se $f$ é de classe $C^1$ e $a$ é um extremo local, então todas as derivadas parciais se anulam em $a$: $\frac{\partial f}{\partial x_i}(a)=0$. Os pontos onde isto acontece são os **pontos críticos** (os candidatos). Um ponto crítico que não é extremo chama-se **ponto de sela**.'
+  - kind: def
+    title: 'Matriz hessiana e menores principais'
+    body: |-
+      $$H=\begin{pmatrix} f_{xx} & f_{xy}\\ f_{yx} & f_{yy}\end{pmatrix},\qquad d_1=f_{xx},\quad d_2=\det H=f_{xx}f_{yy}-(f_{xy})^2$$
+      Com três variáveis acrescenta-se uma linha e uma coluna, e $d_3=\det H$ (a matriz toda).
+  - kind: theorem
+    title: 'Classificação (Teorema 5.9)'
+    body: |-
+      Calcula os menores $d_1,d_2,\dots$ **no ponto crítico**:
+      - **Todos positivos** ($d_1>0$, $d_2>0$, …): **mínimo local**.
+      - **Sinais alternados a começar por negativo** ($d_1<0$, $d_2>0$, $d_3<0$, …): **máximo local**.
+      - Se um destes padrões se verifica até certa ordem e depois os menores são **todos nulos**: **nada se conclui**.
+      - **Nos outros casos**: **ponto de sela**.
+  - kind: note
+    title: 'Resumo para 2 variáveis'
+    body: |-
+      - $d_2<0$ → **sela** (nem olhes para o $d_1$).
+      - $d_2>0$ e $d_1>0$ → **mínimo**.
+      - $d_2>0$ e $d_1<0$ → **máximo**.
+      - $d_2=0$ → nada se conclui com este método.
+
+method:
+  quando: '"Determine e classifique os pontos críticos / extremos locais de $f(x,y)$".'
+  passos:
+    - titulo: 'Derivadas de 1.ª ordem iguais a zero'
+      faz: 'Escreve o sistema $\begin{cases}f_x=0\\ f_y=0\end{cases}$.'
+    - titulo: 'Resolve o sistema'
+      faz: 'Truque: começa pela equação mais simples (muitas vezes é linear), isola uma variável e substitui na outra.'
+      armadilha: 'Ao "cortar" uma variável (dividir por $x$), perdes a solução $x=0$. Põe em evidência em vez de dividir: $x(\dots)=0\iff x=0\vee\dots=0$.'
+    - titulo: 'Derivadas de 2.ª ordem e hessiana'
+      faz: 'Calcula $f_{xx}$, $f_{xy}$, $f_{yy}$ em geral e escreve $H(x,y)$.'
+    - titulo: 'Em cada ponto: $d_1$ e $d_2$'
+      faz: 'Substitui o ponto, calcula $d_1=f_{xx}$ e $d_2=\det H$, e aplica a regra dos sinais.'
+    - titulo: 'Valor do extremo'
+      faz: 'Se for máximo ou mínimo, calcula também $f$ no ponto (ex.: "mínimo local $f(1,-1)=-2$").'
+
+example:
+  statement: 'Considere $f(x,y)=x^3+x^2+y^2+2xy-3x$. a) Calcule os pontos críticos de $f$. b) Classifique-os. *(Ficha 5, ex. 19 · Slides, Exemplo 5.17)*'
+  steps:
+    - title: 'Derivadas de 1.ª ordem'
+      body: |-
+        $f_x=3x^2+2x+2y-3$ e $f_y=2y+2x$.
+
+        >> Derivadas parciais + regra da potência
+        >> - **Derivada parcial:** derivas em ordem a uma letra e tratas as outras como **números fixos (constantes)**.
+        >> - $f_x$: $(x^3)'=3x^2$, $(x^2)'=2x$, $(y^2)_x=0$, $(2xy)_x=2y$, $(-3x)'=-3$.
+        >> - $f_y$: $x^3$, $x^2$ e $-3x$ dão $0$; $(y^2)_y=2y$; $(2xy)_y=2x$.
+      why: 'Em $f_x$, o $y^2$ dá 0 e o $2xy$ dá $2y$.'
+    - title: 'Resolver o sistema'
+      body: '$f_y=0\iff y=-x$. Substituindo em $f_x=0$: $3x^2+2x-2x-3=0\iff3x^2=3\iff x=\pm1$.'
+      why: 'Começámos pela equação linear.'
+    - title: 'Pontos críticos'
+      body: '$x=1\Rightarrow y=-1$; $\ x=-1\Rightarrow y=1$. Pontos $A(1,-1)$ e $B(-1,1)$.'
+      why: 'Usamos $y=-x$.'
+    - title: 'Hessiana'
+      body: |-
+        $f_{xx}=6x+2$, $f_{xy}=2$, $f_{yy}=2$, logo $H=\begin{pmatrix}6x+2&2\\2&2\end{pmatrix}$.
+
+        >> Matriz hessiana: as derivadas de 2.ª ordem
+        >> - $f_{xx}=(3x^2+2x+2y-3)_x=6x+2$.
+        >> - $f_{xy}=(3x^2+2x+2y-3)_y=2$.
+        >> - $f_{yy}=(2y+2x)_y=2$.
+        >> - $H=\begin{pmatrix}f_{xx}&f_{xy}\\f_{yx}&f_{yy}\end{pmatrix}$, com $f_{xy}=f_{yx}$ (Schwarz).
+      why: 'Derivamos outra vez.'
+    - title: 'Classificar $A(1,-1)$'
+      body: '$d_1=8>0$, $d_2=8\cdot2-2^2=12>0$: **mínimo local**, com $f(1,-1)=1+1+1-2-3=-2$.'
+      why: 'Todos os menores positivos.'
+    - title: 'Classificar $B(-1,1)$'
+      body: '$d_1=-4$, $d_2=-4\cdot2-4=-12<0$: **ponto de sela**.'
+      why: '$d_2<0$ dá sempre sela.'
+  answer: 'Pontos críticos $(1,-1)$ e $(-1,1)$. Em $(1,-1)$ há um **mínimo local** ($f=-2$); $(-1,1)$ é **ponto de sela**.'
+
+mistakes:
+  - wrong: 'Classificar olhando só para $d_1$.'
+    right: 'Começa pelo $d_2$: se $d_2<0$ é sela, seja qual for o $d_1$.'
+  - wrong: 'Dividir $x^2=3x$ por $x$ e ficar só com $x=3$.'
+    right: '$x^2-3x=0\iff x(x-3)=0\iff x=0\vee x=3$.'
+  - wrong: 'Dizer "máximo" quando $d_1<0$ e $d_2<0$.'
+    right: 'Máximo exige $d_1<0$ **e** $d_2>0$. Com $d_2<0$ é sela.'
+
+quiz:
+  - q: 'Num ponto crítico, $d_1=3$ e $d_2=-5$. O ponto é…'
+    options: ['mínimo', 'máximo', 'ponto de sela']
+    correct: 2
+    explain: '$d_2<0$: ponto de sela.'
+  - q: 'Num ponto crítico, $d_1=-2$ e $d_2=7$. O ponto é…'
+    options: ['mínimo', 'máximo', 'ponto de sela']
+    correct: 1
+    explain: 'Alternados a começar por negativo: máximo.'
+  - q: 'Para $f(x,y)=x^2+y^2$, qual é o ponto crítico?'
+    options: ['$(1,1)$', '$(0,0)$', 'não tem']
+    correct: 1
+    explain: '$f_x=2x=0$ e $f_y=2y=0$.'
+
+exercises:
+  - id: el-1
+    level: 1
+    source: 'Teste B 2025/26, pergunta 5'
+    statement: 'Determine o(s) ponto(s) crítico(s) de $f(x,y)=2xy-x^2-2y^2+10$ e classifique-o(s).'
+    hint1: '$f_x=2y-2x$ e $f_y=2x-4y$.'
+    hint2: 'A hessiana é constante: $\begin{pmatrix}-2&2\\2&-4\end{pmatrix}$.'
+    solution:
+      - |-
+        $f_x=2y-2x=0\iff y=x$. $f_y=2x-4y=0\Rightarrow2x-4x=0\iff x=0$. Ponto crítico $(0,0)$.
+
+        >> Derivadas parciais + regra da potência
+        >> - $f_x=(2xy)_x+(-x^2)_x=2y-2x$ (os termos só com $y$ e o 10 dão 0).
+        >> - $f_y=(2xy)_y+(-2y^2)_y=2x-4y$.
+      - |-
+        $H=\begin{pmatrix}-2&2\\2&-4\end{pmatrix}$: $d_1=-2<0$, $d_2=8-4=4>0$.
+
+        >> 2.ª ordem
+        >> - $f_{xx}=(2y-2x)_x=-2$, $f_{xy}=(2y-2x)_y=2$, $f_{yy}=(2x-4y)_y=-4$.
+      - '**Máximo local**, $f(0,0)=10$.'
+    answer: '$(0,0)$ é maximizante; máximo local $f(0,0)=10$.'
+    value: { f: '2*x*y-x**2-2*y**2+10', crit: [[[0, 0], 'max']] }
+  - id: el-2
+    level: 2
+    source: 'Ficha 5, ex. 15'
+    statement: 'Determine os extremos locais de $f(x,y)=4xy-\frac43y^3+2x^2$ e classifique-os.'
+    hint1: '$f_x=4y+4x$, logo $y=-x$.'
+    hint2: '$f_y=4x-4y^2$; com $x=-y$ fica $-4y-4y^2=0$.'
+    solution:
+      - |-
+        $f_x=4y+4x=0\iff x=-y$. $f_y=4x-4y^2=0\Rightarrow-4y-4y^2=0\iff-4y(1+y)=0\iff y=0\vee y=-1$.
+
+        >> Derivadas parciais + regra da potência
+        >> - $f_x=(4xy)_x+(2x^2)_x=4y+4x$ (o $-\frac43y^3$ dá 0).
+        >> - $f_y=(4xy)_y-\frac43(y^3)_y=4x-\frac43\cdot3y^2=4x-4y^2$.
+      - 'Pontos: $(0,0)$ e $(1,-1)$.'
+      - |-
+        $H=\begin{pmatrix}4&4\\4&-8y\end{pmatrix}$.
+
+        >> 2.ª ordem
+        >> - $f_{xx}=(4y+4x)_x=4$, $f_{xy}=(4y+4x)_y=4$, $f_{yy}=(4x-4y^2)_y=-8y$.
+      - '$(0,0)$: $d_2=4\cdot0-16=-16<0$: **sela**.'
+      - '$(1,-1)$: $d_1=4>0$, $d_2=4\cdot8-16=16>0$: **mínimo local**, $f(1,-1)=-4+\frac43+2=-\frac23$.'
+    answer: 'Sela em $(0,0)$; mínimo local $f(1,-1)=-\frac23$.'
+    value: { f: '4*x*y-4*y**3/3+2*x**2', crit: [[[0, 0], 'sela'], [[1, -1], 'min']] }
+  - id: el-3
+    level: 2
+    source: 'Ficha 5, ex. 17'
+    statement: 'Determine os extremos locais de $f(x,y)=y^2-\frac23x^3+2xy$ e classifique-os.'
+    hint1: '$f_y=2y+2x=0\iff y=-x$.'
+    hint2: '$f_x=-2x^2+2y$; com $y=-x$: $-2x^2-2x=0$.'
+    solution:
+      - |-
+        $y=-x$ e $-2x^2-2x=0\iff-2x(x+1)=0\iff x=0\vee x=-1$. Pontos $(0,0)$ e $(-1,1)$.
+
+        >> Derivadas parciais + regra da potência
+        >> - $f_x=-\frac23\cdot3x^2+2y=-2x^2+2y$.
+        >> - $f_y=2y+2x$, que dá $y=-x$. Substituindo em $f_x=0$: $-2x^2-2x=0$.
+      - |-
+        $H=\begin{pmatrix}-4x&2\\2&2\end{pmatrix}$.
+
+        >> 2.ª ordem
+        >> - $f_{xx}=(-2x^2+2y)_x=-4x$, $f_{xy}=(-2x^2+2y)_y=2$, $f_{yy}=(2y+2x)_y=2$.
+      - '$(0,0)$: $d_2=0-4=-4<0$: **sela**.'
+      - '$(-1,1)$: $d_1=4>0$, $d_2=8-4=4>0$: **mínimo local**, $f(-1,1)=1+\frac23-2=-\frac13$.'
+    answer: 'Sela em $(0,0)$; mínimo local $f(-1,1)=-\frac13$.'
+    value: { f: 'y**2-2*x**3/3+2*x*y', crit: [[[0, 0], 'sela'], [[-1, 1], 'min']] }
+  - id: el-4
+    level: 3
+    source: 'Ficha 5, ex. 20'
+    statement: 'Considere $f(x,y)=\frac{x^3}{3}+3x^2+3y^2+6xy-4x+3$. a) Calcule os pontos críticos. b) Determine a matriz hessiana e verifique se algum dos pontos críticos é minimizante.'
+    hint1: '$f_y=6y+6x=0\iff y=-x$.'
+    hint2: '$f_x=x^2+6x+6y-4$; com $y=-x$: $x^2-4=0$.'
+    solution:
+      - |-
+        $y=-x$ e $x^2+6x-6x-4=0\iff x=\pm2$. Pontos $(2,-2)$ e $(-2,2)$.
+
+        >> Derivadas parciais + regra da potência
+        >> - $f_x=\frac{3x^2}{3}+6x+6y-4=x^2+6x+6y-4$ (os termos só com $y$ e o 3 dão 0).
+        >> - $f_y=6y+6x$, que dá $y=-x$. Substituindo: $x^2+6x-6x-4=0$.
+      - |-
+        $H=\begin{pmatrix}2x+6&6\\6&6\end{pmatrix}$.
+
+        >> 2.ª ordem
+        >> - $f_{xx}=(x^2+6x+6y-4)_x=2x+6$, $f_{xy}=6$, $f_{yy}=(6y+6x)_y=6$.
+      - '$(2,-2)$: $d_1=10>0$, $d_2=60-36=24>0$: **minimizante**, $f(2,-2)=-\frac73$.'
+      - '$(-2,2)$: $d_2=2\cdot6-36=-24<0$: **sela**.'
+    answer: '$(2,-2)$ é minimizante (mínimo $-\frac73$); $(-2,2)$ é ponto de sela.'
+    value: { f: 'x**3/3+3*x**2+3*y**2+6*x*y-4*x+3', crit: [[[2, -2], 'min'], [[-2, 2], 'sela']] }
+  - id: el-5
+    level: 3
+    source: 'Ficha 5, ex. 21'
+    statement: 'Considere $f(x,y)=x^3-y^3-9xy+5$. a) Calcule os pontos críticos. b) Classifique-os.'
+    hint1: '$f_x=3x^2-9y=0\iff y=\frac{x^2}{3}$.'
+    hint2: 'Substitui em $f_y=-3y^2-9x=0$: $-\frac{x^4}{3}-9x=0\iff x(x^3+27)=0$.'
+    solution:
+      - |-
+        $y=\frac{x^2}{3}$; $-3\cdot\frac{x^4}{9}-9x=0\iff-\frac{x}{3}(x^3+27)=0\iff x=0\vee x=-3$.
+
+        >> Derivadas parciais + regra da potência
+        >> - $f_x=3x^2-9y$, que dá $y=\dfrac{x^2}{3}$.
+        >> - $f_y=-3y^2-9x$. Substituindo $y$: $-3\cdot\dfrac{x^4}{9}-9x=0$.
+      - 'Pontos $(0,0)$ e $(-3,3)$.'
+      - |-
+        $H=\begin{pmatrix}6x&-9\\-9&-6y\end{pmatrix}$.
+
+        >> 2.ª ordem
+        >> - $f_{xx}=(3x^2-9y)_x=6x$, $f_{xy}=(3x^2-9y)_y=-9$, $f_{yy}=(-3y^2-9x)_y=-6y$.
+      - '$(0,0)$: $d_2=0-81<0$: **sela**.'
+      - '$(-3,3)$: $d_1=-18<0$, $d_2=(-18)(-18)-81=243>0$: **máximo local**, $f(-3,3)=-27-27+81+5=32$.'
+    answer: 'Sela em $(0,0)$; máximo local $f(-3,3)=32$.'
+    value: { f: 'x**3-y**3-9*x*y+5', crit: [[[0, 0], 'sela'], [[-3, 3], 'max']] }
+  - id: el-6
+    level: 2
+    source: 'Ficha 5, ex. 22'
+    statement: 'Calcule o(s) ponto(s) crítico(s) de $f(x,y,z)=2x^2+y^2+4z^2$ e classifique-o(s).'
+    hint1: '$f_x=4x$, $f_y=2y$, $f_z=8z$.'
+    hint2: 'Hessiana diagonal: os menores são produtos dos números da diagonal.'
+    solution:
+      - |-
+        $4x=0$, $2y=0$, $8z=0$: ponto crítico $(0,0,0)$.
+
+        >> Derivadas parciais (cada termo só tem uma letra)
+        >> - $f_x=(2x^2)'=4x$, $f_y=(y^2)'=2y$, $f_z=(4z^2)'=8z$.
+      - |-
+        $H=\begin{pmatrix}4&0&0\\0&2&0\\0&0&8\end{pmatrix}$: $d_1=4$, $d_2=8$, $d_3=64$, todos positivos.
+
+        >> 2.ª ordem
+        >> - $f_{xx}=4$, $f_{yy}=2$, $f_{zz}=8$; todas as cruzadas são $0$ (por exemplo, $(4x)_y=0$).
+      - '**Mínimo local** $f(0,0,0)=0$.'
+    answer: 'Mínimo local em $(0,0,0)$, com $f=0$.'
+  - id: el-7
+    level: 3
+    source: 'Exame Época de Recurso 2025/26, pergunta 8'
+    statement: 'Seja $f(x,y)=ax^4+xy+by^2+2$, com $a,b\in\R$. Determine $a$ e $b$ de modo que $P\left(-\frac14,\frac18\right)$ seja ponto crítico de $f$. Como classifica o ponto $P$?'
+    hint1: '$f_x=4ax^3+y$ e $f_y=x+2by$. Iguala a zero no ponto $P$.'
+    hint2: 'Depois calcula a hessiana em $P$ com os valores de $a$ e $b$ encontrados.'
+    solution:
+      - |-
+        $f_y(P)=-\frac14+2b\cdot\frac18=0\iff\frac b4=\frac14\iff b=1$.
+
+        >> Derivada parcial em ordem a $y$
+        >> - $f_y=(xy)_y+(by^2)_y=x+2by$ (o $ax^4$ e o 2 dão 0).
+      - |-
+        $f_x(P)=4a\left(-\frac{1}{64}\right)+\frac18=0\iff-\frac{a}{16}=-\frac18\iff a=2$.
+
+        >> Derivada parcial em ordem a $x$
+        >> - $f_x=(ax^4)_x+(xy)_x=4ax^3+y$ ($a$ é uma constante).
+        >> - Em $P$: $x^3=\left(-\frac14\right)^3=-\frac{1}{64}$.
+      - |-
+        $H=\begin{pmatrix}12ax^2&1\\1&2b\end{pmatrix}=\begin{pmatrix}24x^2&1\\1&2\end{pmatrix}$; em $P$: $24\cdot\frac{1}{16}=\frac32$.
+
+        >> 2.ª ordem
+        >> - $f_{xx}=(4ax^3+y)_x=12ax^2$, $f_{xy}=(4ax^3+y)_y=1$, $f_{yy}=(x+2by)_y=2b$.
+      - '$d_1=\frac32>0$, $d_2=\frac32\cdot2-1=2>0$: $P$ é **minimizante** (mínimo local).'
+    answer: '$a=2$, $b=1$; $P$ é um mínimo local.'
+    value: { f: '2*x**4+x*y+y**2+2', crit: [[['-1/4', '1/8'], 'min']] }
+  - id: el-8
+    level: 3
+    source: 'Ficha 5, ex. 23'
+    statement: 'Verifique que $\left(0,\frac32\right)$ e $\left(-1,\frac12\right)$ são pontos críticos de $f(x,y)=x^2y-2xy^2+3xy+4$ e classifique-os.'
+    hint1: '$f_x=2xy-2y^2+3y$ e $f_y=x^2-4xy+3x$.'
+    hint2: '$H=\begin{pmatrix}2y&2x-4y+3\\2x-4y+3&-4x\end{pmatrix}$.'
+    solution:
+      - |-
+        Em $(0,\frac32)$: $f_x=0-\frac92+\frac92=0$ e $f_y=0$. ✓ Em $(-1,\frac12)$: $f_x=-1-\frac12+\frac32=0$ e $f_y=1+2-3=0$. ✓
+
+        >> Derivadas parciais + regra da potência
+        >> - $f_x=(x^2y)_x-(2xy^2)_x+(3xy)_x=2xy-2y^2+3y$.
+        >> - $f_y=(x^2y)_y-(2xy^2)_y+(3xy)_y=x^2-4xy+3x$.
+      - |-
+        $(0,\frac32)$: $H=\begin{pmatrix}3&-3\\-3&0\end{pmatrix}$, $d_2=0-9=-9<0$: **sela**.
+
+        >> 2.ª ordem
+        >> - $f_{xx}=(2xy-2y^2+3y)_x=2y$.
+        >> - $f_{xy}=(2xy-2y^2+3y)_y=2x-4y+3$.
+        >> - $f_{yy}=(x^2-4xy+3x)_y=-4x$.
+      - '$(-1,\frac12)$: $H=\begin{pmatrix}1&-1\\-1&4\end{pmatrix}$, $d_1=1>0$, $d_2=4-1=3>0$: **mínimo local**, $f=\frac72$.'
+    answer: '$(0,\frac32)$ é ponto de sela; $(-1,\frac12)$ é mínimo local ($f=\frac72$).'
+    value: { f: 'x**2*y-2*x*y**2+3*x*y+4', crit: [[[0, '3/2'], 'sela'], [[-1, '1/2'], 'min']] }

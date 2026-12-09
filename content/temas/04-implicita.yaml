@@ -1,0 +1,219 @@
+id: implicita
+order: 4
+chapter: 1
+section: '1.3'
+title: 'Derivação implícita'
+short: 'Derivação implícita'
+minutes: 40
+peso: '≈ 3 valores'
+oneLiner: 'Às vezes não consegues escrever $y=\dots$ (por exemplo em $\sen(x+y)=xy^3$). Mesmo assim consegues calcular $y''$: **derivas os dois lados em ordem a $x$**, lembrando que $y$ depende de $x$, e no fim isolas o $y''$. Serve quase sempre para calcular uma **reta tangente**.'
+
+intuition:
+  analogy: |-
+    Pensa na circunferência $x^2+y^2=25$. Não é uma função (para cada $x$ há dois $y$), mas **perto de um ponto** como $(3,4)$ o desenho parece o gráfico de uma função. Essa "função escondida" existe, só não a sabemos escrever.
+
+    O truque é tratar o $y$ como **uma caixa fechada que depende de $x$**. Sempre que derivas algo com $y$ lá dentro, tens de multiplicar por $y'$ (é a regra da cadeia). Por exemplo:
+    $$\frac{d}{dx}(y^2)=2y\cdot y',\qquad \frac{d}{dx}(\sen y)=\cos y\cdot y',\qquad \frac{d}{dx}(xy)=1\cdot y+x\cdot y'$$
+  diagram:
+    type: region
+    x: [-7, 7]
+    y: [-6.2, 6.2]
+    conds: ['x^2+y^2<=25']
+    curves: [{ expr: 'x^2+y^2-25' }, { expr: 'y - (-3/4*x + 25/4)' }]
+    points: [{ x: 3, y: 4, label: '(3, 4)' }]
+    caption: 'A reta tangente à circunferência $x^2+y^2=25$ no ponto $(3,4)$ tem declive $y''=-\frac{x}{y}=-\frac34$.'
+
+theory:
+  - kind: def
+    title: 'Função definida implicitamente'
+    body: 'Uma equação $F(x,y)=0$ **define implicitamente** $y=f(x)$ em torno de um ponto $(a,b)$ quando, perto desse ponto, para cada $x$ há um só $y$ a cumprir a equação. O enunciado diz-te sempre que isto acontece ("supondo que a equação define…").'
+  - kind: theorem
+    title: 'Como calcular $y''$'
+    body: |-
+      1. Deriva **os dois membros** da equação em ordem a $x$.
+      2. Cada vez que derivas uma expressão com $y$, multiplica pela derivada de dentro, que inclui $y'$.
+      3. Junta os termos com $y'$ de um lado e o resto do outro; põe $y'$ em evidência e divide.
+  - kind: note
+    title: 'Atalho no teste: substitui o ponto antes de isolar'
+    body: 'Se só precisas de $y''$ **num ponto** (para a tangente), substitui logo $x$ e $y$ pelos valores do ponto depois de derivares. Fica uma equação simples com $y''$ como única incógnita.'
+  - kind: def
+    title: 'Reta tangente'
+    body: 'No ponto $P(a,b)$, com $m=y''(a)$: $\quad y-b=m(x-a)$.'
+  - kind: extra
+    title: 'Derivada da função inversa (Teorema 1.4)'
+    body: 'Se $f$ é injetiva, derivável em $x$ e $f''(x)\neq0$, então $(f^{-1})''(y)=\dfrac{1}{f''(x)}$, com $y=f(x)$. É assim que se mostra, por exemplo, que $(\arcsen x)''=\frac{1}{\sqrt{1-x^2}}$.'
+
+method:
+  quando: '"Supondo que a equação … define implicitamente $y=f(x)$ em torno do ponto P, determine a reta tangente em P" (ou "determine $y''$").'
+  passos:
+    - titulo: 'Confirma que o ponto cumpre a equação'
+      faz: 'Substitui $P$ nos dois lados. Se não der igual, enganaste-te a copiar.'
+      porque: 'É um teste rápido que evita perder tempo com contas erradas.'
+    - titulo: 'Deriva os dois lados em ordem a $x$'
+      faz: 'Termo a termo. Onde aparece $y$, multiplica por $y''$. Em produtos como $xy^3$ usa $(uv)''=u''v+uv''$.'
+      armadilha: '$\frac{d}{dx}(xy^3)=y^3+x\cdot3y^2y''$, **não** $3xy^2y''$ (esqueceres o primeiro termo é o erro mais comum).'
+    - titulo: 'Substitui o ponto (se só queres a tangente)'
+      faz: 'Troca $x$ e $y$ pelos números do ponto. Fica uma equação de 1.º grau em $y''$.'
+    - titulo: 'Isola $y''$'
+      faz: 'Junta os termos com $y''$ de um lado, põe em evidência e divide.'
+    - titulo: 'Escreve a tangente'
+      faz: '$y-b=y''(a)\,(x-a)$, e simplifica para $y=mx+c$.'
+
+example:
+  statement: 'Supondo que a equação $\sen(x+y)=xy^3$ define implicitamente $y=f(x)$ em torno do ponto $P(0,0)$, determine a equação da reta tangente ao gráfico no ponto $P$. *(Teste A 2025/26, pergunta 2)*'
+  steps:
+    - title: 'O ponto cumpre a equação?'
+      body: '$\sen(0+0)=0$ e $0\cdot0^3=0$. Sim.'
+      why: 'Confirmação rápida.'
+    - title: 'Derivar o lado esquerdo'
+      body: |-
+        $\frac{d}{dx}\sen(x+y)=\cos(x+y)\cdot(1+y')$.
+
+        >> Derivada do seno com a regra da cadeia: $(\sen u)'=u'\cos u$
+        >> - Dentro do seno está $u=x+y$.
+        >> - **Ideia-chave da implícita:** $y$ é uma função de $x$, por isso a derivada de $y$ é $y'$ (e não 1).
+        >> - $u'=(x)'+(y)'=1+y'$.
+        >> - Resultado: $\cos(x+y)\cdot(1+y')$.
+      why: '$(\sen u)''=u''\cos u$ com $u=x+y$, e $u''=1+y''$ (a derivada de $x$ é 1 e a de $y$ é $y''$).'
+    - title: 'Derivar o lado direito'
+      body: |-
+        $\frac{d}{dx}(xy^3)=1\cdot y^3+x\cdot3y^2y'$.
+
+        >> Regra do produto $(uv)'=u'v+uv'$ + potência com cadeia $(y^n)'=n\,y^{n-1}\,y'$
+        >> - $u=x$, logo $u'=1$.
+        >> - $v=y^3$. Como $y$ depende de $x$, derivas como uma potência **e multiplicas por $y'$**: $v'=3y^2\,y'$.
+        >> - Juntas: $1\cdot y^3+x\cdot 3y^2y'$.
+      why: 'Regra do produto com $u=x$ e $v=y^3$; $(y^3)''=3y^2y''$.'
+    - title: 'Igualar e substituir $P(0,0)$'
+      body: '$\cos(0)(1+y'')=0^3+0\cdot3\cdot0^2\,y''\iff 1+y''=0$.'
+      why: 'No ponto, o lado direito dá zero e o cosseno dá 1.'
+    - title: 'Isolar $y''$'
+      body: '$y''(0)=-1$.'
+      why: 'É o declive da reta tangente.'
+    - title: 'Reta tangente'
+      body: '$y-0=-1\,(x-0)\iff y=-x$.'
+      why: 'Fórmula $y-b=m(x-a)$ com $(a,b)=(0,0)$ e $m=-1$.'
+  answer: 'A reta tangente em $P(0,0)$ é $y=-x$.'
+
+mistakes:
+  - wrong: '$\frac{d}{dx}(y^2)=2y$.'
+    right: '$\frac{d}{dx}(y^2)=2y\,y''$. O $y$ depende de $x$: falta a derivada "de dentro".'
+  - wrong: '$\frac{d}{dx}(x^2y)=2xy''$.'
+    right: 'É um produto: $2x\,y+x^2y''$.'
+  - wrong: 'Derivar a constante do lado direito e ficar com ela.'
+    right: 'A derivada de uma constante é $0$ (ex.: em $\dots=y+2$, o $2$ desaparece).'
+
+quiz:
+  - q: 'Qual é a derivada de $e^{y}$ em ordem a $x$ (com $y=f(x)$)?'
+    options: ['$e^y$', '$y''e^y$', '$e^{y''}$']
+    correct: 1
+    explain: '$(e^u)''=u''e^u$ com $u=y$.'
+  - q: 'Qual é a derivada de $xy$ em ordem a $x$?'
+    options: ['$y''$', '$y+xy''$', '$1+y''$']
+    correct: 1
+    explain: 'Produto: $(x)''y+x(y)''=y+xy''$.'
+  - q: 'Na circunferência $x^2+y^2=25$, quanto vale $y''$ no ponto $(3,4)$?'
+    options: ['$\frac34$', '$-\frac34$', '$-\frac43$']
+    correct: 1
+    explain: '$2x+2yy''=0\Rightarrow y''=-\frac{x}{y}=-\frac34$.'
+
+exercises:
+  - id: im-1
+    level: 1
+    source: 'Novo (aquecimento)'
+    statement: 'Determine a equação da reta tangente à circunferência $x^2+y^2=25$ no ponto $(3,4)$.'
+    hint1: 'Deriva: $2x+2y\,y''=0$.'
+    hint2: 'Substitui $x=3$, $y=4$.'
+    solution:
+      - |-
+        $2x+2y\,y'=0\iff y'=-\frac{x}{y}$.
+
+        >> Derivar os dois lados em ordem a $x$ (potência + cadeia)
+        >> - $(x^2)'=2x$ (**regra da potência**).
+        >> - $(y^2)'=2y\cdot y'$: é uma potência de $y$, e $y$ depende de $x$, por isso multiplicas por $y'$ (**regra da cadeia**).
+        >> - $(25)'=0$ (constante).
+        >> - Fica $2x+2y\,y'=0$. Depois isolas $y'$: $y'=-\dfrac{2x}{2y}=-\dfrac{x}{y}$.
+      - 'Em $(3,4)$: $y''=-\frac34$.'
+      - '$y-4=-\frac34(x-3)\iff y=-\frac34x+\frac{25}{4}$.'
+    answer: '$y=-\frac34x+\frac{25}{4}$'
+    value: { F: 'x**2+y**2-25', P: [3, 4], m: '-3/4' }
+  - id: im-2
+    level: 2
+    source: 'Ficha 1, ex. 17'
+    statement: 'Supondo que a equação $\cos(x+y)=xy^2$ define implicitamente $y$ como função de $x$, determine $y''$.'
+    hint1: 'Lado esquerdo: $-\sen(x+y)(1+y'')$.'
+    hint2: 'Lado direito: $y^2+2xy\,y''$.'
+    solution:
+      - |-
+        $-\sen(x+y)(1+y')=y^2+2xy\,y'$.
+
+        >> Cosseno com cadeia (esquerda) + regra do produto (direita)
+        >> - **Esquerda:** $(\cos u)'=-u'\sen u$ com $u=x+y$ e $u'=1+y'$. Dá $-\sen(x+y)(1+y')$.
+        >> - **Direita:** $(xy^2)'$ é um produto, $(uv)'=u'v+uv'$ com $u=x$ ($u'=1$) e $v=y^2$ ($v'=2y\,y'$, potência com cadeia).
+        >> - Dá $1\cdot y^2+x\cdot2y\,y'=y^2+2xy\,y'$.
+      - '$-\sen(x+y)-\sen(x+y)\,y''=y^2+2xy\,y''$.'
+      - '$-y''\left(\sen(x+y)+2xy\right)=y^2+\sen(x+y)$.'
+      - '$y''=-\dfrac{y^2+\sen(x+y)}{2xy+\sen(x+y)}$.'
+    answer: '$y''=-\dfrac{y^2+\sen(x+y)}{2xy+\sen(x+y)}$'
+    value: { F: 'cos(x+y)-x*y**2', yp: '-(y**2+sin(x+y))/(2*x*y+sin(x+y))' }
+  - id: im-3
+    level: 2
+    source: 'Ficha 1, ex. 18'
+    statement: 'Considere a função $y=f(x)$ definida implicitamente por $\ln(x+y)=xy^2-2$ em torno do ponto $(2,-1)$. Determine a reta tangente ao gráfico de $f$ nesse ponto.'
+    hint1: '$\frac{d}{dx}\ln(x+y)=\frac{1+y''}{x+y}$.'
+    hint2: 'Em $(2,-1)$: $x+y=1$.'
+    solution:
+      - 'Verificação: $\ln(1)=0$ e $2\cdot1-2=0$. ✓'
+      - |-
+        Derivando: $\dfrac{1+y'}{x+y}=y^2+2xy\,y'$.
+
+        >> $\ln$ com cadeia (esquerda) + regra do produto (direita)
+        >> - **Esquerda:** $(\ln u)'=\dfrac{u'}{u}$ com $u=x+y$ e $u'=1+y'$. Dá $\dfrac{1+y'}{x+y}$.
+        >> - **Direita:** $(xy^2)'=1\cdot y^2+x\cdot 2y\,y'$ (**produto**, com $(y^2)'=2y\,y'$).
+        >> - $(-2)'=0$ (constante).
+      - 'Em $(2,-1)$: $1+y''=1+2\cdot2\cdot(-1)\,y''=1-4y''$, logo $5y''=0$, $y''=0$.'
+      - 'Tangente: $y-(-1)=0\,(x-2)\iff y=-1$ (horizontal).'
+    answer: '$y=-1$'
+    value: { F: 'log(x+y)-x*y**2+2', P: [2, -1], m: '0' }
+  - id: im-4
+    level: 3
+    source: 'Ficha 1, ex. 19'
+    statement: 'A função $y=f(x)$ está definida implicitamente por $x^2y^2-e^{-y+1}-3x=y+2$. a) Determine $\frac{dy}{dx}$. b) Determine a reta tangente ao gráfico de $f$ em $P(-1,1)$.'
+    hint1: '$\frac{d}{dx}(x^2y^2)=2xy^2+2x^2y\,y''$ e $\frac{d}{dx}e^{-y+1}=-y''e^{-y+1}$.'
+    hint2: 'Põe todos os $y''$ do lado esquerdo.'
+    solution:
+      - |-
+        $2xy^2+2x^2y\,y'+y'e^{-y+1}-3=y'$.
+
+        >> Produto + exponencial com cadeia + potência (tudo em ordem a $x$)
+        >> - $(x^2y^2)'$, **regra do produto** com $u=x^2$ ($u'=2x$) e $v=y^2$ ($v'=2y\,y'$): $2xy^2+x^2\cdot2y\,y'$.
+        >> - $(e^{-y+1})'=u'e^u$ com $u=-y+1$, $u'=-y'$: dá $-y'e^{-y+1}$. Como na equação tem um menos à frente, fica $+y'e^{-y+1}$.
+        >> - $(3x)'=3$, por isso $-3x$ dá $-3$.
+        >> - **Direita:** $(y+2)'=y'+0=y'$.
+      - '$y''\left(2x^2y+e^{-y+1}-1\right)=3-2xy^2$, logo $y''=\dfrac{3-2xy^2}{2x^2y+e^{-y+1}-1}$.'
+      - 'Em $(-1,1)$: $y''=\dfrac{3+2}{2+1-1}=\dfrac52$.'
+      - 'Tangente: $y-1=\frac52(x+1)\iff y=\frac52x+\frac72$.'
+    answer: 'a) $y''=\dfrac{3-2xy^2}{2x^2y+e^{-y+1}-1}$ b) $y=\frac52x+\frac72$'
+    value: { F: 'x**2*y**2-exp(-y+1)-3*x-y-2', P: [-1, 1], m: '5/2' }
+  - id: im-5
+    level: 3
+    source: 'Ficha 1, ex. 20'
+    statement: 'A função $y=f(x)$ está definida implicitamente por $x^2y+\dfrac{\sen(2-y)}{x}=e^{y-2}-x$. Determine a equação da reta tangente ao gráfico de $f$ no ponto $P(-1,2)$.'
+    hint1: '$\frac{d}{dx}\dfrac{\sen(2-y)}{x}$: escreve como $x^{-1}\sen(2-y)$ e usa a regra do produto.'
+    hint2: 'Em $P$: $\sen(0)=0$ e $\cos(0)=1$, e muitos termos desaparecem.'
+    solution:
+      - |-
+        Derivando: $2xy+x^2y'-x^{-2}\sen(2-y)-x^{-1}\cos(2-y)\,y'=e^{y-2}y'-1$.
+
+        >> Produto (duas vezes) + seno com cadeia + exponencial com cadeia
+        >> - $(x^2y)'=2x\cdot y+x^2\cdot y'$ (**produto**).
+        >> - $\dfrac{\sen(2-y)}{x}=x^{-1}\sen(2-y)$, **produto** com $u=x^{-1}$ e $v=\sen(2-y)$:
+        >>   - $u'=-x^{-2}$ (**potência**);
+        >>   - $v'=(2-y)'\cos(2-y)=-y'\cos(2-y)$ (**seno com cadeia**, $(\sen w)'=w'\cos w$).
+        >>   - $u'v+uv'=-x^{-2}\sen(2-y)-x^{-1}\cos(2-y)\,y'$.
+        >> - **Direita:** $(e^{y-2})'=y'e^{y-2}$ (exponencial com cadeia) e $(-x)'=-1$.
+      - 'Em $(-1,2)$: $2(-1)(2)+y''-0-(-1)(1)\,y''=y''-1$.'
+      - '$-4+y''+y''=y''-1\iff y''=3$.'
+      - 'Tangente: $y-2=3(x+1)\iff y=3x+5$.'
+    answer: '$y=3x+5$'
+    value: { F: 'x**2*y+sin(2-y)/x-exp(y-2)+x', P: [-1, 2], m: '3' }

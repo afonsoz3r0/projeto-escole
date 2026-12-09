@@ -1,0 +1,124 @@
+@import 'tailwindcss';
+@import 'katex/dist/katex.min.css';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/fraunces';
+@import '@fontsource/jetbrains-mono/400.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f8faf8;
+  --surface: #ffffff;
+  --paper: #ffffff;
+  --sunk: #eef2ef;
+  --ink: #121a18;
+  --ink-2: #44504c;
+  --ink-3: #82908b;
+  --line: #e1e7e3;
+  --accent: #0d7a6c;
+  --accent-2: #e0702a;
+  --accent-ink: #ffffff;
+  --good: #16a34a;
+  --bad: #dc2b4a;
+  --warn: #c2780a;
+  color-scheme: light;
+}
+.dark {
+  --bg: #0c1110;
+  --surface: #131a18;
+  --paper: #18201e;
+  --sunk: #1f2926;
+  --ink: #e8f0ed;
+  --ink-2: #aebbb6;
+  --ink-3: #75837e;
+  --line: #26312e;
+  --accent: #3fd1b8;
+  --accent-2: #ff9b5c;
+  --accent-ink: #06110f;
+  --good: #34d27b;
+  --bad: #ff6b85;
+  --warn: #f5b041;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-paper: var(--paper);
+  --color-sunk: var(--sunk);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-2: var(--accent-2);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --color-warn: var(--warn);
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces Variable', ui-serif, Georgia, serif;
+  --font-serif: 'Fraunces Variable', ui-serif, Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: 'cv11', 'ss01';
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+::selection { background: color-mix(in oklab, var(--accent) 30%, transparent); }
+
+.katex { font-size: 1.08em; }
+.katex-display { margin: 0.25em 0; }
+figcaption .math-long { display: inline; overflow: visible; }
+.math-long { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; padding: 2px 0; }
+
+.rich { line-height: 1.7; font-size: 1.04rem; color: var(--ink-2); }
+.rich > * + * { margin-top: 0.8em; }
+.rich strong { color: var(--ink); }
+.rich ul { list-style: none; padding-left: 0; }
+.rich ul li { position: relative; padding-left: 1.3em; }
+.rich ul li + li, .rich ol li + li { margin-top: 0.35em; }
+.rich ul li::before { content: ''; position: absolute; left: 0.25em; top: 0.72em; width: 6px; height: 6px; border-radius: 99px; background: var(--accent); }
+.rich ol { list-style: decimal; padding-left: 1.4em; }
+.rich ol li::marker { color: var(--accent); font-weight: 600; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 1.25rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; border-radius: .8rem; padding: .6rem 1rem; font-weight: 600; font-size: .95rem; transition: all .15s; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-ghost { border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.btn:disabled { opacity: .45; pointer-events: none; }
+.chip { display: inline-flex; align-items: center; gap: .35rem; border-radius: 99px; padding: .15rem .6rem; font-size: .75rem; font-weight: 600; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise .35s cubic-bezier(.2,.7,.2,1) both; }
+
+@media print {
+  .no-print, .print-hide { display: none !important; }
+  html, body { background: white !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  :root, .dark { --bg: #fff; --surface: #fff; --paper: #fff; --sunk: #f4f3f8; --ink: #111; --ink-2: #222; --ink-3: #555; --line: #d8d6e3; --accent: #0b6b5f; }
+  /* tirar o espaço do menu lateral e usar a folha toda */
+  main { padding-left: 0 !important; }
+  .print-page { max-width: none !important; padding: 0 1pt 0 0 !important; margin: 0 !important; }
+  .print-cols { columns: 2 !important; column-gap: 7mm; margin-top: 5mm !important; }
+  .print-avoid { break-inside: avoid; page-break-inside: avoid; }
+  .print-card { width: calc(100% - 2pt) !important; box-sizing: border-box; border: 0.6pt solid var(--line) !important; border-top: 2.2pt solid var(--accent) !important; border-radius: 6pt !important; padding: 3.2mm 3.6mm !important; margin-bottom: 4mm !important; box-shadow: none !important; background: #fff !important; }
+  .print-card h2 { font-size: 11.5pt !important; color: var(--accent) !important; margin-bottom: 1.6mm !important; }
+  .print-card .print-item { font-size: 9.6pt !important; break-inside: avoid; }
+  .print-card .print-item + .print-item { margin-top: 1.6mm !important; padding-top: 1.6mm; border-top: 0.4pt dashed #e4e2ec; }
+  .print-card .print-label { font-size: 7.6pt !important; text-transform: uppercase; letter-spacing: .04em; color: #666 !important; margin-bottom: .4mm !important; }
+  .print-card .katex { font-size: 1.08em; }
+  .print-card .overflow-x-auto { overflow: visible !important; }
+  .print-head { border-bottom: 1.5pt solid var(--accent); padding-bottom: 3mm; }
+  .print-head h1 { font-size: 20pt !important; margin: 0 !important; }
+  .print-head p { font-size: 9pt !important; margin-top: 1mm !important; }
+  @page { size: A4; margin: 11mm 10mm 12mm; }
+}

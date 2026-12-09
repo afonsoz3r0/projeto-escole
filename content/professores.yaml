@@ -1,0 +1,24 @@
+# Zona "Exercícios dos professores": os exercícios das fichas mais parecidos com o que sai no teste.
+# Cada exercício aponta para os ids dos exercícios (já resolvidos) nos temas.
+intro: 'Os exercícios das fichas da professora que **mais se parecem com o que sai no teste**. Se só tiveres tempo para alguns, faz estes.'
+fichas:
+  - titulo: 'Ficha 1 · Funções reais de uma variável'
+    exercicios:
+      - { n: '3', tema: 'Arco seno + L’Hôpital', ids: [ar-4, lh-3] }
+      - { n: '4', tema: 'Arco seno: domínio, equação e inversa', ids: [ar-5] }
+      - { n: '17', tema: 'Derivação implícita', ids: [im-2] }
+      - { n: '18', tema: 'Derivação implícita e reta tangente', ids: [im-3] }
+      - { n: '20', tema: 'Derivação implícita e reta tangente', ids: [im-5] }
+      - { n: '25', tema: 'L’Hôpital ($\frac{\infty}{\infty}$)', ids: [lh-2] }
+      - { n: '26', tema: 'L’Hôpital ($\infty^0$)', ids: [lh-6] }
+  - titulo: 'Ficha 5 · Cálculo diferencial em ℝⁿ'
+    exercicios:
+      - { n: '1', tema: 'Domínio + limite', ids: [dr-1, lr-7] }
+      - { n: '2', tema: 'Domínio', ids: [dr-2], nota: 'A alínea b) (área com integrais) não sai no Teste A.' }
+      - { n: '3', tema: 'Domínio + derivada parcial', ids: [dr-3, dp-2], nota: 'A alínea b) (área com integrais) não sai no Teste A.' }
+      - { n: '4', tema: 'Limite por retas', ids: [lr-2] }
+      - { n: '5', tema: 'Limite por retas', ids: [lr-8] }
+      - { n: '7', tema: 'Continuidade', ids: [lr-4] }
+      - { n: '8', tema: 'Domínio, parciais, derivada direcional e regra da cadeia', ids: [dr-5, dp-3, gr-3, rc-2] }
+      - { n: '14', tema: 'Gradiente e derivada direcional', ids: [gr-9] }
+      - { n: '15', tema: 'Extremos livres', ids: [el-2] }

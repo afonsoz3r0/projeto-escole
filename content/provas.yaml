@@ -1,0 +1,772 @@
+# Testes: simulações novas (só matéria do Teste A deste ano) e perguntas de testes antigos.
+# A nota é sempre convertida para 20 valores (mesmo que as cotações somem menos).
+
+teste:
+  titulo: 'Teste A de Análise Matemática'
+  data: ''          # escreve aqui a data no formato AAAA-MM-DD (ex.: '2026-11-26') para aparecer a contagem decrescente
+  duracao: '1h15'
+  materia: 'Capítulo 1 (funções de uma variável) e Capítulo 5 (cálculo diferencial em ℝⁿ)'
+  regras:
+    - 'Sem calculadora nem dispositivos eletrónicos.'
+    - 'Podes consultar o **formulário** de Análise Matemática (derivadas e trigonometria).'
+    - 'Apresenta **todos os cálculos** e justifica as respostas.'
+
+provas:
+  # ===================================================================== SIMULAÇÃO 1
+  - id: sim-a1
+    titulo: 'Simulação do Teste A — n.º 1'
+    tipo: simulacao
+    origem: 'Nova, ao estilo das docentes'
+    data: '2026/27'
+    duracao: '1h15'
+    questoes:
+      - n: '1'
+        contexto: 'Considere a f.r.v.r. definida por $f(x)=\dfrac{\pi}{3}-2\arccos(1-2x)$.'
+        alineas:
+          - n: 'a'
+            cot: 2.0
+            tema: arcsen-arccos
+            enunciado: 'Determine o domínio, o contradomínio e a função inversa de $f$.'
+            dica: 'Domínio: $-1\le1-2x\le1$. O $-2$ a multiplicar troca a ordem dos extremos no contradomínio.'
+            resolucao:
+              - '$-1\le1-2x\le1\iff-2\le-2x\le0\iff0\le x\le1$. $D_f=[0,1]$.'
+              - '$0\le\arccos(1-2x)\le\pi\Rightarrow-2\pi\le-2\arccos(1-2x)\le0\Rightarrow\frac{\pi}{3}-2\pi\le f(x)\le\frac{\pi}{3}$. $D''_f=\left[-\frac{5\pi}{3},\frac{\pi}{3}\right]$.'
+              - '$y=\frac{\pi}{3}-2\arccos(1-2x)\iff\arccos(1-2x)=\frac{\pi}{6}-\frac{y}{2}\iff1-2x=\cos\left(\frac{\pi}{6}-\frac y2\right)$.'
+              - '$f^{-1}:\left[-\frac{5\pi}{3},\frac{\pi}{3}\right]\to[0,1]$, $f^{-1}(x)=\dfrac{1-\cos\left(\frac{\pi}{6}-\frac x2\right)}{2}$.'
+            resposta: '$D_f=[0,1]$, $D''_f=[-\frac{5\pi}{3},\frac{\pi}{3}]$, $f^{-1}(x)=\frac12-\frac12\cos\left(\frac{\pi}{6}-\frac x2\right)$.'
+          - n: 'b'
+            cot: 1.0
+            tema: arcsen-arccos
+            enunciado: 'Determine o(s) zero(s) de $f$.'
+            dica: '$f(x)=0\iff\arccos(1-2x)=\frac{\pi}{6}$.'
+            resolucao:
+              - '$\arccos(1-2x)=\frac{\pi}{6}\iff1-2x=\cos\frac{\pi}{6}=\frac{\sqrt3}{2}\iff x=\frac{2-\sqrt3}{4}$.'
+              - 'Como $0<\frac{2-\sqrt3}{4}<1$, pertence ao domínio.'
+            resposta: '$x=\frac{2-\sqrt3}{4}$'
+      - n: '2'
+        alineas:
+          - n: ''
+            cot: 2.5
+            tema: implicita
+            enunciado: 'Supondo que a equação $\ln y+x^2y=4$ define implicitamente $y=f(x)$ em torno do ponto $P(2,1)$, determine a equação da reta tangente ao gráfico de $f$ em $P$.'
+            dica: '$\frac{d}{dx}\ln y=\frac{y''}{y}$ e $\frac{d}{dx}(x^2y)=2xy+x^2y''$.'
+            resolucao:
+              - 'Verificação: $\ln1+4\cdot1=4$. ✓'
+              - |-
+                Derivando: $\dfrac{y'}{y}+2xy+x^2y'=0$.
+
+                >> $\ln$ com cadeia + regra do produto (implícita: $y$ depende de $x$)
+                >> - $(\ln y)'=\dfrac{y'}{y}$ ($(\ln u)'=\frac{u'}{u}$ com $u=y$, $u'=y'$).
+                >> - $(x^2y)'=2x\cdot y+x^2\cdot y'$ (**produto**).
+                >> - $(4)'=0$.
+              - 'Em $(2,1)$: $y''+4+4y''=0\iff y''=-\frac45$.'
+              - 'Tangente: $y-1=-\frac45(x-2)\iff y=-\frac45x+\frac{13}{5}$.'
+            resposta: '$y=-\frac45x+\frac{13}{5}$'
+      - n: '3'
+        alineas:
+          - n: ''
+            cot: 2.5
+            tema: lhopital
+            enunciado: 'Calcule $\displaystyle\lim_{x\to0^+}\left(1+\sen(2x)\right)^{1/x}$.'
+            dica: '$1^\infty$: usa $e^{\lim\frac{\ln(1+\sen2x)}{x}}$.'
+            resolucao:
+              - 'Indeterminação $1^\infty$: $(1+\sen2x)^{1/x}=e^{\frac{\ln(1+\sen2x)}{x}}$.'
+              - |-
+                Expoente: $\frac00$. $\stackrel{\text{L’H}}{=}\lim_{x\to0^+}\dfrac{\frac{2\cos2x}{1+\sen2x}}{1}=\dfrac{2}{1}=2$.
+
+                >> $\ln$ com cadeia + seno com cadeia (cima); potência (baixo)
+                >> - Cima: $(\ln u)'=\dfrac{u'}{u}$ com $u=1+\sen2x$.
+                >> - $u'=0+(\sen2x)'=2\cos2x$ ($(\sen w)'=w'\cos w$ com $w=2x$, $w'=2$).
+                >> - Baixo: $(x)'=1$.
+              - 'Logo o limite é $e^2$.'
+            resposta: '$e^2$'
+      - n: '4'
+        alineas:
+          - n: ''
+            cot: 2.0
+            tema: rolle-bolzano
+            enunciado: 'Mostre que $f(x)=x^3+3x-5$ tem exatamente um zero no intervalo $[1,2]$.'
+            dica: 'Bolzano para existir; $f''(x)=3x^2+3$ para ser único.'
+            resolucao:
+              - '$f$ é um polinómio: contínua e derivável em $\R$.'
+              - '$f(1)=-1<0$ e $f(2)=9>0$. Pelo Corolário de Bolzano, existe $c\in]1,2[$ com $f(c)=0$.'
+              - |-
+                $f'(x)=3x^2+3>0$ para todo o $x$. Pelo Corolário III do Teorema de Rolle, há no máximo um zero em $]1,2[$.
+
+                >> Regra da potência + soma + constante
+                >> - $(x^3)'=3x^2$, $(3x)'=3$, $(-5)'=0$.
+              - 'Logo $f$ tem exatamente um zero em $[1,2]$.'
+            resposta: 'Exatamente um zero (Bolzano + Corolário III de Rolle).'
+      - n: '5'
+        alineas:
+          - n: ''
+            cot: 1.5
+            tema: dominios-rn
+            enunciado: 'Determine e represente geometricamente o domínio de $f(x,y)=\sqrt{4-x^2-y^2}+\ln(x-y)$.'
+            dica: 'Raiz: dentro do círculo de raio 2 (com a fronteira). Logaritmo: abaixo da reta $y=x$.'
+            resolucao:
+              - 'Raiz: $4-x^2-y^2\ge0\iff x^2+y^2\le4$ (círculo de centro $(0,0)$ e raio 2, com a circunferência).'
+              - 'Logaritmo: $x-y>0\iff y<x$ (abaixo da reta $y=x$, sem a reta).'
+              - '$D_f=\{(x,y)\in\R^2:\ x^2+y^2\le4\ \wedge\ y<x\}$: meio círculo, abaixo da bissetriz.'
+            resposta: '$D_f=\{(x,y)\in\R^2: x^2+y^2\le4\wedge y<x\}$'
+            solutionDiagram:
+              type: region
+              x: [-3, 3]
+              y: [-2.6, 2.6]
+              conds: ['4 - x^2 - y^2 >= 0', 'x - y > 0']
+              curves:
+                - { expr: 'x^2 + y^2 - 4', label: 'x² + y² = 4', at: [1.5, 2.2] }
+                - { expr: 'x - y', dashed: true, label: 'y = x', at: [-2.4, -1.9] }
+      - n: '6'
+        alineas:
+          - n: ''
+            cot: 2.5
+            tema: limites-rn
+            enunciado: 'Determine, caso exista, $\displaystyle\lim_{(x,y)\to(1,1)}\frac{x-y}{x^2-y}$.'
+            dica: 'Retas $y-1=m(x-1)$. Repara que $x^2-1=(x-1)(x+1)$.'
+            resolucao:
+              - 'Substituindo dá $\frac00$.'
+              - 'Ao longo de $y=1+m(x-1)$: numerador $x-1-m(x-1)=(1-m)(x-1)$.'
+              - 'Denominador: $x^2-1-m(x-1)=(x-1)(x+1-m)$.'
+              - 'Limite: $\dfrac{1-m}{x+1-m}\to\dfrac{1-m}{2-m}$. Com $m=0$ dá $\frac12$; com $m=3$ dá $2$. Depende de $m$: **não existe**.'
+            resposta: 'Não existe.'
+      - n: '7'
+        contexto: 'Considere o campo escalar $f(x,y,z)=x^2y+e^{yz}-z$ e o ponto $A(1,0,2)$.'
+        alineas:
+          - n: 'a'
+            cot: 1.0
+            tema: gradiente
+            enunciado: 'Determine o gradiente de $f$ em $A$. Qual o seu significado?'
+            dica: '$f_y=x^2+ze^{yz}$.'
+            resolucao:
+              - |-
+                $f_x=2xy$, $f_y=x^2+ze^{yz}$, $f_z=ye^{yz}-1$.
+
+                >> Derivadas parciais (as outras letras são constantes) + exponencial com cadeia
+                >> - $f_x$: $(x^2y)_x=2xy$; $e^{yz}$ e $z$ não têm $x$, dão 0.
+                >> - $f_y$: $(x^2y)_y=x^2$; $(e^{yz})_y=z\,e^{yz}$ (a derivada de $yz$ em ordem a $y$ é $z$).
+                >> - $f_z$: $(e^{yz})_z=y\,e^{yz}$ e $(-z)'=-1$.
+              - '$\nabla f(1,0,2)=(0,\ 1+2,\ 0-1)=(0,3,-1)$.'
+              - 'É a direção e sentido de maior crescimento de $f$ em $A$; a taxa máxima é $\|(0,3,-1)\|=\sqrt{10}$.'
+            resposta: '$\nabla f(A)=(0,3,-1)$'
+          - n: 'b'
+            cot: 1.0
+            tema: gradiente
+            enunciado: 'Usando o gradiente, calcule a derivada direcional de $f$ em $A$ segundo o vetor $(2,-1,2)$.'
+            dica: '$\|(2,-1,2)\|=3$.'
+            resolucao:
+              - '$f''_{(2,-1,2)}(A)=\dfrac{(0,3,-1)\cdot(2,-1,2)}{3}=\dfrac{0-3-2}{3}=-\dfrac53$.'
+            resposta: '$-\frac53$'
+          - n: 'c'
+            cot: 2.0
+            tema: regra-cadeia
+            enunciado: 'Supondo $x=u+v^2$, $y=uv$ e $z=2u+v$, determine $\frac{\partial f}{\partial v}$ no ponto $(u,v)=(1,0)$, usando a regra da cadeia.'
+            dica: 'O ponto $(u,v)=(1,0)$ corresponde a $A(1,0,2)$.'
+            resolucao:
+              - 'Ponto: $x=1+0=1$, $y=0$, $z=2$: é o ponto $A$, com $\nabla f(A)=(0,3,-1)$.'
+              - |-
+                $\frac{\partial x}{\partial v}=2v=0$, $\frac{\partial y}{\partial v}=u=1$, $\frac{\partial z}{\partial v}=1$.
+
+                >> Derivadas em ordem a $v$ (o $u$ é constante)
+                >> - $x=u+v^2$: $(v^2)'=2v$, que dá $0$ em $v=0$.
+                >> - $y=uv$: dá $u=1$.
+                >> - $z=2u+v$: dá $1$.
+              - '$\frac{\partial f}{\partial v}=0\cdot0+3\cdot1+(-1)\cdot1=2$.'
+            resposta: '$2$'
+      - n: '8'
+        alineas:
+          - n: ''
+            cot: 2.0
+            tema: extremos-livres
+            enunciado: 'Determine os pontos críticos de $f(x,y)=x^3-3x+y^2-2y$ e classifique-os.'
+            dica: '$f_x=3x^2-3$ e $f_y=2y-2$.'
+            resolucao:
+              - |-
+                $3x^2-3=0\iff x=\pm1$; $2y-2=0\iff y=1$. Pontos $(1,1)$ e $(-1,1)$.
+
+                >> Derivadas parciais + regra da potência
+                >> - $f_x=3x^2-3$ (os termos com $y$ dão 0).
+                >> - $f_y=2y-2$ (os termos com $x$ dão 0).
+              - |-
+                $H=\begin{pmatrix}6x&0\\0&2\end{pmatrix}$.
+
+                >> 2.ª ordem
+                >> - $f_{xx}=(3x^2-3)_x=6x$, $f_{xy}=(3x^2-3)_y=0$, $f_{yy}=(2y-2)_y=2$.
+              - '$(1,1)$: $d_1=6>0$, $d_2=12>0$: **mínimo local**, $f(1,1)=-3$.'
+              - '$(-1,1)$: $d_2=-12<0$: **ponto de sela**.'
+            resposta: 'Mínimo local $f(1,1)=-3$; $(-1,1)$ é ponto de sela.'
+
+  # ===================================================================== SIMULAÇÃO 2
+  - id: sim-a2
+    titulo: 'Simulação do Teste A — n.º 2'
+    tipo: simulacao
+    origem: 'Nova, ao estilo das docentes'
+    data: '2026/27'
+    duracao: '1h15'
+    questoes:
+      - n: '1'
+        contexto: 'Considere a f.r.v.r. definida por $f(x)=2\arctg(3x-1)+\dfrac{\pi}{2}$.'
+        alineas:
+          - n: 'a'
+            cot: 2.0
+            tema: arctg-arccotg
+            enunciado: 'Determine o domínio, o contradomínio e a função inversa de $f$.'
+            dica: 'O arctg aceita tudo e dá valores em $]-\frac{\pi}{2},\frac{\pi}{2}[$ (aberto).'
+            resolucao:
+              - '$D_f=\R$.'
+              - '$-\frac{\pi}{2}<\arctg(3x-1)<\frac{\pi}{2}\Rightarrow-\pi+\frac{\pi}{2}<f(x)<\pi+\frac{\pi}{2}$. $D''_f=\left]-\frac{\pi}{2},\frac{3\pi}{2}\right[$.'
+              - '$\arctg(3x-1)=\frac y2-\frac{\pi}{4}\iff3x-1=\tg\left(\frac y2-\frac{\pi}{4}\right)\iff x=\dfrac{1+\tg\left(\frac y2-\frac{\pi}{4}\right)}{3}$.'
+            resposta: '$D_f=\R$, $D''_f=\left]-\frac{\pi}{2},\frac{3\pi}{2}\right[$, $f^{-1}(x)=\frac13\left(1+\tg\left(\frac x2-\frac{\pi}{4}\right)\right)$.'
+          - n: 'b'
+            cot: 1.0
+            tema: arctg-arccotg
+            enunciado: 'Calcule $f(0)-f\left(\frac13\right)$.'
+            dica: '$\arctg(-1)=-\frac{\pi}{4}$ e $\arctg0=0$.'
+            resolucao:
+              - '$f(0)=2\arctg(-1)+\frac{\pi}{2}=-\frac{\pi}{2}+\frac{\pi}{2}=0$.'
+              - '$f\left(\frac13\right)=2\arctg0+\frac{\pi}{2}=\frac{\pi}{2}$.'
+              - '$f(0)-f\left(\frac13\right)=-\frac{\pi}{2}$.'
+            resposta: '$-\frac{\pi}{2}$'
+      - n: '2'
+        alineas:
+          - n: ''
+            cot: 2.5
+            tema: lhopital
+            enunciado: 'Calcule $\displaystyle\lim_{x\to0}\frac{e^x-1-x}{x\sen x}$.'
+            dica: 'Vais precisar de L’Hôpital duas vezes. $(x\sen x)''=\sen x+x\cos x$.'
+            resolucao:
+              - |-
+                $\frac00$. $\stackrel{\text{L’H}}{=}\lim\dfrac{e^x-1}{\sen x+x\cos x}$, ainda $\frac00$.
+
+                >> L'Hôpital: cima e baixo em separado. Em baixo, **regra do produto**
+                >> - Cima: $(e^x-1-x)'=e^x-0-1=e^x-1$.
+                >> - Baixo: $(x\sen x)'=1\cdot\sen x+x\cdot\cos x$ ($(uv)'=u'v+uv'$).
+              - |-
+                $\stackrel{\text{L’H}}{=}\lim\dfrac{e^x}{\cos x+\cos x-x\sen x}=\dfrac{1}{2}$.
+
+                >> Outra vez cima e baixo em separado (produto em baixo)
+                >> - Cima: $(e^x-1)'=e^x$.
+                >> - Baixo: $(\sen x)'=\cos x$ e $(x\cos x)'=1\cdot\cos x+x\cdot(-\sen x)$.
+                >> - Somando: $\cos x+\cos x-x\sen x$, que em $x=0$ dá $2$.
+            resposta: '$\frac12$'
+      - n: '3'
+        alineas:
+          - n: ''
+            cot: 2.0
+            tema: rolle-bolzano
+            enunciado: 'Mostre que a equação $e^{-x}=x$ tem exatamente uma solução no intervalo $]0,1[$.'
+            dica: 'Chama $f(x)=e^{-x}-x$.'
+            resolucao:
+              - '$f(x)=e^{-x}-x$ é contínua e derivável em $\R$.'
+              - '$f(0)=1>0$ e $f(1)=e^{-1}-1<0$: pelo Corolário de Bolzano existe um zero em $]0,1[$.'
+              - |-
+                $f'(x)=-e^{-x}-1<0$, logo $f'(x)\neq0$: pelo Corolário III de Rolle há no máximo um zero.
+
+                >> Exponencial com cadeia: $(e^u)'=u'e^u$
+                >> - $(e^{-x})'=(-1)\,e^{-x}=-e^{-x}$ ($u=-x$, $u'=-1$).
+                >> - $(x)'=1$, logo $-x$ dá $-1$.
+              - 'A equação tem exatamente uma solução em $]0,1[$.'
+            resposta: 'Exatamente uma solução.'
+      - n: '4'
+        alineas:
+          - n: ''
+            cot: 2.5
+            tema: implicita
+            enunciado: 'Supondo que $ye^x+x^2y^3=2$ define implicitamente $y=f(x)$ em torno de $P(0,2)$, determine a reta tangente ao gráfico de $f$ em $P$.'
+            dica: '$\frac{d}{dx}(ye^x)=y''e^x+ye^x$.'
+            resolucao:
+              - 'Verificação: $2e^0+0=2$. ✓'
+              - |-
+                Derivando: $y'e^x+ye^x+2xy^3+3x^2y^2y'=0$.
+
+                >> Regra do produto (duas vezes), com $y$ a depender de $x$
+                >> - $(ye^x)'=y'e^x+y\,e^x$.
+                >> - $(x^2y^3)'=2x\cdot y^3+x^2\cdot3y^2y'$ ($(y^3)'=3y^2y'$, potência com cadeia).
+                >> - $(2)'=0$.
+              - 'Em $(0,2)$: $y''+2+0+0=0\iff y''=-2$.'
+              - 'Tangente: $y-2=-2(x-0)\iff y=-2x+2$.'
+            resposta: '$y=-2x+2$'
+      - n: '5'
+        alineas:
+          - n: ''
+            cot: 1.5
+            tema: dominios-rn
+            enunciado: 'Determine e represente geometricamente o domínio de $f(x,y)=\sqrt{y-x}+\dfrac{1}{\ln(x+1)}$.'
+            dica: '$\ln(x+1)$ exige $x>-1$, e no denominador também $\ln(x+1)\neq0$, ou seja, $x\neq0$.'
+            resolucao:
+              - 'Raiz: $y-x\ge0\iff y\ge x$ (acima da reta $y=x$, com a reta).'
+              - 'Logaritmo: $x+1>0\iff x>-1$.'
+              - 'Denominador: $\ln(x+1)\neq0\iff x+1\neq1\iff x\neq0$.'
+              - '$D_f=\{(x,y)\in\R^2:\ y\ge x\wedge x>-1\wedge x\neq0\}$.'
+            resposta: '$D_f=\{(x,y)\in\R^2: y\ge x\wedge x>-1\wedge x\neq0\}$'
+            solutionDiagram:
+              type: region
+              x: [-2, 3]
+              y: [-2, 3]
+              conds: ['y - x >= 0', 'x + 1 > 0', 'x != 0']
+              curves:
+                - { expr: 'y - x', label: 'y = x', at: [2.2, 1.7] }
+                - { expr: 'x + 1', dashed: true, label: 'x = −1', at: [-0.95, 2.7] }
+                - { expr: 'x', dashed: true, label: 'x = 0', at: [0.08, 2.7] }
+      - n: '6'
+        alineas:
+          - n: ''
+            cot: 2.0
+            tema: limites-rn
+            enunciado: 'Estude a continuidade no ponto $(0,0)$ da função $f(x,y)=\begin{cases}\dfrac{x^2-y^2}{x^2+y^2} & (x,y)\neq(0,0)\\ 1 & (x,y)=(0,0)\end{cases}$.'
+            dica: 'Retas $y=mx$.'
+            resolucao:
+              - 'Ao longo de $y=mx$: $\dfrac{x^2-m^2x^2}{x^2+m^2x^2}=\dfrac{1-m^2}{1+m^2}$.'
+              - 'Com $m=0$ dá $1$; com $m=1$ dá $0$. Depende de $m$, logo o limite em $(0,0)$ não existe.'
+              - '$f$ **não é contínua** em $(0,0)$.'
+            resposta: 'Não é contínua em $(0,0)$.'
+      - n: '7'
+        contexto: 'Considere $f(x,y)=x^2\ln y+y\,e^{x-1}$ e o ponto $A(1,1)$.'
+        alineas:
+          - n: 'a'
+            cot: 1.0
+            tema: gradiente
+            enunciado: 'Determine o vetor gradiente de $f$ em $A$.'
+            dica: '$f_x=2x\ln y+ye^{x-1}$ e $f_y=\frac{x^2}{y}+e^{x-1}$.'
+            resolucao:
+              - |-
+                $f_x(1,1)=0+1=1$ e $f_y(1,1)=1+1=2$.
+
+                >> Derivadas parciais: $\ln$, potência e exponencial com cadeia
+                >> - $f_x=(x^2)'\ln y+y\,(e^{x-1})_x=2x\ln y+y\,e^{x-1}$ ($\ln y$ e $y$ são constantes).
+                >> - $f_y=x^2\cdot\dfrac1y+1\cdot e^{x-1}$ ($x^2$ e $e^{x-1}$ são constantes).
+                >> - Em $(1,1)$: $\ln1=0$ e $e^0=1$.
+              - '$\nabla f(1,1)=(1,2)$.'
+            resposta: '$(1,2)$'
+          - n: 'b'
+            cot: 1.0
+            tema: gradiente
+            enunciado: 'Calcule a derivada direcional de $f$ em $A$ segundo o vetor $(3,4)$.'
+            dica: '$\|(3,4)\|=5$.'
+            resolucao:
+              - '$f''_{(3,4)}(A)=\dfrac{1\cdot3+2\cdot4}{5}=\dfrac{11}{5}$.'
+            resposta: '$\frac{11}{5}$'
+          - n: 'c'
+            cot: 1.5
+            tema: regra-cadeia
+            enunciado: 'Supondo $x=uv$ e $y=u^2+v-1$, determine $\frac{\partial f}{\partial u}$ no ponto $(u,v)=(1,1)$.'
+            dica: 'O ponto corresponde a $(x,y)=(1,1)$.'
+            resolucao:
+              - 'Ponto: $x=1$, $y=1+1-1=1$.'
+              - |-
+                $\frac{\partial x}{\partial u}=v=1$, $\frac{\partial y}{\partial u}=2u=2$.
+
+                >> Derivadas em ordem a $u$ (o $v$ é constante)
+                >> - $x=uv$: dá $v$.
+                >> - $y=u^2+v-1$: $(u^2)'=2u$; $v-1$ é constante.
+              - '$\frac{\partial f}{\partial u}=1\cdot1+2\cdot2=5$.'
+            resposta: '$5$'
+          - n: 'd'
+            cot: 1.0
+            tema: gradiente
+            enunciado: 'Usando o diferencial, estime $f(1{,}02;\ 0{,}97)$.'
+            dica: '$dx=0{,}02$, $dy=-0{,}03$ e $f(1,1)=1$.'
+            resolucao:
+              - '$df=f_x\,dx+f_y\,dy=1\cdot0{,}02+2\cdot(-0{,}03)=-0{,}04$.'
+              - '$f(1{,}02;0{,}97)\approx f(1,1)+df=1-0{,}04=0{,}96$.'
+            resposta: '$\approx0{,}96$'
+      - n: '8'
+        alineas:
+          - n: ''
+            cot: 2.0
+            tema: extremos-condicionados
+            enunciado: 'Determine os extremos de $f(x,y)=x+y$ sujeita à condição $x^2+y^2=2$.'
+            dica: 'Lagrange: $1+2\lambda x=0$ e $1+2\lambda y=0$, logo $x=y$.'
+            resolucao:
+              - |-
+                Sistema: $1+2\lambda x=0$, $1+2\lambda y=0$, $x^2+y^2=2$. Das duas primeiras: $\lambda\neq0$ e $x=y=-\frac{1}{2\lambda}$.
+
+                >> Sistema de Lagrange: $\nabla f+\lambda\nabla g=\vec0$
+                >> - $f=x+y$: $f_x=1$, $f_y=1$.
+                >> - $g=x^2+y^2-2$: $g_x=2x$, $g_y=2y$.
+              - '$2x^2=2\iff x=\pm1$. Candidatos $(1,1)$ e $(-1,-1)$.'
+              - 'Circunferência (fechada e limitada): $f(1,1)=2$ é o **máximo** e $f(-1,-1)=-2$ é o **mínimo**.'
+            resposta: 'Máximo $2$ em $(1,1)$; mínimo $-2$ em $(-1,-1)$.'
+
+  # ===================================================================== ANTIGOS
+  - id: a-2526
+    titulo: 'Teste A 2025/26 — perguntas 1, 2 e 3'
+    tipo: antiga
+    origem: 'Componente A, 1.ª chamada, 26/11/2025'
+    data: '2025/26'
+    duracao: '35 min'
+    aviso: 'No teste original resolviam-se **só duas** das perguntas 1, 2 e 3. As perguntas 4 e 5 (Taylor e integrais) não são matéria do Teste A deste ano e foram retiradas.'
+    questoes:
+      - n: '1'
+        contexto: 'Considere a f.r.v.r. definida por $f(x)=\arcsen(4x)-\dfrac{5\pi}{6}$. Determine:'
+        alineas:
+          - n: 'a'
+            cot: 2.0
+            tema: arcsen-arccos
+            enunciado: 'o domínio e a função inversa da função $f$.'
+            dica: '$-1\le4x\le1$; isola o arcsen e aplica o seno.'
+            resolucao:
+              - '$-1\le4x\le1\iff-\frac14\le x\le\frac14$. $D_f=\left[-\frac14,\frac14\right]$.'
+              - '$D''_f=\left[-\frac{\pi}{2}-\frac{5\pi}{6},\frac{\pi}{2}-\frac{5\pi}{6}\right]=\left[-\frac{4\pi}{3},-\frac{\pi}{3}\right]$.'
+              - '$\arcsen(4x)=y+\frac{5\pi}{6}\iff x=\frac14\sen\left(y+\frac{5\pi}{6}\right)$.'
+              - '$f^{-1}:\left[-\frac{4\pi}{3},-\frac{\pi}{3}\right]\to\left[-\frac14,\frac14\right]$, $f^{-1}(x)=\frac14\sen\left(x+\frac{5\pi}{6}\right)$.'
+            resposta: '$D_f=[-\frac14,\frac14]$, $f^{-1}(x)=\frac14\sen\left(x+\frac{5\pi}{6}\right)$.'
+          - n: 'b'
+            cot: 1.0
+            tema: arcsen-arccos
+            enunciado: '$f(0)-f\left(-\frac{\sqrt2}{8}\right)$.'
+            dica: '$4\cdot\left(-\frac{\sqrt2}{8}\right)=-\frac{\sqrt2}{2}$.'
+            resolucao:
+              - '$f(0)=-\frac{5\pi}{6}$; $f\left(-\frac{\sqrt2}{8}\right)=\arcsen\left(-\frac{\sqrt2}{2}\right)-\frac{5\pi}{6}=-\frac{\pi}{4}-\frac{5\pi}{6}$.'
+              - 'Diferença: $\frac{\pi}{4}$.'
+            resposta: '$\frac{\pi}{4}$'
+      - n: '2'
+        alineas:
+          - n: ''
+            cot: 3.0
+            tema: implicita
+            enunciado: 'Supondo que a equação $\sen(x+y)=xy^3$ define implicitamente $y=f(x)$ em torno do ponto $P(0,0)$, determine a equação da reta tangente ao gráfico no ponto $P$.'
+            dica: 'Deriva os dois lados; o lado direito é um produto.'
+            resolucao:
+              - |-
+                $\cos(x+y)(1+y')=y^3+3xy^2y'$.
+
+                >> Seno com cadeia (esquerda) + produto (direita), com $y$ a depender de $x$
+                >> - $(\sen(x+y))'=(1+y')\cos(x+y)$ ($(\sen u)'=u'\cos u$, $u=x+y$).
+                >> - $(xy^3)'=1\cdot y^3+x\cdot3y^2y'$.
+              - 'Em $(0,0)$: $1+y''=0\iff y''=-1$.'
+              - 'Tangente: $y=-x$.'
+            resposta: '$y=-x$'
+      - n: '3'
+        alineas:
+          - n: ''
+            cot: 3.0
+            tema: lhopital
+            enunciado: 'Calcule $\displaystyle\lim_{x\to+\infty}\frac{e^{2x}+2x}{e^{3x}+x}$.'
+            dica: '$\frac{\infty}{\infty}$: L’Hôpital duas vezes e simplifica as exponenciais.'
+            resolucao:
+              - |-
+                $\stackrel{\text{L’H}}{=}\lim\dfrac{2e^{2x}+2}{3e^{3x}+1}\stackrel{\text{L’H}}{=}\lim\dfrac{4e^{2x}}{9e^{3x}}=\lim\frac49e^{-x}=0$.
+
+                >> L'Hôpital duas vezes, cima e baixo em separado (exponencial com cadeia)
+                >> - 1.ª: $(e^{2x}+2x)'=2e^{2x}+2$ e $(e^{3x}+x)'=3e^{3x}+1$.
+                >> - 2.ª: $(2e^{2x}+2)'=4e^{2x}$ e $(3e^{3x}+1)'=9e^{3x}$.
+            resposta: '$0$'
+
+  - id: en-2526
+    titulo: 'Exame Época Normal 2025/26 — capítulos 1 e 5'
+    tipo: antiga
+    origem: 'Exame Época Normal, 22/01/2026'
+    data: '2025/26'
+    duracao: '1h05'
+    aviso: 'Só estão aqui as perguntas dos capítulos 1 e 5 (1, 2 a) b), 6, 7 e 8). As outras eram de Taylor e integrais.'
+    questoes:
+      - n: '1'
+        alineas:
+          - n: ''
+            cot: 1.7
+            tema: arcsen-arccos
+            enunciado: 'Determine o domínio, a função inversa e o contradomínio da f.r.v.r. definida por $f(x)=\dfrac{\pi}{2}-\arccos(x-3)$.'
+            dica: '$\cos\left(\frac{\pi}{2}-y\right)=\sen y$.'
+            resolucao:
+              - '$-1\le x-3\le1\iff2\le x\le4$. $D_f=[2,4]$.'
+              - '$\arccos\in[0,\pi]\Rightarrow f(x)\in\left[-\frac{\pi}{2},\frac{\pi}{2}\right]$.'
+              - '$\arccos(x-3)=\frac{\pi}{2}-y\iff x=3+\cos\left(\frac{\pi}{2}-y\right)=3+\sen y$. $f^{-1}(x)=3+\sen x$.'
+            resposta: '$D_f=[2,4]$, $D''_f=[-\frac{\pi}{2},\frac{\pi}{2}]$, $f^{-1}(x)=3+\sen x$.'
+      - n: '2'
+        contexto: 'Seja $f$ a função definida por $f(x)=\ln(x-1)-x$.'
+        alineas:
+          - n: 'a'
+            cot: 1.2
+            tema: rolle-bolzano
+            enunciado: 'Sabendo que $f$ é contínua e derivável no seu domínio, determine o n.º máximo de zeros de $f$ no intervalo $]2,3[$.'
+            dica: '$f''(x)=\frac{2-x}{x-1}$.'
+            resolucao:
+              - |-
+                $f'(x)=\frac{1}{x-1}-1=\frac{2-x}{x-1}<0$ em $]2,3[$, logo $f'(x)\neq0$.
+
+                >> $\ln$ com cadeia: $(\ln u)'=\dfrac{u'}{u}$
+                >> - $u=x-1$, $u'=1$: $(\ln(x-1))'=\dfrac{1}{x-1}$. E $(x)'=1$.
+                >> - Mesmo denominador: $\dfrac{1-(x-1)}{x-1}=\dfrac{2-x}{x-1}$.
+              - 'Pelo Corolário III do Teorema de Rolle, no máximo um zero em $]2,3[$.'
+            resposta: 'No máximo um.'
+          - n: 'b'
+            cot: 1.3
+            tema: lhopital
+            enunciado: 'Calcule $\displaystyle\lim_{x\to1^+}(x-1)^{1/f(x)}$.'
+            dica: '$0^0$: usa $e^{\frac{\ln(x-1)}{f(x)}}$.'
+            resolucao:
+              - 'Expoente $\frac{\ln(x-1)}{\ln(x-1)-x}$: $\frac{-\infty}{-\infty}$.'
+              - |-
+                $\stackrel{\text{L’H}}{=}\lim\dfrac{\frac{1}{x-1}}{\frac{1}{x-1}-1}=\lim\dfrac{1}{2-x}=1$.
+
+                >> $\ln$ com cadeia, cima e baixo em separado
+                >> - Cima: $(\ln(x-1))'=\dfrac{1}{x-1}$.
+                >> - Baixo: $(\ln(x-1)-x)'=\dfrac{1}{x-1}-1$.
+              - 'Limite: $e^1=e$.'
+            resposta: '$e$'
+      - n: '6'
+        alineas:
+          - n: ''
+            cot: 1.0
+            tema: dominios-rn
+            enunciado: 'Determine e represente geometricamente o domínio da função $f(x,y)=\sqrt[3]{1-x^2-y^2}+\dfrac{\ln y}{x^2-1}$.'
+            dica: 'A raiz cúbica não dá restrições.'
+            resolucao:
+              - '$\ln y$: $y>0$. Denominador: $x\neq\pm1$.'
+              - '$D_f=\{(x,y)\in\R^2:\ y>0\wedge x\neq-1\wedge x\neq1\}$.'
+            resposta: 'Semiplano $y>0$ sem as retas $x=\pm1$.'
+            solutionDiagram:
+              type: region
+              x: [-3, 3]
+              y: [-1.5, 2.5]
+              conds: ['y > 0', 'x != 1', 'x != -1']
+              curves:
+                - { expr: 'y', dashed: true }
+                - { expr: 'x - 1', dashed: true, label: 'x = 1', at: [1.08, 2.2] }
+                - { expr: 'x + 1', dashed: true, label: 'x = −1', at: [-0.92, 2.2] }
+      - n: '7'
+        contexto: 'Considere o campo escalar $f(x,y)=\dfrac{\ln(xy-1)}{y}$ e o ponto $A(2,1)$ do seu domínio.'
+        alineas:
+          - n: 'a'
+            cot: 1.8
+            tema: gradiente
+            enunciado: 'Determine o gradiente de $f$ no ponto $A$. Qual o seu significado?'
+            dica: '$f_x=\frac{1}{xy-1}$.'
+            resolucao:
+              - |-
+                $f_x(A)=1$; $f_y=\frac{\frac{xy}{xy-1}-\ln(xy-1)}{y^2}$, $f_y(A)=2$.
+
+                >> $f_x$: $\ln$ com cadeia; $f_y$: regra do quociente
+                >> - $f_x=\dfrac1y\cdot\dfrac{y}{xy-1}=\dfrac{1}{xy-1}$ (o $\frac1y$ é constante em ordem a $x$).
+                >> - $f_y$: $\left(\dfrac{u}{v}\right)'=\dfrac{u'v-uv'}{v^2}$ com $u=\ln(xy-1)$, $u_y=\dfrac{x}{xy-1}$, e $v=y$, $v_y=1$.
+                >> - Dá $\dfrac{\frac{x}{xy-1}\cdot y-\ln(xy-1)}{y^2}$.
+              - '$\nabla f(A)=(1,2)$: direção e sentido de máximo crescimento; taxa máxima $\sqrt5$.'
+            resposta: '$(1,2)$'
+          - n: 'b'
+            cot: 1.0
+            tema: gradiente
+            enunciado: 'Calcule a derivada direcional de $f$ no ponto $A$ segundo o vetor $(-6,8)$, usando o vetor gradiente.'
+            dica: '$\|(-6,8)\|=10$.'
+            resolucao:
+              - '$\dfrac{(1,2)\cdot(-6,8)}{10}=\dfrac{10}{10}=1$.'
+            resposta: '$1$'
+          - n: 'c'
+            cot: 1.2
+            tema: regra-cadeia
+            enunciado: 'Supondo que $x=2(uv-1)^2$, $y=\ln v$, determine $\frac{\partial f}{\partial v}$ no ponto $(u,v)=(0,e)$, usando a regra da função composta.'
+            dica: 'O ponto corresponde a $(2,1)$.'
+            resolucao:
+              - |-
+                $\frac{\partial x}{\partial v}=4u(uv-1)=0$, $\frac{\partial y}{\partial v}=\frac1e$.
+
+                >> Potência com cadeia + $\ln$ (em ordem a $v$)
+                >> - $x=2(uv-1)^2$: $2\cdot2(uv-1)\cdot(uv-1)_v=4(uv-1)\cdot u$.
+                >> - $y=\ln v$: $\dfrac1v$.
+              - '$\frac{\partial f}{\partial v}=1\cdot0+2\cdot\frac1e=\frac2e$.'
+            resposta: '$\frac2e$'
+      - n: '8'
+        alineas:
+          - n: ''
+            cot: 2.0
+            tema: extremos-condicionados
+            enunciado: 'Considere a função $f(x,y,z)=x^2+y^2+z^2$. Mostre que $(0,0,0)$ é ponto crítico de $f$ quando sujeita à condição $2z-x^2-y^2=0$, e classifique-o.'
+            dica: 'Substitui $z=\frac{x^2+y^2}{2}$.'
+            resolucao:
+              - |-
+                $h(x,y)=x^2+y^2+\frac{(x^2+y^2)^2}{4}$; $h_x=h_y=0$ em $(0,0)$.
+
+                >> Potência com cadeia $(u^n)'=n\,u^{n-1}u'$
+                >> - $h_x=2x+\dfrac14\cdot2(x^2+y^2)\cdot2x=2x+x(x^2+y^2)$, que dá $0$ em $(0,0)$.
+                >> - $h_y$: igual, com $2y$.
+              - 'Hessiana de $h$ em $(0,0)$: $\begin{pmatrix}2&0\\0&2\end{pmatrix}$, $d_1=2>0$, $d_2=4>0$: **mínimo**.'
+            resposta: 'Mínimo condicionado, $f(0,0,0)=0$.'
+
+  - id: er-2526
+    titulo: 'Exame Época de Recurso 2025/26 — capítulos 1 e 5'
+    tipo: antiga
+    origem: 'Exame Época de Recurso, 09/02/2026'
+    data: '2025/26'
+    duracao: '1h05'
+    aviso: 'Só estão aqui as perguntas dos capítulos 1 e 5 (1, 2 a), 5, 6, 7 e 8).'
+    questoes:
+      - n: '1'
+        alineas:
+          - n: ''
+            cot: 1.8
+            tema: arcsen-arccos
+            enunciado: 'Determine o domínio, a função inversa e o contradomínio da função definida por $f(x)=\dfrac{\pi}{6}+\arcsen(2x-1)$.'
+            dica: '$-1\le2x-1\le1$.'
+            resolucao:
+              - '$D_f=[0,1]$; $D''_f=\left[-\frac{\pi}{3},\frac{2\pi}{3}\right]$.'
+              - '$2x-1=\sen\left(y-\frac{\pi}{6}\right)\iff f^{-1}(x)=\frac12+\frac12\sen\left(x-\frac{\pi}{6}\right)$.'
+            resposta: '$D_f=[0,1]$, $D''_f=[-\frac{\pi}{3},\frac{2\pi}{3}]$, $f^{-1}(x)=\frac12+\frac12\sen\left(x-\frac{\pi}{6}\right)$.'
+      - n: '2'
+        alineas:
+          - n: 'a'
+            cot: 1.0
+            tema: lhopital
+            enunciado: 'Considere $f(x)=\ln(x-1)$. Calcule $\displaystyle\lim_{x\to+\infty}\frac{x(1-\ln x)}{f(x)}$.'
+            dica: 'A derivada de $x(1-\ln x)$ é $-\ln x$.'
+            resolucao:
+              - |-
+                $\frac{-\infty}{+\infty}$. $\stackrel{\text{L’H}}{=}\lim\dfrac{-\ln x}{\frac{1}{x-1}}=\lim\left(-(x-1)\ln x\right)=-\infty$.
+
+                >> Produto (cima) + $\ln$ com cadeia (baixo)
+                >> - Cima: $(x(1-\ln x))'=1\cdot(1-\ln x)+x\cdot\left(-\dfrac1x\right)=-\ln x$.
+                >> - Baixo: $(\ln(x-1))'=\dfrac{1}{x-1}$.
+            resposta: '$-\infty$'
+      - n: '5'
+        alineas:
+          - n: ''
+            cot: 1.0
+            tema: dominios-rn
+            enunciado: 'Determine e represente geometricamente o domínio da função $f(x,y)=\sqrt[3]{1-x^2-y^2}+\dfrac{\ln y}{x^2-1}$.'
+            dica: 'É igual à pergunta 6 do exame da época normal.'
+            resolucao:
+              - '$D_f=\{(x,y)\in\R^2:\ y>0\wedge x\neq\pm1\}$.'
+            resposta: 'Semiplano $y>0$ sem as retas $x=\pm1$.'
+      - n: '6'
+        alineas:
+          - n: ''
+            cot: 1.5
+            tema: limites-rn
+            enunciado: 'Estude a continuidade da função $f(x,y)=\begin{cases}1 & (x,y)=(0,1)\\ \dfrac{(x+1)(y-1)-x}{x+y-1} & (x,y)\neq(0,1)\end{cases}$ no ponto $(0,1)$.'
+            dica: 'Retas $y-1=mx$.'
+            resolucao:
+              - 'Ao longo de $y-1=mx$: $\dfrac{m(x+1)-1}{1+m}\to\dfrac{m-1}{m+1}$, que depende de $m$.'
+              - 'O limite não existe: $f$ não é contínua em $(0,1)$.'
+            resposta: 'Não é contínua.'
+      - n: '7'
+        contexto: 'Considere a função $f(x,y,z)=x^3+2y\sen(xz)-z^2$. Sabendo que $f\in C^1(\R^3)$, determine'
+        alineas:
+          - n: 'a'
+            cot: 1.5
+            tema: gradiente
+            enunciado: 'o vetor segundo o qual a taxa de variação de $f$ no ponto $(1,1,0)$ é máxima.'
+            dica: 'É o gradiente nesse ponto.'
+            resolucao:
+              - |-
+                $\nabla f=\left(3x^2+2yz\cos(xz),\ 2\sen(xz),\ 2xy\cos(xz)-2z\right)$; em $(1,1,0)$: $(3,0,2)$.
+
+                >> Potência + seno com cadeia $(\sen u)'=u'\cos u$
+                >> - $f_x=3x^2+2y\cos(xz)\cdot z$ (a derivada de $xz$ em ordem a $x$ é $z$).
+                >> - $f_y=2\sen(xz)$.
+                >> - $f_z=2y\cos(xz)\cdot x-2z$.
+            resposta: '$(3,0,2)$'
+          - n: 'b'
+            cot: 1.0
+            tema: gradiente
+            enunciado: 'a derivada direcional de $f$ no ponto $(1,1,0)$, na direção do vetor $(2,0,1)$.'
+            dica: '$\|(2,0,1)\|=\sqrt5$.'
+            resolucao:
+              - '$\dfrac{(3,0,2)\cdot(2,0,1)}{\sqrt5}=\dfrac{8}{\sqrt5}=\dfrac{8\sqrt5}{5}$.'
+            resposta: '$\frac{8\sqrt5}{5}$'
+          - n: 'c'
+            cot: 1.5
+            tema: regra-cadeia
+            enunciado: '$\frac{\partial f}{\partial v}$ no ponto $(u,v)=(1,e)$, supondo $x=e^{(u-1)v^2}$, $y=u^2$ e $z=u\ln v-1$, usando a regra de derivação da função composta.'
+            dica: 'Ponto $(1,1,0)$.'
+            resolucao:
+              - |-
+                $\frac{\partial x}{\partial v}=0$, $\frac{\partial y}{\partial v}=0$, $\frac{\partial z}{\partial v}=\frac{u}{v}=\frac1e$.
+
+                >> Exponencial com cadeia + $\ln$ (em ordem a $v$)
+                >> - $x=e^{(u-1)v^2}$: $2(u-1)v\,e^{(u-1)v^2}$, que é $0$ porque $u=1$.
+                >> - $y=u^2$ não tem $v$: dá $0$.
+                >> - $z=u\ln v-1$: $u\cdot\dfrac1v$.
+              - '$\frac{\partial f}{\partial v}=2\cdot\frac1e=\frac2e$.'
+            resposta: '$\frac2e$'
+      - n: '8'
+        alineas:
+          - n: ''
+            cot: 2.0
+            tema: extremos-livres
+            enunciado: 'Seja $f(x,y)=ax^4+xy+by^2+2$, com $a,b\in\R$. Determine $a$ e $b$ de modo que $P\left(-\frac14,\frac18\right)$ seja ponto crítico de $f$. Como classifica o ponto $P$?'
+            dica: 'Iguala $f_x$ e $f_y$ a zero em $P$.'
+            resolucao:
+              - |-
+                $f_y(P)=-\frac14+\frac b4=0\iff b=1$; $f_x(P)=-\frac{a}{16}+\frac18=0\iff a=2$.
+
+                >> Derivadas parciais + regra da potência
+                >> - $f_y=x+2by$ e $f_x=4ax^3+y$ ($a$ e $b$ são constantes).
+                >> - 2.ª ordem: $f_{xx}=12ax^2$, $f_{xy}=1$, $f_{yy}=2b$.
+              - 'Em $P$: $H=\begin{pmatrix}\frac32&1\\1&2\end{pmatrix}$, $d_1>0$, $d_2=2>0$: **mínimo local**.'
+            resposta: '$a=2$, $b=1$; mínimo local.'
+
+  - id: b-2526
+    titulo: 'Teste B 2025/26 — perguntas do capítulo 5'
+    tipo: antiga
+    origem: 'Componente B, 14/01/2026'
+    data: '2025/26'
+    duracao: '1h00'
+    aviso: 'Este ano o capítulo 5 passou para o Teste A. Estão aqui as perguntas 3, 4 e 5 (as 1 e 2 eram de integrais).'
+    questoes:
+      - n: '3'
+        alineas:
+          - n: ''
+            cot: 2.5
+            tema: limites-rn
+            enunciado: 'Calcule $\displaystyle\lim_{(x,y)\to(3,1)}\frac{4-x-y}{9-3xy}$.'
+            dica: 'Retas $y-1=m(x-3)$.'
+            resolucao:
+              - 'Ao longo de $y-1=m(x-3)$: $\dfrac{-(1+m)(x-3)}{-3(x-3)(1+mx)}\to\dfrac{1+m}{3(1+3m)}$.'
+              - '$m=0$ dá $\frac13$, $m=1$ dá $\frac16$: o limite **não existe**.'
+            resposta: 'Não existe.'
+      - n: '4'
+        contexto: 'Considere o campo escalar $f(x,y,z)=e^{x-z}(xy-1)^2$ e o ponto $A(1,0,1)$ do seu domínio.'
+        alineas:
+          - n: 'a'
+            cot: 3.5
+            tema: derivadas-parciais
+            enunciado: 'Mostre que $\dfrac{\partial f}{\partial x}+\dfrac{\partial f}{\partial y}+\dfrac{\partial f}{\partial z}=2e^{x-z}(xy-1)(x+y)$.'
+            dica: '$f_z$ cancela com o primeiro termo de $f_x$.'
+            resolucao:
+              - |-
+                $f_x=e^{x-z}(xy-1)^2+2ye^{x-z}(xy-1)$, $f_y=2xe^{x-z}(xy-1)$, $f_z=-e^{x-z}(xy-1)^2$.
+
+                >> Produto + exponencial com cadeia + potência com cadeia
+                >> - $f_x$: **produto**, $(e^{x-z})_x=e^{x-z}$ e $\left((xy-1)^2\right)_x=2(xy-1)y$.
+                >> - $f_y$: $e^{x-z}$ é constante; $\left((xy-1)^2\right)_y=2(xy-1)x$.
+                >> - $f_z$: $(xy-1)^2$ é constante; $(e^{x-z})_z=-e^{x-z}$.
+              - 'Soma: $2e^{x-z}(xy-1)(x+y)$. $\blacksquare$'
+            resposta: 'Verificado.'
+          - n: 'b'
+            cot: 2.5
+            tema: gradiente
+            enunciado: 'Usando o gradiente de $f$, calcule a derivada direcional de $f$ no ponto $A$ segundo o vetor $(0,3,4)$.'
+            dica: '$\nabla f(A)=(1,-2,-1)$.'
+            resolucao:
+              - '$\nabla f(A)=(1,-2,-1)$; $\dfrac{0-6-4}{5}=-2$.'
+            resposta: '$-2$'
+          - n: 'c'
+            cot: 3.0
+            tema: regra-cadeia
+            enunciado: 'Supondo que $x=vu$, $y=u\ln v$ e $z=\cos(u-1)$, determine $\frac{\partial f}{\partial v}(1,1)$ usando a regra da função composta.'
+            dica: 'O ponto $(u,v)=(1,1)$ corresponde a $A$.'
+            resolucao:
+              - |-
+                $\frac{\partial x}{\partial v}=1$, $\frac{\partial y}{\partial v}=1$, $\frac{\partial z}{\partial v}=0$.
+
+                >> Derivadas em ordem a $v$ (o $u$ é constante)
+                >> - $x=vu$: dá $u=1$.
+                >> - $y=u\ln v$: $\dfrac uv=1$.
+                >> - $z=\cos(u-1)$ não tem $v$: dá $0$.
+              - '$\frac{\partial f}{\partial v}=1-2+0=-1$.'
+            resposta: '$-1$'
+      - n: '5'
+        alineas:
+          - n: ''
+            cot: 3.0
+            tema: extremos-livres
+            enunciado: 'Determine o(s) ponto(s) crítico(s) de $f(x,y)=2xy-x^2-2y^2+10$ e classifique-o(s).'
+            dica: '$f_x=2y-2x$, $f_y=2x-4y$.'
+            resolucao:
+              - |-
+                Ponto crítico $(0,0)$. $H=\begin{pmatrix}-2&2\\2&-4\end{pmatrix}$, $d_1=-2<0$, $d_2=4>0$.
+
+                >> Derivadas parciais + regra da potência
+                >> - $f_x=2y-2x$ e $f_y=2x-4y$, que dão $(0,0)$.
+                >> - $f_{xx}=-2$, $f_{xy}=2$, $f_{yy}=-4$.
+              - '**Máximo local** $f(0,0)=10$.'
+            resposta: 'Máximo local em $(0,0)$.'

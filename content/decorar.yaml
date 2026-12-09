@@ -1,0 +1,321 @@
+# Zona "Decorar": o que tens de saber de cor para o Teste A, com truques para decorar e cartões de treino.
+# Cada secção: id, titulo, emoji, porque, tabela? {cab, linhas}, formulas? [{label, tex}], truques [{titulo, texto}], cartoes [{id, frente, verso}]
+# As células das tabelas e os textos aceitam $fórmulas$ e **negrito**.
+
+- id: trig-notaveis
+  titulo: 'Seno, cosseno e tangente dos ângulos notáveis'
+  emoji: '📐'
+  porque: 'Aparece em quase todos os testes: arcsen/arccos, limites, derivadas parciais com seno, gradientes. Se hesitares aqui, perdes tempo em todas as perguntas.'
+  tabela:
+    cab: ['', '$0$', '$\frac{\pi}{6}$', '$\frac{\pi}{4}$', '$\frac{\pi}{3}$', '$\frac{\pi}{2}$']
+    linhas:
+      - ['graus', '0°', '30°', '45°', '60°', '90°']
+      - ['$\sen$', '$0$', '$\frac12$', '$\frac{\sqrt2}{2}$', '$\frac{\sqrt3}{2}$', '$1$']
+      - ['$\cos$', '$1$', '$\frac{\sqrt3}{2}$', '$\frac{\sqrt2}{2}$', '$\frac12$', '$0$']
+      - ['$\tg$', '$0$', '$\frac{\sqrt3}{3}$', '$1$', '$\sqrt3$', 'não existe']
+      - ['$\cotg$', 'não existe', '$\sqrt3$', '$1$', '$\frac{\sqrt3}{3}$', '$0$']
+  truques:
+    - titulo: 'A escada das raízes'
+      texto: |-
+        Escreve a fila do **seno** a contar $0,1,2,3,4$ dentro de uma raiz, tudo a dividir por 2:
+        $$\frac{\sqrt0}{2},\ \frac{\sqrt1}{2},\ \frac{\sqrt2}{2},\ \frac{\sqrt3}{2},\ \frac{\sqrt4}{2}\ =\ 0,\ \frac12,\ \frac{\sqrt2}{2},\ \frac{\sqrt3}{2},\ 1$$
+        O **cosseno** é a mesma fila **ao contrário**: $1,\ \frac{\sqrt3}{2},\ \frac{\sqrt2}{2},\ \frac12,\ 0$.
+    - titulo: 'O truque da mão'
+      texto: |-
+        Mão esquerda aberta, palma virada para ti. Dá um ângulo a cada dedo: **mindinho 0°, anelar 30°, médio 45°, indicador 60°, polegar 90°**.
+
+        Dobra o dedo do ângulo que queres:
+        - **seno:** conta os dedos do lado do **mindinho** ($n$) e faz $\dfrac{\sqrt n}{2}$;
+        - **cosseno:** conta os dedos do lado do **polegar** ($n$) e faz $\dfrac{\sqrt n}{2}$.
+
+        Ex.: 30° é o anelar. Do lado do mindinho fica 1 dedo, logo $\sen30°=\frac{\sqrt1}{2}=\frac12$. Do lado do polegar ficam 3, logo $\cos30°=\frac{\sqrt3}{2}$.
+    - titulo: 'A tangente não se decora, calcula-se'
+      texto: |-
+        $\tg=\dfrac{\sen}{\cos}$. Ex.: $\tg\frac{\pi}{6}=\dfrac{1/2}{\sqrt3/2}=\dfrac{1}{\sqrt3}=\dfrac{\sqrt3}{3}$.
+
+        Fixa só isto: a tangente **sobe** de $0$ para $\infty$ e os valores são $0,\ \frac{\sqrt3}{3},\ 1,\ \sqrt3$. O $1$ está no meio ($45°$, onde seno e cosseno são iguais).
+    - titulo: 'Para não trocar $\frac12$ com $\frac{\sqrt3}{2}$'
+      texto: 'Num ângulo pequeno (30°) o seno é **pequeno** ($\frac12$) e o cosseno é **grande** ($\frac{\sqrt3}{2}\approx0{,}87$). Em 60° é o contrário.'
+  cartoes:
+    - { id: tn-1, frente: '$\sen\frac{\pi}{6}$', verso: '$\frac12$' }
+    - { id: tn-2, frente: '$\cos\frac{\pi}{6}$', verso: '$\frac{\sqrt3}{2}$' }
+    - { id: tn-3, frente: '$\sen\frac{\pi}{4}$ e $\cos\frac{\pi}{4}$', verso: '$\frac{\sqrt2}{2}$ (são iguais)' }
+    - { id: tn-4, frente: '$\sen\frac{\pi}{3}$', verso: '$\frac{\sqrt3}{2}$' }
+    - { id: tn-5, frente: '$\cos\frac{\pi}{3}$', verso: '$\frac12$' }
+    - { id: tn-6, frente: '$\tg\frac{\pi}{6}$', verso: '$\frac{\sqrt3}{3}$ (ou $\frac{1}{\sqrt3}$)' }
+    - { id: tn-7, frente: '$\tg\frac{\pi}{3}$', verso: '$\sqrt3$' }
+    - { id: tn-8, frente: '$\tg\frac{\pi}{4}$', verso: '$1$' }
+    - { id: tn-9, frente: '$\cos\frac{\pi}{2}$ e $\sen\frac{\pi}{2}$', verso: '$\cos\frac{\pi}{2}=0$ e $\sen\frac{\pi}{2}=1$' }
+
+- id: circulo
+  titulo: 'Círculo trigonométrico: sinais e ângulos associados'
+  emoji: '⭕'
+  porque: 'Serve para calcular senos e cossenos de ângulos fora de $[0,\frac{\pi}{2}]$, como $\cos\pi=-1$ (aparece muito nos exercícios de regra da cadeia) ou $\cos\frac{5\pi}{6}$.'
+  tabela:
+    cab: ['', '$\pi$', '$\frac{3\pi}{2}$', '$2\pi$', '$-x$', '$\pi-x$']
+    linhas:
+      - ['$\sen$', '$0$', '$-1$', '$0$', '$-\sen x$', '$\sen x$']
+      - ['$\cos$', '$-1$', '$0$', '$1$', '$\cos x$', '$-\cos x$']
+  truques:
+    - titulo: 'Cosseno é o $x$, seno é o $y$'
+      texto: 'No círculo de raio 1, o ponto do ângulo $\theta$ é $(\cos\theta,\ \sen\theta)$. Por ordem alfabética: **c**osseno vem antes de **s**eno, tal como $x$ vem antes de $y$. Com isto tiras $\cos\pi=-1$ (o ponto está à esquerda, em $(-1,0)$) e $\sen\frac{3\pi}{2}=-1$ (o ponto está em baixo, em $(0,-1)$).'
+    - titulo: 'Sinais por quadrante: «Todos Sabem Tirar Cafés»'
+      texto: |-
+        A começar no 1.º quadrante e a rodar ao contrário dos ponteiros do relógio, diz quem é **positivo**:
+        - 1.º: **T**odos
+        - 2.º: só o **S**eno
+        - 3.º: só a **T**angente
+        - 4.º: só o **C**osseno
+    - titulo: 'Par e ímpar'
+      texto: 'O **cosseno é par**, ignora o sinal: $\cos(-x)=\cos x$. O **seno é ímpar**, o sinal sai cá para fora: $\sen(-x)=-\sen x$. A tangente, como é seno a dividir por cosseno, também é ímpar.'
+  cartoes:
+    - { id: ci-1, frente: '$\cos\pi$', verso: '$-1$' }
+    - { id: ci-2, frente: '$\sen\pi$', verso: '$0$' }
+    - { id: ci-3, frente: '$\sen\frac{3\pi}{2}$', verso: '$-1$' }
+    - { id: ci-4, frente: 'No 2.º quadrante, quem é positivo?', verso: 'Só o seno.' }
+    - { id: ci-5, frente: '$\cos(-x)=\ ?$', verso: '$\cos x$ (o cosseno é par)' }
+    - { id: ci-6, frente: '$\sen(-x)=\ ?$', verso: '$-\sen x$ (o seno é ímpar)' }
+    - { id: ci-7, frente: '$\cos\frac{5\pi}{6}$', verso: '$\cos\left(\pi-\frac{\pi}{6}\right)=-\cos\frac{\pi}{6}=-\frac{\sqrt3}{2}$' }
+
+- id: trig-formulas
+  titulo: 'Fórmulas trigonométricas essenciais'
+  emoji: '🧮'
+  porque: 'Usam-se para calcular coisas como $\cos(\arcsen\frac{5}{13})$ e para simplificar derivadas.'
+  formulas:
+    - { label: 'Fórmula fundamental', tex: '\sen^2x+\cos^2x=1' }
+    - { label: 'Com a tangente', tex: '1+\tg^2x=\frac{1}{\cos^2x}' }
+    - { label: 'Com a cotangente', tex: '1+\cotg^2x=\frac{1}{\sen^2x}' }
+    - { label: 'Ângulo duplo', tex: '\sen2x=2\sen x\cos x \qquad \cos2x=\cos^2x-\sen^2x' }
+    - { label: 'Complementares', tex: '\sen\left(\tfrac{\pi}{2}-x\right)=\cos x \qquad \cos\left(\tfrac{\pi}{2}-x\right)=\sen x' }
+  truques:
+    - titulo: 'Só precisas de decorar uma'
+      texto: |-
+        Decora $\sen^2x+\cos^2x=1$. As outras tiram-se daqui:
+        - Divide tudo por $\cos^2x$: $\tg^2x+1=\dfrac{1}{\cos^2x}$.
+        - Divide tudo por $\sen^2x$: $1+\cotg^2x=\dfrac{1}{\sen^2x}$.
+    - titulo: '«Sen-cos-cos-sen»'
+      texto: 'No ângulo duplo do seno aparecem os dois: $\sen2x=2\sen x\cos x$. No do cosseno é «cos ao quadrado **menos** sen ao quadrado».'
+    - titulo: 'Truque do triângulo para $\cos(\arcsen a)$'
+      texto: 'Desenha um triângulo retângulo com cateto oposto $a$ e hipotenusa $1$. O outro cateto é $\sqrt{1-a^2}$ (Pitágoras), por isso $\cos(\arcsen a)=\sqrt{1-a^2}$. Com $\arctg a$: catetos $a$ e $1$, hipotenusa $\sqrt{1+a^2}$, logo $\cos(\arctg a)=\frac{1}{\sqrt{1+a^2}}$.'
+  cartoes:
+    - { id: tf-1, frente: '$\sen^2x+\cos^2x=\ ?$', verso: '$1$' }
+    - { id: tf-2, frente: '$1+\tg^2x=\ ?$', verso: '$\frac{1}{\cos^2x}$' }
+    - { id: tf-3, frente: '$\sen 2x=\ ?$', verso: '$2\sen x\cos x$' }
+    - { id: tf-4, frente: '$\cos 2x=\ ?$', verso: '$\cos^2x-\sen^2x$' }
+    - { id: tf-5, frente: '$\cos(\arcsen a)=\ ?$', verso: '$\sqrt{1-a^2}$' }
+    - { id: tf-6, frente: '$\cos(\arctg a)=\ ?$', verso: '$\frac{1}{\sqrt{1+a^2}}$' }
+
+- id: inversas
+  titulo: 'Funções trigonométricas inversas'
+  emoji: '🔁'
+  porque: 'A pergunta 1 do Teste A é quase sempre domínio, contradomínio e inversa de uma função com arcsen, arccos ou arctg. Sem estes intervalos não a consegues fazer.'
+  tabela:
+    cab: ['', 'Domínio', 'Contradomínio', 'Negativos']
+    linhas:
+      - ['$\arcsen$', '$[-1,1]$', '$\left[-\frac{\pi}{2},\frac{\pi}{2}\right]$', '$\arcsen(-x)=-\arcsen x$']
+      - ['$\arccos$', '$[-1,1]$', '$[0,\pi]$', '$\arccos(-x)=\pi-\arccos x$']
+      - ['$\arctg$', '$\R$', '$\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$', '$\arctg(-x)=-\arctg x$']
+      - ['$\arccotg$', '$\R$', '$]0,\pi[$', '$\arccotg(-x)=\pi-\arccotg x$']
+  truques:
+    - titulo: 'Os «sen/tg» ficam à direita, os «cos» ficam em cima'
+      texto: |-
+        - **arcsen** e **arctg** dão ângulos do lado **direito** do círculo: de $-\frac{\pi}{2}$ a $\frac{\pi}{2}$. São ímpares: $\arcsen(-x)=-\arcsen x$.
+        - **arccos** e **arccotg** dão ângulos da metade **de cima**: de $0$ a $\pi$. Para negativos: $\pi$ menos o valor positivo.
+    - titulo: 'Parênteses retos ou abertos?'
+      texto: 'O **arctg** tem o intervalo **aberto** $\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$ porque a tangente não existe em $\pm\frac{\pi}{2}$, por isso o arctg nunca lá chega. O arcsen chega: $\arcsen1=\frac{\pi}{2}$, por isso é **fechado**.'
+    - titulo: 'Domínio de $\arcsen(\text{algo})$ ou $\arccos(\text{algo})$'
+      texto: 'Exige-se sempre $-1\le\text{algo}\le1$. Com o $\arctg$ não há restrição nenhuma.'
+    - titulo: 'Somam $\frac{\pi}{2}$'
+      texto: '$\arcsen x+\arccos x=\frac{\pi}{2}$ e $\arctg x+\arccotg x=\frac{\pi}{2}$. Dá para confirmar contas: $\arcsen\frac12=\frac{\pi}{6}$, logo $\arccos\frac12=\frac{\pi}{2}-\frac{\pi}{6}=\frac{\pi}{3}$.'
+  cartoes:
+    - { id: iv-1, frente: 'Contradomínio do $\arcsen$', verso: '$\left[-\frac{\pi}{2},\frac{\pi}{2}\right]$' }
+    - { id: iv-2, frente: 'Contradomínio do $\arccos$', verso: '$[0,\pi]$' }
+    - { id: iv-3, frente: 'Contradomínio do $\arctg$', verso: '$\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$ (aberto)' }
+    - { id: iv-4, frente: 'Domínio de $\arcsen(4x)$', verso: '$-1\le4x\le1\iff-\frac14\le x\le\frac14$' }
+    - { id: iv-5, frente: '$\arcsen\frac12$', verso: '$\frac{\pi}{6}$' }
+    - { id: iv-6, frente: '$\arccos\frac12$', verso: '$\frac{\pi}{3}$' }
+    - { id: iv-7, frente: '$\arccos(-1)$', verso: '$\pi$' }
+    - { id: iv-8, frente: '$\arctg1$', verso: '$\frac{\pi}{4}$' }
+    - { id: iv-9, frente: '$\arctg\sqrt3$', verso: '$\frac{\pi}{3}$' }
+    - { id: iv-10, frente: '$\arccos\left(-\frac{\sqrt3}{2}\right)$', verso: '$\pi-\frac{\pi}{6}=\frac{5\pi}{6}$' }
+    - { id: iv-11, frente: '$\arcsen\left(-\frac{\sqrt2}{2}\right)$', verso: '$-\frac{\pi}{4}$' }
+
+- id: derivadas
+  titulo: 'Derivadas: as regras que usas sempre'
+  emoji: '✏️'
+  porque: 'O formulário dá-te as regras, mas no teste não há tempo para as procurar em todas as contas. Quem as sabe de cor ganha vários minutos.'
+  formulas:
+    - { label: 'Produto', tex: "(uv)'=u'v+uv'" }
+    - { label: 'Quociente', tex: "\\left(\\frac uv\\right)'=\\frac{u'v-uv'}{v^2}" }
+    - { label: 'Potência', tex: "(u^n)'=n\\,u^{n-1}\\,u'" }
+    - { label: 'Exponencial e logaritmo', tex: "(e^u)'=u'\\,e^u \\qquad (\\ln u)'=\\frac{u'}{u}" }
+    - { label: 'Seno e cosseno', tex: "(\\sen u)'=u'\\cos u \\qquad (\\cos u)'=-u'\\sen u" }
+    - { label: 'Tangente', tex: "(\\tg u)'=\\frac{u'}{\\cos^2u}" }
+    - { label: 'Inversas', tex: "(\\arcsen u)'=\\frac{u'}{\\sqrt{1-u^2}} \\qquad (\\arctg u)'=\\frac{u'}{1+u^2}" }
+  truques:
+    - titulo: 'O «de dentro» sai cá para fora'
+      texto: 'Em **todas** as regras com $u$ aparece $u''$ a multiplicar: derivas a função de fora como se lá dentro estivesse só $x$, e no fim multiplicas pela derivada do que está lá dentro. Ex.: $(e^{5x})''=5e^{5x}$.'
+    - titulo: 'As «co» têm sinal menos'
+      texto: 'As derivadas do **co**sseno, da **co**tangente, do arc**co**sseno e da arc**co**tangente têm todas um **menos** à frente. O arccos é igual ao arcsen com sinal trocado, e o arccotg é igual ao arctg com sinal trocado.'
+    - titulo: 'Quociente: «baixo dé cima, menos cima dé baixo, sobre baixo ao quadrado»'
+      texto: 'Na fórmula do quociente, a ordem importa por causa do menos. Começa sempre pela **derivada de cima** vezes o de baixo: $\frac{u''v-uv''}{v^2}$.'
+    - titulo: '$\ln$: «derivada de dentro sobre o de dentro»'
+      texto: '$(\ln(x^2+1))''=\dfrac{2x}{x^2+1}$. Em cima fica a derivada e em baixo fica o que estava dentro do $\ln$.'
+  cartoes:
+    - { id: dv-1, frente: "$(uv)'=\\ ?$", verso: "$u'v+uv'$" }
+    - { id: dv-2, frente: "$\\left(\\frac uv\\right)'=\\ ?$", verso: "$\\frac{u'v-uv'}{v^2}$" }
+    - { id: dv-3, frente: "$(e^{u})'=\\ ?$", verso: "$u'e^u$" }
+    - { id: dv-4, frente: "$(\\ln u)'=\\ ?$", verso: "$\\frac{u'}{u}$" }
+    - { id: dv-5, frente: "$(\\cos u)'=\\ ?$", verso: "$-u'\\sen u$" }
+    - { id: dv-6, frente: "$(\\arcsen u)'=\\ ?$", verso: "$\\frac{u'}{\\sqrt{1-u^2}}$" }
+    - { id: dv-7, frente: "$(\\arctg u)'=\\ ?$", verso: "$\\frac{u'}{1+u^2}$" }
+    - { id: dv-8, frente: "$(\\tg u)'=\\ ?$", verso: "$\\frac{u'}{\\cos^2u}$" }
+    - { id: dv-9, frente: "$(\\sqrt{x})'=\\ ?$", verso: "$\\frac{1}{2\\sqrt x}$" }
+    - { id: dv-10, frente: "$\\left(\\frac1x\\right)'=\\ ?$", verso: "$-\\frac{1}{x^2}$" }
+
+- id: exp-log
+  titulo: 'Exponenciais e logaritmos'
+  emoji: '📈'
+  porque: 'Aparecem em todos os limites com L’Hôpital, nos domínios e para simplificar antes de derivar.'
+  formulas:
+    - { label: 'Valores', tex: 'e^0=1 \qquad \ln1=0 \qquad \ln e=1 \qquad e^{\ln x}=x' }
+    - { label: 'Propriedades do ln', tex: '\ln(ab)=\ln a+\ln b \qquad \ln\frac ab=\ln a-\ln b \qquad \ln(a^n)=n\ln a' }
+    - { label: 'Propriedades da exponencial', tex: 'e^a\,e^b=e^{a+b} \qquad \frac{e^a}{e^b}=e^{a-b} \qquad (e^a)^b=e^{ab}' }
+    - { label: 'Limites', tex: '\lim_{x\to+\infty}e^x=+\infty \qquad \lim_{x\to-\infty}e^x=0 \qquad \lim_{x\to0^+}\ln x=-\infty' }
+  truques:
+    - titulo: 'O ln transforma «vezes» em «mais»'
+      texto: 'É para isso que o logaritmo serve: produtos passam a somas, divisões passam a subtrações e expoentes passam para a frente. A exponencial faz o contrário.'
+    - titulo: 'Desenha o gráfico na cabeça'
+      texto: '$e^x$: passa em $(0,1)$, está sempre acima do eixo e cola-se ao zero à esquerda. $\ln x$: passa em $(1,0)$, só existe para $x>0$ e cai para $-\infty$ junto ao eixo dos $y$. São simétricas em relação à reta $y=x$.'
+  cartoes:
+    - { id: el-1, frente: '$\ln1$', verso: '$0$' }
+    - { id: el-2, frente: '$\ln(a^n)=\ ?$', verso: '$n\ln a$' }
+    - { id: el-3, frente: '$\ln\frac ab=\ ?$', verso: '$\ln a-\ln b$' }
+    - { id: el-4, frente: '$\frac{e^a}{e^b}=\ ?$', verso: '$e^{a-b}$' }
+    - { id: el-5, frente: '$\lim_{x\to0^+}\ln x$', verso: '$-\infty$' }
+    - { id: el-6, frente: '$\lim_{x\to+\infty}e^{-x}$', verso: '$0$' }
+
+- id: dominios
+  titulo: 'Domínios: as 4 coisas proibidas'
+  emoji: '🚫'
+  porque: 'Há sempre uma pergunta de domínio, em $\R$ (pergunta 1) e em $\R^2$ (com o desenho da região).'
+  formulas:
+    - { label: 'Divisão', tex: '\frac{A}{B}\ \Rightarrow\ B\neq0' }
+    - { label: 'Raiz de índice par', tex: '\sqrt{A}\ \Rightarrow\ A\ge0' }
+    - { label: 'Logaritmo', tex: '\ln A\ \Rightarrow\ A>0' }
+    - { label: 'Tangente', tex: '\tg A\ \Rightarrow\ A\neq\frac{\pi}{2}+k\pi' }
+    - { label: 'arcsen e arccos', tex: '\arcsen A,\ \arccos A\ \Rightarrow\ -1\le A\le1' }
+  truques:
+    - titulo: '«Dá Raiva Ler Tudo»'
+      texto: '**D**ivisão, **R**aiz par, **L**ogaritmo, **T**angente. Mais o arcsen/arccos, que é a quinta, só para estas funções.'
+    - titulo: 'Raiz: $\ge$. Logaritmo: $>$.'
+      texto: 'A raiz aceita o zero ($\sqrt0=0$), o logaritmo não ($\ln0$ não existe). E se a raiz estiver num **denominador**, também passa a $>0$.'
+    - titulo: 'Raiz de índice ímpar não conta'
+      texto: '$\sqrt[3]{x}$ aceita negativos ($\sqrt[3]{-8}=-2$). Só a raiz de índice par é que obriga a $\ge0$.'
+  cartoes:
+    - { id: do-1, frente: 'Domínio: $\sqrt{A}$ exige…', verso: '$A\ge0$' }
+    - { id: do-2, frente: 'Domínio: $\ln A$ exige…', verso: '$A>0$ (estritamente)' }
+    - { id: do-3, frente: 'Domínio: $\frac{1}{\sqrt{A}}$ exige…', verso: '$A>0$ (raiz e denominador ao mesmo tempo)' }
+    - { id: do-4, frente: 'Domínio de $\sqrt[3]{x-5}$', verso: '$\R$ (índice ímpar)' }
+    - { id: do-5, frente: 'As 4 coisas proibidas', verso: 'Divisão por zero, raiz par de negativo, $\ln$ de algo $\le0$, tangente em $\frac{\pi}{2}+k\pi$.' }
+
+- id: limites
+  titulo: 'Limites e L’Hôpital'
+  emoji: '♾️'
+  porque: 'A pergunta 3 do Teste A é um limite com L’Hôpital. Tens de reconhecer a indeterminação e saber o que fazer com cada uma.'
+  formulas:
+    - { label: 'Indeterminações', tex: '\frac00,\ \ \frac{\infty}{\infty},\ \ 0\cdot\infty,\ \ \infty-\infty,\ \ 1^\infty,\ \ 0^0,\ \ \infty^0' }
+    - { label: 'Regra de L’Hôpital', tex: "\\lim\\frac{f}{g}=\\lim\\frac{f'}{g'}\\quad\\text{(se for }\\tfrac00\\text{ ou }\\tfrac{\\infty}{\\infty}\\text{)}" }
+    - { label: 'Truque para potências', tex: 'f^g=e^{\,g\ln f}' }
+    - { label: 'Quem cresce mais', tex: '\ln x\ \ll\ x^n\ \ll\ e^x\quad(x\to+\infty)' }
+  truques:
+    - titulo: 'L’Hôpital só aceita frações'
+      texto: |-
+        - $\frac00$ ou $\frac{\infty}{\infty}$: aplica logo.
+        - $0\cdot\infty$: passa um dos fatores para baixo, ex.: $x\ln x=\dfrac{\ln x}{1/x}$.
+        - $1^\infty$, $0^0$, $\infty^0$ (as «3 potências»): escreve $e^{\,g\ln f}$ e calcula o limite do expoente.
+    - titulo: 'Cima e baixo em separado'
+      texto: 'Em L’Hôpital derivas o de cima e o de baixo **cada um sozinho**. Não é a regra do quociente.'
+    - titulo: 'Não te esqueças do $e$ no fim'
+      texto: 'Nas potências, o L’Hôpital dá-te o limite do **expoente**. Se der $2$, a resposta é $e^2$ e não $2$.'
+    - titulo: '«Log, potência, exponencial»'
+      texto: 'Por ordem de velocidade: o $\ln$ é o mais lento, depois as potências, e a exponencial ganha a todos. Ex.: $\frac{x^3}{e^x}\to0$ e $\frac{x}{\ln x}\to+\infty$.'
+  cartoes:
+    - { id: li-1, frente: 'Quais são as 7 indeterminações?', verso: '$\frac00$, $\frac{\infty}{\infty}$, $0\cdot\infty$, $\infty-\infty$, $1^\infty$, $0^0$, $\infty^0$' }
+    - { id: li-2, frente: 'O que fazes com $1^\infty$?', verso: 'Escreves $f^g=e^{g\ln f}$ e calculas o limite do expoente.' }
+    - { id: li-3, frente: 'Como pões $x\ln x$ em fração?', verso: '$\frac{\ln x}{1/x}$, que dá $\frac{\infty}{\infty}$' }
+    - { id: li-4, frente: 'Em L’Hôpital usas a regra do quociente?', verso: 'Não. Derivas cima e baixo em separado.' }
+    - { id: li-5, frente: '$\lim_{x\to+\infty}\frac{x^5}{e^x}$', verso: '$0$ (a exponencial ganha)' }
+
+- id: teoremas
+  titulo: 'Teoremas de Bolzano e de Rolle'
+  emoji: '🎯'
+  porque: 'A pergunta «mostre que tem exatamente um zero» junta os dois teoremas e aparece em quase todos os testes e exames.'
+  formulas:
+    - { label: 'Corolário de Bolzano (existe)', tex: 'f\text{ contínua em }[a,b]\ \text{e}\ f(a)\,f(b)<0\ \Rightarrow\ \exists\,c\in]a,b[:\ f(c)=0' }
+    - { label: 'Corolário III de Rolle (no máximo um)', tex: "f'(x)\\neq0\\text{ em }]a,b[\\ \\Rightarrow\\ f\\text{ tem no máximo um zero em }]a,b[" }
+  truques:
+    - titulo: '«Bolzano diz que há, Rolle diz que não há mais»'
+      texto: 'Para «**exatamente um** zero» precisas dos dois: Bolzano dá **pelo menos um** (sinais trocados nas pontas) e Rolle dá **no máximo um** (a derivada nunca é zero). Um mais o outro dá exatamente um.'
+    - titulo: 'Escreve sempre as hipóteses'
+      texto: 'Começa sempre por «$f$ é contínua em $[a,b]$ e derivável em $]a,b[$ porque…». Vale pontos e muita gente esquece-se.'
+  cartoes:
+    - { id: te-1, frente: 'Bolzano: o que tens de verificar?', verso: '$f$ contínua em $[a,b]$ e $f(a)\cdot f(b)<0$.' }
+    - { id: te-2, frente: 'Corolário III de Rolle: o que tens de verificar?', verso: "$f'(x)\\neq0$ em $]a,b[$, e então há no máximo um zero." }
+    - { id: te-3, frente: '«Exatamente um zero» precisa de…', verso: 'Bolzano (pelo menos um) e Rolle (no máximo um).' }
+
+- id: rn
+  titulo: 'Cálculo em $\R^n$: gradiente, cadeia, diferencial'
+  emoji: '🧭'
+  porque: 'A pergunta 4 do Teste A tem quase sempre gradiente, derivada direcional e regra da cadeia, com as fórmulas abaixo.'
+  formulas:
+    - { label: 'Gradiente', tex: '\nabla f=\left(f_x,\ f_y,\ f_z\right)' }
+    - { label: 'Derivada direcional', tex: "f'_{\\vec v}(A)=\\frac{\\nabla f(A)\\cdot\\vec v}{\\|\\vec v\\|}" }
+    - { label: 'Crescimento máximo', tex: '\text{direção de }\nabla f(A),\quad\text{taxa máxima }\|\nabla f(A)\|' }
+    - { label: 'Regra da cadeia', tex: '\frac{\partial f}{\partial u}=f_x\frac{\partial x}{\partial u}+f_y\frac{\partial y}{\partial u}+f_z\frac{\partial z}{\partial u}' }
+    - { label: 'Diferencial', tex: 'f(a+\Delta x,\,b+\Delta y)\approx f(a,b)+f_x\,\Delta x+f_y\,\Delta y' }
+    - { label: 'Reta tangente (1 variável)', tex: "y-f(a)=f'(a)\\,(x-a)" }
+  truques:
+    - titulo: 'Na derivada direcional, divide pela norma'
+      texto: 'O erro mais comum é esquecer o $\|\vec v\|$. O vetor tem de ter comprimento 1. Ex.: $\vec v=(3,4)$ tem $\|\vec v\|=5$.'
+    - titulo: 'Regra da cadeia: «um caminho por cada letra»'
+      texto: 'Para cada variável intermédia ($x$, $y$, $z$) há um termo: derivada de $f$ nessa letra **vezes** derivada dessa letra em ordem a $u$. E calcula o gradiente **no ponto $(x,y,z)$ correspondente**, não no ponto $(u,v)$.'
+    - titulo: 'Gradiente = «para onde sobe mais»'
+      texto: 'Pensa numa montanha: o gradiente aponta para a subida mais íngreme e o comprimento dele diz quão íngreme é.'
+  cartoes:
+    - { id: rn-1, frente: 'Fórmula da derivada direcional', verso: "$f'_{\\vec v}(A)=\\frac{\\nabla f(A)\\cdot\\vec v}{\\|\\vec v\\|}$" }
+    - { id: rn-2, frente: 'Em que direção $f$ cresce mais depressa?', verso: 'Na direção do gradiente $\nabla f(A)$, com taxa $\|\nabla f(A)\|$.' }
+    - { id: rn-3, frente: 'Regra da cadeia para $\frac{\partial f}{\partial u}$ com $f(x,y)$', verso: '$f_x\frac{\partial x}{\partial u}+f_y\frac{\partial y}{\partial u}$' }
+    - { id: rn-4, frente: 'Aproximação pelo diferencial', verso: '$f(a+\Delta x,b+\Delta y)\approx f(a,b)+f_x\Delta x+f_y\Delta y$' }
+    - { id: rn-5, frente: 'Derivada parcial $f_x$: o que fazes ao $y$?', verso: 'Tratas o $y$ como uma constante.' }
+    - { id: rn-6, frente: 'Limite em $\R^2$: como mostras que não existe?', verso: 'Encontras dois caminhos que dão limites diferentes.' }
+
+- id: extremos
+  titulo: 'Extremos: hessiana e Lagrange'
+  emoji: '⛰️'
+  porque: 'Classificar pontos críticos vale muitos pontos e só tens de seguir sempre o mesmo critério dos menores.'
+  tabela:
+    cab: ['Hessiana 2×2', 'Conclusão']
+    linhas:
+      - ['$d_2<0$', '**ponto de sela** (seja qual for o $d_1$)']
+      - ['$d_2>0$ e $d_1>0$', '**mínimo** local']
+      - ['$d_2>0$ e $d_1<0$', '**máximo** local']
+      - ['$d_2=0$', 'o critério não decide']
+  formulas:
+    - { label: 'Menores', tex: 'H=\begin{pmatrix}f_{xx}&f_{xy}\\f_{yx}&f_{yy}\end{pmatrix},\quad d_1=f_{xx},\quad d_2=f_{xx}f_{yy}-f_{xy}^2' }
+    - { label: '3×3', tex: '+,+,+\ \Rightarrow\ \text{mínimo}\qquad -,+,-\ \Rightarrow\ \text{máximo}' }
+    - { label: 'Lagrange', tex: '\nabla f+\lambda\nabla g=\vec0,\qquad g=0' }
+  truques:
+    - titulo: '«$d_2$ negativo é sempre sela»'
+      texto: 'Começa sempre pelo $d_2$ (o determinante). Se for negativo, acabou: é sela. Só se for positivo é que olhas para o $d_1$.'
+    - titulo: '«Mais é mínimo, menos é máximo»'
+      texto: 'Com $d_2>0$: se o $d_1$ é **positivo** a função curva para cima (∪), é um **mínimo**. Se é **negativo** curva para baixo (∩), é um **máximo**. Em $3\times3$: todos $+$ é mínimo; a alternar $-,+,-$ é máximo.'
+    - titulo: 'Lagrange numa curva fechada: compara os valores'
+      texto: 'Numa circunferência ou elipse (fechada e limitada) há sempre máximo e mínimo (Weierstrass). Calcula $f$ em todos os candidatos: o maior é o máximo e o menor é o mínimo.'
+  cartoes:
+    - { id: ex-1, frente: '$d_2<0$ significa…', verso: 'Ponto de sela.' }
+    - { id: ex-2, frente: '$d_2>0$ e $d_1>0$ significa…', verso: 'Mínimo local.' }
+    - { id: ex-3, frente: '$d_2>0$ e $d_1<0$ significa…', verso: 'Máximo local.' }
+    - { id: ex-4, frente: 'Como calculas o $d_2$?', verso: '$f_{xx}f_{yy}-f_{xy}^2$ (o determinante da hessiana)' }
+    - { id: ex-5, frente: 'Sistema de Lagrange', verso: '$\nabla f+\lambda\nabla g=\vec0$ e $g=0$' }
+    - { id: ex-6, frente: 'Pontos críticos (extremos livres)', verso: 'Os pontos com $\nabla f=\vec0$, isto é, $f_x=0$ e $f_y=0$.' }

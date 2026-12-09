@@ -1,0 +1,208 @@
+id: arctg-arccotg
+order: 3
+chapter: 1
+section: '1.2'
+title: 'Arco tangente e arco cotangente'
+short: 'Arctg e arccotg'
+minutes: 45
+peso: 'alternativa ao arcsen/arccos'
+oneLiner: 'O **arco tangente** dá o ângulo em $]-\frac{\pi}{2},\frac{\pi}{2}[$ que tem uma certa tangente. Ao contrário do arcsen, aceita **qualquer número real**, por isso o domínio costuma ser mais fácil. O método da função inversa é exatamente o mesmo.'
+
+intuition:
+  analogy: |-
+    A tangente de um ângulo é a **inclinação** de uma rampa: $\tg 0=0$ (plano), $\tg\frac{\pi}{4}=1$ (subida a 45°), e quanto mais perto de $\frac{\pi}{2}$, mais a rampa fica a pique (tangente enorme).
+
+    O **arco tangente** faz o contrário: dás a inclinação (qualquer número, positivo ou negativo, grande ou pequeno) e ele diz o ângulo. Como uma rampa nunca chega a ser vertical, o ângulo fica sempre **estritamente** entre $-\frac{\pi}{2}$ e $\frac{\pi}{2}$.
+
+    O **arco cotangente** é parecido, mas devolve ângulos em $]0,\pi[$.
+  diagram:
+    type: plot
+    x: [-6, 6]
+    y: [-2, 3.6]
+    fns:
+      - { expr: 'atan(x)', label: 'arctg x', color: accent }
+      - { expr: 'pi/2 - atan(x)', label: 'arccotg x', color: accent2 }
+    hlines: [{ y: 1.5708, label: 'π/2' }, { y: -1.5708, label: '−π/2' }, { y: 3.1416, label: 'π' }]
+    ticks: { x: [[-4, '−4'], [-2, '−2'], [2, '2'], [4, '4']], y: [[-1.5708, '−π/2'], [1.5708, 'π/2'], [3.1416, 'π']] }
+    caption: 'As linhas a tracejado são assíntotas: o arctg aproxima-se de $\pm\frac{\pi}{2}$ mas nunca lá chega.'
+
+theory:
+  - kind: def
+    title: 'Arco tangente'
+    body: |-
+      $$y=\arctg x\iff x=\tg y\quad\text{com}\quad x\in\R,\ \ y\in\left]-\tfrac{\pi}{2},\tfrac{\pi}{2}\right[$$
+      - **Domínio:** $\R$. **Contradomínio:** $\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$ (intervalo **aberto**).
+      - Estritamente crescente; $\arctg(-x)=-\arctg x$.
+      - $\lim_{x\to+\infty}\arctg x=\frac{\pi}{2}$ e $\lim_{x\to-\infty}\arctg x=-\frac{\pi}{2}$.
+      - Derivada: $(\arctg u)'=\dfrac{u'}{1+u^2}$.
+  - kind: def
+    title: 'Arco cotangente'
+    body: |-
+      $$y=\arccotg x\iff x=\cotg y\quad\text{com}\quad x\in\R,\ \ y\in\,]0,\pi[$$
+      - **Domínio:** $\R$. **Contradomínio:** $]0,\pi[$.
+      - Estritamente decrescente; $\arccotg(-x)=\pi-\arccotg x$.
+      - Derivada: $(\arccotg u)'=-\dfrac{u'}{1+u^2}$.
+  - kind: note
+    title: 'Valores de cor'
+    body: 'Usa $\tg=\frac{\sen}{\cos}$ e $\cotg=\frac{1}{\tg}$:'
+    diagram:
+      type: table
+      head: ['', '$\frac{\pi}{6}$', '$\frac{\pi}{4}$', '$\frac{\pi}{3}$', '$\frac{\pi}{2}$']
+      rows:
+        - ['$\tg$', '$\frac{\sqrt3}{3}$', '$1$', '$\sqrt3$', 'não existe']
+        - ['$\cotg$', '$\sqrt3$', '$1$', '$\frac{\sqrt3}{3}$', '$0$']
+      caption: 'Ex.: $\arctg\sqrt3=\frac{\pi}{3}$; $\arccotg 0=\frac{\pi}{2}$; $\arccotg(-1)=\pi-\frac{\pi}{4}=\frac{3\pi}{4}$.'
+  - kind: theorem
+    title: 'Truques com a identidade $1+\tg^2\theta=\frac{1}{\cos^2\theta}$'
+    body: |-
+      Se $\theta=\arctg a$, então $\cos\theta>0$ e
+      $$\cos(\arctg a)=\frac{1}{\sqrt{1+a^2}},\qquad \sen(\arctg a)=\frac{a}{\sqrt{1+a^2}},\qquad \cotg(\arctg a)=\frac1a$$
+  - kind: note
+    title: 'Diferença importante no contradomínio'
+    body: 'Como o contradomínio do arctg é **aberto**, o de $f(x)=A+B\arctg(\dots)$ também é aberto: $]A-B\frac{\pi}{2},A+B\frac{\pi}{2}[$ (com $B>0$). Usa parênteses abertos ] [ e não fechados.'
+
+method:
+  quando: '"Determine o domínio, o contradomínio e a inversa de $f(x)=A+B\arctg(\dots)$".'
+  passos:
+    - titulo: 'Domínio'
+      faz: 'O arctg aceita tudo, por isso só procuras restrições **dentro** dele (frações, raízes, logs).'
+    - titulo: 'Contradomínio'
+      faz: 'Parte de $\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$ (ou $]0,\pi[$ no arccotg), multiplica pelo $B$ e soma o $A$.'
+      armadilha: 'Se o que está dentro do arctg **não** dá todos os reais (ex.: $\sqrt{x}\ge0$ ou $1+\frac3x\neq1$), o contradomínio fica mais pequeno. Pensa nos valores que o "de dentro" consegue dar.'
+    - titulo: 'Inversa'
+      faz: 'Isola o arctg: $\arctg(\dots)=\frac{y-A}{B}$. Aplica a tangente aos dois lados e isola o $x$.'
+    - titulo: 'Escreve a resposta completa'
+      faz: '$f^{-1}:D''_f\to D_f$, $f^{-1}(x)=\dots$'
+
+example:
+  statement: 'Considere $f(x)=\dfrac{\pi}{4}+3\arctg(x-1)$. Determine o domínio, o contradomínio e a função inversa de $f$. *(Ficha 1, ex. 13 a))*'
+  steps:
+    - title: 'Domínio'
+      body: 'Dentro do arctg está $x-1$, que existe sempre. $D_f=\R$.'
+      why: 'O arctg aceita qualquer número real.'
+    - title: 'Contradomínio'
+      body: '$-\frac{\pi}{2}<\arctg(x-1)<\frac{\pi}{2}\Rightarrow-\frac{3\pi}{2}<3\arctg(x-1)<\frac{3\pi}{2}\Rightarrow\frac{\pi}{4}-\frac{3\pi}{2}<f(x)<\frac{\pi}{4}+\frac{3\pi}{2}$.'
+      why: 'Multiplicamos por 3 (positivo, sinais iguais) e somamos $\frac{\pi}{4}$.'
+    - title: 'Simplificar'
+      body: '$D''_f=\left]-\frac{5\pi}{4},\frac{7\pi}{4}\right[$.'
+      why: '$\frac{\pi}{4}-\frac{6\pi}{4}=-\frac{5\pi}{4}$ e $\frac{\pi}{4}+\frac{6\pi}{4}=\frac{7\pi}{4}$.'
+    - title: 'Isolar o arctg'
+      body: '$y=\frac{\pi}{4}+3\arctg(x-1)\iff\arctg(x-1)=\frac{y}{3}-\frac{\pi}{12}$.'
+      why: 'Passamos $\frac{\pi}{4}$ para o outro lado e dividimos por 3: $\frac{\pi}{4}\cdot\frac13=\frac{\pi}{12}$.'
+    - title: 'Aplicar a tangente'
+      body: '$x-1=\tg\left(\frac{y}{3}-\frac{\pi}{12}\right)\iff x=1+\tg\left(\frac{y}{3}-\frac{\pi}{12}\right)$.'
+      why: '$\tg(\arctg u)=u$ para qualquer $u$.'
+  answer: '$D_f=\R$, $D''_f=\left]-\frac{5\pi}{4},\frac{7\pi}{4}\right[$, $f^{-1}:\left]-\frac{5\pi}{4},\frac{7\pi}{4}\right[\to\R$, $f^{-1}(x)=1+\tg\left(\frac{x}{3}-\frac{\pi}{12}\right)$.'
+
+mistakes:
+  - wrong: '$D''_f=\left[-\frac{5\pi}{4},\frac{7\pi}{4}\right]$ (intervalo fechado).'
+    right: 'O arctg nunca chega a $\pm\frac{\pi}{2}$: o intervalo é **aberto**.'
+  - wrong: '$\arccotg(-1)=-\frac{\pi}{4}$.'
+    right: 'O arccotg está em $]0,\pi[$: $\arccotg(-1)=\pi-\frac{\pi}{4}=\frac{3\pi}{4}$.'
+  - wrong: 'Dizer que o domínio de $\arctg\sqrt{x}$ é $\R$.'
+    right: 'O arctg aceita tudo, mas a **raiz** lá dentro não: $x\ge 0$.'
+
+quiz:
+  - q: 'Quanto é $\arctg 1$?'
+    options: ['$\frac{\pi}{2}$', '$\frac{\pi}{4}$', '$1$', '$\frac{\pi}{3}$']
+    correct: 1
+    explain: '$\tg\frac{\pi}{4}=1$.'
+  - q: 'Qual é o domínio de $f(x)=\arctg(x^2-5x)$?'
+    options: ['$[-1,1]$', '$\R$', '$x\neq 0$']
+    correct: 1
+    explain: 'O arctg aceita qualquer real, e $x^2-5x$ existe sempre.'
+  - q: 'Quanto é $\lim_{x\to+\infty}\arctg x$?'
+    options: ['$+\infty$', '$\frac{\pi}{2}$', '$\pi$', '$0$']
+    correct: 1
+    explain: 'O gráfico aproxima-se da assíntota $y=\frac{\pi}{2}$.'
+  - q: 'Quanto é $\arccotg 0$?'
+    options: ['$0$', '$\frac{\pi}{2}$', 'não existe']
+    correct: 1
+    explain: '$\cotg\frac{\pi}{2}=\frac{\cos(\pi/2)}{\sen(\pi/2)}=0$, e $\frac{\pi}{2}\in]0,\pi[$.'
+
+exercises:
+  - id: at-1
+    level: 1
+    source: 'Ficha 1, ex. 10 a)–d)'
+    statement: |-
+      Calcule:
+
+      a) $\arctg 1+\arctg(-1)$  b) $\arctg\sqrt3+\arctg 0$  c) $\arctg\frac{\sqrt3}{3}-\arctg\left(-\frac{\sqrt3}{3}\right)$  d) $\arctg(-\sqrt3)$
+    hint1: 'Usa a tabela: $\tg\frac{\pi}{6}=\frac{\sqrt3}{3}$, $\tg\frac{\pi}{4}=1$, $\tg\frac{\pi}{3}=\sqrt3$.'
+    hint2: '$\arctg(-a)=-\arctg a$.'
+    solution:
+      - 'a) $\frac{\pi}{4}-\frac{\pi}{4}=0$.'
+      - 'b) $\frac{\pi}{3}+0=\frac{\pi}{3}$.'
+      - 'c) $\frac{\pi}{6}-\left(-\frac{\pi}{6}\right)=\frac{\pi}{3}$.'
+      - 'd) $-\frac{\pi}{3}$.'
+    answer: 'a) $0$ b) $\frac{\pi}{3}$ c) $\frac{\pi}{3}$ d) $-\frac{\pi}{3}$'
+    value: [['atan(1)+atan(-1)', '0'], ['atan(sqrt(3))+atan(0)', 'pi/3'], ['atan(sqrt(3)/3)-atan(-sqrt(3)/3)', 'pi/3'], ['atan(-sqrt(3))', '-pi/3']]
+  - id: at-2
+    level: 2
+    source: 'Ficha 1, ex. 10 e)–g)'
+    statement: |-
+      Calcule:
+
+      a) $\tg(\arctg 10)+\arctg\left(\tg\left(-\frac{\pi}{7}\right)\right)$  b) $\cotg(\arctg 5)$  c) $\cos(\arctg(-3))$
+    hint1: 'a) $-\frac{\pi}{7}\in\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$.'
+    hint2: 'c) $\cos(\arctg a)=\frac{1}{\sqrt{1+a^2}}$.'
+    solution:
+      - 'a) $10+\left(-\frac{\pi}{7}\right)=10-\frac{\pi}{7}$.'
+      - 'b) $\cotg=\frac{1}{\tg}$, logo $\cotg(\arctg 5)=\frac15$.'
+      - 'c) Seja $\theta=\arctg(-3)$: $\tg\theta=-3$ e $\cos\theta>0$. $\cos^2\theta=\frac{1}{1+\tg^2\theta}=\frac{1}{10}$, logo $\cos\theta=\frac{1}{\sqrt{10}}=\frac{\sqrt{10}}{10}$.'
+    answer: 'a) $10-\frac{\pi}{7}$ b) $\frac15$ c) $\frac{\sqrt{10}}{10}$'
+    value: [['tan(atan(10))+atan(tan(-pi/7))', '10-pi/7'], ['1/tan(atan(5))', '1/5'], ['cos(atan(-3))', 'sqrt(10)/10']]
+  - id: at-3
+    level: 2
+    source: 'Ficha 1, ex. 15'
+    statement: |-
+      Calcule:
+
+      a) $\arccotg 1+\arccotg(-1)$  b) $\arccotg\frac{\sqrt3}{3}+\arccotg 0$  c) $\arccotg(-\sqrt3)$  d) $\tg\left(\arccotg\frac15\right)$  e) $\sen\left(\arccotg\frac13\right)$
+    hint1: 'O arccotg dá ângulos em $]0,\pi[$. Para negativos: $\arccotg(-a)=\pi-\arccotg a$.'
+    hint2: 'e) Se $\cotg\theta=\frac13$ com $\theta\in]0,\pi[$, então $\sen\theta>0$ e $\sen^2\theta=\frac{1}{1+\cotg^2\theta}$.'
+    solution:
+      - 'a) $\frac{\pi}{4}+\left(\pi-\frac{\pi}{4}\right)=\pi$.'
+      - 'b) $\frac{\pi}{3}+\frac{\pi}{2}=\frac{5\pi}{6}$.'
+      - 'c) $\pi-\arccotg\sqrt3=\pi-\frac{\pi}{6}=\frac{5\pi}{6}$.'
+      - 'd) $\tg=\frac{1}{\cotg}$: $\tg(\arccotg\frac15)=5$.'
+      - 'e) $\sen^2\theta=\frac{1}{1+\frac19}=\frac{9}{10}$, logo $\sen\theta=\frac{3}{\sqrt{10}}=\frac{3\sqrt{10}}{10}$.'
+    answer: 'a) $\pi$ b) $\frac{5\pi}{6}$ c) $\frac{5\pi}{6}$ d) $5$ e) $\frac{3\sqrt{10}}{10}$'
+    value: [['acot(1)+(pi-acot(1))', 'pi'], ['acot(sqrt(3)/3)+pi/2', '5*pi/6'], ['pi-acot(sqrt(3))', '5*pi/6'], ['tan(acot(1/5))', '5'], ['sin(acot(1/3))', '3*sqrt(10)/10']]
+  - id: at-4
+    level: 2
+    source: 'Ficha 1, ex. 27 a)'
+    statement: 'Considere $f(x)=\arctg\sqrt{x}$. Determine o domínio, o contradomínio e a expressão da função inversa de $f$.'
+    hint1: 'O arctg aceita tudo; a raiz exige $x\ge0$.'
+    hint2: '$\sqrt x$ dá todos os valores $\ge0$, por isso o arctg só dá valores em $[0,\frac{\pi}{2}[$.'
+    solution:
+      - 'Domínio: $x\ge0$, $D_f=[0,+\infty[$. (A ficha escreve $\R^+$; repara que em $x=0$ também funciona: $\arctg 0=0$.)'
+      - '$\sqrt x\in[0,+\infty[$ e o arctg é crescente, logo $f(x)\in\left[0,\frac{\pi}{2}\right[$.'
+      - 'Inversa: $y=\arctg\sqrt x\iff\sqrt x=\tg y\iff x=\tg^2 y$ (com $y\in[0,\frac{\pi}{2}[$, onde $\tg y\ge0$).'
+    answer: '$D_f=[0,+\infty[$, $D''_f=\left[0,\frac{\pi}{2}\right[$, $f^{-1}(x)=\tg^2 x$.'
+    value: { f: 'atan(sqrt(x))', finv: 'tan(x)**2', dom: ['0', 'oo'], img: ['0', 'pi/2'] }
+  - id: at-5
+    level: 2
+    source: 'Ficha 1, ex. 16'
+    statement: 'Considere $f(x)=\arccotg\sqrt{4-x}-\dfrac{\pi}{2}$. a) Determine o domínio. b) Calcule os zeros.'
+    hint1: 'A raiz exige $4-x\ge0$.'
+    hint2: '$\arccotg u=\frac{\pi}{2}\iff u=\cotg\frac{\pi}{2}=0$.'
+    solution:
+      - 'a) $4-x\ge0\iff x\le4$. $D_f=]-\infty,4]$.'
+      - 'b) $f(x)=0\iff\arccotg\sqrt{4-x}=\frac{\pi}{2}\iff\sqrt{4-x}=0\iff x=4$.'
+    answer: 'a) $]-\infty,4]$ b) $x=4$'
+  - id: at-6
+    level: 3
+    source: 'Ficha 1, ex. 14'
+    statement: 'Considere $f(x)=-\dfrac{4\pi}{3}+\arctg\dfrac{x+3}{x}$. a) Determine o domínio, o contradomínio e a função inversa de $f$. b) Calcule $f(-3)-f\left(-\frac32\right)$.'
+    hint1: 'Escreve $\frac{x+3}{x}=1+\frac3x$. Que valor é que esta expressão **nunca** dá?'
+    hint2: 'Como $1+\frac3x\neq1$, o arctg nunca vale $\arctg 1=\frac{\pi}{4}$: há um ponto a tirar ao contradomínio.'
+    solution:
+      - 'Domínio: $x\neq0$. $D_f=\R\setminus\{0\}$.'
+      - '$\frac{x+3}{x}=1+\frac3x$ dá todos os reais **exceto** $1$. Logo $\arctg\frac{x+3}{x}\in\left]-\frac{\pi}{2},\frac{\pi}{2}\right[\setminus\left\{\frac{\pi}{4}\right\}$.'
+      - 'Somando $-\frac{4\pi}{3}$: $D''_f=\left]-\frac{11\pi}{6},-\frac{5\pi}{6}\right[\setminus\left\{-\frac{13\pi}{12}\right\}$.'
+      - 'Inversa: $\frac{x+3}{x}=\tg\left(y+\frac{4\pi}{3}\right)$. Chamando $T$ à tangente: $1+\frac3x=T\iff x=\frac{3}{T-1}$. Logo $f^{-1}(x)=\dfrac{3}{\tg\left(x+\frac{4\pi}{3}\right)-1}$.'
+      - 'b) $f(-3)=-\frac{4\pi}{3}+\arctg 0$ e $f(-\frac32)=-\frac{4\pi}{3}+\arctg\frac{3/2}{-3/2}=-\frac{4\pi}{3}+\arctg(-1)$.'
+      - 'Diferença: $0-\left(-\frac{\pi}{4}\right)=\frac{\pi}{4}$.'
+    answer: 'a) $D_f=\R\setminus\{0\}$, $D''_f=\left]-\frac{11\pi}{6},-\frac{5\pi}{6}\right[\setminus\{-\frac{13\pi}{12}\}$, $f^{-1}(x)=\frac{3}{\tg(x+\frac{4\pi}{3})-1}$. b) $\frac{\pi}{4}$.'
+    value: { f: '-4*pi/3+atan((x+3)/x)', finv: '3/(tan(x+4*pi/3)-1)', img: ['-11*pi/6', '-5*pi/6'], diff: ['-3', '-3/2', 'pi/4'] }

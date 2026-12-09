@@ -1,0 +1,421 @@
+id: lhopital
+order: 6
+chapter: 1
+section: '1.4'
+title: 'Regra de L’Hôpital e indeterminações'
+short: 'L’Hôpital'
+minutes: 60
+peso: '≈ 3 valores (sai sempre)'
+oneLiner: 'Uma indeterminação é um "cabo de guerra" entre duas forças em que não se sabe quem ganha. Quando um limite dá $\frac00$ ou $\frac{\infty}{\infty}$, **derivas o numerador e o denominador separadamente** e calculas o limite outra vez. As outras indeterminações ($0\cdot\infty$, $\infty-\infty$, $1^\infty$, $0^0$, $\infty^0$) transformam-se primeiro numa destas duas.'
+
+intuition:
+  analogy: |-
+    Um limite pergunta: **"de que valor se aproxima a expressão quando o $x$ chega muito perto de um sítio?"**. Normalmente basta substituir. Mas às vezes, ao substituir, aparecem **duas forças a puxar em sentidos contrários**, e não dá para saber quem ganha só a olhar. A isso chama-se **indeterminação**.
+
+    Pensa em $0\cdot\infty$ como um **cabo de guerra**: um fator está a encolher para zero (puxa o produto para $0$) e o outro está a crescer sem parar (puxa o produto para $\infty$). Quem ganha? **Depende de qual é mais rápido.** Pode dar $0$, pode dar $\infty$, pode dar $7$… Por isso "$0\cdot\infty$" não é um número: é um **aviso** de que tens de fazer mais contas.
+
+    A regra de L’Hôpital é a ferramenta que decide o cabo de guerra: compara as **velocidades** (as derivadas) de cima e de baixo. Só funciona com frações ($\frac00$ ou $\frac{\infty}{\infty}$), por isso as outras indeterminações transformam-se primeiro numa fração.
+  diagram:
+    type: flow
+    nodes: ['Substitui: que tipo de indeterminação dá?', 'Se não for fração, transforma até ficar $\frac00$ ou $\frac{\infty}{\infty}$', 'Deriva **em cima** e **em baixo** (separados!)', 'Substitui outra vez; se ainda for indeterminado, repete']
+
+theory:
+  - kind: def
+    title: 'Primeiro: as contas com $0$ e $\infty$ que NÃO são indeterminações'
+    body: |-
+      Antes de mais, tens de saber o que **dá logo resultado**. Nestes casos não há luta, porque as duas forças puxam para o mesmo lado (ou uma delas é um número normal):
+
+      - $\infty+\infty=\infty$ e $\infty\cdot\infty=\infty$ (os dois a crescer).
+      - $5\cdot\infty=\infty$ e $\dfrac{\infty}{5}=\infty$ (um número normal não trava o infinito).
+      - $\dfrac{5}{\infty}=0$ (dividir 5 por um número gigante dá quase nada).
+      - $\dfrac{5}{0^+}=+\infty$ (dividir 5 por um número minúsculo positivo dá um número gigante).
+      - $\dfrac{0}{\infty}=0$ e $\dfrac{\infty}{0^+}=+\infty$ (os dois puxam para o mesmo lado).
+      - $e^{+\infty}=+\infty$, $\ e^{-\infty}=0$, $\ \ln(0^+)=-\infty$, $\ \ln(+\infty)=+\infty$.
+      - $0^{+\infty}=0$ (um número pequeno multiplicado por ele próprio muitas vezes fica ainda mais pequeno).
+
+      > Aqui não usas L’Hôpital: escreves logo o resultado.
+  - kind: def
+    title: 'As 7 indeterminações (e porque é que são indeterminadas)'
+    body: |-
+      São estas, e **só** estas:
+      $$\frac00,\qquad \frac{\infty}{\infty},\qquad 0\cdot\infty,\qquad \infty-\infty,\qquad 1^\infty,\qquad 0^0,\qquad \infty^0$$
+      Em todas há duas forças contrárias. A melhor maneira de perceber é ver que **a mesma indeterminação pode dar resultados diferentes**. Por exemplo, com $x\to0^+$, o $x$ vai para $0$ e o $\frac1x$ vai para $\infty$, por isso todos estes são "$0\cdot\infty$":
+      - $x\cdot\dfrac{1}{x}=1\ \to\ 1$ (empate: ficam iguais)
+      - $x^2\cdot\dfrac{1}{x}=x\ \to\ 0$ (o zero é mais rápido e ganha)
+      - $x\cdot\dfrac{1}{x^2}=\dfrac1x\ \to\ +\infty$ (o infinito é mais rápido e ganha)
+
+      Três respostas diferentes para o mesmo "$0\cdot\infty$". É por isso que não podes dizer "zero vezes qualquer coisa é zero": quando a outra coisa é **infinito**, nada está decidido.
+    diagram:
+      type: table
+      head: ['Indeterminação', 'Exemplo', 'Dá']
+      rows:
+        - ['$\frac00$', '$\frac{x^2}{x}$, $\frac{x}{x}$, $\frac{x}{x^2}$ com $x\to0^+$', '$0$, $1$, $+\infty$']
+        - ['$\frac{\infty}{\infty}$', '$\frac{x}{x^2}$, $\frac{2x}{x}$, $\frac{x^2}{x}$ com $x\to+\infty$', '$0$, $2$, $+\infty$']
+        - ['$\infty-\infty$', '$(x+5)-x$, $\ x^2-x$ com $x\to+\infty$', '$5$, $+\infty$']
+        - ['$1^\infty$', '$\left(1+\frac1x\right)^x$, $\ \left(1+\frac{1}{x^2}\right)^x$ com $x\to+\infty$', '$e$, $1$']
+      caption: 'A mesma indeterminação dá resultados diferentes. Por isso é que tens de fazer contas.'
+  - kind: theorem
+    title: 'A regra de L’Hôpital'
+    body: |-
+      Se ao substituir dá $\dfrac00$ ou $\dfrac{\infty}{\infty}$, então
+      $$\lim\frac{f(x)}{g(x)}=\lim\frac{f'(x)}{g'(x)}$$
+      Ou seja: **derivas o de cima, derivas o de baixo, e calculas o limite outra vez.** Se voltar a dar $\frac00$ ou $\frac{\infty}{\infty}$, podes aplicar outra vez.
+
+      Ex.: $\displaystyle\lim_{x\to0}\frac{\sen x}{x}$ dá $\frac{\sen0}{0}=\frac00$. Então:
+      $$\lim_{x\to0}\frac{\sen x}{x}\ \stackrel{\text{L’H}}{=}\ \lim_{x\to0}\frac{\cos x}{1}=\frac{\cos0}{1}=1$$
+
+      >> Cima e baixo em separado (não é a regra do quociente!)
+      >> - Cima: $(\sen x)'=\cos x$.
+      >> - Baixo: $(x)'=1$.
+
+      **Condições** (escreve-as no teste): $f$ e $g$ deriváveis perto do ponto e $g'(x)\neq0$ perto do ponto. Vale para $x\to c$, $x\to c^\pm$ e $x\to\pm\infty$.
+  - kind: note
+    title: 'Os 2 erros que custam mais pontos'
+    body: |-
+      1. **Usar a regra do quociente.** Em L’Hôpital não derivas a fração $\frac fg$: derivas $f$ sozinho e $g$ sozinho. **Não** uses $\frac{f'g-fg'}{g^2}$.
+      2. **Aplicar L’Hôpital quando já não é indeterminação.** Ex.: $\lim_{x\to0}\frac{\cos x}{1}=1$. Já não é $\frac00$, por isso **paras** e substituis. Se derivasses outra vez darias $\frac{-\sen x}{0}$, que está errado.
+  - kind: theorem
+    title: '$0\cdot\infty$: passa um dos fatores para baixo'
+    body: |-
+      L’Hôpital só aceita frações, por isso transformas o produto numa fração. O truque é que **multiplicar por $g$ é o mesmo que dividir por $\frac1g$**:
+      $$f\cdot g=\frac{f}{\ \frac1g\ }$$
+      (Confirma com números: $6\cdot3=\frac{6}{1/3}=18$.)
+
+      **Exemplo passo a passo:** $\displaystyle\lim_{x\to0^+}x\ln x$.
+
+      **1. Identificar.** $x\to0$ e $\ln x\to-\infty$. É $0\cdot\infty$. (Com números: $x=0{,}1$ dá $-0{,}23$; $x=0{,}01$ dá $-0{,}046$; $x=0{,}001$ dá $-0{,}0069$. Parece ir para $0$, mas vamos prová-lo.)
+
+      **2. Escolher qual vai para baixo.** Manda o $x$ para baixo e deixa o $\ln x$ em cima:
+      $$x\ln x=\frac{\ln x}{\ \frac1x\ }\quad\to\quad\frac{-\infty}{+\infty}$$
+      Agora é uma fração do tipo $\frac{\infty}{\infty}$ e já podes usar L’Hôpital.
+
+      **3. Aplicar L’Hôpital.**
+      $$\lim_{x\to0^+}\frac{\ln x}{1/x}\ \stackrel{\text{L’H}}{=}\ \lim_{x\to0^+}\frac{\frac1x}{-\frac{1}{x^2}}$$
+
+      >> Derivada do $\ln$ (cima) + potência com expoente negativo (baixo)
+      >> - Cima: $(\ln x)'=\dfrac1x$.
+      >> - Baixo: $\dfrac1x=x^{-1}$, logo $(x^{-1})'=-1\cdot x^{-2}=-\dfrac{1}{x^2}$.
+
+      **4. Simplificar** (dividir por uma fração é multiplicar pela inversa):
+      $$\frac{\frac1x}{-\frac{1}{x^2}}=\frac1x\cdot\left(-\frac{x^2}{1}\right)=-x\quad\to\quad0$$
+      Resposta: $\lim_{x\to0^+}x\ln x=0$. O $x$ ganhou o cabo de guerra.
+
+      **Porque é que deixei o $\ln$ em cima?** Se fizesse ao contrário, $\frac{x}{1/\ln x}$, teria de derivar $\frac{1}{\ln x}$, que dá $-\frac{1}{x\ln^2x}$, e a conta ficava pior do que no início. **Regra prática: o $\ln$ fica sempre em cima** (a derivada dele, $\frac1x$, é simples).
+  - kind: theorem
+    title: '$\infty-\infty$: junta numa só fração'
+    body: |-
+      Pões as duas parcelas com o **mesmo denominador**. Normalmente fica $\frac00$.
+
+      **Exemplo:** $\displaystyle\lim_{x\to0^+}\left(\frac1x-\frac{1}{\sen x}\right)$. Os dois vão para $+\infty$: é $\infty-\infty$.
+
+      **1. Mesmo denominador** (multiplicas cruzado, como em $\frac1a-\frac1b=\frac{b-a}{ab}$):
+      $$\frac1x-\frac{1}{\sen x}=\frac{\sen x-x}{x\sen x}\quad\to\quad\frac00$$
+
+      **2. L’Hôpital** (duas vezes, porque a 1.ª ainda dá $\frac00$):
+      $$\stackrel{\text{L’H}}{=}\lim\frac{\cos x-1}{\sen x+x\cos x}\ \stackrel{\text{L’H}}{=}\ \lim\frac{-\sen x}{\cos x+\cos x-x\sen x}=\frac{0}{2}=0$$
+
+      >> Cima e baixo em separado; em baixo, regra do produto $(uv)'=u'v+uv'$
+      >> - 1.ª vez, cima: $(\sen x-x)'=\cos x-1$. Baixo: $(x\sen x)'=1\cdot\sen x+x\cos x$.
+      >> - 2.ª vez, cima: $(\cos x-1)'=-\sen x$. Baixo: $(\sen x)'+(x\cos x)'=\cos x+\left(\cos x-x\sen x\right)$.
+  - kind: theorem
+    title: '$1^\infty$, $0^0$ e $\infty^0$: o truque do $e$ e do $\ln$'
+    body: |-
+      Estas três aparecem quando **o $x$ está no expoente**. A ideia é tirar o expoente lá de cima com o logaritmo. Como $f=e^{\ln f}$, temos:
+      $$f^{\,g}=\left(e^{\ln f}\right)^g=e^{\,g\ln f}$$
+      Agora o difícil está todo no **expoente** $g\ln f$, que é um produto do tipo $0\cdot\infty$, e esse já sabes resolver.
+
+      **Receita:**
+      1. Escreves $f^g=e^{\,g\ln f}$.
+      2. Calculas **só o limite do expoente**, $\lim g\ln f$. Chama-lhe $L$.
+      3. A resposta é $e^L$. **Não te esqueças do $e$ no fim!**
+
+      **Porque é que $1^\infty$ é indeterminado?** A base está quase a 1 (puxa para 1) mas o expoente é enorme (puxa para longe de 1). $1{,}01^{100}\approx2{,}7$, mas $1{,}0001^{100}\approx1{,}01$: depende de quem é mais rápido.
+
+      **Exemplo:** $\displaystyle\lim_{x\to+\infty}\left(1+\frac1x\right)^x$. A base vai para $1$ e o expoente para $\infty$: é $1^\infty$.
+
+      **1.** $\left(1+\frac1x\right)^x=e^{\,x\ln\left(1+\frac1x\right)}$.
+
+      **2.** Expoente: $x\ln\left(1+\frac1x\right)$ é $\infty\cdot0$. Mandas o $x$ para baixo:
+      $$\frac{\ln\left(1+\frac1x\right)}{\frac1x}\ \to\ \frac00\ \ \stackrel{\text{L’H}}{=}\ \ \frac{\dfrac{-1/x^2}{1+\frac1x}}{-\frac{1}{x^2}}=\frac{1}{1+\frac1x}\ \to\ 1$$
+
+      >> $\ln$ com cadeia (cima), potência negativa (baixo)
+      >> - Cima: $(\ln u)'=\dfrac{u'}{u}$ com $u=1+\frac1x$ e $u'=-\dfrac{1}{x^2}$.
+      >> - Baixo: $\left(\frac1x\right)'=-\dfrac{1}{x^2}$.
+      >> - Os dois $-\frac{1}{x^2}$ cortam-se.
+
+      **3.** O expoente vai para $L=1$, logo o limite é $e^1=e$.
+  - kind: example
+    title: '$0^0$ e $\infty^0$: mais dois exemplos rápidos'
+    body: |-
+      **$0^0$:** $\displaystyle\lim_{x\to0^+}x^x=\lim e^{\,x\ln x}$. O expoente $x\ln x$ já foi calculado acima e dá $0$. Logo o limite é $e^0=1$.
+
+      **$\infty^0$:** $\displaystyle\lim_{x\to+\infty}x^{1/x}=\lim e^{\frac{\ln x}{x}}$. O expoente $\frac{\ln x}{x}$ é $\frac{\infty}{\infty}$:
+      $$\frac{\ln x}{x}\ \stackrel{\text{L’H}}{=}\ \frac{1/x}{1}=\frac1x\ \to\ 0$$
+      Logo o limite é $e^0=1$.
+  - kind: note
+    title: 'Resumo: o que fazer com cada indeterminação'
+    body: 'Imprime isto na cabeça. Só os dois primeiros tipos levam L’Hôpital diretamente; os outros transformam-se primeiro.'
+    diagram:
+      type: table
+      head: ['Tipo', 'O que fazes', 'Fica']
+      rows:
+        - ['$\frac00$ ou $\frac{\infty}{\infty}$', 'L’Hôpital logo: derivas cima e baixo', '—']
+        - ['$0\cdot\infty$', '$f\cdot g=\frac{f}{1/g}$ (o $\ln$ fica em cima)', '$\frac00$ ou $\frac{\infty}{\infty}$']
+        - ['$\infty-\infty$', 'Junta numa só fração (mesmo denominador)', '$\frac00$']
+        - ['$1^\infty$, $0^0$, $\infty^0$', '$f^g=e^{\,g\ln f}$; calcula o limite do expoente', 'expoente $0\cdot\infty$; no fim, $e^L$']
+  - kind: note
+    title: 'Para confirmares a resposta: quem cresce mais depressa'
+    body: 'Quando $x\to+\infty$: $\ln x\ll x^n\ll e^x$. O logaritmo é o mais lento, as potências vêm a seguir e a exponencial ganha a todos. Ex.: $\frac{x^3}{e^x}\to0$ (a exponencial em baixo ganha) e $\frac{x}{\ln x}\to+\infty$ (o $x$ em cima ganha ao $\ln$).'
+
+method:
+  quando: 'Qualquer limite que, ao substituir, dê uma indeterminação.'
+  passos:
+    - titulo: 'Substitui e identifica o tipo'
+      faz: 'Escreve o tipo de indeterminação: "$\frac00$", "$\frac{\infty}{\infty}$", "$0\cdot\infty$", "$1^\infty$", …'
+      porque: 'Escrever o tipo vale pontos e diz-te que transformação fazer.'
+    - titulo: 'Transforma até ficar $\frac00$ ou $\frac{\infty}{\infty}$'
+      faz: '$0\cdot\infty$: passa um fator para o denominador. $\infty-\infty$: junta numa fração. Potências: usa $e^{\,g\ln f}$ e trabalha só com o expoente.'
+    - titulo: 'Aplica L’Hôpital'
+      faz: 'Escreve $\stackrel{\text{L’H}}{=}$ e deriva **em cima** e **em baixo** separadamente.'
+      armadilha: 'Só podes aplicar L’Hôpital a $\frac00$ ou $\frac{\infty}{\infty}$. Se já não for indeterminação, **para** e substitui.'
+    - titulo: 'Simplifica e substitui outra vez'
+      faz: 'Se ainda for $\frac00$ ou $\frac{\infty}{\infty}$, aplica L’Hôpital de novo.'
+    - titulo: 'Se usaste o logaritmo, volta ao $e$'
+      faz: 'Se o expoente deu $L$, o limite pedido é $e^L$.'
+
+example:
+  statement: 'Calcule $\displaystyle\lim_{x\to+\infty}\frac{e^{2x}+2x}{e^{3x}+x}$. *(Teste A 2025/26, pergunta 3)*'
+  steps:
+    - title: 'Identificar'
+      body: 'Em cima $e^{2x}+2x\to+\infty$; em baixo $e^{3x}+x\to+\infty$. Indeterminação $\frac{\infty}{\infty}$.'
+      why: 'Só agora podemos usar L’Hôpital.'
+    - title: '1.ª vez L’Hôpital'
+      body: |-
+        $\stackrel{\text{L’H}}{=}\lim_{x\to+\infty}\dfrac{2e^{2x}+2}{3e^{3x}+1}$.
+
+        >> Em L'Hôpital derivas **cima e baixo em separado** (não é a regra do quociente!)
+        >> - Cima: $(e^{2x})'=2e^{2x}$ (**exponencial com cadeia**, $u=2x$, $u'=2$) e $(2x)'=2$.
+        >> - Baixo: $(e^{3x})'=3e^{3x}$ ($u=3x$, $u'=3$) e $(x)'=1$.
+      why: '$(e^{2x})''=2e^{2x}$, $(2x)''=2$, $(e^{3x})''=3e^{3x}$, $(x)''=1$.'
+    - title: 'Continua $\frac{\infty}{\infty}$'
+      body: |-
+        $\stackrel{\text{L’H}}{=}\lim_{x\to+\infty}\dfrac{4e^{2x}}{9e^{3x}}$.
+
+        >> Exponencial com cadeia + constante (outra vez, cima e baixo em separado)
+        >> - Cima: $(2e^{2x})'=2\cdot2e^{2x}=4e^{2x}$ e $(2)'=0$.
+        >> - Baixo: $(3e^{3x})'=3\cdot3e^{3x}=9e^{3x}$ e $(1)'=0$.
+      why: 'As constantes 2 e 1 desaparecem ao derivar.'
+    - title: 'Simplificar'
+      body: '$\dfrac{4e^{2x}}{9e^{3x}}=\dfrac49e^{2x-3x}=\dfrac49e^{-x}$.'
+      why: '$\frac{e^a}{e^b}=e^{a-b}$. Já não há indeterminação.'
+    - title: 'Calcular'
+      body: '$\lim_{x\to+\infty}\frac49e^{-x}=\frac49\cdot0=0$.'
+      why: '$e^{-x}=\frac{1}{e^x}\to0$.'
+  answer: '$\displaystyle\lim_{x\to+\infty}\frac{e^{2x}+2x}{e^{3x}+x}=0$. (Faz sentido: $e^{3x}$ cresce mais depressa do que $e^{2x}$.)'
+
+mistakes:
+  - wrong: 'Usar a regra do quociente: $\left(\frac fg\right)''$.'
+    right: 'L’Hôpital: $\frac{f''}{g''}$, cada uma derivada separadamente.'
+  - wrong: 'Aplicar L’Hôpital a $\frac{1}{0^+}$ ou a $\frac{5}{\infty}$.'
+    right: 'Isso não é indeterminação: $\frac{1}{0^+}=+\infty$ e $\frac{5}{\infty}=0$.'
+  - wrong: 'Num limite $1^\infty$, calcular o expoente e dar esse valor como resposta.'
+    right: 'Se $\lim g\ln f=L$, a resposta é $e^L$, não $L$.'
+  - wrong: '$1^\infty=1$.'
+    right: '$1^\infty$ é indeterminação. Por exemplo, $\left(1+\frac1x\right)^x\to e$.'
+
+quiz:
+  - q: 'Que tipo de indeterminação é $\lim_{x\to0^+}x\ln x$?'
+    options: ['$\frac00$', '$0\cdot\infty$', '$\infty-\infty$', 'não é indeterminação']
+    correct: 1
+    explain: '$x\to0$ e $\ln x\to-\infty$.'
+  - q: 'Quanto é $\lim_{x\to0}\frac{\sen(3x)}{x}$?'
+    options: ['$1$', '$3$', '$0$', '$\frac13$']
+    correct: 1
+    explain: '$\frac00$; L’Hôpital: $\frac{3\cos 3x}{1}\to3$.'
+  - q: 'Para $\lim(\cos x)^{1/x^2}$ começas por calcular…'
+    options: ['$\lim\frac{1}{x^2}$', '$\lim\frac{\ln\cos x}{x^2}$', '$\lim\cos x$']
+    correct: 1
+    explain: '$f^g=e^{g\ln f}$: o expoente é $\frac{1}{x^2}\ln\cos x=\frac{\ln\cos x}{x^2}$.'
+  - q: 'Quanto é $\lim_{x\to+\infty}\frac{x^5}{e^x}$?'
+    options: ['$+\infty$', '$0$', '$1$']
+    correct: 1
+    explain: 'A exponencial cresce mais depressa do que qualquer potência (5 vezes L’Hôpital dá $\frac{120}{e^x}\to0$).'
+
+exercises:
+  - id: lh-1
+    level: 1
+    source: 'Slides, Exemplo 1.19'
+    statement: 'Calcule $\displaystyle\lim_{x\to0^+}x\ln x$.'
+    hint1: 'É $0\cdot(-\infty)$. Escreve $x\ln x=\frac{\ln x}{1/x}$.'
+    hint2: 'Depois de L’Hôpital: $\frac{1/x}{-1/x^2}=-x$.'
+    solution:
+      - 'Indeterminação $0\cdot\infty$. Escrevemos $x\ln x=\dfrac{\ln x}{1/x}$, que dá $\frac{-\infty}{+\infty}$.'
+      - |-
+        $\stackrel{\text{L’H}}{=}\lim_{x\to0^+}\dfrac{1/x}{-1/x^2}=\lim_{x\to0^+}\left(\frac1x\cdot\frac{x^2}{-1}\right)=\lim_{x\to0^+}(-x)=0$.
+
+        >> Derivada do $\ln$ (cima) + potência com expoente negativo (baixo)
+        >> - Cima: $(\ln x)'=\dfrac1x$.
+        >> - Baixo: $\dfrac1x=x^{-1}$, logo $(x^{-1})'=-1\cdot x^{-2}=-\dfrac{1}{x^2}$ (**regra da potência**).
+        >> - Depois é só simplificar a fração de frações: dividir é multiplicar pelo inverso.
+    answer: '$0$'
+    value: ['x*log(x)', '0+', '0']
+  - id: lh-2
+    level: 1
+    source: 'Ficha 1, ex. 25'
+    statement: 'Calcule $\displaystyle\lim_{x\to+\infty}\frac{x^3}{(\ln x)^2}$.'
+    hint1: 'É $\frac{\infty}{\infty}$. Deriva: $(\ln x)^2$ dá $2\ln x\cdot\frac1x$.'
+    hint2: 'Simplifica antes de aplicar outra vez.'
+    solution:
+      - |-
+        $\frac{\infty}{\infty}$. $\stackrel{\text{L’H}}{=}\lim\dfrac{3x^2}{2\ln x\cdot\frac1x}=\lim\dfrac{3x^3}{2\ln x}$.
+
+        >> Potência (cima) + potência com cadeia (baixo): $(u^n)'=n\,u^{n-1}\,u'$
+        >> - Cima: $(x^3)'=3x^2$.
+        >> - Baixo: $(\ln x)^2$ é "algo ao quadrado", com $u=\ln x$ e $u'=\dfrac1x$.
+        >> - Dá $2(\ln x)^{1}\cdot\dfrac1x=2\ln x\cdot\dfrac1x$.
+        >> - Simplificar: $\dfrac{3x^2}{2\ln x/x}=\dfrac{3x^3}{2\ln x}$.
+      - |-
+        Continua $\frac{\infty}{\infty}$. $\stackrel{\text{L’H}}{=}\lim\dfrac{9x^2}{2/x}=\lim\dfrac{9x^3}{2}=+\infty$.
+
+        >> Potência (cima) + constante × $\ln$ (baixo)
+        >> - Cima: $(3x^3)'=3\cdot3x^2=9x^2$.
+        >> - Baixo: $(2\ln x)'=2\cdot\dfrac1x=\dfrac2x$.
+    answer: '$+\infty$'
+    value: ['x**3/log(x)**2', 'oo', 'oo']
+  - id: lh-3
+    level: 2
+    source: 'Ficha 1, ex. 3 c)'
+    statement: 'Sabendo que $f^{-1}(x)=\frac13\left(-1+\sen\left(x+\frac{\pi}{6}\right)\right)$, calcule $\displaystyle\lim_{x\to\frac{\pi}{3}}\frac{3f^{-1}(x)}{\pi-3x}$.'
+    hint1: 'Substitui: $\sen\left(\frac{\pi}{3}+\frac{\pi}{6}\right)=\sen\frac{\pi}{2}=1$. Dá $\frac00$.'
+    hint2: '$3f^{-1}(x)=-1+\sen\left(x+\frac{\pi}{6}\right)$; derivada: $\cos\left(x+\frac{\pi}{6}\right)$.'
+    solution:
+      - '$3f^{-1}(x)=-1+\sen\left(x+\frac{\pi}{6}\right)\to-1+1=0$ e $\pi-3x\to0$: $\frac00$.'
+      - |-
+        $\stackrel{\text{L’H}}{=}\lim_{x\to\frac{\pi}{3}}\dfrac{\cos\left(x+\frac{\pi}{6}\right)}{-3}=\dfrac{\cos\frac{\pi}{2}}{-3}=0$.
+
+        >> Seno com cadeia (cima) + potência (baixo)
+        >> - Cima: $(-1)'=0$ e $\left(\sen\left(x+\frac{\pi}{6}\right)\right)'=u'\cos u$ com $u=x+\frac{\pi}{6}$, $u'=1$. Dá $\cos\left(x+\frac{\pi}{6}\right)$.
+        >> - Baixo: $(\pi-3x)'=0-3=-3$ ($\pi$ é uma constante!).
+    answer: '$0$'
+    value: ['(-1+sin(x+pi/6))/(pi-3*x)', 'pi/3', '0']
+  - id: lh-4
+    level: 2
+    source: 'Ficha 1, ex. 12 c)'
+    statement: 'Sejam $f(x)=-\frac{\pi}{3}+2\arcsen\left(\frac x2\right)$ e $g(x)=x+3\arctg(x-1)$. Calcule $\displaystyle\lim_{x\to1}\frac{f(x)}{g(x)-1}$.'
+    hint1: '$f(1)=-\frac{\pi}{3}+2\cdot\frac{\pi}{6}=0$ e $g(1)-1=0$.'
+    hint2: '$f''(x)=\frac{1}{\sqrt{1-x^2/4}}$ e $g''(x)=1+\frac{3}{1+(x-1)^2}$.'
+    solution:
+      - '$\frac00$, porque $\arcsen\frac12=\frac{\pi}{6}$ e $\arctg 0=0$.'
+      - |-
+        $f'(x)=2\cdot\dfrac{1/2}{\sqrt{1-x^2/4}}=\dfrac{1}{\sqrt{1-x^2/4}}$, $\ f'(1)=\dfrac{1}{\sqrt{3/4}}=\dfrac{2}{\sqrt3}$.
+
+        >> Derivada do arcsen com cadeia: $(\arcsen u)'=\dfrac{u'}{\sqrt{1-u^2}}$
+        >> - $\left(-\frac{\pi}{3}\right)'=0$ (constante).
+        >> - $2\arcsen\frac x2$: o 2 fica de fora, $u=\dfrac x2$, $u'=\dfrac12$, $u^2=\dfrac{x^2}{4}$.
+        >> - Dá $2\cdot\dfrac{1/2}{\sqrt{1-x^2/4}}$, e o $2\cdot\frac12=1$.
+      - |-
+        $g'(x)=1+\dfrac{3}{1+(x-1)^2}$, $\ g'(1)=4$.
+
+        >> Derivada do arctg com cadeia: $(\arctg u)'=\dfrac{u'}{1+u^2}$
+        >> - $(x)'=1$.
+        >> - $3\arctg(x-1)$: o 3 fica de fora, $u=x-1$, $u'=1$. Dá $\dfrac{3}{1+(x-1)^2}$.
+        >> - (Repara que no limite é $g(x)-1$; o $-1$ é constante e a derivada dele é 0.)
+      - '$\stackrel{\text{L’H}}{=}\dfrac{2/\sqrt3}{4}=\dfrac{1}{2\sqrt3}=\dfrac{\sqrt3}{6}$.'
+    answer: '$\frac{\sqrt3}{6}$'
+    value: ['(-pi/3+2*asin(x/2))/(x+3*atan(x-1)-1)', '1', 'sqrt(3)/6']
+  - id: lh-5
+    level: 3
+    source: 'Ficha 1, ex. 24'
+    statement: 'Calcule $\displaystyle\lim_{x\to0}(\cos 3x)^{1/x^2}$.'
+    hint1: 'É $1^\infty$. Calcula o limite do expoente $\frac{\ln\cos3x}{x^2}$.'
+    hint2: '$(\ln\cos3x)''=\frac{-3\sen3x}{\cos3x}=-3\tg 3x$. Vais precisar de L’Hôpital duas vezes.'
+    solution:
+      - 'Indeterminação $1^\infty$. $(\cos3x)^{1/x^2}=e^{\frac{\ln\cos3x}{x^2}}$.'
+      - |-
+        Expoente: $\lim\frac{\ln\cos 3x}{x^2}$ é $\frac00$. $\stackrel{\text{L’H}}{=}\lim\dfrac{-3\tg3x}{2x}$, ainda $\frac00$.
+
+        >> $\ln$ com cadeia + cosseno com cadeia (cima), potência (baixo)
+        >> - Cima: $(\ln u)'=\dfrac{u'}{u}$ com $u=\cos3x$.
+        >> - Para $u'$ usas $(\cos w)'=-w'\sen w$ com $w=3x$, $w'=3$: $u'=-3\sen3x$.
+        >> - Fica $\dfrac{-3\sen3x}{\cos3x}=-3\tg3x$ (porque $\frac{\sen}{\cos}=\tg$).
+        >> - Baixo: $(x^2)'=2x$.
+      - |-
+        $\stackrel{\text{L’H}}{=}\lim\dfrac{-9\,\sec^2 3x}{2}=\dfrac{-9}{2}$ (porque $\sec 0=1$).
+
+        >> Derivada da tangente com cadeia: $(\tg u)'=\dfrac{u'}{\cos^2u}=u'\sec^2u$
+        >> - Cima: $(-3\tg3x)'=-3\cdot\dfrac{3}{\cos^23x}=-9\sec^23x$ ($u=3x$, $u'=3$; $\sec=\frac1{\cos}$).
+        >> - Baixo: $(2x)'=2$.
+      - 'Logo o limite é $e^{-9/2}$.'
+    answer: '$e^{-\frac92}$'
+    value: ['cos(3*x)**(1/x**2)', '0', 'exp(-9/2)']
+  - id: lh-6
+    level: 3
+    source: 'Ficha 1, ex. 26'
+    statement: 'Calcule $\displaystyle\lim_{x\to+\infty}\left(1+e^x\right)^{1/x}$.'
+    hint1: 'É $\infty^0$. Expoente: $\frac{\ln(1+e^x)}{x}$.'
+    hint2: 'L’Hôpital: $\frac{e^x/(1+e^x)}{1}$. Divide em cima e em baixo por $e^x$.'
+    solution:
+      - '$\infty^0$: $(1+e^x)^{1/x}=e^{\frac{\ln(1+e^x)}{x}}$.'
+      - |-
+        Expoente $\frac{\infty}{\infty}$: $\stackrel{\text{L’H}}{=}\lim\dfrac{e^x}{1+e^x}=\lim\dfrac{1}{e^{-x}+1}=1$.
+
+        >> $\ln$ com cadeia (cima) + potência (baixo)
+        >> - Cima: $(\ln u)'=\dfrac{u'}{u}$ com $u=1+e^x$, $u'=0+e^x=e^x$. Dá $\dfrac{e^x}{1+e^x}$.
+        >> - Baixo: $(x)'=1$.
+      - 'Logo o limite é $e^1=e$.'
+    answer: '$e$'
+    value: ['(1+exp(x))**(1/x)', 'oo', 'E']
+  - id: lh-7
+    level: 3
+    source: 'Exame Época Normal 2025/26, pergunta 2 b)'
+    statement: 'Seja $f(x)=\ln(x-1)-x$. Calcule $\displaystyle\lim_{x\to1^+}(x-1)^{1/f(x)}$.'
+    hint1: 'Base $\to0^+$, expoente $\frac{1}{-\infty}\to0$: é $0^0$. Usa $e^{\frac{\ln(x-1)}{f(x)}}$.'
+    hint2: 'O expoente $\frac{\ln(x-1)}{\ln(x-1)-x}$ é $\frac{-\infty}{-\infty}$. Depois de L’Hôpital multiplica em cima e em baixo por $(x-1)$.'
+    solution:
+      - '$0^0$: $(x-1)^{1/f(x)}=e^{\frac{\ln(x-1)}{\ln(x-1)-x}}$.'
+      - |-
+        Expoente: $\frac{-\infty}{-\infty}$. $\stackrel{\text{L’H}}{=}\lim_{x\to1^+}\dfrac{\frac{1}{x-1}}{\frac{1}{x-1}-1}$.
+
+        >> $\ln$ com cadeia: $(\ln u)'=\dfrac{u'}{u}$
+        >> - Cima: $u=x-1$, $u'=1$, logo $(\ln(x-1))'=\dfrac{1}{x-1}$.
+        >> - Baixo: $(\ln(x-1)-x)'=\dfrac{1}{x-1}-1$ (**regra da diferença**, com $(x)'=1$).
+      - 'Multiplicando em cima e em baixo por $(x-1)$: $\dfrac{1}{1-(x-1)}=\dfrac{1}{2-x}\to1$.'
+      - 'Logo o limite é $e^1=e$.'
+    answer: '$e$'
+    value: ['(x-1)**(1/(log(x-1)-x))', '1+', 'E']
+  - id: lh-8
+    level: 3
+    source: 'Exame Época de Recurso 2025/26, pergunta 2 a)'
+    statement: 'Calcule $\displaystyle\lim_{x\to+\infty}\frac{x(1-\ln x)}{\ln(x-1)}$.'
+    hint1: 'Em cima $\to-\infty$, em baixo $\to+\infty$: $\frac{\infty}{\infty}$.'
+    hint2: '$\left(x(1-\ln x)\right)''=(1-\ln x)+x\cdot\left(-\frac1x\right)=-\ln x$.'
+    solution:
+      - |-
+        $\frac{-\infty}{+\infty}$. Derivadas: $(x-x\ln x)'=1-\ln x-1=-\ln x$ e $(\ln(x-1))'=\frac{1}{x-1}$.
+
+        >> Regra do produto (cima) + $\ln$ com cadeia (baixo)
+        >> - Cima: $x(1-\ln x)$ é um produto, $(uv)'=u'v+uv'$, com $u=x$ ($u'=1$) e $v=1-\ln x$ ($v'=0-\frac1x=-\frac1x$).
+        >> - $u'v+uv'=1\cdot(1-\ln x)+x\cdot\left(-\dfrac1x\right)=1-\ln x-1=-\ln x$.
+        >> - Baixo: $(\ln(x-1))'=\dfrac{u'}{u}$ com $u=x-1$, $u'=1$: $\dfrac{1}{x-1}$.
+      - '$\stackrel{\text{L’H}}{=}\lim_{x\to+\infty}\dfrac{-\ln x}{\frac{1}{x-1}}=\lim_{x\to+\infty}\left(-(x-1)\ln x\right)$.'
+      - '$(x-1)\to+\infty$ e $\ln x\to+\infty$, logo o produto com o sinal menos dá $-\infty$.'
+    answer: '$-\infty$'
+    value: ['x*(1-log(x))/log(x-1)', 'oo', '-oo']
+  - id: lh-9
+    level: 2
+    source: 'Ficha 1, ex. 27 b)'
+    statement: 'Calcule $\displaystyle\lim_{x\to0^+}\frac{\arctg\sqrt x}{\sen x}$.'
+    hint1: '$\frac00$. $(\arctg\sqrt x)''=\frac{1}{1+x}\cdot\frac{1}{2\sqrt x}$.'
+    hint2: 'Depois de L’Hôpital, o $\frac{1}{2\sqrt x}$ vai para $+\infty$.'
+    solution:
+      - |-
+        $\frac00$. $\stackrel{\text{L’H}}{=}\lim_{x\to0^+}\dfrac{\frac{1}{(1+x)\,2\sqrt x}}{\cos x}$.
+
+        >> arctg com cadeia (cima): $(\arctg u)'=\dfrac{u'}{1+u^2}$; seno (baixo)
+        >> - Cima: $u=\sqrt x=x^{1/2}$, logo $u'=\dfrac12x^{-1/2}=\dfrac{1}{2\sqrt x}$ (**potência** com expoente $\frac12$), e $u^2=x$.
+        >> - Dá $\dfrac{1}{1+x}\cdot\dfrac{1}{2\sqrt x}=\dfrac{1}{(1+x)\,2\sqrt x}$.
+        >> - Baixo: $(\sen x)'=\cos x$.
+      - 'Quando $x\to0^+$: $\frac{1}{(1+x)2\sqrt x}\to\frac{1}{0^+}=+\infty$ e $\cos x\to1$.'
+      - 'Logo o limite é $+\infty$.'
+    answer: '$+\infty$'
+    value: ['atan(sqrt(x))/sin(x)', '0+', 'oo']

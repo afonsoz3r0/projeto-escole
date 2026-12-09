@@ -1,0 +1,236 @@
+id: dominios-rn
+order: 7
+chapter: 5
+section: '5.1–5.2'
+title: 'Funções de várias variáveis: domínio e representação'
+short: 'Domínios em ℝⁿ'
+minutes: 45
+peso: '≈ 1 a 1,5 valores'
+oneLiner: 'Uma função de duas variáveis $f(x,y)$ recebe um **ponto do plano** e devolve um número. O domínio já não é um intervalo, é uma **região do plano**, e no teste pedem quase sempre para a **desenhar**.'
+
+intuition:
+  analogy: |-
+    Pensa num **mapa de temperaturas**: cada ponto $(x,y)$ do mapa tem uma temperatura $f(x,y)$. Isso é um campo escalar: entra um ponto, sai um número.
+
+    O **domínio** é a parte do mapa onde a temperatura está definida. As regras são as mesmas de sempre (não dividir por zero, nada de raízes pares de negativos, nada de $\ln$ de não-positivos). A diferença é que agora cada condição é uma **região** do plano, com uma linha de fronteira, e o domínio é a **interseção** de todas.
+  diagram:
+    type: region
+    x: [-3, 3]
+    y: [-1, 3]
+    conds: ['y - x^2 > 0', '2 - y - x > 0']
+    curves:
+      - { expr: 'y - x^2', dashed: true, label: 'y = x²', at: [1.55, 2.75] }
+      - { expr: '2 - y - x', dashed: true, label: 'y = 2 − x', at: [0.4, 2.0] }
+    caption: 'Domínio de $f(x,y)=\ln(y-x^2)+\frac{xy}{\sqrt{2-y-x}}$: acima da parábola e abaixo da reta, sem as fronteiras (tracejado).'
+
+theory:
+  - kind: def
+    title: 'Campo escalar e campo vetorial'
+    body: |-
+      - $f:D\subseteq\R^n\to\R$ é um **campo escalar** (sai um número). Ex.: $f(x,y,z)=x^2+y^2+z^2$.
+      - $f:D\subseteq\R^n\to\R^m$ com $m>1$ é um **campo vetorial** (sai um vetor). Ex.: $f(x,y)=(x^2+y^2,\ \ln x)$.
+
+      Neste capítulo trabalhamos quase sempre com campos escalares de 2 ou 3 variáveis.
+  - kind: def
+    title: 'Domínio'
+    body: |-
+      $D_f=\{(x_1,\dots,x_n)\in\R^n:\ f(x_1,\dots,x_n)\in\R\}$. Procuras as mesmas 4 restrições de sempre e escreves **todas** ligadas por "e" ($\wedge$):
+      - $\frac{A}{B}$: $B\neq0$  ·  $\sqrt{A}$: $A\ge0$  ·  $\ln A$: $A>0$  ·  $\sqrt[3]{A}$: sem restrição.
+  - kind: theorem
+    title: 'Como desenhar o domínio no plano'
+    body: |-
+      1. Para cada condição, desenha a **linha de fronteira** (troca o sinal da condição por "="): $y=x^2$ é uma parábola, $x+y=1$ é uma reta, $x^2+y^2=1$ é uma circunferência…
+      2. Linha **contínua** se a fronteira pertence ao domínio ($\ge$, $\le$); **tracejada** se não pertence ($>$, $<$, $\neq$).
+      3. Para saber de que lado fica a região, **experimenta um ponto** fácil, como $(0,0)$: se cumpre a condição, a região é a do lado desse ponto.
+      4. O domínio é a zona onde **todas** as condições se cumprem ao mesmo tempo.
+  - kind: def
+    title: 'Linhas (conjuntos) de nível'
+    body: |-
+      A **linha de nível** $c$ de $f(x,y)$ é o conjunto dos pontos onde $f$ vale $c$: $N_c=\{(x,y)\in D_f: f(x,y)=c\}$. É como as **curvas de nível de um mapa topográfico**.
+
+      Ex.: para $f(x,y)=x^2+y^2$, a linha de nível $c$ é a circunferência $x^2+y^2=c$ (de raio $\sqrt c$) se $c>0$, só o ponto $(0,0)$ se $c=0$, e vazia se $c<0$.
+    diagram:
+      type: contour
+      x: [-3, 3]
+      y: [-2.2, 2.2]
+      expr: 'x^2 + y^2'
+      levels: [0.5, 1, 2, 3, 4]
+      caption: 'Linhas de nível de $f(x,y)=x^2+y^2$: circunferências centradas na origem.'
+  - kind: def
+    title: 'Gráfico'
+    body: 'O gráfico de $f(x,y)$ é uma **superfície** no espaço: $\{(x,y,z)\in\R^3: (x,y)\in D_f,\ z=f(x,y)\}$. Por exemplo, o de $x^2+y^2$ é uma "taça" (paraboloide).'
+
+method:
+  quando: '"Determine analiticamente o domínio de $f$ e represente-o geometricamente."'
+  passos:
+    - titulo: 'Lista as restrições'
+      faz: 'Para cada fração, raiz par e logaritmo, escreve a condição. Junta tudo com $\wedge$: $D_f=\{(x,y)\in\R^2:\ \dots\wedge\dots\}$.'
+    - titulo: 'Simplifica cada condição para uma forma que saibas desenhar'
+      faz: 'Isola o $y$ quando possível: $y-x^2+1>0\iff y>x^2-1$ (por cima da parábola). $x^2+y^2\le4$ é o círculo de raio 2.'
+    - titulo: 'Desenha as fronteiras'
+      faz: 'Contínua se a igualdade é permitida, tracejada se não. Pontos ou linhas retiradas (como $x\neq1$) desenham-se a tracejado.'
+    - titulo: 'Pinta a região que cumpre tudo'
+      faz: 'Testa um ponto de cada zona. Pinta só onde todas as condições são verdadeiras.'
+      armadilha: 'Não te esqueças das condições do tipo $\neq$: tiram uma linha inteira ao domínio, mesmo que seja "fininha".'
+
+example:
+  statement: 'Determine e represente geometricamente o domínio da função $f(x,y)=\sqrt[3]{1-x^2-y^2}+\dfrac{\ln y}{x^2-1}$. *(Exame Época Normal 2025/26, pergunta 6 · Recurso, pergunta 5)*'
+  steps:
+    - title: 'Raiz cúbica'
+      body: '$\sqrt[3]{1-x^2-y^2}$ existe sempre: **não dá restrição**.'
+      why: 'Raízes de índice ímpar aceitam negativos. (A circunferência $x^2+y^2=1$ é uma armadilha: não entra no domínio.)'
+    - title: 'Logaritmo'
+      body: '$\ln y$ exige $y>0$.'
+      why: 'O argumento do logaritmo tem de ser estritamente positivo.'
+    - title: 'Denominador'
+      body: '$x^2-1\neq0\iff x\neq1\ \wedge\ x\neq-1$.'
+      why: 'Não se pode dividir por zero.'
+    - title: 'Escrever o domínio'
+      body: '$D_f=\{(x,y)\in\R^2:\ y>0\ \wedge\ x\neq-1\ \wedge\ x\neq1\}$.'
+      why: 'Juntamos as condições com "e".'
+    - title: 'Desenhar'
+      body: 'É o semiplano **acima do eixo dos $x$** (sem o eixo), sem as retas verticais $x=-1$ e $x=1$.'
+      why: 'Todas as fronteiras são excluídas, por isso ficam todas a tracejado.'
+      diagram:
+        type: region
+        x: [-3, 3]
+        y: [-1.5, 2.5]
+        conds: ['y > 0', 'x != 1', 'x != -1']
+        curves:
+          - { expr: 'y', dashed: true }
+          - { expr: 'x - 1', dashed: true, label: 'x = 1', at: [1.08, 2.2] }
+          - { expr: 'x + 1', dashed: true, label: 'x = −1', at: [-0.92, 2.2] }
+  answer: '$D_f=\{(x,y)\in\R^2:\ y>0\wedge x\neq\pm1\}$: o semiplano superior aberto, sem as retas $x=-1$ e $x=1$.'
+
+mistakes:
+  - wrong: 'Pôr $1-x^2-y^2\ge0$ por causa de $\sqrt[3]{\ }$.'
+    right: 'A raiz **cúbica** não tem restrições. Só as raízes de índice par exigem $\ge0$.'
+  - wrong: 'Desenhar a fronteira $y=x^2$ contínua quando a condição é $y>x^2$.'
+    right: 'Desigualdade estrita: a fronteira **não** pertence ao domínio, desenha-se a tracejado.'
+  - wrong: 'Escrever o domínio só com palavras ("acima da parábola").'
+    right: 'Escreve primeiro **analiticamente** $D_f=\{(x,y)\in\R^2:\dots\}$ e só depois desenha.'
+
+quiz:
+  - q: 'Qual é o domínio de $f(x,y)=\ln(x+y)$?'
+    options: ['$x+y\ge0$', '$x+y>0$', '$x>0\wedge y>0$']
+    correct: 1
+    explain: 'O argumento do logaritmo tem de ser estritamente positivo: $x+y>0$ (semiplano acima da reta $y=-x$).'
+  - q: 'A região $x^2+y^2\le 4$ é…'
+    options: ['o exterior da circunferência de raio 2', 'o círculo de raio 2, com a circunferência', 'o círculo de raio 4']
+    correct: 1
+    explain: '$x^2+y^2=r^2$ é a circunferência de raio $r$; $\le$ é o interior incluindo a fronteira; $r=2$.'
+  - q: 'A linha de nível 9 de $f(x,y)=x^2+y^2$ é…'
+    options: ['a circunferência de raio 9', 'a circunferência de raio 3', 'o ponto $(3,3)$']
+    correct: 1
+    explain: '$x^2+y^2=9$: raio $\sqrt9=3$.'
+  - q: 'Para $f(x,y,z)=\frac{z}{y}\,x\ln x$, o domínio é…'
+    options: ['$y\neq0\wedge x>0$', '$y>0\wedge x>0$', '$x\neq0$']
+    correct: 0
+    explain: 'Divisão por $y$ e logaritmo de $x$.'
+
+exercises:
+  - id: dr-1
+    level: 1
+    source: 'Ficha 5, ex. 1 a)'
+    statement: 'Determine e represente geometricamente o domínio de $f(x,y)=\dfrac{y+\sqrt{x-1}}{x+y-1}$.'
+    hint1: 'Há uma raiz e uma fração.'
+    hint2: 'A raiz dá $x\ge1$ (à direita da reta vertical $x=1$, incluída). A fração tira a reta $y=1-x$.'
+    solution:
+      - 'Raiz: $x-1\ge0\iff x\ge1$.'
+      - 'Denominador: $x+y-1\neq0\iff y\neq1-x$.'
+      - '$D_f=\{(x,y)\in\R^2:\ x\ge1\wedge y\neq1-x\}$.'
+      - 'Desenho: semiplano à direita da reta $x=1$ (incluída, linha contínua), sem a reta $y=1-x$ (a tracejado).'
+    answer: '$D_f=\{(x,y)\in\R^2:\ x\ge1\wedge x+y\neq1\}$'
+    solutionDiagram:
+      type: region
+      x: [-1, 4]
+      y: [-3, 3]
+      conds: ['x - 1 >= 0', 'x + y - 1 != 0']
+      curves:
+        - { expr: 'x - 1', label: 'x = 1', at: [1.1, 2.7] }
+        - { expr: 'x + y - 1', dashed: true, label: 'y = 1 − x', at: [2.5, -2.2] }
+  - id: dr-2
+    level: 2
+    source: 'Ficha 5, ex. 2 a)'
+    statement: 'Determine e represente geometricamente o domínio de $f(x,y)=\dfrac{\ln(2-y)}{\sqrt{y-x^2+1}}$.'
+    hint1: 'O logaritmo dá $y<2$. A raiz está no denominador: tem de ser **estritamente** positiva.'
+    hint2: '$y-x^2+1>0\iff y>x^2-1$: acima da parábola $y=x^2-1$.'
+    solution:
+      - 'Logaritmo: $2-y>0\iff y<2$.'
+      - 'Raiz no denominador: $y-x^2+1>0\iff y>x^2-1$.'
+      - '$D_f=\{(x,y)\in\R^2:\ y<2\wedge y>x^2-1\}$.'
+      - 'Desenho: região entre a parábola $y=x^2-1$ (por baixo) e a reta $y=2$ (por cima), sem as fronteiras.'
+    answer: '$D_f=\{(x,y)\in\R^2:\ x^2-1<y<2\}$'
+    solutionDiagram:
+      type: region
+      x: [-3, 3]
+      y: [-1.6, 3]
+      conds: ['2 - y > 0', 'y - x^2 + 1 > 0']
+      curves:
+        - { expr: 'y - 2', dashed: true, label: 'y = 2', at: [2.2, 2.25] }
+        - { expr: 'y - x^2 + 1', dashed: true, label: 'y = x² − 1', at: [1.25, -0.6] }
+  - id: dr-3
+    level: 2
+    source: 'Ficha 5, ex. 3 a)'
+    statement: 'Determine e represente o domínio de $f(x,y)=\ln(-x^2+y)+\dfrac{xy}{\sqrt{2-y-x}}$.'
+    hint1: 'Logaritmo: $y>x^2$. Raiz no denominador: $2-y-x>0$.'
+    hint2: '$2-y-x>0\iff y<2-x$: abaixo da reta.'
+    solution:
+      - '$-x^2+y>0\iff y>x^2$ (acima da parábola).'
+      - '$2-y-x>0\iff y<2-x$ (abaixo da reta).'
+      - '$D_f=\{(x,y)\in\R^2:\ x^2<y<2-x\}$. A parábola e a reta cruzam-se em $x^2=2-x$, ou seja, $x=-2$ e $x=1$.'
+    answer: '$D_f=\{(x,y)\in\R^2:\ x^2<y<2-x\}$ (região entre a parábola e a reta, para $-2<x<1$).'
+    solutionDiagram:
+      type: region
+      x: [-3, 2]
+      y: [-0.6, 4.6]
+      conds: ['y - x^2 > 0', '2 - y - x > 0']
+      curves:
+        - { expr: 'y - x^2', dashed: true, label: 'y = x²', at: [1.15, 1.6] }
+        - { expr: '2 - y - x', dashed: true, label: 'y = 2 − x', at: [-2.8, 4.3] }
+  - id: dr-4
+    level: 2
+    source: 'Ficha 5, ex. 11 a)'
+    statement: 'Determine e represente o domínio de $f(x,y)=\sqrt{x^2-y}+\dfrac{y}{x+y}$.'
+    hint1: 'Raiz: $x^2-y\ge0\iff y\le x^2$.'
+    hint2: 'Fração: $x+y\neq0$.'
+    solution:
+      - 'Raiz: $y\le x^2$ (abaixo da parábola, incluída).'
+      - 'Fração: $x+y\neq0\iff y\neq-x$.'
+      - '$D_f=\{(x,y)\in\R^2:\ y\le x^2\wedge y\neq-x\}$.'
+    answer: '$D_f=\{(x,y)\in\R^2:\ y\le x^2\wedge y\neq-x\}$'
+    solutionDiagram:
+      type: region
+      x: [-3, 3]
+      y: [-3, 4]
+      conds: ['x^2 - y >= 0', 'x + y != 0']
+      curves:
+        - { expr: 'x^2 - y', label: 'y = x²', at: [1.3, 3.3] }
+        - { expr: 'x + y', dashed: true, label: 'y = −x', at: [2.2, -2.6] }
+  - id: dr-5
+    level: 1
+    source: 'Ficha 5, ex. 8 a), 9 a), 10 a), 12 a)'
+    statement: |-
+      Determine analiticamente o domínio de:
+
+      a) $f(x,y,z)=\dfrac{y+z}{x}+\ln(x^2+y)$  b) $g(x,y,z)=\dfrac{z}{y}\,x\ln x$  c) $h(x,y,z)=\dfrac{e^{x+\frac1y}}{x-z}$  d) $k(x,y,z)=\ln(x+z^2)+\dfrac{2y}{x+z^2}$
+    hint1: 'Em $\R^3$ não se pede desenho: basta escrever as condições.'
+    hint2: 'd) Repara que as duas restrições são a mesma: $x+z^2>0$ já garante $x+z^2\neq0$.'
+    solution:
+      - 'a) $x\neq0$ e $x^2+y>0$: $D_f=\{(x,y,z)\in\R^3:\ x\neq0\wedge y>-x^2\}$.'
+      - 'b) $y\neq0$ e $x>0$: $D_g=\{(x,y,z)\in\R^3:\ x>0\wedge y\neq0\}$.'
+      - 'c) $y\neq0$ (por causa de $\frac1y$) e $x\neq z$: $D_h=\{(x,y,z)\in\R^3:\ y\neq0\wedge x\neq z\}$.'
+      - 'd) $x+z^2>0$: $D_k=\{(x,y,z)\in\R^3:\ x>-z^2\}$.'
+    answer: 'a) $x\neq0\wedge y>-x^2$ b) $x>0\wedge y\neq0$ c) $y\neq0\wedge x\neq z$ d) $x>-z^2$'
+  - id: dr-6
+    level: 1
+    source: 'Novo'
+    statement: 'Descreva as linhas de nível $c=-1$, $c=0$, $c=1$ e $c=4$ de $f(x,y)=x^2+y^2$.'
+    hint1: 'A linha de nível $c$ é $x^2+y^2=c$.'
+    hint2: 'Uma soma de quadrados nunca é negativa.'
+    solution:
+      - '$c=-1$: $x^2+y^2=-1$ não tem soluções: conjunto vazio.'
+      - '$c=0$: só o ponto $(0,0)$.'
+      - '$c=1$: circunferência de centro $(0,0)$ e raio 1.'
+      - '$c=4$: circunferência de centro $(0,0)$ e raio 2.'
+    answer: 'Vazio, o ponto $(0,0)$, a circunferência de raio 1 e a de raio 2.'
