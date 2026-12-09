@@ -1,0 +1,160 @@
+id: alga-geradores
+order: 10
+chapter: 3
+section: '3.2'
+title: 'Combinação linear, geradores e subespaço gerado'
+short: 'Combinação linear e geradores'
+minutes: 50
+peso: 'Sai sempre'
+oneLiner: '$x$ é **combinação linear** de $v_1,\dots,v_n$ se $x=\alpha_1v_1+\dots+\alpha_nv_n$ para alguns números $\alpha_i$. Para saber, montas a matriz com os $v_i$ **em coluna** e $x$ na última coluna e aplicas Gauss: **sistema possível = sim**. Os vetores **geram** $V$ se isso acontecer para **todos** os vetores de $V$ (usa o vetor genérico).'
+
+intuition:
+  analogy: |-
+    Pensa nos vetores como **ingredientes** e nos escalares como **quantidades** (é a imagem dos slides). Uma combinação linear é uma "receita": quantas vezes usas cada ingrediente.
+
+    - **1 vetor** não nulo, combinado de todas as maneiras, gera uma **reta**.
+    - **2 vetores** com direções diferentes geram um **plano**.
+    - **3 vetores** "independentes" geram o **espaço** todo.
+
+    Perguntar "$x$ é combinação linear de $v_1,v_2$?" é perguntar "consigo cozinhar $x$ com estes ingredientes?". E isso é **um sistema**: as incógnitas são as quantidades $\alpha_i$. O tipo de sistema diz-te tudo:
+    - **SPD**: sim, e de forma **única**;
+    - **SPI**: sim, de **infinitas** maneiras;
+    - **SI**: não dá.
+
+theory:
+  - kind: def
+    title: 'Combinação linear'
+    body: '$x\in V$ é **combinação linear** de $v_1,\dots,v_n$ se existem $\alpha_1,\dots,\alpha_n\in\R$ com $x=\alpha_1v_1+\alpha_2v_2+\dots+\alpha_nv_n$. Matricialmente é o sistema $[\,v_1\ v_2\ \cdots\ v_n\,|\,x\,]$ (vetores **em coluna**).'
+  - kind: def
+    title: 'Geradores e subespaço gerado'
+    body: '$v_1,\dots,v_n$ **geram** $V$ ($V=\langle v_1,\dots,v_n\rangle$) se **todo** $x\in V$ é combinação linear deles, ou seja, o sistema com o vetor genérico é **sempre possível**. O conjunto de todas as combinações lineares de $v_1,\dots,v_p$ é o **subespaço gerado** $\langle v_1,\dots,v_p\rangle$; é sempre um subespaço e contém cada $v_i$.'
+  - kind: theorem
+    title: 'Critério com a característica'
+    body: 'Com $A=[\,v_1\ \cdots\ v_n\,]$ (vetores em coluna) em $\R^m$: os vetores geram $\R^m$ $\iff r(A)=m$ (o número de **linhas**). Menos de $m$ vetores nunca geram $\R^m$.'
+  - kind: theorem
+    title: 'De geradores para condições'
+    body: 'Para descrever $\langle v_1,\dots,v_p\rangle$ por equações: monta $[\,v_1\cdots v_p\,|\,(x,y,z)\,]$ e faz Gauss. Cada linha que fica com os coeficientes todos a zero dá uma condição "expressão em $x,y,z$ $=0$". Essas condições definem o subespaço gerado.'
+  - kind: note
+    title: 'Matrizes e polinómios também são vetores'
+    body: '$\begin{bmatrix}a&b\\c&d\end{bmatrix}$ trabalha-se como $(a,b,c,d)$: iguala entrada a entrada e cada matriz dá uma **coluna** da matriz ampliada.'
+
+method:
+  quando: '"$x$ é combinação linear de…?", "escreva $x$ como combinação linear de…", "os vetores geram $\R^3$?", "que subespaço geram?".'
+  passos:
+    - titulo: 'Escreve a equação vetorial'
+      faz: '$x=\alpha_1v_1+\dots+\alpha_nv_n$ (ou com o genérico $(x,y,z)$).'
+    - titulo: 'Monta a matriz ampliada com os vetores em coluna'
+      faz: 'Cada coordenada dá uma linha. A última coluna é o vetor que queres obter.'
+      armadilha: 'Os vetores entram em **coluna**, não em linha.'
+    - titulo: 'Gauss e classifica'
+      faz: 'Possível: é combinação linear (única se SPD). Impossível: não é.'
+    - titulo: 'Para geradores, com o genérico'
+      faz: 'Se no fim nenhuma linha fica $[\,0\cdots0\,|\,\text{expressão}\,]$, o sistema é sempre possível: geram. Se fica, essa expressão $=0$ é a condição do subespaço gerado.'
+    - titulo: 'Confirma'
+      faz: 'Substitui os $\alpha_i$ e verifica que dá mesmo $x$.'
+
+example:
+  statement: 'Mostre que $u=(1,2,3)$ e $v=(0,1,2)$ não geram $\R^3$ e indique o subespaço de $\R^3$ gerado por estes vetores. *(Slides da aula)*'
+  steps:
+    - title: 'Equação com o vetor genérico'
+      body: '$(x,y,z)=\alpha(1,2,3)+\beta(0,1,2)\iff\left[\begin{array}{cc|c}1&0&x\\2&1&y\\3&2&z\end{array}\right]$'
+      why: 'Os vetores entram em coluna; o genérico na última coluna.'
+    - title: 'Gauss'
+      body: '$$\xrightarrow[L_3-3L_1\to L_3]{L_2-2L_1\to L_2}\left[\begin{array}{cc|c}1&0&x\\0&1&y-2x\\0&2&z-3x\end{array}\right]\xrightarrow{L_3-2L_2\to L_3}\left[\begin{array}{cc|c}1&0&x\\0&1&y-2x\\0&0&x-2y+z\end{array}\right]$$'
+      why: 'A última coluna leva as operações como qualquer outra: $(z-3x)-2(y-2x)=x-2y+z$.'
+    - title: 'Ler a última linha'
+      body: 'Diz $0=x-2y+z$. O sistema só é possível quando $x-2y+z=0$.'
+      why: 'Para vetores como $(1,0,0)$ dá $0=1$: impossível.'
+    - title: 'Conclusão'
+      body: '$u$ e $v$ **não geram** $\R^3$ (por exemplo, $(1,0,0)$ não se obtém). Geram o plano $\langle u,v\rangle=\{(x,y,z)\in\R^3:x-2y+z=0\}$.'
+      why: 'Dois vetores nunca geram $\R^3$: no máximo um plano.'
+  answer: '$\langle u,v\rangle=\{(x,y,z)\in\R^3:\ x-2y+z=0\}$, um plano que passa na origem.'
+
+mistakes:
+  - wrong: 'Pôr os vetores em linha na matriz ampliada.'
+    right: 'Cada vetor é uma **coluna**; cada coordenada é uma linha.'
+  - wrong: 'Testar se geram $\R^3$ com um vetor numérico.'
+    right: 'Para geradores usa o vetor **genérico** $(x,y,z)$: tem de dar sempre possível.'
+  - wrong: 'Confundir "$x$ é combinação linear de $v_1,v_2$" com "$v_1,v_2$ geram $V$".'
+    right: 'A primeira é sobre **um** vetor; a segunda é sobre **todos**.'
+
+quiz:
+  - q: 'O sistema de "$x$ é combinação linear de $v_1,v_2,v_3$?" dá SPI. Então…'
+    options: ['$x$ não é combinação linear', '$x$ é combinação linear de infinitas maneiras', '$x$ escreve-se de forma única']
+    correct: 1
+    explain: 'Possível indeterminado: infinitas escolhas de escalares.'
+  - q: 'Dois vetores de $\R^3$ podem gerar $\R^3$?'
+    options: ['Sim, se não forem paralelos', 'Nunca', 'Só se um for nulo']
+    correct: 1
+    explain: 'Com 2 colunas, $r(A)\leq2<3$.'
+  - q: 'O que é $\langle(1,2)\rangle$ em $\R^2$?'
+    options: ['o ponto $(1,2)$', 'a reta $y=2x$', 'todo o $\R^2$']
+    correct: 1
+    explain: 'Todos os múltiplos $\alpha(1,2)=(\alpha,2\alpha)$.'
+
+exercises:
+  - id: gr-1
+    level: 1
+    source: 'Ficha 7, Ex. 4 (GeoGebra, applet 3)'
+    statement: 'Com $v_1=(2,1)$ e $v_2=(-1,2)$, escreva $v_3=(3,4)$, $v_4=(3,-1)$ e $v_5=(-4,3)$ como combinação linear de $v_1$ e $v_2$.'
+    hint1: '$(3,4)=\alpha(2,1)+\beta(-1,2)\iff\begin{cases}2\alpha-\beta=3\\\alpha+2\beta=4\end{cases}$'
+    hint2: 'É SPD para qualquer vetor, porque $v_1$ e $v_2$ não são paralelos.'
+    solution:
+      - '$v_3$: $\alpha=2$, $\beta=1$. Confirma: $2(2,1)+(-1,2)=(3,4)$ ✓.'
+      - '$v_4$: $\alpha=1$, $\beta=-1$: $(2,1)-(-1,2)=(3,-1)$ ✓.'
+      - '$v_5$: $\alpha=-1$, $\beta=2$: $-(2,1)+2(-1,2)=(-4,3)$ ✓.'
+    answer: '$v_3=2v_1+v_2$; $v_4=v_1-v_2$; $v_5=-v_1+2v_2$.'
+  - id: gr-2
+    level: 2
+    source: 'Slides da aula'
+    statement: 'Verifique se $v=(3,9,-4,-2)$ é combinação linear de $u_1=(1,-2,0,3)$, $u_2=(2,3,0,-1)$, $u_3=(2,-1,2,1)$ e, se for, escreva-a.'
+    hint1: 'Monta $[\,u_1\ u_2\ u_3\,|\,v\,]$ (4 linhas, 3 colunas + 1).'
+    hint2: 'A 3.ª linha $(0,0,2\,|\,-4)$ dá logo $\alpha_3=-2$.'
+    solution:
+      - 'Da 3.ª coordenada: $2\alpha_3=-4\Rightarrow\alpha_3=-2$.'
+      - 'Ficam $\alpha_1+2\alpha_2=7$ e $-2\alpha_1+3\alpha_2=7$: $\alpha_1=1$, $\alpha_2=3$.'
+      - 'Confirma na 4.ª coordenada: $3\cdot1-1\cdot3+1\cdot(-2)=-2$ ✓. Sistema possível determinado.'
+    answer: '$v=u_1+3u_2-2u_3$ (de forma única).'
+  - id: gr-3
+    level: 2
+    source: 'Ficha 7, Ex. 7 (Sebenta 3.3.8)'
+    statement: 'Mostre que $v=(3,4)$ se escreve de infinitas maneiras como combinação linear de $v_1=(1,0)$, $v_2=(0,1)$, $v_3=(2,-1)$.'
+    hint1: '$\left[\begin{array}{ccc|c}1&0&2&3\\0&1&-1&4\end{array}\right]$ já está em escada.'
+    hint2: '3 incógnitas, 2 pivots.'
+    solution:
+      - '$r(A)=r([A|B])=2<3$: **SPI**.'
+      - '$\alpha_1=3-2\alpha_3$, $\alpha_2=4+\alpha_3$, $\alpha_3\in\R$.'
+      - 'Ex.: $\alpha_3=0$ dá $3v_1+4v_2$; $\alpha_3=1$ dá $v_1+5v_2+v_3$.'
+    answer: '$v=(3-2t)v_1+(4+t)v_2+tv_3$, $t\in\R$.'
+  - id: gr-4
+    level: 1
+    source: 'Ficha 7, Ex. 8 b)'
+    statement: 'Verifique se $u=(1,0,1)$, $v=(0,1,1)$, $w=(1,1,0)$ geram $\R^3$.'
+    hint1: 'São 3 vetores de $\R^3$: a matriz é quadrada.'
+    hint2: 'Geram $\iff r(A)=3\iff|A|\neq0$.'
+    solution:
+      - '$|A|=\begin{vmatrix}1&0&1\\0&1&1\\1&1&0\end{vmatrix}=0+0+0-1-1-0=-2\neq0$.'
+      - 'Logo $r(A)=3$ e o sistema com o genérico é sempre possível.'
+    answer: 'Sim, geram $\R^3$.'
+  - id: gr-5
+    level: 2
+    source: 'Ficha 7, Ex. 10'
+    statement: 'Os movimentos $u=(2,1)$, $v=(1,-1)$, $w=(4,2)$ geram $\R^2$? E só $u$ e $w$? Que subespaço geram estes dois?'
+    hint1: 'Repara que $w=2u$.'
+    hint2: '$u$ e $v$ não são paralelos.'
+    solution:
+      - '$u,v,w$: $u$ e $v$ não são paralelos, logo já geram $\R^2$; juntar $w$ não muda nada. Geram.'
+      - '$u$ e $w=2u$ têm a mesma direção: só geram a reta $\langle(2,1)\rangle$.'
+      - 'Condição: $(x,y)=\alpha(2,1)$ $\iff x=2y$, ou seja $\{(x,y):x-2y=0\}$.'
+    answer: '$u,v,w$ geram $\R^2$; $u,w$ só geram a reta $x-2y=0$.'
+  - id: gr-6
+    level: 3
+    source: 'Ficha 7, Ex. 13'
+    statement: 'Com $v_1=(1,2)$, $v_2=(a+1,4)$, $v_3=(-2,-4)$: para que valores de $a$ é que geram $\R^2$? Nos outros casos, que vetores geram?'
+    hint1: '$v_3=-2v_1$: não ajuda. Tudo depende de $v_2$ não ser paralelo a $v_1$.'
+    hint2: '$v_2$ é múltiplo de $v_1$ quando $\frac{a+1}{1}=\frac42$.'
+    solution:
+      - '$\begin{vmatrix}1&a+1\\2&4\end{vmatrix}=4-2(a+1)=2-2a$.'
+      - 'Se $a\neq1$: $v_1,v_2$ não paralelos, $r=2$: geram $\R^2$.'
+      - 'Se $a=1$: $v_2=(2,4)=2v_1$, todos na reta de $v_1$. Geram $\{(x,y):y=2x\}$.'
+    answer: 'Geram $\R^2$ se $a\neq1$; se $a=1$ geram a reta $y=2x$.'

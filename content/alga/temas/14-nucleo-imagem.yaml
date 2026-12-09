@@ -1,0 +1,152 @@
+id: alga-nucleo-imagem
+order: 14
+chapter: 4
+section: '4.2'
+title: 'Núcleo, imagem e teorema da dimensão'
+short: 'Núcleo e imagem'
+minutes: 50
+peso: 'Sai sempre'
+oneLiner: 'O **núcleo** $\operatorname{Nuc}T$ são os vetores que $T$ manda para $\vec0$ (resolves $T(u)=\vec0$); a **imagem** $\operatorname{Im}T$ é tudo o que $T$ consegue produzir (gerada pelas **colunas** da matriz). **Teorema da dimensão:** $\dim E=\dim\operatorname{Nuc}T+\dim\operatorname{Im}T$. **Injetiva** $\iff\operatorname{Nuc}T=\{\vec0\}$; **sobrejetiva** $\iff\dim\operatorname{Im}T=\dim F$.'
+
+intuition:
+  analogy: |-
+    Pensa em $T$ como uma máquina que "achata" o espaço de partida.
+    - O **núcleo** é o que a máquina **esmaga** até ao zero. Se esmaga alguma coisa além do $\vec0$, há vetores diferentes com a mesma imagem: **não é injetiva**.
+    - A **imagem** é o que sai da máquina. Se cobre o espaço de chegada todo, é **sobrejetiva**.
+
+    O teorema da dimensão é uma "conservação": as dimensões de partida repartem-se entre as que se perdem (núcleo) e as que sobrevivem (imagem). Por exemplo, $T:\R^3\to\R^2$ perde **pelo menos** 1 dimensão, por isso **nunca** é injetiva.
+
+theory:
+  - kind: def
+    title: 'Núcleo'
+    body: '$\operatorname{Nuc}T=\{u\in E:\ T(u)=\vec0_F\}$. É subespaço do **domínio** $E$. Calcula-se resolvendo o sistema homogéneo $[T]\,X=0$; $\dim\operatorname{Nuc}T$ = n.º de variáveis livres = n.º de colunas $-\ r$.'
+  - kind: def
+    title: 'Imagem'
+    body: '$\operatorname{Im}T=\{T(u):u\in E\}$. É subespaço do **conjunto de chegada** $F$. Se $\{e_1,\dots,e_n\}$ é base de $E$: $\operatorname{Im}T=\langle T(e_1),\dots,T(e_n)\rangle$, ou seja, é gerada pelas **colunas** da matriz. $\dim\operatorname{Im}T=r$ (característica da matriz).'
+  - kind: theorem
+    title: 'Teorema da dimensão'
+    body: '$$\dim E=\dim\operatorname{Nuc}T+\dim\operatorname{Im}T$$'
+  - kind: theorem
+    title: 'Classificação'
+    body: |-
+      - **Injetiva** $\iff\operatorname{Nuc}T=\{\vec0\}\iff\dim\operatorname{Nuc}T=0$. Só é possível se $\dim E\leq\dim F$.
+      - **Sobrejetiva** $\iff\operatorname{Im}T=F\iff\dim\operatorname{Im}T=\dim F$. Só é possível se $\dim E\geq\dim F$.
+      - **Bijetiva**: as duas; exige $\dim E=\dim F$ e existe $T^{-1}$. Com matriz quadrada: bijetiva $\iff|A|\neq0$.
+  - kind: note
+    title: 'Vetores com uma imagem dada'
+    body: 'Para saber se $b\in\operatorname{Im}T$, discute $[T]X=b$: possível $\iff b\in\operatorname{Im}T$. As soluções têm a forma "solução particular + núcleo".'
+
+method:
+  quando: '"Determine o núcleo e a imagem, bases e dimensões", "$T$ é injetiva/sobrejetiva?", "que vetores têm imagem $b$?", "verifique o teorema da dimensão".'
+  passos:
+    - titulo: 'Escreve a matriz de $T$'
+      faz: 'Na base canónica: coeficientes de cada componente em linha.'
+    - titulo: 'Núcleo: resolve $T(x,y,z)=\vec0$'
+      faz: 'Gauss na matriz (homogéneo). Escreve o genérico só com as variáveis livres e separa: dá a base.'
+      armadilha: 'Pedem uma **base** (vetores), não só a condição.'
+    - titulo: 'Imagem: colunas da matriz'
+      faz: 'Tira as colunas que são combinação das outras (as colunas **sem pivot** na escada). As colunas com pivot (da matriz **original**) formam uma base.'
+    - titulo: 'Confirma com o teorema'
+      faz: '$\dim\operatorname{Nuc}+\dim\operatorname{Im}=\dim E$.'
+    - titulo: 'Classifica'
+      faz: 'Núcleo $\{\vec0\}$ → injetiva. $\dim\operatorname{Im}=\dim F$ → sobrejetiva.'
+
+example:
+  statement: 'Seja $T:\R^3\to\R^3$, $T(x,y,z)=(2x+y,\ x-y+z,\ 3x+z)$. Determine base e dimensão do núcleo e da imagem, e os vetores com imagem $(3,0,3)$. *(Ficha 10, Ex. 8; Sebenta 4.6.8)*'
+  steps:
+    - title: 'Matriz e escada'
+      body: '$$[T]=\begin{bmatrix}2&1&0\\1&-1&1\\3&0&1\end{bmatrix}\xrightarrow{L_1\leftrightarrow L_2}\begin{bmatrix}1&-1&1\\2&1&0\\3&0&1\end{bmatrix}\to\begin{bmatrix}1&-1&1\\0&3&-2\\0&3&-2\end{bmatrix}\to\begin{bmatrix}1&-1&1\\0&3&-2\\0&0&0\end{bmatrix}$$'
+      why: '$L_2-2L_1$, $L_3-3L_1$ e depois $L_3-L_2$. $r=2$.'
+    - title: 'Núcleo'
+      body: '$3y-2z=0\Rightarrow y=\frac23z$; $x=y-z=-\frac13z$. Genérico $\left(-\frac z3,\frac{2z}3,z\right)=\frac z3(-1,2,3)$. $\operatorname{Nuc}T=\langle(-1,2,3)\rangle$, $\dim=1$.'
+      why: 'Uma variável livre ($z$).'
+    - title: 'Imagem'
+      body: 'Pivots nas colunas 1 e 2: $\operatorname{Im}T=\langle(2,1,3),(1,-1,0)\rangle$, $\dim=2$.'
+      why: 'As colunas com pivot da matriz original. A 3.ª coluna é combinação das outras.'
+    - title: 'Teorema da dimensão e classificação'
+      body: '$1+2=3=\dim\R^3$ ✓. Núcleo $\neq\{\vec0\}$: **não injetiva**. $\dim\operatorname{Im}=2<3$: **não sobrejetiva**.'
+      why: 'Confirmação.'
+    - title: 'Vetores com imagem $(3,0,3)$'
+      body: 'Resolver $[T]X=(3,0,3)$ dá $\left(1-\frac z3,\ 1+\frac{2z}3,\ z\right)=(1,1,0)+\frac z3(-1,2,3)$.'
+      why: 'Solução particular $(1,1,0)$ + núcleo. Confirma: $T(1,1,0)=(3,0,3)$ ✓.'
+  answer: '$\operatorname{Nuc}T=\langle(-1,2,3)\rangle$ (dim 1); $\operatorname{Im}T=\langle(2,1,3),(1,-1,0)\rangle$ (dim 2); vetores com imagem $(3,0,3)$: $(1,1,0)+\langle(-1,2,3)\rangle$.'
+
+mistakes:
+  - wrong: 'Dizer que o núcleo é subespaço do conjunto de chegada.'
+    right: 'O núcleo vive no **domínio** $E$; a imagem vive na **chegada** $F$.'
+  - wrong: 'Usar as colunas da matriz em escada como base da imagem.'
+    right: 'A escada diz **quais** colunas têm pivot; a base usa essas colunas da matriz **original**.'
+  - wrong: 'Aplicar o teorema com a dimensão da chegada.'
+    right: 'É com a dimensão do **domínio**: $\dim E=\dim\operatorname{Nuc}+\dim\operatorname{Im}$.'
+
+quiz:
+  - q: '$f:\R^6\to\R^9$ com $\dim\operatorname{Im}f=5$. Quanto vale $\dim\operatorname{Nuc}f$?'
+    options: ['$1$', '$4$', '$3$']
+    correct: 0
+    explain: '$6=\dim\operatorname{Nuc}+5$.'
+  - q: '$f:\R^8\to\R^3$ sobrejetiva. $\dim\operatorname{Nuc}f$?'
+    options: ['$3$', '$5$', '$0$']
+    correct: 1
+    explain: '$\dim\operatorname{Im}=3$, logo $8-3=5$.'
+  - q: 'Uma aplicação $\R^3\to\R^2$ pode ser injetiva?'
+    options: ['Sim', 'Nunca', 'Só se for sobrejetiva']
+    correct: 1
+    explain: '$\dim\operatorname{Im}\leq2$, logo $\dim\operatorname{Nuc}\geq1$.'
+  - q: '$f:M_{3\times3}\to M_{3\times3}$ sobrejetiva. É injetiva?'
+    options: ['Sim', 'Não', 'Não se sabe']
+    correct: 0
+    explain: '$9=\dim\operatorname{Nuc}+9$, logo o núcleo é $\{\vec0\}$.'
+
+exercises:
+  - id: ni-1
+    level: 1
+    source: 'Slides da aula'
+    statement: 'Para $T(x,y,z)=(x,\ x+y+z)$: núcleo, imagem e classificação.'
+    hint1: '$T=\vec0\iff x=0\wedge x+y+z=0$.'
+    hint2: 'Imagem: $T(e_1)=(1,1)$, $T(e_2)=T(e_3)=(0,1)$.'
+    solution:
+      - 'Núcleo: $x=0$, $y=-z$: $(0,-z,z)=z(0,-1,1)$. $\operatorname{Nuc}T=\langle(0,-1,1)\rangle$, $\dim=1$: **não injetiva**.'
+      - 'Imagem: $\langle(1,1),(0,1)\rangle$ (tira o repetido), $\dim=2=\dim\R^2$: **sobrejetiva**.'
+      - 'Teorema: $3=1+2$ ✓.'
+    answer: '$\operatorname{Nuc}T=\langle(0,-1,1)\rangle$; $\operatorname{Im}T=\R^2$; sobrejetiva, não injetiva.'
+  - id: ni-2
+    level: 2
+    source: 'Ficha 10, Ex. 9 (Sebenta 4.6.9)'
+    statement: '$T:\R^3\to\R^2$ com $T(1,0,0)=(2,1)$, $T(0,1,0)=(1,-1)$, $T(0,0,1)=(0,3)$. Base do núcleo e da imagem; classifique.'
+    hint1: 'Matriz $\begin{bmatrix}2&1&0\\1&-1&3\end{bmatrix}$.'
+    hint2: 'Sem contas: $\R^3\to\R^2$ nunca é injetiva.'
+    solution:
+      - '$\begin{cases}2x+y=0\\x-y+3z=0\end{cases}$: $y=-2x$, $x+2x+3z=0\Rightarrow x=-z$, $y=2z$. $\operatorname{Nuc}T=\langle(-1,2,1)\rangle$: não injetiva.'
+      - '$r=2$: $\operatorname{Im}T=\langle(2,1),(1,-1)\rangle=\R^2$: sobrejetiva.'
+    answer: 'Nuc $=\langle(-1,2,1)\rangle$; Im $=\R^2$; sobrejetiva, não injetiva.'
+  - id: ni-3
+    level: 2
+    source: 'Ficha 10, Ex. 11 (Sebenta 4.6.17)'
+    statement: '$T(x,y)=(2x+y,\ x-y,\ 3y)$, de $\R^2$ em $\R^3$. É injetiva? É sobrejetiva?'
+    hint1: 'Núcleo: $2x+y=0$, $x-y=0$, $3y=0$.'
+    hint2: 'Teorema: $2=\dim\operatorname{Nuc}+\dim\operatorname{Im}$.'
+    solution:
+      - '$3y=0\Rightarrow y=0\Rightarrow x=0$: $\operatorname{Nuc}T=\{(0,0)\}$, **injetiva**.'
+      - '$\dim\operatorname{Im}T=2-0=2<3$: **não sobrejetiva**.'
+    answer: 'Injetiva, não sobrejetiva.'
+  - id: ni-4
+    level: 2
+    source: 'Slides da aula (desafio final)'
+    statement: '$f(x,y,z)=(x,\ y-z,\ z-y)$. Matriz na base canónica, núcleo, $\dim\operatorname{Im}f$ e classificação.'
+    hint1: 'A 3.ª componente é menos a 2.ª.'
+    hint2: '$f=\vec0\iff x=0\wedge y=z$.'
+    solution:
+      - '$[f]=\begin{bmatrix}1&0&0\\0&1&-1\\0&-1&1\end{bmatrix}$.'
+      - 'Núcleo: $(0,z,z)=z(0,1,1)$: $\operatorname{Nuc}f=\langle(0,1,1)\rangle$, dim 1.'
+      - '$\dim\operatorname{Im}f=3-1=2$; geradores $\{(1,0,0),(0,1,-1)\}$. Nem injetiva nem sobrejetiva.'
+    answer: 'Nuc $=\langle(0,1,1)\rangle$; $\dim\operatorname{Im}=2$; nem injetiva nem sobrejetiva.'
+  - id: ni-5
+    level: 3
+    source: 'Ficha 10, Ex. 10 (Sebenta 4.6.13)'
+    statement: '$f:\R^3\to\R^3$ linear com $f(0,0,1)=(1,0,2)$ e $\operatorname{Nuc}f=\langle(1,1,0),(0,1,1)\rangle$. Determine $f(x,y,z)$.'
+    hint1: '$\{(1,1,0),(0,1,1),(0,0,1)\}$ é base de $\R^3$; $f$ dos dois primeiros é $\vec0$.'
+    hint2: '$(x,y,z)=a(1,1,0)+b(0,1,1)+c(0,0,1)$ dá $c=x-y+z$.'
+    solution:
+      - '$a=x$, $b=y-x$, $c=z-b=x-y+z$.'
+      - '$f(x,y,z)=a\cdot\vec0+b\cdot\vec0+c(1,0,2)=(x-y+z)(1,0,2)$.'
+    answer: '$f(x,y,z)=(x-y+z,\ 0,\ 2x-2y+2z)$'

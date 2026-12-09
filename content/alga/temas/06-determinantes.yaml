@@ -1,0 +1,180 @@
+id: alga-determinantes
+order: 6
+chapter: 2
+section: '2.1'
+title: 'Cálculo de determinantes (Sarrus, propriedades e Laplace)'
+short: 'Calcular determinantes'
+minutes: 45
+peso: 'Sai sempre'
+oneLiner: 'O **determinante** $|A|$ é um número associado a cada matriz quadrada. Ordem 2: $ad-bc$. Ordem 3: **regra de Sarrus** (6 parcelas). Ordem 4 ou mais: usa as **propriedades** para criar zeros e depois o **teorema de Laplace** (desenvolver por uma linha ou coluna). $|A|\neq0\iff A$ invertível.'
+
+intuition:
+  analogy: |-
+    O determinante mede "quanto a matriz estica a área (ou o volume)". Se $|A|=0$, a matriz "esmaga" o espaço numa dimensão menor: há informação perdida e não dá para desfazer, por isso **não há inversa**.
+
+    Pela definição, o número de parcelas é $n!$: ordem 3 tem 6, ordem 4 tem 24, ordem 10 tem 3 628 800. Por isso, a partir da ordem 4 nunca se usa a definição: **cria-se zeros** com operações sobre linhas e **desenvolve-se** pela linha ou coluna com mais zeros.
+
+    Sarrus para ordem 3: copia as duas primeiras colunas à direita; somas os produtos das 3 diagonais "para baixo" e subtrais os das 3 diagonais "para cima".
+    $$\begin{vmatrix}a_{11}&a_{12}&a_{13}\\a_{21}&a_{22}&a_{23}\\a_{31}&a_{32}&a_{33}\end{vmatrix}=a_{11}a_{22}a_{33}+a_{12}a_{23}a_{31}+a_{13}a_{21}a_{32}-a_{13}a_{22}a_{31}-a_{11}a_{23}a_{32}-a_{12}a_{21}a_{33}$$
+
+theory:
+  - kind: def
+    title: 'Ordens 1, 2 e 3'
+    body: '$|a_{11}|=a_{11}$; $\ \begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc$; ordem 3 pela regra de Sarrus (ou dos triângulos).'
+  - kind: theorem
+    title: 'Quando é que $|A|=0$ sem fazer contas'
+    body: 'Se $A$ tem uma **fila nula** (linha ou coluna), duas **filas paralelas iguais** ou duas **filas paralelas proporcionais**.'
+  - kind: theorem
+    title: 'Efeito das operações sobre filas'
+    body: |-
+      - Multiplicar **uma** fila por $\lambda$: o determinante fica multiplicado por $\lambda$.
+      - **Trocar** duas filas paralelas: o determinante **muda de sinal**.
+      - Somar a uma fila um múltiplo de outra: o determinante **não muda**. (É esta que usas para criar zeros.)
+      - Se uma fila é soma de parcelas, o determinante separa-se numa soma de determinantes (só essa fila muda).
+  - kind: theorem
+    title: 'Mais propriedades'
+    body: |-
+      - $|A^T|=|A|$; triangular (ou diagonal): $|A|=$ produto da diagonal; $|I|=1$.
+      - $|AB|=|A|\,|B|$, $\ |A^{-1}|=\dfrac1{|A|}$, $\ |A^k|=|A|^k$.
+      - $|\lambda A|=\lambda^n|A|$ (o expoente é a **ordem** $n$); $|-A|=(-1)^n|A|$.
+      - **Em geral $|A+B|\neq|A|+|B|$.**
+  - kind: def
+    title: 'Menor e complemento algébrico'
+    body: 'O **menor complementar** $M_{ij}$ é o determinante da matriz que se obtém tirando a linha $i$ e a coluna $j$. O **complemento algébrico** é $C_{ij}=(-1)^{i+j}M_{ij}$. O sinal segue um tabuleiro de xadrez: $\begin{smallmatrix}+&-&+\\-&+&-\\+&-&+\end{smallmatrix}$.'
+  - kind: theorem
+    title: 'Teorema de Laplace'
+    body: 'Desenvolvendo pela linha $k$: $|A|=\sum_j a_{kj}C_{kj}$. Pela coluna $h$: $|A|=\sum_i a_{ih}C_{ih}$. Escolhe a fila com **mais zeros**: cada zero poupa um determinante.'
+
+method:
+  quando: '"Calcule o determinante", "para que valores de $k$ é $A$ invertível", "calcule $|2A^{-1}B^T|$ sabendo $|A|$ e $|B|$".'
+  passos:
+    - titulo: 'Olha antes de calcular'
+      faz: 'Fila nula, filas iguais ou proporcionais? Então $|A|=0$. Triangular? Multiplica a diagonal.'
+    - titulo: 'Ordem 2 ou 3: fórmula direta'
+      faz: '$ad-bc$ ou Sarrus. Escreve as 6 parcelas antes de somar.'
+    - titulo: 'Ordem 4 ou mais: cria zeros'
+      faz: 'Escolhe uma coluna (ou linha) com um $1$ e usa $L_i+\alpha L_j\to L_i$ para pôr zeros no resto dessa coluna. Estas operações não mudam o determinante.'
+      armadilha: 'Se trocares linhas, muda o sinal. Se multiplicares uma linha por $\lambda$, divide o resultado por $\lambda$.'
+    - titulo: 'Desenvolve por Laplace'
+      faz: 'Pela fila que ficou com um só elemento não nulo: $|A|=a_{ij}\cdot(-1)^{i+j}M_{ij}$. O menor é de ordem $n-1$: repete ou usa Sarrus.'
+    - titulo: 'Com propriedades: separa os fatores'
+      faz: 'Ex.: $|2A^{-1}B^T|=2^n\cdot\frac1{|A|}\cdot|B|$.'
+
+example:
+  statement: 'Calcule $|A|$ com $A=\begin{bmatrix}1&2&0&-2\\0&0&3&2\\1&0&-2&0\\-1&1&0&1\end{bmatrix}$.'
+  steps:
+    - title: 'Criar zeros na 1.ª coluna'
+      body: '$$\begin{vmatrix}1&2&0&-2\\0&0&3&2\\1&0&-2&0\\-1&1&0&1\end{vmatrix}\ \overset{\substack{L_3-L_1\to L_3\\L_4+L_1\to L_4}}{=}\ \begin{vmatrix}1&2&0&-2\\0&0&3&2\\0&-2&-2&2\\0&3&0&-1\end{vmatrix}$$'
+      why: 'Somar a uma linha um múltiplo de outra **não muda** o determinante.'
+    - title: 'Laplace pela 1.ª coluna'
+      body: '$$|A|=1\cdot(-1)^{1+1}\begin{vmatrix}0&3&2\\-2&-2&2\\3&0&-1\end{vmatrix}$$'
+      why: 'Na 1.ª coluna só sobra o $1$ (posição $(1,1)$, sinal $+$).'
+    - title: 'Sarrus no determinante de ordem 3'
+      body: |-
+        Parcelas "para baixo": $0\cdot(-2)(-1)+3\cdot2\cdot3+2\cdot(-2)\cdot0=18$.
+
+        Parcelas "para cima": $2\cdot(-2)\cdot3+0\cdot2\cdot0+3\cdot(-2)\cdot(-1)=-12+6=-6$.
+
+        Determinante: $18-(-6)=24$.
+      why: 'Regra de Sarrus: produtos das diagonais principais menos os das secundárias.'
+  answer: '$|A|=24$'
+
+mistakes:
+  - wrong: 'Esquecer o sinal $(-1)^{i+j}$ no Laplace.'
+    right: 'Usa o tabuleiro $+\,-\,+$: por exemplo, $C_{12}=-M_{12}$.'
+  - wrong: '$|2A|=2|A|$ (com $A$ de ordem 3).'
+    right: '$|2A|=2^3|A|=8|A|$: o $2$ multiplica as 3 linhas.'
+  - wrong: '$|A+B|=|A|+|B|$.'
+    right: 'Falso em geral. Só o produto se separa: $|AB|=|A||B|$.'
+  - wrong: 'Trocar duas linhas e manter o sinal.'
+    right: 'Cada troca de linhas multiplica o determinante por $-1$.'
+
+quiz:
+  - q: 'Quanto vale $\begin{vmatrix}1&-1\\2&3\end{vmatrix}$?'
+    options: ['$1$', '$5$', '$-5$']
+    correct: 1
+    explain: '$1\cdot3-(-1)\cdot2=3+2=5$.'
+  - q: 'Uma matriz tem a 3.ª linha igual ao dobro da 1.ª. O determinante é…'
+    options: ['o dobro', '$0$', 'impossível saber']
+    correct: 1
+    explain: 'Filas proporcionais: determinante nulo.'
+  - q: '$A$ é de ordem 3 com $|A|=5$. Quanto vale $|2A|$?'
+    options: ['$10$', '$40$', '$25$']
+    correct: 1
+    explain: '$2^3\cdot5=40$.'
+  - q: 'Qual é o sinal de $C_{23}$ (linha 2, coluna 3)?'
+    options: ['$+$', '$-$']
+    correct: 1
+    explain: '$(-1)^{2+3}=-1$.'
+  - q: 'Se $|A|=3$ e $|B|=-2$ (mesma ordem), $|AB^{-1}|$ é…'
+    options: ['$-\frac32$', '$-6$', '$1$']
+    correct: 0
+    explain: '$|A|\cdot\frac1{|B|}=\frac3{-2}$.'
+
+exercises:
+  - id: dt-1
+    level: 1
+    source: 'Ficha 5 (aquecimento)'
+    statement: 'Calcule pela regra de Sarrus $\begin{vmatrix}1&0&2\\0&1&1\\-1&1&2\end{vmatrix}$.'
+    hint1: 'Diagonais para baixo: $1\cdot1\cdot2$, $0\cdot1\cdot(-1)$, $2\cdot0\cdot1$.'
+    hint2: 'Diagonais para cima: $2\cdot1\cdot(-1)$, $1\cdot1\cdot1$, $0\cdot0\cdot2$.'
+    solution:
+      - 'Para baixo: $2+0+0=2$.'
+      - 'Para cima: $-2+1+0=-1$.'
+      - '$2-(-1)=3$.'
+    answer: '$3$'
+  - id: dt-2
+    level: 1
+    source: 'Sebenta 2.3.2'
+    statement: 'Determine os valores de $x$ para os quais $\begin{vmatrix}x&1&1\\1&x&1\\1&1&x\end{vmatrix}=0$.'
+    hint1: 'Sarrus dá $x^3+1+1-x-x-x$.'
+    hint2: '$x^3-3x+2=(x-1)^2(x+2)$. Confirma que $x=1$ é raiz e usa Ruffini.'
+    solution:
+      - 'Sarrus: $x^3+1+1-(x+x+x)=x^3-3x+2$.'
+      - '$x=1$ é raiz ($1-3+2=0$); Ruffini: $x^3-3x+2=(x-1)(x^2+x-2)=(x-1)^2(x+2)$.'
+      - 'Logo $x=1$ ou $x=-2$.'
+    answer: '$x=1$ ou $x=-2$'
+  - id: dt-3
+    level: 2
+    source: 'Sebenta 2.3.1'
+    statement: 'Com $A=\begin{bmatrix}0&4&1\\3&-2&-2\\4&8&1\end{bmatrix}$, $B=\begin{bmatrix}4&1&1\\3&3&-9\\4&2&6\end{bmatrix}$ e $C=\begin{bmatrix}4&-1&4\\3&0&3\\4&-1&4\end{bmatrix}$, calcule $|A|$, $|C|$, $|A^T|$ e $|AB|$ (sabendo que $|B|=84$).'
+    hint1: 'Em $C$ repara na 1.ª e na 3.ª linhas.'
+    hint2: '$|A^T|=|A|$ e $|AB|=|A||B|$: não precisas de multiplicar matrizes.'
+    solution:
+      - 'Sarrus em $A$: para baixo $0\cdot(-2)\cdot1+4\cdot(-2)\cdot4+1\cdot3\cdot8=0-32+24=-8$; para cima $1\cdot(-2)\cdot4+0\cdot(-2)\cdot8+4\cdot3\cdot1=-8+0+12=4$. $|A|=-8-4=-12$.'
+      - '$C$ tem a 1.ª e a 3.ª linhas iguais: $|C|=0$.'
+      - '$|A^T|=|A|=-12$; $\ |AB|=|A||B|=-12\cdot84=-1008$.'
+    answer: '$|A|=-12$, $|C|=0$, $|A^T|=-12$, $|AB|=-1008$'
+  - id: dt-4
+    level: 2
+    source: 'Ficha 5'
+    statement: 'Para que valores de $k$ a matriz $A=\begin{bmatrix}1&2&k\\0&k&1\\1&0&1\end{bmatrix}$ é invertível?'
+    hint1: '$A$ invertível $\iff|A|\neq0$.'
+    hint2: 'Sarrus: $k+2+0-(k^2+0+0)$.'
+    solution:
+      - '$|A|=1\cdot k\cdot1+2\cdot1\cdot1+k\cdot0\cdot0-(k\cdot k\cdot1+1\cdot1\cdot0+2\cdot0\cdot1)=k+2-k^2$.'
+      - '$-k^2+k+2=0\iff k=2\vee k=-1$.'
+      - 'Logo é invertível para $k\neq2$ e $k\neq-1$.'
+    answer: '$k\in\R\setminus\{-1,2\}$'
+  - id: dt-5
+    level: 2
+    source: 'Ficha 5 (propriedades)'
+    statement: 'Seja $A$ de ordem 3 com $|A|=2$ e $B$ de ordem 3 com $|B|=-1$. Calcule $|3A|$, $|A^{-1}|$, $|A^2B^T|$ e $|-2A^{-1}B|$.'
+    hint1: '$|\lambda A|=\lambda^3|A|$ porque a ordem é 3.'
+    hint2: '$|-2A^{-1}B|=(-2)^3\cdot\frac1{|A|}\cdot|B|$.'
+    solution:
+      - '$|3A|=27\cdot2=54$; $\ |A^{-1}|=\frac12$.'
+      - '$|A^2B^T|=|A|^2|B|=4\cdot(-1)=-4$.'
+      - '$|-2A^{-1}B|=(-8)\cdot\frac12\cdot(-1)=4$.'
+    answer: '$54$, $\frac12$, $-4$, $4$'
+  - id: dt-6
+    level: 3
+    source: 'Ficha 5 (Laplace)'
+    statement: 'Calcule $\begin{vmatrix}2&1&3&1\\0&1&0&2\\1&0&1&0\\3&2&1&1\end{vmatrix}$.'
+    hint1: 'A 3.ª linha $(1,0,1,0)$ tem dois zeros. Cria mais um: $C_3-C_1\to C_3$ (operação sobre colunas, também não muda o determinante).'
+    hint2: 'Depois desenvolve pela 3.ª linha, que fica só com o $1$ na posição $(3,1)$.'
+    solution:
+      - '$C_3-C_1\to C_3$: $\begin{vmatrix}2&1&1&1\\0&1&0&2\\1&0&0&0\\3&2&-2&1\end{vmatrix}$.'
+      - 'Laplace pela 3.ª linha: $1\cdot(-1)^{3+1}\begin{vmatrix}1&1&1\\1&0&2\\2&-2&1\end{vmatrix}$.'
+      - 'Sarrus: para baixo $0+4-2=2$; para cima $0-4+1=-3$; $2-(-3)=5$.'
+    answer: '$5$'

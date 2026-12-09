@@ -1,0 +1,180 @@
+id: alga-cramer
+order: 8
+chapter: 2
+section: '2.3'
+title: 'Regra de Cramer e teorema de Rouché'
+short: 'Cramer e Rouché'
+minutes: 55
+peso: 'Sai quase sempre (com parâmetros)'
+oneLiner: 'Se $A$ é quadrada e $|A|\neq0$, o sistema é **de Cramer** (SPD) e cada incógnita é $x_i=\dfrac{\Delta_i}{|A|}$, com $\Delta_i$ o determinante de $A$ com a coluna $i$ trocada pelos termos independentes. Se não é de Cramer, escolhes um **determinante principal** e usas os **determinantes característicos** (teorema de **Rouché**) para saber se é possível.'
+
+intuition:
+  analogy: |-
+    **Cramer** é uma "receita" para resolver sem fazer escada: um determinante em baixo (sempre $|A|$) e, em cima, o mesmo determinante com uma coluna trocada. Para $x$ trocas a 1.ª coluna, para $y$ a 2.ª, etc. Dá jeito quando só te pedem **uma** incógnita.
+
+    **Rouché** responde à pergunta "e quando $|A|=0$?". A ideia:
+    - o **determinante principal** é o maior "bocado" de $A$ com determinante $\neq0$; a sua ordem é $r(A)$. As equações e incógnitas que lá estão são as **principais**;
+    - cada equação que ficou de fora tem de ser "consequência" das principais. O teste é o **determinante característico**: juntas ao principal a linha dessa equação e a coluna dos termos independentes. Se der $\neq0$, essa equação contradiz as outras: **impossível**.
+
+theory:
+  - kind: def
+    title: 'Sistema de Cramer e regra de Cramer'
+    body: '$AX=B$ é **de Cramer** se $A$ é quadrada de ordem $n$ e $|A|\neq0$. É sempre **possível determinado** e $$x_i=\frac{\Delta_i}{|A|},$$ onde $\Delta_i$ é o determinante de $A$ com a coluna $i$ substituída pela coluna dos termos independentes.'
+  - kind: def
+    title: 'Determinante principal, equações e variáveis principais'
+    body: 'Um determinante $|A''|\neq0$ (de uma submatriz quadrada de $A$) é **principal** se não houver nenhuma submatriz de ordem maior que o contenha com determinante não nulo. A sua ordem é $r(A)$. As equações e as variáveis que nele figuram são **principais**; as outras são **não principais**.'
+  - kind: def
+    title: 'Determinante característico'
+    body: 'Obtém-se **orlando** o determinante principal com uma linha (os coeficientes das variáveis principais de uma equação não principal) e uma coluna (os termos independentes). Há um característico por cada equação não principal.'
+  - kind: theorem
+    title: 'Teorema de Rouché'
+    body: 'Um sistema é **possível** se e só se não existirem determinantes característicos, ou se forem **todos nulos**. Se algum for $\neq0$, é **impossível**. Se for possível: determinado quando $r(A)=n$, indeterminado quando $r(A)<n$ (grau $n-r(A)$).'
+  - kind: note
+    title: 'Fluxograma dos slides'
+    body: |-
+      1. É de Cramer ($|A|\neq0$)? → **SPD**.
+      2. Se não: acha um determinante principal.
+      3. Determinantes característicos? Algum $\neq0$ → **SI**. Não há, ou são todos $0$ → **possível**.
+      4. Num sistema $n\times n$ que não é de Cramer, o caso possível é sempre **indeterminado**.
+  - kind: theorem
+    title: 'Resolver um sistema que não é de Cramer'
+    body: 'Passo 1: escolhe $|A''|\neq0$ (fica definido o que é principal). Passo 2: fica só com as equações principais, passa as variáveis não principais para o 2.º membro e aplica Cramer. Passo 3: verifica nas equações não principais (ou pelos característicos).'
+
+method:
+  quando: '"Resolva usando a regra de Cramer", "classifique usando o teorema de Rouché", "discuta em função de $a$ e $b$".'
+  passos:
+    - titulo: 'Calcula $|A|$ (com os parâmetros)'
+      faz: 'Fatoriza. Os valores que anulam $|A|$ são os únicos casos especiais. Nos outros: **sistema de Cramer, SPD**.'
+    - titulo: 'Em cada caso especial, substitui o valor'
+      faz: 'Procura um determinante principal: um $2\times2$ (ou $1\times1$) com determinante $\neq0$.'
+    - titulo: 'Determinantes característicos'
+      faz: 'Para cada equação não principal: orla o principal com os coeficientes dessa equação (só nas variáveis principais) e com a coluna dos termos independentes. Calcula.'
+      armadilha: 'Na coluna orlada entram os **termos independentes**, não os coeficientes da variável não principal.'
+    - titulo: 'Conclui'
+      faz: 'Algum característico $\neq0$: SI. Todos $0$: SPI (grau $n-r(A)$).'
+    - titulo: 'Se pedirem a solução, aplica Cramer ao subsistema principal'
+      faz: 'As variáveis não principais ficam como parâmetros no 2.º membro.'
+
+example:
+  statement: |-
+    Classifique e, se possível, resolva o sistema usando o teorema de Rouché:
+    $$\begin{cases}3x+y+4z=1\\-x-y-2z=2\\2x+y+3z=6\end{cases}$$
+    E se a 3.ª equação fosse $2x+y+3z=-\frac12$? *(Slides da aula)*
+  steps:
+    - title: 'É de Cramer?'
+      body: '$|A|=\begin{vmatrix}3&1&4\\-1&-1&-2\\2&1&3\end{vmatrix}=0$, logo **não é** de Cramer.'
+      why: 'Sarrus: para baixo $-9-4-4=-17$; para cima $-8-6-3=-17$; diferença $0$.'
+    - title: 'Determinante principal'
+      body: '$\begin{vmatrix}3&1\\-1&-1\end{vmatrix}=-3+1=-2\neq0$. Equações principais: 1.ª e 2.ª. Variáveis principais: $x$ e $y$. $r(A)=2$.'
+      why: 'É um $2\times2$ não nulo e o $3\times3$ que o contém é $|A|=0$.'
+    - title: 'Determinante característico'
+      body: 'Orla com a 3.ª equação ($2$, $1$) e com os termos independentes ($1$, $2$, $6$): $$\begin{vmatrix}3&1&1\\-1&-1&2\\2&1&6\end{vmatrix}=-13\neq0$$'
+      why: 'Linha de baixo: coeficientes de $x$ e $y$ na equação não principal; última coluna: termos independentes.'
+    - title: 'Conclusão (1.º sistema)'
+      body: 'Há um característico não nulo: pelo teorema de Rouché, **sistema impossível**.'
+      why: 'A 3.ª equação contradiz as duas primeiras.'
+    - title: 'Com $2x+y+3z=-\frac12$'
+      body: 'O característico fica $\begin{vmatrix}3&1&1\\-1&-1&2\\2&1&-\frac12\end{vmatrix}=0$: **possível**, e indeterminado porque $r(A)=2<3$.'
+      why: 'Só mudou o último elemento da coluna orlada.'
+    - title: 'Resolver com Cramer no subsistema principal'
+      body: |-
+        $\begin{cases}3x+y=1-4z\\-x-y=2+2z\end{cases}$, com $|A'|=-2$:
+        $$x=\frac{\begin{vmatrix}1-4z&1\\2+2z&-1\end{vmatrix}}{-2}=\frac{-3+2z}{-2}=\frac32-z,\qquad y=\frac{\begin{vmatrix}3&1-4z\\-1&2+2z\end{vmatrix}}{-2}=\frac{7+2z}{-2}=-\frac72-z$$
+      why: 'A variável não principal $z$ passa para o 2.º membro e funciona como parâmetro.'
+  answer: '1.º sistema: impossível. Com $-\frac12$: SPI, $C.S.=\left\{\left(\frac32-z,\,-\frac72-z,\,z\right):z\in\R\right\}$.'
+
+mistakes:
+  - wrong: 'Aplicar Cramer com $|A|=0$.'
+    right: 'Cramer só se aplica se $|A|\neq0$. Se $|A|=0$, procura o determinante principal.'
+  - wrong: 'Concluir "impossível" só porque $|A|=0$.'
+    right: '$|A|=0$ só diz que não é SPD. Pode ser SPI ou SI: decide com os característicos.'
+  - wrong: 'No característico, pôr a coluna da variável não principal.'
+    right: 'A coluna a juntar é a dos **termos independentes**.'
+  - wrong: 'Em $\Delta_x$, trocar a linha em vez da coluna.'
+    right: 'Troca-se a **coluna** da incógnita pela coluna dos termos independentes.'
+
+quiz:
+  - q: 'Num sistema de Cramer com $|A|=4$ e $\Delta_y=-8$, quanto vale $y$?'
+    options: ['$-2$', '$-32$', '$2$']
+    correct: 0
+    explain: '$y=\frac{-8}{4}=-2$.'
+  - q: 'Um sistema $3\times3$ tem $|A|=0$ e todos os característicos nulos. É…'
+    options: ['SPD', 'SPI', 'SI']
+    correct: 1
+    explain: 'Possível (Rouché) e não determinado, porque $|A|=0$.'
+  - q: 'O que é a ordem do determinante principal?'
+    options: ['o número de equações', 'a característica $r(A)$', 'o número de incógnitas']
+    correct: 1
+    explain: 'Ordem do principal $=r(A)$.'
+  - q: 'Para calcular $\Delta_x$ em $\begin{cases}2x-y=6\\4x+5y=2\end{cases}$ usas…'
+    options: ['$\begin{vmatrix}6&-1\\2&5\end{vmatrix}$', '$\begin{vmatrix}2&6\\4&2\end{vmatrix}$', '$\begin{vmatrix}6&2\\-1&5\end{vmatrix}$']
+    correct: 0
+    explain: 'Troca a coluna de $x$ ($2,4$) pelos termos independentes ($6,2$).'
+
+exercises:
+  - id: cr-1
+    level: 1
+    source: 'Slides da aula'
+    statement: 'Resolva pela regra de Cramer: $\begin{cases}2x-y=6\\4x+5y=2\end{cases}$'
+    hint1: '$|A|=2\cdot5-(-1)\cdot4$.'
+    hint2: '$\Delta_x=\begin{vmatrix}6&-1\\2&5\end{vmatrix}$, $\Delta_y=\begin{vmatrix}2&6\\4&2\end{vmatrix}$.'
+    solution:
+      - '$|A|=10+4=14\neq0$: sistema de Cramer.'
+      - '$\Delta_x=30+2=32\Rightarrow x=\frac{32}{14}=\frac{16}7$.'
+      - '$\Delta_y=4-24=-20\Rightarrow y=\frac{-20}{14}=-\frac{10}7$.'
+    answer: '$C.S.=\left\{\left(\frac{16}7,-\frac{10}7\right)\right\}$'
+  - id: cr-2
+    level: 2
+    source: 'Slides da aula'
+    statement: 'Resolva pela regra de Cramer: $\begin{cases}3x+y-z=1\\-x-y+4z=7\\2x+y-5z=-8\end{cases}$'
+    hint1: '$|A|=5$.'
+    hint2: 'Calcula $\Delta_x$, $\Delta_y$, $\Delta_z$ por Sarrus.'
+    solution:
+      - '$|A|=15+8+1-2-12-5=5\neq0$.'
+      - '$\Delta_x=\begin{vmatrix}1&1&-1\\7&-1&4\\-8&1&-5\end{vmatrix}=5$, $\ \Delta_y=\begin{vmatrix}3&1&-1\\-1&7&4\\2&-8&-5\end{vmatrix}=0$, $\ \Delta_z=\begin{vmatrix}3&1&1\\-1&-1&7\\2&1&-8\end{vmatrix}=10$.'
+      - '$x=1$, $y=0$, $z=2$.'
+    answer: '$C.S.=\{(1,0,2)\}$'
+  - id: cr-3
+    level: 1
+    source: 'Slides da aula (Sebenta 1.1.2)'
+    statement: 'No sistema $\begin{cases}2x+y+4z=2\\6x+y=-10\\-x+2y-10z=-4\end{cases}$, calcule **só** $z$ pela regra de Cramer, sabendo que $|A|=92$.'
+    hint1: '$z=\frac{\Delta_z}{|A|}$: troca a **3.ª** coluna pelos termos independentes.'
+    hint2: '$\Delta_z=\begin{vmatrix}2&1&2\\6&1&-10\\-1&2&-4\end{vmatrix}$.'
+    solution:
+      - 'Sarrus: para baixo $2\cdot1\cdot(-4)+1\cdot(-10)\cdot(-1)+2\cdot6\cdot2=-8+10+24=26$.'
+      - 'Para cima: $2\cdot1\cdot(-1)+2\cdot(-10)\cdot2+1\cdot6\cdot(-4)=-2-40-24=-66$.'
+      - '$\Delta_z=26+66=92$, logo $z=\frac{92}{92}=1$.'
+    answer: '$z=1$'
+  - id: cr-4
+    level: 2
+    source: 'Slides da aula (Rouché)'
+    statement: 'Classifique pelo teorema de Rouché e resolva: $\begin{cases}x+y-z=1\\2x+y+z=4\\3x+2y=5\end{cases}$'
+    hint1: '$|A|=0$ (a 3.ª linha de $A$ é a soma das duas primeiras). Principal: $\begin{vmatrix}1&1\\2&1\end{vmatrix}=-1$.'
+    hint2: 'Característico: orla com $(3,2)$ e com os termos independentes $(1,4,5)$.'
+    solution:
+      - 'Principal $\begin{vmatrix}1&1\\2&1\end{vmatrix}=-1\neq0$: equações principais 1.ª e 2.ª, variáveis $x,y$; $r(A)=2$.'
+      - 'Característico: $\begin{vmatrix}1&1&1\\2&1&4\\3&2&5\end{vmatrix}=5+12+4-3-8-10=0$: possível, e indeterminado ($r(A)=2<3$).'
+      - 'Subsistema $\begin{cases}x+y=1+z\\2x+y=4-z\end{cases}$: $x=\frac{(1+z)-(4-z)}{-1}=3-2z$, $y=\frac{(4-z)-2(1+z)}{-1}=3z-2$.'
+    answer: 'SPI, $C.S.=\{(3-2z,\ 3z-2,\ z):z\in\R\}$'
+  - id: cr-5
+    level: 2
+    source: 'Slides da aula (parâmetro $k$)'
+    statement: 'Discuta pelo fluxograma de Cramer/Rouché: $\begin{cases}kx+y=1\\x+ky=1\end{cases}$'
+    hint1: '$|A|=k^2-1$.'
+    hint2: 'Para $k=\pm1$, o principal pode ser $|1|$ (o coeficiente de $y$ na 1.ª equação).'
+    solution:
+      - '$|A|=k^2-1\neq0\iff k\neq\pm1$: sistema de Cramer, **SPD**.'
+      - '$k=1$: principal $|1|\neq0$ (coeficiente de $x$ na 1.ª equação). Característico $\begin{vmatrix}1&1\\1&1\end{vmatrix}=0$: **SPI**.'
+      - '$k=-1$: equações $-x+y=1$ e $x-y=1$. Principal $|-1|$ (coeficiente de $x$ na 1.ª). Característico $\begin{vmatrix}-1&1\\1&1\end{vmatrix}=-2\neq0$: **SI**.'
+    answer: 'SPD se $k\neq\pm1$; SPI se $k=1$; SI se $k=-1$.'
+  - id: cr-6
+    level: 3
+    source: 'Ficha 6 (estilo de teste)'
+    statement: 'Discuta em função de $k$ e resolva para $k=1$: $\begin{cases}kx+y+z=1\\x+ky+z=k\\x+y+kz=k^2\end{cases}$'
+    hint1: '$|A|=k^3-3k+2=(k-1)^2(k+2)$.'
+    hint2: 'Para $k=1$ as três equações são iguais. Para $k=-2$, usa o principal $\begin{vmatrix}-2&1\\1&-2\end{vmatrix}=3$.'
+    solution:
+      - '$|A|=(k-1)^2(k+2)$. Se $k\neq1\wedge k\neq-2$: **SPD** (Cramer).'
+      - '$k=1$: as três equações ficam $x+y+z=1$. Principal $|1|$, característicos $\begin{vmatrix}1&1\\1&1\end{vmatrix}=0$ (duas vezes): **SPI** de grau 2, $C.S.=\{(1-y-z,\,y,\,z):y,z\in\R\}$.'
+      - '$k=-2$: principal $\begin{vmatrix}-2&1\\1&-2\end{vmatrix}=3\neq0$ (equações 1 e 2, variáveis $x,y$). Característico $\begin{vmatrix}-2&1&1\\1&-2&-2\\1&1&4\end{vmatrix}=16-2+1+2-4-4=9\neq0$: **SI**.'
+    answer: 'SPD se $k\notin\{1,-2\}$; SPI (grau 2) se $k=1$; SI se $k=-2$.'

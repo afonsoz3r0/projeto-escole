@@ -1,0 +1,147 @@
+id: alga-somas
+order: 12
+chapter: 3
+section: '3.4'
+title: 'Condições ↔ geradores; interseção, soma e soma direta'
+short: 'Interseção, soma e soma direta'
+minutes: 55
+oneLiner: 'Um subespaço pode ser dado por **condições** ($x-2y+z=0$) ou por **geradores** ($\langle(1,1,0),(0,1,-1)\rangle$); tens de saber passar de um para o outro. Com dois subespaços: **$U\cap W$** junta as condições; **$U+W$** junta os geradores; **$U\oplus W$** (soma direta) quando $U+W=V$ e $U\cap W=\{\vec0\}$. E $\dim(U+W)=\dim U+\dim W-\dim(U\cap W)$.'
+
+intuition:
+  analogy: |-
+    Em $\R^3$, pensa em dois planos que passam na origem, $U$ e $W$:
+    - **$U\cap W$** é o que têm em comum: uma **reta** (se forem planos diferentes).
+    - **$U\cup W$** são os dois planos juntos, mas isto **não é subespaço**: somando um vetor de cada plano podes sair dos dois.
+    - **$U+W$** é tudo o que consegues obter somando um vetor de $U$ com um de $W$: aqui dá o espaço todo, $\R^3$.
+    - **Soma direta** é quando, além disso, cada vetor se decompõe de **uma só maneira** como $u+w$. Isso acontece quando $U\cap W$ é só o $\vec0$. Dois planos de $\R^3$ nunca estão em soma direta (cortam-se numa reta); um plano e uma reta fora dele estão.
+
+    Contas de dimensões (teorema das dimensões): $2+2-1=3$.
+
+theory:
+  - kind: theorem
+    title: 'De condições para geradores'
+    body: 'Resolve as condições em ordem a algumas variáveis, escreve o vetor genérico só com as **variáveis livres** e separa-o. Ex.: $x=2y-z$ dá $(2y-z,y,z)=y(2,1,0)+z(-1,0,1)$, logo $U=\langle(2,1,0),(-1,0,1)\rangle$. Estes vetores são sempre l.i.: formam logo uma **base**, e $\dim U=$ n.º de variáveis livres.'
+  - kind: theorem
+    title: 'De geradores para condições'
+    body: 'Põe os geradores em coluna, o genérico $(x,y,z)$ na última coluna e faz Gauss. Cada linha que fica $[\,0\cdots0\,|\,\text{expr}\,]$ dá uma condição $\text{expr}=0$. Os geradores das colunas **com pivot** formam uma base; $\dim=r$.'
+  - kind: def
+    title: 'Interseção e reunião'
+    body: '$U\cap W=\{v:v\in U\wedge v\in W\}$: é **sempre** subespaço; calcula-se juntando as condições de $U$ e de $W$ num só sistema. $U\cup W=\{v:v\in U\vee v\in W\}$: **só** é subespaço se $U\subseteq W$ ou $W\subseteq U$.'
+  - kind: def
+    title: 'Soma e soma direta'
+    body: '$U+W=\{u+w:u\in U,\,w\in W\}$ é **sempre** subespaço; os seus geradores são os de $U$ **juntos** com os de $W$. $V=U\oplus W$ (soma direta) $\iff V=U+W$ **e** $U\cap W=\{\vec0\}$. Para mostrar que não é, basta uma das condições falhar.'
+  - kind: theorem
+    title: 'Teorema das dimensões'
+    body: '$\dim(U+W)=\dim U+\dim W-\dim(U\cap W)$. Também: $\dim U\leq\dim V$; se $\dim U=\dim V$ então $U=V$.'
+
+method:
+  quando: '"Defina por condições…", "indique uma base e a dimensão…", "determine $U\cap W$", "$\R^3=U\oplus W$?", "$\dim(U+W)$".'
+  passos:
+    - titulo: 'Põe os dois subespaços na mesma forma'
+      faz: 'Para a **interseção** convém ter os dois por **condições**. Para a **soma** convém ter os dois por **geradores**.'
+    - titulo: '$U\cap W$: resolve o sistema com todas as condições'
+      faz: 'Escreve o genérico da solução e tira uma base e a dimensão.'
+    - titulo: '$U+W$: junta os geradores'
+      faz: 'Calcula a característica da matriz com todos em coluna: é $\dim(U+W)$. Ou usa o teorema das dimensões.'
+    - titulo: 'Soma direta'
+      faz: '$U\cap W=\{\vec0\}$ e $\dim U+\dim W=\dim V$. Se $U\cap W$ tiver um vetor não nulo, já não é.'
+      armadilha: '$U+W=V$ sozinho não chega para ser soma direta.'
+
+example:
+  statement: 'Em $\R^3$, sejam $U=\{(x,y,z):x-2y+z=0\}$ e $W=\langle(1,1,0),(0,1,-1),(1,2,-1)\rangle$. Defina $W$ por condições, determine $U\cap W$ e diga se $\R^3=U\oplus W$. *(Ficha 9, Ex. 8)*'
+  steps:
+    - title: 'Base e dimensão de $U$'
+      body: '$x=2y-z$: $(2y-z,y,z)=y(2,1,0)+z(-1,0,1)$. Base $\{(2,1,0),(-1,0,1)\}$, $\dim U=2$.'
+      why: 'Duas variáveis livres.'
+    - title: '$W$ por condições'
+      body: '$$\left[\begin{array}{ccc|c}1&0&1&x\\1&1&2&y\\0&-1&-1&z\end{array}\right]\to\left[\begin{array}{ccc|c}1&0&1&x\\0&1&1&y-x\\0&0&0&-x+y+z\end{array}\right]$$'
+      why: '$L_2-L_1\to L_2$ e depois $L_3+L_2\to L_3$.'
+    - title: 'Ler o resultado'
+      body: '$W=\{(x,y,z):-x+y+z=0\}$. Pivots nas colunas 1 e 2: base $\{(1,1,0),(0,1,-1)\}$, $\dim W=2$. (O 3.º gerador é a soma dos outros dois.)'
+      why: 'A última linha dá a condição; as colunas com pivot dão a base.'
+    - title: 'Interseção'
+      body: '$\begin{cases}x-2y+z=0\\-x+y+z=0\end{cases}$: somando, $-y+2z=0\Rightarrow y=2z$, e $x=2y-z=3z$. $U\cap W=\langle(3,2,1)\rangle$, $\dim=1$.'
+      why: 'Juntam-se as condições dos dois.'
+    - title: 'Soma e soma direta'
+      body: '$\dim(U+W)=2+2-1=3$, logo $U+W=\R^3$. Mas $U\cap W\neq\{\vec0\}$, por isso **não** é soma direta.'
+      why: 'Teorema das dimensões.'
+  answer: '$W=\{-x+y+z=0\}$; $U\cap W=\langle(3,2,1)\rangle$; $U+W=\R^3$ mas $\R^3\neq U\oplus W$.'
+
+mistakes:
+  - wrong: 'Achar que $U\cup W$ é sempre subespaço.'
+    right: 'Só quando um está contido no outro. A soma é que é sempre subespaço.'
+  - wrong: 'Para $U\cap W$, juntar os geradores.'
+    right: 'Juntar geradores dá $U+W$. Para a interseção juntam-se **condições**.'
+  - wrong: 'Dizer que é soma direta só porque $U+W=V$.'
+    right: 'Também é preciso $U\cap W=\{\vec0\}$.'
+  - wrong: 'Dar a condição como resposta quando pedem uma base.'
+    right: 'Base são **vetores**: resolve a condição e separa o genérico.'
+
+quiz:
+  - q: 'Em $\R^3$, dois planos diferentes que passam na origem têm interseção de dimensão…'
+    options: ['$0$', '$1$', '$2$']
+    correct: 1
+    explain: '$\dim(U+W)=3=2+2-\dim(U\cap W)$, logo $1$ (uma reta).'
+  - q: '$\R^2=U\oplus W$ com $U$ = eixo $Ox$ e $W$ = eixo $Oy$?'
+    options: ['Sim', 'Não, porque $U\cup W\neq\R^2$', 'Não, porque $U\cap W\neq\{\vec0\}$']
+    correct: 0
+    explain: '$U+W=\R^2$ e $U\cap W=\{(0,0)\}$.'
+  - q: 'Qual é a dimensão de $\{(x,y,z):x=2y-z\}$?'
+    options: ['$1$', '$2$', '$3$']
+    correct: 1
+    explain: 'Uma condição em $\R^3$: $3-1=2$ variáveis livres.'
+
+exercises:
+  - id: sm-1
+    level: 1
+    source: 'Ficha 9, Ex. 2 (Sebenta 3.3.34)'
+    statement: 'Determine geradores (e a dimensão) de $U_1=\{(x,y,z):y=2z\}$ e $U_2=\{(x,y,z):3x-2y=0\wedge z=0\}$.'
+    hint1: '$U_1$: genérico $(x,2z,z)$.'
+    hint2: '$U_2$: $y=\frac32x$, $z=0$: genérico $(x,\frac32x,0)$.'
+    solution:
+      - '$U_1$: $(x,2z,z)=x(1,0,0)+z(0,2,1)$, logo $U_1=\langle(1,0,0),(0,2,1)\rangle$, $\dim U_1=2$.'
+      - '$U_2$: $(x,\frac32x,0)=\frac x2(2,3,0)$, logo $U_2=\langle(2,3,0)\rangle$, $\dim U_2=1$.'
+    answer: '$U_1=\langle(1,0,0),(0,2,1)\rangle$ (dim 2); $U_2=\langle(2,3,0)\rangle$ (dim 1).'
+  - id: sm-2
+    level: 2
+    source: 'Ficha 9, Ex. 5 (Sebenta 3.3.33)'
+    statement: 'Defina por condições $F=\langle(1,2,1,0),(0,1,1,1),(1,0,1,0)\rangle\subseteq\R^4$.'
+    hint1: 'Matriz $4\times3$ com o genérico $(a,b,c,d)$ na última coluna.'
+    hint2: 'Vai sobrar uma linha nula à esquerda.'
+    solution:
+      - '$\left[\begin{array}{ccc|c}1&0&1&a\\2&1&0&b\\1&1&1&c\\0&1&0&d\end{array}\right]\to\left[\begin{array}{ccc|c}1&0&1&a\\0&1&-2&b-2a\\0&0&2&a-b+c\\0&0&0&a-c+d\end{array}\right]$'
+      - 'Condição: $a-c+d=0$. Três pivots: os geradores são l.i., $\dim F=3$.'
+    answer: '$F=\{(a,b,c,d)\in\R^4:\ a-c+d=0\}$'
+  - id: sm-3
+    level: 2
+    source: 'Ficha 9, Ex. 11 (Sebenta 3.3.54)'
+    statement: 'Em $\R^3$: $U=\{x+y=0\wedge y+z=0\}$ e $V=\langle(1,0,2),(0,1,1),(1,1,3)\rangle$. a) $(2,1,5)\in V$? b) $\dim V$? c) Base de $U$. d) $U\oplus V=\R^3$?'
+    hint1: 'Repara que $(1,1,3)=(1,0,2)+(0,1,1)$.'
+    hint2: 'Condição de $V$: com Gauss sai $z=2x+y$.'
+    solution:
+      - 'a) $(2,1,5)=2(1,0,2)+1(0,1,1)$ ✓: pertence.'
+      - 'b) O 3.º gerador é a soma dos outros: $\dim V=2$; condição $z=2x+y$.'
+      - 'c) $x=-y$, $z=-y$: $(-y,y,-y)=-y(1,-1,1)$. Base $\{(1,-1,1)\}$, $\dim U=1$.'
+      - 'd) $(1,-1,1)$ cumpre $z=2x+y$ ($1=2-1$): $U\subseteq V$. Então $U+V=V\neq\R^3$ e $U\cap V=U\neq\{\vec0\}$. **Não** é soma direta.'
+    answer: 'a) Sim. b) 2. c) $\{(1,-1,1)\}$. d) Não ($U\subseteq V$).'
+  - id: sm-4
+    level: 3
+    source: 'Ficha 9, Ex. 10'
+    statement: 'Sejam $F=\{(x,y,z):x=y+2z\}$ e $G=\langle(1,0,1),(2,-3,2),(1,-1,1)\rangle$. Defina $G$ por condições, determine $F\cap G$ e $\dim(F+G)$. $\R^3=F\oplus G$?'
+    hint1: 'Gauss em $G$: as linhas 1 e 3 dos geradores são iguais.'
+    hint2: 'Deve sair $G=\{x=z\}$.'
+    solution:
+      - '$\left[\begin{array}{ccc|c}1&2&1&x\\0&-3&-1&y\\1&2&1&z\end{array}\right]\xrightarrow{L_3-L_1}\left[\begin{array}{ccc|c}1&2&1&x\\0&-3&-1&y\\0&0&0&z-x\end{array}\right]$: $G=\{x=z\}$, $\dim G=2$.'
+      - '$F\cap G$: $x=z$ e $x=y+2z\Rightarrow y=-z$. $F\cap G=\langle(1,-1,1)\rangle$, $\dim=1$.'
+      - '$\dim(F+G)=2+2-1=3$: $F+G=\R^3$, mas $F\cap G\neq\{\vec0\}$: não é soma direta.'
+    answer: '$G=\{x=z\}$; $F\cap G=\langle(1,-1,1)\rangle$; $\dim(F+G)=3$; não é soma direta.'
+  - id: sm-5
+    level: 1
+    source: 'Slides da aula'
+    statement: 'Com $U$ = eixo $Ox$ e $W$ = eixo $Oy$ em $\R^2$, mostre que $U\cup W$ não é subespaço, mas $U+W=\R^2$.'
+    hint1: 'Soma um vetor de cada eixo.'
+    hint2: 'Genéricos: $(a,0)$ e $(0,b)$.'
+    solution:
+      - '$(1,0)\in U$ e $(0,2)\in W$, mas $(1,0)+(0,2)=(1,2)$ não está em nenhum eixo: $U\cup W$ não é fechado para a soma.'
+      - '$(a,0)+(0,b)=(a,b)$, com $a,b$ quaisquer: $U+W=\R^2$. Como $U\cap W=\{(0,0)\}$, até é $\R^2=U\oplus W$.'
+    answer: '$U\cup W$ não é subespaço; $U+W=U\oplus W=\R^2$.'

@@ -1,0 +1,165 @@
+id: alga-condensacao
+order: 2
+chapter: 1
+section: '1.2'
+title: 'Condensação (Gauss e Gauss-Jordan) e característica'
+short: 'Condensação e característica'
+minutes: 40
+oneLiner: '**Condensar** uma matriz é pô-la em **escada** só com operações elementares sobre linhas (método de **Gauss**); se continuares até cada pivot ser $1$ e estar sozinho na sua coluna, tens a escada **reduzida** (método de **Gauss-Jordan**). A **característica** $r(A)$ é o número de linhas não nulas da escada.'
+
+intuition:
+  analogy: |-
+    Pensa numa matriz como uma lista de "informações". Algumas linhas podem ser repetidas ou combinações de outras: não trazem nada de novo. A condensação vai "limpando" a matriz até se ver quantas linhas são **realmente diferentes**. Esse número é a característica.
+
+    Uma escada é assim (os $\ast$ são números quaisquer e os pivots $p$ são $\neq0$):
+    $$\begin{bmatrix}p&\ast&\ast&\ast\\0&p&\ast&\ast\\0&0&0&p\\0&0&0&0\end{bmatrix}\qquad r=3$$
+    Cada linha começa (tem mais zeros à esquerda) depois da de cima, e as linhas nulas ficam no fundo.
+
+theory:
+  - kind: def
+    title: 'Operações elementares sobre linhas'
+    body: |-
+      - **Troca:** $L_i\leftrightarrow L_j$.
+      - **Multiplicação por escalar:** $\alpha L_i\to L_i$, com $\alpha\neq0$.
+      - **Adição de um múltiplo de outra linha:** $L_i+\alpha L_j\to L_i$.
+
+      Duas matrizes são **equivalentes** ($A\sim B$) se uma se obtém da outra por um número finito destas operações. Atenção: $A\sim B$ **não** quer dizer $A=B$.
+  - kind: def
+    title: 'Escada (escalonada) e escada reduzida'
+    body: 'Está **em escada** se o número de zeros antes do primeiro elemento não nulo (o **pivot**) aumenta de linha para linha, com as linhas nulas no fim. Está **em escada reduzida** se, além disso, cada pivot é $1$ e é o único elemento não nulo da sua coluna.'
+  - kind: def
+    title: 'Característica'
+    body: '$r(A)$ (ou $c(A)$) é o número de linhas não nulas de uma escada equivalente a $A$, ou seja, o **número de pivots**. Propriedades: as operações elementares não mudam $r(A)$; $r(A)\leq\min\{m,n\}$; $r(A)=r(A^T)$.'
+  - kind: theorem
+    title: 'Método de Gauss (como nos slides)'
+    body: |-
+      1. **1.º pivot:** elemento não nulo da 1.ª coluna, posto na 1.ª linha (troca linhas se for preciso). Anula todos os elementos abaixo dele. Se a coluna for toda nula, passa à coluna seguinte, mantendo a linha.
+      2. **Pivots seguintes:** na linha $i$, procura um elemento não nulo a partir da coluna do pivot anterior $+1$; anula tudo abaixo. As linhas de cima não mexem.
+      3. **Parar** na última linha ou quando tudo abaixo do pivot atual for zero.
+  - kind: theorem
+    title: 'Método de Gauss-Jordan'
+    body: 'Igual a Gauss, mas cada pivot é transformado em $1$ (multiplicando a linha pelo inverso) e anulas os elementos **abaixo e acima** dele. Paras quando a matriz está em escada reduzida.'
+  - kind: note
+    title: 'Característica com parâmetros'
+    body: 'Faz a escada com as letras e vê que pivots podem anular-se. Primeiro o **caso geral** (todos os candidatos a pivot $\neq0$); depois **um caso por cada valor** que anula um candidato, substituindo o valor e continuando a escada.'
+
+method:
+  quando: '"Calcule a característica de…", "acha uma matriz escalonada (reduzida) equivalente a…", "discuta a característica em função de $a$".'
+  passos:
+    - titulo: 'Arranja um bom 1.º pivot'
+      faz: 'De preferência um $1$ ou $-1$ no canto: troca linhas se ajudar.'
+    - titulo: 'Anula a coluna abaixo do pivot'
+      faz: 'Para cada linha de baixo: $L_i-\frac{a_{i1}}{p}L_1\to L_i$ (ou $pL_i-a_{i1}L_1\to L_i$ para evitar frações). Escreve sempre a operação ao lado da seta.'
+    - titulo: 'Passa à submatriz de baixo e repete'
+      faz: 'Esquece a 1.ª linha e procura o próximo pivot na coluna seguinte.'
+    - titulo: 'Conta as linhas não nulas'
+      faz: 'Esse número é $r(A)$.'
+      armadilha: 'Uma linha só é nula se for **toda** zero. $(0,0,0,-13)$ não é nula: tem um pivot na 4.ª coluna.'
+    - titulo: 'Para Gauss-Jordan, continua'
+      faz: 'Divide cada linha pelo seu pivot e anula também por cima, de baixo para cima.'
+
+example:
+  statement: 'Calcule a característica de $A=\begin{bmatrix}1&0&-1&2\\2&3&1&-1\\0&2&2&1\\-3&1&4&1\end{bmatrix}$ e uma matriz em escada reduzida equivalente. *(Slides da aula, Sebenta 1.3.5 a)*'
+  steps:
+    - title: 'Anular a 1.ª coluna'
+      body: '$$\xrightarrow[3L_1+L_4\to L_4]{-2L_1+L_2\to L_2}\begin{bmatrix}1&0&-1&2\\0&3&3&-5\\0&2&2&1\\0&1&1&7\end{bmatrix}$$'
+      why: 'O pivot é o $1$ do canto. $L_3$ já tem $0$ na 1.ª coluna.'
+    - title: 'Trocar para ter um $1$ como 2.º pivot'
+      body: '$$\xrightarrow{L_2\leftrightarrow L_4}\begin{bmatrix}1&0&-1&2\\0&1&1&7\\0&2&2&1\\0&3&3&-5\end{bmatrix}$$'
+      why: 'Com pivot $1$ as contas ficam sem frações.'
+    - title: 'Anular a 2.ª coluna'
+      body: '$$\xrightarrow[-3L_2+L_4\to L_4]{-2L_2+L_3\to L_3}\begin{bmatrix}1&0&-1&2\\0&1&1&7\\0&0&0&-13\\0&0&0&-26\end{bmatrix}\xrightarrow{-2L_3+L_4\to L_4}\begin{bmatrix}1&0&-1&2\\0&1&1&7\\0&0&0&-13\\0&0&0&0\end{bmatrix}$$'
+      why: 'A 3.ª coluna não tem pivot (só zeros abaixo da linha 2), por isso o 3.º pivot fica na 4.ª coluna.'
+    - title: 'Característica'
+      body: 'Há 3 linhas não nulas: $r(A)=3$.'
+      why: 'Contam-se os pivots: $1$, $1$ e $-13$.'
+    - title: 'Gauss-Jordan: escada reduzida'
+      body: '$$\xrightarrow{-\frac1{13}L_3\to L_3}\begin{bmatrix}1&0&-1&2\\0&1&1&7\\0&0&0&1\\0&0&0&0\end{bmatrix}\xrightarrow[-7L_3+L_2\to L_2]{-2L_3+L_1\to L_1}\begin{bmatrix}1&0&-1&0\\0&1&1&0\\0&0&0&1\\0&0&0&0\end{bmatrix}$$'
+      why: 'Pivots a $1$ e zeros por cima deles. A 3.ª coluna não tem pivot, por isso pode ficar com números.'
+  answer: '$r(A)=3$; escada reduzida: $\begin{bmatrix}1&0&-1&0\\0&1&1&0\\0&0&0&1\\0&0&0&0\end{bmatrix}$'
+
+mistakes:
+  - wrong: 'Escrever $A=B$ depois de fazer operações elementares.'
+    right: 'Escreve $A\sim B$ ou usa setas $\to$: as matrizes são **equivalentes**, não iguais.'
+  - wrong: 'Achar que a característica é o número de linhas da matriz.'
+    right: 'É o número de linhas **não nulas** depois de condensar.'
+  - wrong: 'Na escada reduzida, deixar um pivot igual a $3$.'
+    right: 'Na escada reduzida todos os pivots são $1$ (divide a linha pelo pivot).'
+  - wrong: 'Usar operações sobre colunas misturadas com as de linhas.'
+    right: 'Para condensar, usa só operações sobre **linhas**.'
+
+quiz:
+  - q: 'Qual destas matrizes está em escada?'
+    options: ['$\begin{bmatrix}1&2\\3&0\end{bmatrix}$', '$\begin{bmatrix}0&1&2\\0&0&5\end{bmatrix}$', '$\begin{bmatrix}0&0\\1&0\end{bmatrix}$']
+    correct: 1
+    explain: 'Cada linha começa depois da anterior (pivots na 2.ª e na 3.ª coluna).'
+  - q: 'Se $A$ é $3\times5$, qual é o maior valor possível de $r(A)$?'
+    options: ['$3$', '$5$', '$15$']
+    correct: 0
+    explain: '$r(A)\leq\min\{3,5\}=3$.'
+  - q: 'Qual das operações **não** mantém a característica?'
+    options: ['$L_1\leftrightarrow L_3$', '$L_2-4L_1\to L_2$', '$0L_2\to L_2$']
+    correct: 2
+    explain: 'Multiplicar por $0$ não é operação elementar e pode baixar a característica.'
+  - q: '$r(A)$ e $r(A^T)$ são…'
+    options: ['sempre iguais', 'iguais só se $A$ for quadrada', 'em geral diferentes']
+    correct: 0
+    explain: 'A característica não muda com a transposição.'
+
+exercises:
+  - id: cd-1
+    level: 1
+    source: 'Ficha 2 (aquecimento)'
+    statement: 'Calcule a característica de $M=\begin{bmatrix}1&2&1\\2&4&3\\3&6&5\end{bmatrix}$ e a sua escada reduzida.'
+    hint1: 'Anula a 1.ª coluna com $L_2-2L_1$ e $L_3-3L_1$.'
+    hint2: 'A 2.ª coluna fica toda a zeros abaixo do 1.º pivot: o 2.º pivot vai para a 3.ª coluna.'
+    solution:
+      - '$\xrightarrow[L_3-3L_1\to L_3]{L_2-2L_1\to L_2}\begin{bmatrix}1&2&1\\0&0&1\\0&0&2\end{bmatrix}\xrightarrow{L_3-2L_2\to L_3}\begin{bmatrix}1&2&1\\0&0&1\\0&0&0\end{bmatrix}$: $r(M)=2$.'
+      - 'Reduzida: $L_1-L_2\to L_1$ dá $\begin{bmatrix}1&2&0\\0&0&1\\0&0&0\end{bmatrix}$.'
+    answer: '$r(M)=2$; reduzida $\begin{bmatrix}1&2&0\\0&0&1\\0&0&0\end{bmatrix}$'
+  - id: cd-2
+    level: 2
+    source: 'Sebenta 1.3.5 b)'
+    statement: 'Calcule a característica de $B=\begin{bmatrix}1&0&-1&2&1\\1&1&-1&0&-1\\-2&3&5&2&-1\\4&-1&2&5&-8\end{bmatrix}$.'
+    hint1: 'São 4 linhas: a característica é no máximo 4.'
+    hint2: 'Faz a escada com cuidado; nenhuma linha se anula.'
+    solution:
+      - '$L_2-L_1=(0,1,0,-2,-2)$; $L_3+2L_1=(0,3,3,6,1)$; $L_4-4L_1=(0,-1,6,-3,-12)$.'
+      - '$L_3-3L_2=(0,0,3,12,7)$; $L_4+L_2=(0,0,6,-5,-14)$.'
+      - '$L_4-2L_3=(0,0,0,-29,-28)$: 4 pivots.'
+    answer: '$r(B)=4$'
+  - id: cd-3
+    level: 2
+    source: 'Ficha 2 (parâmetros)'
+    statement: 'Discuta a característica de $P=\begin{bmatrix}1&2&-1\\2&a&1\\3&6&a\end{bmatrix}$ em função de $a\in\R$.'
+    hint1: 'Anula a 1.ª coluna: $L_2-2L_1$ e $L_3-3L_1$.'
+    hint2: 'Os candidatos a pivot ficam $a-4$ e $a+3$.'
+    solution:
+      - '$\xrightarrow[L_3-3L_1\to L_3]{L_2-2L_1\to L_2}\begin{bmatrix}1&2&-1\\0&a-4&3\\0&0&a+3\end{bmatrix}$'
+      - '**Caso geral** $a\neq4\wedge a\neq-3$: 3 pivots, $r(P)=3$.'
+      - '$a=4$: $\begin{bmatrix}1&2&-1\\0&0&3\\0&0&7\end{bmatrix}\to\begin{bmatrix}1&2&-1\\0&0&3\\0&0&0\end{bmatrix}$, $r(P)=2$.'
+      - '$a=-3$: a última linha é nula e $-7\neq0$ é pivot: $r(P)=2$.'
+    answer: '$r(P)=3$ se $a\notin\{-3,4\}$; $r(P)=2$ se $a=4$ ou $a=-3$.'
+  - id: cd-4
+    level: 3
+    source: 'Ficha 2 (parâmetros)'
+    statement: 'Discuta a característica de $Q=\begin{bmatrix}1&1&a\\1&a&1\\a&1&1\end{bmatrix}$ em função de $a$.'
+    hint1: 'Anula a 1.ª coluna: $L_2-L_1$ e $L_3-aL_1$.'
+    hint2: 'Depois $L_3+L_2$. O último candidato a pivot é $(1-a)(a+2)$.'
+    solution:
+      - '$\to\begin{bmatrix}1&1&a\\0&a-1&1-a\\0&1-a&1-a^2\end{bmatrix}\xrightarrow{L_3+L_2\to L_3}\begin{bmatrix}1&1&a\\0&a-1&1-a\\0&0&2-a-a^2\end{bmatrix}$, e $2-a-a^2=-(a-1)(a+2)$.'
+      - '$a\neq1\wedge a\neq-2$: $r(Q)=3$.'
+      - '$a=1$: todas as linhas ficam $(1,1,1)$: $r(Q)=1$.'
+      - '$a=-2$: $\begin{bmatrix}1&1&-2\\0&-3&3\\0&0&0\end{bmatrix}$: $r(Q)=2$.'
+    answer: '$r=3$ se $a\notin\{1,-2\}$; $r=1$ se $a=1$; $r=2$ se $a=-2$.'
+  - id: cd-5
+    level: 1
+    source: 'Ficha 2'
+    statement: 'Diga se cada matriz está em escada, em escada reduzida ou nenhuma: $A=\begin{bmatrix}1&0&3\\0&1&2\end{bmatrix}$, $B=\begin{bmatrix}2&1&0\\0&0&3\\0&0&0\end{bmatrix}$, $C=\begin{bmatrix}0&1\\1&0\end{bmatrix}$.'
+    hint1: 'Escada: os pivots andam para a direita de linha para linha.'
+    hint2: 'Reduzida: além disso, pivots iguais a $1$ e sozinhos na coluna.'
+    solution:
+      - '$A$: pivots $1$ nas colunas 1 e 2, sozinhos na coluna: **escada reduzida**.'
+      - '$B$: pivots $2$ e $3$, a andar para a direita, linha nula no fim: **escada** (não reduzida, porque os pivots não são $1$).'
+      - '$C$: o pivot da 2.ª linha está à **esquerda** do da 1.ª: **nenhuma** (bastava trocar as linhas).'
+    answer: '$A$ reduzida; $B$ escada; $C$ nenhuma.'

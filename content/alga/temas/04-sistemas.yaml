@@ -1,0 +1,206 @@
+id: alga-gauss
+order: 4
+chapter: 1
+section: '1.4'
+title: 'Sistemas: resolução por Gauss, Gauss-Jordan e inversa'
+short: 'Resolver sistemas'
+minutes: 45
+oneLiner: 'Um sistema de equações lineares resolve-se **trabalhando só com os números**: escreves a **matriz ampliada** $[A|B]$, fazes operações nas linhas até ficar em **escada** (método de Gauss) e depois resolves de baixo para cima. Se continuares até ficar só com 1 nos pivots e zeros à volta, é o método de **Gauss-Jordan**.'
+
+intuition:
+  analogy: |-
+    Num sistema, o que interessa são os **coeficientes** e os **termos independentes**; as letras $x,y,z$ só marcam a coluna. Por isso arrumas tudo numa tabela, a matriz ampliada:
+    $$\begin{cases}2x+y+4z=2\\6x+y=-10\\-x+2y-10z=-4\end{cases}\quad\longrightarrow\quad\left[\begin{array}{ccc|c}2&1&4&2\\6&1&0&-10\\-1&2&-10&-4\end{array}\right]$$
+
+    O objetivo é chegar a uma **escada**: cada linha começa mais à direita do que a de cima, com zeros por baixo de cada "degrau" (o **pivot**). Assim, a última equação só tem uma incógnita, a de cima tem duas, e por aí fora. Resolves de baixo para cima, como quem desce uma escada.
+
+    As operações que podes fazer são as mesmas que farias às equações, e **não mudam as soluções**:
+    - trocar duas linhas;
+    - multiplicar uma linha por um número **diferente de zero**;
+    - somar a uma linha um múltiplo de outra.
+
+theory:
+  - kind: def
+    title: 'Equação linear e sistema'
+    body: 'Uma equação é **linear** se as incógnitas só aparecem multiplicadas por números e somadas: $a_1x_1+\dots+a_nx_n=b$. Nada de $xy$, $x^2$, $\sqrt x$ ou $\sen x$. Um sistema de $m$ equações lineares com $n$ incógnitas escreve-se $AX=B$, com $A$ a **matriz dos coeficientes**, $X$ a coluna das incógnitas e $B$ a coluna dos **termos independentes**.'
+  - kind: def
+    title: 'Matriz ampliada e operações elementares'
+    body: |-
+      A **matriz ampliada** é $[A|B]$: a matriz dos coeficientes com a coluna dos termos independentes colada à direita.
+
+      **Operações elementares sobre linhas** (dão um sistema equivalente, com as mesmas soluções):
+      - $L_i\leftrightarrow L_j$: trocar duas linhas;
+      - $L_i\to\lambda L_i$, com $\lambda\neq0$;
+      - $L_i\to L_i+\lambda L_j$: somar a uma linha um múltiplo de outra.
+  - kind: def
+    title: 'Matriz em escada (escalonada) e pivots'
+    body: 'Uma matriz está **em escada** quando o primeiro elemento não nulo de cada linha (o **pivot**) está mais à direita do que o pivot da linha de cima, e as linhas nulas estão no fundo. Está em escada **reduzida** se, além disso, cada pivot é $1$ e é o único elemento não nulo da sua coluna.'
+  - kind: theorem
+    title: 'Gauss e Gauss-Jordan'
+    body: |-
+      - **Gauss:** pões $[A|B]$ em escada e resolves **de baixo para cima** por substituição.
+      - **Gauss-Jordan:** continuas até à escada **reduzida**; aí as soluções leem-se diretamente na última coluna.
+  - kind: def
+    title: 'Os três tipos de sistema'
+    body: |-
+      - **Possível determinado (SPD):** uma só solução.
+      - **Possível indeterminado (SPI):** infinitas soluções. As incógnitas das colunas **sem pivot** são **livres** (tomam qualquer valor) e as outras escrevem-se à custa delas.
+      - **Impossível (SI):** nenhuma solução. Na escada aparece uma linha do tipo $[\,0\ \ 0\ \ \cdots\ \ 0\ |\ c\,]$ com $c\neq0$, ou seja, $0=c$.
+  - kind: theorem
+    title: 'Resolução pela inversa'
+    body: 'Se $A$ é **quadrada e invertível**, $AX=B\iff X=A^{-1}B$ (sistema possível determinado). Vê o tema da matriz inversa.'
+  - kind: note
+    title: 'Como escrever o conjunto-solução'
+    body: 'SPD: $C.S.=\{(-2,2,1)\}$. SPI: põe as incógnitas livres como parâmetros, por exemplo $C.S.=\{(3w-2,\ 6-3w,\ 4-4w,\ w):w\in\R\}$. SI: $C.S.=\varnothing$.'
+
+method:
+  quando: '"Resolva (e classifique) o sistema pelo método de Gauss" ou "resolva matricialmente".'
+  passos:
+    - titulo: 'Escreve a matriz ampliada'
+      faz: 'Uma linha por equação, uma coluna por incógnita **pela mesma ordem**, e a coluna dos termos independentes depois da barra. Onde falta uma incógnita, põe $0$.'
+      armadilha: 'Passa tudo o que tem incógnitas para o 1.º membro antes de copiar. Em $6x+y=-10$, falta o $z$: a linha é $[\,6\ \ 1\ \ 0\ |\ -10\,]$.'
+    - titulo: 'Escolhe o 1.º pivot e anula por baixo'
+      faz: 'Usa o primeiro elemento da 1.ª linha (se for $0$, troca de linha). Para cada linha de baixo: $L_i\to L_i-\frac{a_{i1}}{p}L_1$, ou, para evitar frações, $L_i\to pL_i-a_{i1}L_1$.'
+      porque: 'Multiplicar a própria linha por um número $\neq0$ e somar-lhe um múltiplo de outra são operações elementares, por isso as soluções não mudam.'
+    - titulo: 'Repete na coluna seguinte'
+      faz: 'Ignora a 1.ª linha e a 1.ª coluna e faz o mesmo com o 2.º pivot, e assim por diante, até ficar em escada.'
+    - titulo: 'Lê o tipo de sistema'
+      faz: 'Linha $[\,0\ \cdots\ 0\,|\,c\neq0\,]$: **SI**. Senão, se todas as incógnitas têm pivot: **SPD**; se alguma coluna não tem pivot: **SPI**.'
+    - titulo: 'Resolve de baixo para cima (ou faz Jordan)'
+      faz: 'Da última equação tiras a última incógnita, substituis na de cima, etc. Em alternativa, anula também **por cima** dos pivots e divide cada linha pelo seu pivot.'
+    - titulo: 'Confirma'
+      faz: 'Substitui a solução numa das equações originais (de preferência a que não usaste no fim).'
+
+example:
+  statement: |-
+    Resolva pelo método de eliminação de Gauss o sistema
+    $$\begin{cases}2x+y+4z=2\\6x+y=-10\\-x+2y-10z=-4\end{cases}$$
+    *(Sebenta, Exemplo 1.1.2)*
+  steps:
+    - title: 'Matriz ampliada'
+      body: '$$\left[\begin{array}{ccc|c}2&1&4&2\\6&1&0&-10\\-1&2&-10&-4\end{array}\right]$$'
+      why: 'Na 2.ª equação não há $z$, por isso o coeficiente é $0$.'
+    - title: 'Anular por baixo do 1.º pivot ($2$)'
+      body: |-
+        $$\xrightarrow[L_3\to 2L_3+L_1]{L_2\to L_2-3L_1}\left[\begin{array}{ccc|c}2&1&4&2\\0&-2&-12&-16\\0&5&-16&-6\end{array}\right]$$
+
+        >> As contas, linha a linha
+        >> - $L_2-3L_1$: $(6-6,\ 1-3,\ 0-12\ |\ -10-6)=(0,-2,-12\,|\,-16)$.
+        >> - $2L_3+L_1$: $(-2+2,\ 4+1,\ -20+4\ |\ -8+2)=(0,5,-16\,|\,-6)$. Multiplicar $L_3$ por $2$ evita a fração $\frac12$.
+      why: 'Queremos zeros na 1.ª coluna abaixo do pivot.'
+    - title: 'Anular por baixo do 2.º pivot ($-2$)'
+      body: |-
+        $$\xrightarrow{L_3\to 2L_3+5L_2}\left[\begin{array}{ccc|c}2&1&4&2\\0&-2&-12&-16\\0&0&-92&-92\end{array}\right]$$
+
+        >> As contas
+        >> - $2L_3$: $(0,10,-32\,|\,-12)$; $5L_2$: $(0,-10,-60\,|\,-80)$.
+        >> - Somadas: $(0,0,-92\,|\,-92)$.
+      why: 'Fica em escada: cada pivot ($2$, $-2$, $-92$) está à direita do de cima.'
+    - title: 'Classificar'
+      body: 'Não há linha $[\,0\ 0\ 0\,|\,c\neq0\,]$ e as 3 incógnitas têm pivot: **sistema possível determinado**.'
+      why: '3 pivots = 3 incógnitas.'
+    - title: 'Resolver de baixo para cima'
+      body: |-
+        - $-92z=-92\iff z=1$.
+        - $-2y-12\cdot1=-16\iff -2y=-4\iff y=2$.
+        - $2x+2+4\cdot1=2\iff 2x=-4\iff x=-2$.
+      why: 'Cada equação, de baixo para cima, só tem uma incógnita nova.'
+    - title: 'Confirmar'
+      body: 'Na 3.ª equação original: $-(-2)+2\cdot2-10\cdot1=2+4-10=-4$. ✓'
+      why: 'Uma substituição rápida apanha erros de conta.'
+  answer: 'Sistema possível determinado, $C.S.=\{(-2,\,2,\,1)\}$.'
+
+mistakes:
+  - wrong: 'Fazer $L_2\to 3L_1-L_2$ e achar que é igual a $L_2\to L_2-3L_1$.'
+    right: 'Também é válido (multiplica $L_2$ por $-1$), mas os sinais da linha mudam todos. Escolhe uma forma e mantém-na; o mais seguro é $L_i\to L_i-\lambda L_j$.'
+  - wrong: 'Multiplicar uma linha por $0$ "para simplificar".'
+    right: 'Só podes multiplicar por números **diferentes de zero**; multiplicar por $0$ apaga uma equação e muda as soluções.'
+  - wrong: 'Ver uma linha $[\,0\ 0\ 0\,|\,0\,]$ e dizer que é impossível.'
+    right: '$0=0$ é sempre verdade: essa equação simplesmente desaparece (costuma indicar SPI). Impossível é $[\,0\ 0\ 0\,|\,c\,]$ com $c\neq0$.'
+  - wrong: 'Esquecer a coluna dos termos independentes ao fazer uma operação.'
+    right: 'Cada operação aplica-se à **linha inteira**, incluindo o que está depois da barra.'
+
+quiz:
+  - q: 'Qual destas equações **não** é linear?'
+    options: ['$\sqrt2\,x-y+3z=5$', '$2xy-z=1$', '$x=1$']
+    correct: 1
+    explain: 'O termo $2xy$ multiplica duas incógnitas: já não é linear.'
+  - q: 'Qual destas operações **não** é elementar?'
+    options: ['$L_2\leftrightarrow L_3$', '$L_2\to L_2-4L_1$', '$L_2\to 0\cdot L_2$']
+    correct: 2
+    explain: 'Multiplicar uma linha por $0$ não é permitido: perde-se uma equação.'
+  - q: 'Na escada aparece a linha $[\,0\ \ 0\ \ 0\ |\ 5\,]$. O sistema é…'
+    options: ['impossível', 'possível indeterminado', 'possível determinado']
+    correct: 0
+    explain: 'Essa linha diz $0=5$, que é falso.'
+  - q: 'Um sistema com 3 incógnitas fica em escada com só 2 pivots e sem linhas do tipo $0=c\neq0$. É…'
+    options: ['SPD', 'SPI com 1 incógnita livre', 'SI']
+    correct: 1
+    explain: 'A coluna sem pivot dá uma incógnita livre: infinitas soluções.'
+
+exercises:
+  - id: ga-1
+    level: 1
+    source: 'Novo (aquecimento)'
+    statement: 'Resolva pelo método de Gauss: $\begin{cases}x+y+z=6\\2x-y+z=3\\x+2y-z=2\end{cases}$'
+    hint1: 'O 1.º pivot é o $1$ da 1.ª linha: faz $L_2\to L_2-2L_1$ e $L_3\to L_3-L_1$.'
+    hint2: 'Depois usa o $-3$ da 2.ª linha para anular o $1$ que fica na 3.ª linha: $L_3\to 3L_3+L_2$.'
+    solution:
+      - '$\left[\begin{array}{ccc|c}1&1&1&6\\2&-1&1&3\\1&2&-1&2\end{array}\right]\xrightarrow[L_3\to L_3-L_1]{L_2\to L_2-2L_1}\left[\begin{array}{ccc|c}1&1&1&6\\0&-3&-1&-9\\0&1&-2&-4\end{array}\right]$'
+      - '$\xrightarrow{L_3\to 3L_3+L_2}\left[\begin{array}{ccc|c}1&1&1&6\\0&-3&-1&-9\\0&0&-7&-21\end{array}\right]$'
+      - '$-7z=-21\iff z=3$; $\ -3y-3=-9\iff y=2$; $\ x+2+3=6\iff x=1$.'
+    answer: 'SPD, $C.S.=\{(1,2,3)\}$'
+  - id: ga-2
+    level: 2
+    source: 'Sebenta, Exercício 1.3.8 a)'
+    statement: 'Resolva e classifique, usando o método de Gauss-Jordan: $\begin{cases}x+z=2\\y-z=2\\3x+y+z=4\end{cases}$'
+    hint1: 'Só a 3.ª linha precisa de mexer na 1.ª coluna: $L_3\to L_3-3L_1$.'
+    hint2: 'Depois $L_3\to L_3-L_2$, e no fim anula por cima do pivot da 3.ª coluna.'
+    solution:
+      - '$\left[\begin{array}{ccc|c}1&0&1&2\\0&1&-1&2\\3&1&1&4\end{array}\right]\xrightarrow{L_3\to L_3-3L_1}\left[\begin{array}{ccc|c}1&0&1&2\\0&1&-1&2\\0&1&-2&-2\end{array}\right]\xrightarrow{L_3\to L_3-L_2}\left[\begin{array}{ccc|c}1&0&1&2\\0&1&-1&2\\0&0&-1&-4\end{array}\right]$'
+      - '$L_3\to -L_3$: $[\,0\ 0\ 1\,|\,4\,]$. Depois $L_1\to L_1-L_3$ e $L_2\to L_2+L_3$: $$\left[\begin{array}{ccc|c}1&0&0&-2\\0&1&0&6\\0&0&1&4\end{array}\right]$$'
+      - 'Escada reduzida: lês diretamente $x=-2$, $y=6$, $z=4$.'
+    answer: 'SPD, $C.S.=\{(-2,6,4)\}$'
+  - id: ga-3
+    level: 2
+    source: 'Sebenta, Exercício 1.3.3'
+    statement: 'Seja o sistema $\begin{cases}2x+y=5\\3x+6y+z=1\\5x+7y+z=8\end{cases}$. a) Verifique se $x=2$, $y=1$, $z=-11$ é solução. b) Resolva matricialmente pelo método de Gauss.'
+    hint1: 'a) Substitui nas **três** equações; basta uma falhar.'
+    hint2: 'b) Repara que a 3.ª equação parece a soma das duas primeiras… mas o termo independente não bate certo.'
+    solution:
+      - 'a) $2\cdot2+1=5$ ✓; $\ 6+6-11=1$ ✓; $\ 10+7-11=6\neq8$ ✗. **Não** é solução.'
+      - 'b) $\left[\begin{array}{ccc|c}2&1&0&5\\3&6&1&1\\5&7&1&8\end{array}\right]\xrightarrow[L_3\to 2L_3-5L_1]{L_2\to 2L_2-3L_1}\left[\begin{array}{ccc|c}2&1&0&5\\0&9&2&-13\\0&9&2&-9\end{array}\right]\xrightarrow{L_3\to L_3-L_2}\left[\begin{array}{ccc|c}2&1&0&5\\0&9&2&-13\\0&0&0&4\end{array}\right]$'
+      - 'A última linha diz $0=4$: **sistema impossível**.'
+    answer: 'a) Não é solução. b) Sistema impossível, $C.S.=\varnothing$.'
+  - id: ga-4
+    level: 2
+    source: 'Sebenta, Exercício 1.3.8 b)'
+    statement: 'Resolva e classifique: $\begin{cases}x+4y+6z=0\\-\frac32x-6y-9z=0\end{cases}$'
+    hint1: 'É um sistema **homogéneo** (termos independentes nulos): é sempre possível.'
+    hint2: 'A 2.ª equação é $-\frac32$ vezes a 1.ª.'
+    solution:
+      - '$L_2\to L_2+\frac32L_1$: $\left[\begin{array}{ccc|c}1&4&6&0\\0&0&0&0\end{array}\right]$.'
+      - 'Só há um pivot (na coluna de $x$); $y$ e $z$ são livres. Grau de indeterminação $3-1=2$.'
+      - '$x=-4y-6z$.'
+    answer: 'SPI (2 incógnitas livres), $C.S.=\{(-4y-6z,\ y,\ z):y,z\in\R\}$'
+  - id: ga-5
+    level: 3
+    source: 'Sebenta, Exercício 1.3.8 d)'
+    statement: 'Resolva e classifique: $\begin{cases}x+z+w=2\\y-z-w=2\\3x+y+z-2w=4\end{cases}$'
+    hint1: '4 incógnitas e 3 equações: no máximo 3 pivots, por isso nunca é SPD.'
+    hint2: '$L_3\to L_3-3L_1$ e depois $L_3\to L_3-L_2$. Deixa $w$ livre.'
+    solution:
+      - '$\left[\begin{array}{cccc|c}1&0&1&1&2\\0&1&-1&-1&2\\3&1&1&-2&4\end{array}\right]\xrightarrow{L_3\to L_3-3L_1}\left[\begin{array}{cccc|c}1&0&1&1&2\\0&1&-1&-1&2\\0&1&-2&-5&-2\end{array}\right]\xrightarrow{L_3\to L_3-L_2}\left[\begin{array}{cccc|c}1&0&1&1&2\\0&1&-1&-1&2\\0&0&-1&-4&-4\end{array}\right]$'
+      - 'Pivots nas colunas de $x,y,z$; $w$ é livre. Possível indeterminado (grau 1).'
+      - '$-z-4w=-4\iff z=4-4w$; $\ y=2+z+w=6-3w$; $\ x=2-z-w=3w-2$.'
+    answer: 'SPI, $C.S.=\{(3w-2,\ 6-3w,\ 4-4w,\ w):w\in\R\}$'
+  - id: ga-6
+    level: 1
+    source: 'Novo'
+    statement: 'Classifique, sem resolver até ao fim: $\begin{cases}x+y+z=1\\2x+2y+2z=3\\x-y=1\end{cases}$'
+    hint1: 'Olha para as duas primeiras equações: o 1.º membro da 2.ª é o dobro do da 1.ª.'
+    hint2: 'Faz $L_2\to L_2-2L_1$.'
+    solution:
+      - '$L_2\to L_2-2L_1$ dá $[\,0\ 0\ 0\,|\,1\,]$, ou seja, $0=1$.'
+      - 'Logo o sistema é impossível (não vale a pena continuar).'
+    answer: 'Sistema impossível'

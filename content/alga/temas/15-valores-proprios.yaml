@@ -1,0 +1,147 @@
+id: alga-valores-proprios
+order: 15
+chapter: 4
+section: '4.3'
+title: 'Valores e vetores próprios; diagonalização'
+short: 'Valores próprios'
+minutes: 50
+oneLiner: '$v\neq\vec0$ é **vetor próprio** de $A$ com **valor próprio** $\lambda$ se $Av=\lambda v$: a matriz só estica (ou inverte) esse vetor, sem mudar a direção. Os valores próprios são as raízes de $|A-\lambda I|=0$; os vetores próprios são o núcleo de $A-\lambda I$. Com $n$ vetores próprios l.i., $P^{-1}AP=D$ é **diagonal**.'
+
+intuition:
+  analogy: |-
+    Uma matriz roda, estica e mistura as direções. Mas há (às vezes) direções **especiais** em que ela só estica: aí, o vetor sai na mesma direção, multiplicado por um número $\lambda$. Esse número é o valor próprio.
+
+    Exemplo: $A=\begin{bmatrix}5&-1\\2&2\end{bmatrix}$ e $v=(1,1)$: $Av=(4,4)=4v$. Logo $v$ é vetor próprio com $\lambda=4$.
+
+    Se escolheres para base os vetores próprios, a matriz fica **diagonal**: em cada direção só faz "multiplicar por $\lambda_i$". É a forma mais simples possível de descrever a aplicação.
+
+theory:
+  - kind: def
+    title: 'Valor e vetor próprio'
+    body: '$\lambda\in\R$ é **valor próprio** de $A$ (ou de $T$) se existe $v\neq\vec0$ com $Av=\lambda v$; esse $v$ é um **vetor próprio** associado a $\lambda$. O vetor nulo **nunca** é vetor próprio. Múltiplos não nulos de um vetor próprio também são vetores próprios (mesmo $\lambda$).'
+  - kind: theorem
+    title: 'Como calcular'
+    body: '$Av=\lambda v\iff(A-\lambda I)v=\vec0$. Há soluções $v\neq\vec0$ $\iff$ $|A-\lambda I|=0$ (**equação característica**). Para cada $\lambda$, os vetores próprios são o núcleo de $A-\lambda I$ (sem o $\vec0$): o **subespaço próprio**.'
+  - kind: theorem
+    title: 'Verificações rápidas'
+    body: 'A **soma** dos valores próprios é o **traço** de $A$ e o **produto** é $|A|$. Se $0$ é valor próprio, $|A|=0$ e $A$ não é invertível (o núcleo é o subespaço próprio de $\lambda=0$).'
+  - kind: theorem
+    title: 'Diagonalização'
+    body: 'Se $A$ ($n\times n$) tem $n$ vetores próprios l.i. $v_1,\dots,v_n$ (por exemplo, quando tem $n$ valores próprios **distintos**), com $P=[\,v_1\cdots v_n\,]$ (em coluna) tem-se $$P^{-1}AP=D=\begin{bmatrix}\lambda_1&&\\&\ddots&\\&&\lambda_n\end{bmatrix},$$ pela **mesma ordem**. Para confirmar sem inversa: $AP=PD$.'
+
+method:
+  quando: '"Verifique se $v$ é vetor próprio", "determine os valores e vetores próprios", "encontre $P$ tal que $P^{-1}AP$ é diagonal".'
+  passos:
+    - titulo: 'Para testar um vetor: calcula $Av$'
+      faz: 'Se $Av=\lambda v$ para algum número $\lambda$, é vetor próprio com esse $\lambda$.'
+    - titulo: 'Equação característica'
+      faz: 'Calcula $|A-\lambda I|$ (subtrai $\lambda$ à diagonal) e iguala a $0$.'
+      armadilha: 'Em $3\times3$, procura uma linha ou coluna com zeros para fatorizar logo (Laplace), em vez de expandir tudo.'
+    - titulo: 'Vetores próprios de cada $\lambda$'
+      faz: 'Resolve $(A-\lambda I)v=\vec0$ com Gauss; o sistema tem de dar SPI. Escreve o genérico e a base.'
+    - titulo: 'Confirma'
+      faz: 'Soma dos $\lambda$ = traço; produto = determinante; e $Av=\lambda v$ num dos vetores.'
+    - titulo: 'Diagonalizar'
+      faz: 'Põe os vetores próprios em coluna em $P$ e os $\lambda$ pela mesma ordem em $D$.'
+
+example:
+  statement: 'Seja $A=\begin{bmatrix}3&1\\2&4\end{bmatrix}$. Determine os valores e vetores próprios e uma matriz $P$ invertível com $P^{-1}AP$ diagonal. *(Ficha 11, Ex. 6; Sebenta 4.6.20)*'
+  steps:
+    - title: 'Equação característica'
+      body: '$|A-\lambda I|=\begin{vmatrix}3-\lambda&1\\2&4-\lambda\end{vmatrix}=(3-\lambda)(4-\lambda)-2=\lambda^2-7\lambda+10$.'
+      why: 'Subtrai $\lambda$ à diagonal e calcula o determinante.'
+    - title: 'Valores próprios'
+      body: '$\lambda^2-7\lambda+10=0\iff\lambda=2\vee\lambda=5$.'
+      why: 'Confirma: $2+5=7=\operatorname{tr}A$ e $2\cdot5=10=|A|$ ✓.'
+    - title: 'Vetores próprios de $\lambda=2$'
+      body: '$(A-2I)v=\vec0$: $\begin{bmatrix}1&1\\2&2\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}=\vec0\iff y=-x$. Subespaço próprio $\langle(1,-1)\rangle$.'
+      why: 'As duas linhas são proporcionais: SPI, como tem de ser.'
+    - title: 'Vetores próprios de $\lambda=5$'
+      body: '$(A-5I)v=\vec0$: $\begin{bmatrix}-2&1\\2&-1\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}=\vec0\iff y=2x$. Subespaço próprio $\langle(1,2)\rangle$.'
+      why: 'Confirma: $A(1,2)=(3+2,2+8)=(5,10)=5(1,2)$ ✓.'
+    - title: 'Diagonalizar'
+      body: '$P=\begin{bmatrix}1&1\\-1&2\end{bmatrix}$, $D=\begin{bmatrix}2&0\\0&5\end{bmatrix}$ e $P^{-1}AP=D$.'
+      why: 'A 1.ª coluna de $P$ é o vetor de $\lambda=2$; por isso o $2$ vem primeiro em $D$.'
+  answer: '$\lambda=2$: $\langle(1,-1)\rangle$; $\lambda=5$: $\langle(1,2)\rangle$; $P=\begin{bmatrix}1&1\\-1&2\end{bmatrix}$, $D=\begin{bmatrix}2&0\\0&5\end{bmatrix}$.'
+
+mistakes:
+  - wrong: 'Dizer que $\vec0$ é vetor próprio.'
+    right: 'Por definição $v\neq\vec0$ (senão qualquer $\lambda$ servia).'
+  - wrong: 'Subtrair $\lambda$ a todos os elementos de $A$.'
+    right: 'Só à diagonal: $A-\lambda I$.'
+  - wrong: 'Em $(A-\lambda I)v=\vec0$, obter só a solução nula.'
+    right: 'Se dá só a nula, enganaste-te no $\lambda$ ou nas contas: para um valor próprio o sistema é sempre SPI.'
+  - wrong: 'Trocar a ordem das colunas de $P$ e manter $D$.'
+    right: 'A ordem dos $\lambda$ em $D$ segue a ordem dos vetores em $P$.'
+
+quiz:
+  - q: '$A=\begin{bmatrix}5&-1\\2&2\end{bmatrix}$ e $v=(1,1)$. $v$ é vetor próprio?'
+    options: ['Sim, com $\lambda=4$', 'Sim, com $\lambda=1$', 'Não']
+    correct: 0
+    explain: '$Av=(4,4)=4v$.'
+  - q: 'Os valores próprios de $\begin{bmatrix}2&7\\0&3\end{bmatrix}$ são…'
+    options: ['$2$ e $3$', '$2$ e $7$', '$5$ e $6$']
+    correct: 0
+    explain: 'Matriz triangular: os valores próprios são os da diagonal.'
+  - q: 'Se $0$ é valor próprio de $A$, então…'
+    options: ['$A$ é invertível', '$|A|=0$', '$\operatorname{tr}A=0$']
+    correct: 1
+    explain: 'O produto dos valores próprios é $|A|$.'
+
+exercises:
+  - id: vp-1
+    level: 1
+    source: 'Ficha 11, Ex. 5 (Sebenta 4.6.18)'
+    statement: 'Verifique se $v=(2,-1,1)$ é vetor próprio de $A=\begin{bmatrix}1&1&0\\2&0&1\\0&3&1\end{bmatrix}$.'
+    hint1: 'Calcula $Av$.'
+    hint2: 'Compara com $v$: é múltiplo?'
+    solution:
+      - '$Av=(2-1+0,\ 4+0+1,\ 0-3+1)=(1,5,-2)$.'
+      - '$(1,5,-2)$ não é múltiplo de $(2,-1,1)$ (a 1.ª coordenada pedia $\lambda=\frac12$, a 2.ª $\lambda=-5$).'
+    answer: 'Não é vetor próprio.'
+  - id: vp-2
+    level: 2
+    source: 'Ficha 11, Ex. 7 (Sebenta 4.6.21)'
+    statement: 'Valores e vetores próprios de $A=\begin{bmatrix}3&-1\\-1&3\end{bmatrix}$. Verifique traço e determinante.'
+    hint1: '$(3-\lambda)^2-1=0$.'
+    hint2: '$3-\lambda=\pm1$.'
+    solution:
+      - '$(3-\lambda)^2=1\iff\lambda=2\vee\lambda=4$.'
+      - '$\lambda=2$: $\begin{bmatrix}1&-1\\-1&1\end{bmatrix}v=\vec0\Rightarrow y=x$: $\langle(1,1)\rangle$.'
+      - '$\lambda=4$: $\begin{bmatrix}-1&-1\\-1&-1\end{bmatrix}v=\vec0\Rightarrow y=-x$: $\langle(1,-1)\rangle$.'
+      - 'Soma $6=\operatorname{tr}A$; produto $8=9-1=|A|$ ✓. (Os dois vetores são perpendiculares: $A$ é simétrica.)'
+    answer: '$\lambda=2$: $\langle(1,1)\rangle$; $\lambda=4$: $\langle(1,-1)\rangle$.'
+  - id: vp-3
+    level: 2
+    source: 'Ficha 11, Ex. 8 (Sebenta 4.6.19)'
+    statement: '$f(x,y)=(3x+2y,\ x+2y)$. Valores e vetores próprios, e uma matriz diagonalizante.'
+    hint1: 'Matriz $\begin{bmatrix}3&2\\1&2\end{bmatrix}$; $\lambda^2-5\lambda+4=0$.'
+    hint2: '$\lambda=1$ e $\lambda=4$.'
+    solution:
+      - '$\lambda=1$: $\begin{bmatrix}2&2\\1&1\end{bmatrix}v=\vec0\Rightarrow y=-x$: $\langle(1,-1)\rangle$.'
+      - '$\lambda=4$: $\begin{bmatrix}-1&2\\1&-2\end{bmatrix}v=\vec0\Rightarrow x=2y$: $\langle(2,1)\rangle$.'
+      - '$P=\begin{bmatrix}1&2\\-1&1\end{bmatrix}$, $P^{-1}AP=\begin{bmatrix}1&0\\0&4\end{bmatrix}$.'
+    answer: '$\lambda=1$: $\langle(1,-1)\rangle$; $\lambda=4$: $\langle(2,1)\rangle$; $D=\operatorname{diag}(1,4)$.'
+  - id: vp-4
+    level: 3
+    source: 'Ficha 11, Ex. 10 (Sebenta 4.6.29)'
+    statement: '$T(x,y,z)=(x,\ 3y+3z,\ y+z)$. a) Matriz na base canónica. b) Geradores do núcleo. c) $\dim\operatorname{Im}T$ sem a calcular. d) Uma matriz diagonal que represente $T$.'
+    hint1: 'Laplace pela 1.ª linha em $|A-\lambda I|$: $(1-\lambda)\big[(3-\lambda)(1-\lambda)-3\big]$.'
+    hint2: '$(3-\lambda)(1-\lambda)-3=\lambda^2-4\lambda=\lambda(\lambda-4)$.'
+    solution:
+      - 'a) $A=\begin{bmatrix}1&0&0\\0&3&3\\0&1&1\end{bmatrix}$.'
+      - 'b) $x=0$, $y+z=0$: $\operatorname{Nuc}T=\langle(0,-1,1)\rangle$.'
+      - 'c) Teorema da dimensão: $\dim\operatorname{Im}T=3-1=2$.'
+      - 'd) $|A-\lambda I|=(1-\lambda)\lambda(\lambda-4)$: $\lambda\in\{0,1,4\}$, três valores distintos. Vetores: $\lambda=0$: $(0,-1,1)$; $\lambda=1$: $(1,0,0)$; $\lambda=4$: $(0,3,1)$. $D=\operatorname{diag}(0,1,4)$.'
+    answer: '$\operatorname{Nuc}T=\langle(0,-1,1)\rangle$; $\dim\operatorname{Im}T=2$; $D=\begin{bmatrix}0&0&0\\0&1&0\\0&0&4\end{bmatrix}$.'
+  - id: vp-5
+    level: 3
+    source: 'Ficha 11, Ex. 9'
+    statement: 'Valores e vetores próprios de $A=\begin{bmatrix}1&3&-2\\3&1&-2\\0&0&2\end{bmatrix}$. $A$ é diagonalizável?'
+    hint1: 'A 3.ª linha tem dois zeros: Laplace por ela dá $(2-\lambda)\big[(1-\lambda)^2-9\big]$.'
+    hint2: '$(1-\lambda)^2=9\iff\lambda=4\vee\lambda=-2$.'
+    solution:
+      - '$|A-\lambda I|=(2-\lambda)\big[(1-\lambda)^2-9\big]$: $\lambda\in\{2,4,-2\}$.'
+      - '$\lambda=-2$: $\langle(-1,1,0)\rangle$; $\lambda=2$: $\langle(1,1,1)\rangle$; $\lambda=4$: $\langle(1,1,0)\rangle$.'
+      - 'Três valores próprios distintos: 3 vetores l.i., logo é diagonalizável, $D=\operatorname{diag}(-2,2,4)$.'
+    answer: '$\lambda=-2,2,4$; diagonalizável.'

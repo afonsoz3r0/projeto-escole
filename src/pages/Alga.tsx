@@ -10,7 +10,7 @@ const RESUMO: Record<number, string> = {
   1: 'Método de Gauss e Gauss-Jordan, discussão de sistemas, operações com matrizes, inversa',
   2: 'Cálculo de determinantes, inversa pela adjunta, regra de Cramer, teorema de Rouché',
   3: 'Combinação linear, dependência linear, geradores, base e dimensão',
-  4: 'Núcleo, imagem, matriz de uma aplicação linear',
+  4: 'Núcleo, imagem, matriz de uma aplicação linear, valores e vetores próprios',
   5: 'Retas e planos, produto interno, vetorial e misto, distâncias e ângulos',
 }
 
@@ -30,7 +30,7 @@ export default function Alga() {
           <div className="relative">
             <div className="text-[12px] font-semibold uppercase tracking-[0.16em] opacity-80">ALGA · Eng.ª Informática · ESTG-IPVC</div>
             <h1 className="font-display text-[2.1rem] sm:text-[2.8rem] leading-[1.04] font-semibold tracking-tight mt-2">Álgebra Linear e<br />Geometria Analítica</h1>
-            <p className="mt-3 max-w-xl text-[15.5px] opacity-90">Matrizes, sistemas e determinantes explicados do zero, com exemplos passo a passo e exercícios da sebenta resolvidos.</p>
+            <p className="mt-3 max-w-xl text-[15.5px] opacity-90">Toda a matéria dos slides da professora explicada do zero, com exemplos passo a passo e os exercícios das fichas resolvidos.</p>
             {proximo && (
               <Link to={`/alga/tema/${proximo.id}`} className="mt-6 btn bg-white text-[#1f5fbf] hover:bg-white/90">
                 {media > 0 ? 'Continuar' : 'Começar'}: {proximo.short} <IArrowR className="w-4 h-4" />

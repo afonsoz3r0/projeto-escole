@@ -1,0 +1,170 @@
+id: alga-base
+order: 11
+chapter: 3
+section: '3.3'
+title: 'Independência linear, base, dimensão e mudança de base'
+short: 'Base e dimensão'
+minutes: 55
+peso: 'Sai sempre'
+oneLiner: 'Vetores são **linearmente independentes** (l.i.) se a única forma de obter $\vec0$ é com todos os escalares a zero: com os vetores em coluna, $r(A)=$ n.º de vetores. Uma **base** é um conjunto que **gera** e é **l.i.**; a **dimensão** é o número de vetores de uma base. As **coordenadas** de um vetor dependem da base e mudam-se com a **matriz mudança de base**.'
+
+intuition:
+  analogy: |-
+    Imagina uma equipa de vetores. Se algum deles se pode construir com os outros, é **redundante**: não acrescenta nenhuma direção nova. Isso é **dependência linear**.
+
+    - **l.d.**: há redundância; existe uma combinação $\alpha_1v_1+\dots+\alpha_nv_n=\vec0$ com algum $\alpha_i\neq0$. O sistema homogéneo é **SPI**.
+    - **l.i.**: ninguém sobra; só $\alpha_1=\dots=\alpha_n=0$ dá $\vec0$. O sistema homogéneo é **SPD**.
+
+    Uma **base** é a equipa mínima que consegue construir tudo: gera o espaço e não tem redundâncias. Todas as bases de um espaço têm o mesmo número de vetores: a **dimensão**.
+
+    Por fim, **o vetor não muda; muda a forma como o descrevemos**. $(5,4)$ na base canónica é "5 passos em $x$ e 4 em $y$"; na base $\{(1,2),(-1,0)\}$ é "$2$ vezes o 1.º e $-3$ vezes o 2.º": coordenadas $(2,-3)_B$.
+
+theory:
+  - kind: def
+    title: 'Independência linear'
+    body: '$v_1,\dots,v_n$ são **l.i.** se $\alpha_1v_1+\dots+\alpha_nv_n=\vec0\Rightarrow\alpha_1=\dots=\alpha_n=0$. Caso contrário são **l.d.** Com $A=[\,v_1\cdots v_n\,]$ (em coluna): l.i. $\iff r(A)=n$; l.d. $\iff r(A)<n$ (há $n-r(A)$ vetores redundantes, os das colunas sem pivot). Se $A$ é quadrada: l.i. $\iff|A|\neq0$.'
+  - kind: theorem
+    title: 'Casos que se decidem sem contas'
+    body: |-
+      - Um conjunto com o vetor nulo, com vetores repetidos ou com um vetor combinação dos outros é **l.d.**
+      - Um só vetor $v\neq\vec0$ é l.i. Dois vetores são l.d. $\iff$ um é múltiplo do outro (com 3 ou mais, não chega ver múltiplos!).
+      - Em $\R^m$: **mais de $m$ vetores são sempre l.d.**; **menos de $m$ nunca geram** $\R^m$.
+      - Subconjunto de um l.i. é l.i.; juntar vetores a um l.d. dá l.d.
+  - kind: def
+    title: 'Base, coordenadas e dimensão'
+    body: 'Uma **base** $B=\{v_1,\dots,v_n\}$ de $V$ é um conjunto **gerador** e **l.i.** Cada $x\in V$ escreve-se de forma **única** como $x=\alpha_1v_1+\dots+\alpha_nv_n$; os $\alpha_i$ são as **coordenadas** $[x]_B$ (a ordem da base conta). $\dim V$ é o número de vetores de uma base.'
+  - kind: theorem
+    title: 'Regras de ouro da dimensão'
+    body: |-
+      Se $\dim V=n$: todas as bases têm $n$ vetores; no máximo $n$ vetores l.i.; no mínimo $n$ geradores; **$n$ vetores l.i. (ou $n$ geradores) formam logo uma base**.
+
+      Bases canónicas: $\R^2$: $\{(1,0),(0,1)\}$, dim 2; $\R^3$: dim 3; $M_{2\times2}$: as 4 matrizes com um só $1$, dim 4; $M_{2\times3}$: dim 6; $P_n$: $\{1,x,\dots,x^n\}$, dim $n+1$.
+  - kind: def
+    title: 'Matriz mudança de base'
+    body: '$M_{BB''}$ tem nas **colunas** os vetores de $B$ escritos na base $B''$. Então $[x]_{B''}=M_{BB''}\,[x]_B$ e $M_{B''B}=(M_{BB''})^{-1}$. Atalho com a canónica: $M_{BB_c}$ tem os vetores de $B$ em coluna (escreve-se logo); $M_{B_cB}=(M_{BB_c})^{-1}$.'
+
+method:
+  quando: '"Estude a independência linear", "determine $k$ para que seja l.i.", "forma uma base de $\R^3$?", "coordenadas de $v$ na base $B$", "matriz mudança de base".'
+  passos:
+    - titulo: 'Pensa antes de calcular'
+      faz: 'Há o vetor nulo? Um é múltiplo de outro? Há mais vetores do que a dimensão? Muitas vezes a resposta sai logo.'
+    - titulo: 'Monta $A$ com os vetores em coluna'
+      faz: 'Matrizes $2\times2$ passam a vetores de $\R^4$.'
+    - titulo: 'Calcula $r(A)$ (ou $|A|$ se for quadrada)'
+      faz: '$r(A)=$ n.º de vetores → l.i. $r(A)=\dim$ do espaço → geram. As duas coisas → **base**.'
+    - titulo: 'Coordenadas numa base'
+      faz: 'Resolve $x=\alpha_1v_1+\dots+\alpha_nv_n$ (sistema com os $v_i$ em coluna). $[x]_B=(\alpha_1,\dots,\alpha_n)$.'
+    - titulo: 'Confirma'
+      faz: 'Reconstrói o vetor: $\alpha_1v_1+\dots+\alpha_nv_n$ tem de dar $x$.'
+
+example:
+  statement: 'Determine $k$ para que $\{(1,0,1),(1,1,0),(k,2,3)\}$ seja linearmente independente. Para o valor em que não é, escreva o 3.º vetor como combinação linear dos outros dois. *(Ficha 8, Ex. 4; Sebenta 3.3.12)*'
+  steps:
+    - title: 'Matriz com os vetores em coluna'
+      body: '$$A=\begin{bmatrix}1&1&k\\0&1&2\\1&0&3\end{bmatrix}$$'
+      why: 'São 3 vetores de $\R^3$: a matriz é quadrada e podemos usar o determinante.'
+    - title: 'Determinante'
+      body: 'Sarrus: para baixo $1\cdot1\cdot3+1\cdot2\cdot1+k\cdot0\cdot0=5$; para cima $k\cdot1\cdot1+1\cdot2\cdot0+1\cdot0\cdot3=k$. $|A|=5-k$.'
+      why: 'l.i. $\iff|A|\neq0$.'
+    - title: 'Conclusão'
+      body: 'São l.i. para $k\neq5$ (e nesse caso formam uma base de $\R^3$). Para $k=5$ são l.d.'
+      why: '3 vetores l.i. em $\R^3$ formam logo uma base.'
+    - title: '$k=5$: escrever o 3.º vetor'
+      body: '$(5,2,3)=a(1,0,1)+b(1,1,0)\iff\begin{cases}a+b=5\\b=2\\a=3\end{cases}$, possível com $a=3$, $b=2$.'
+      why: 'Confirma: $3(1,0,1)+2(1,1,0)=(5,2,3)$ ✓.'
+  answer: 'l.i. $\iff k\neq5$; para $k=5$: $(5,2,3)=3(1,0,1)+2(1,1,0)$.'
+
+mistakes:
+  - wrong: 'Dizer que 3 vetores são l.i. só porque nenhum é múltiplo de outro.'
+    right: 'Com 3 ou mais, um pode ser combinação de **dois** outros (ex.: $c=3a+b$). Calcula $r(A)$.'
+  - wrong: 'Achar que um conjunto gerador já é base.'
+    right: 'Gerar não chega: também tem de ser l.i.'
+  - wrong: 'Trocar $M_{BB''}$ com $M_{B''B}$.'
+    right: 'Lê os índices: $M_{BB''}$ **recebe** coordenadas em $B$ e **devolve** em $B''$. As colunas são os vetores de $B$ escritos em $B''$.'
+  - wrong: 'Achar que as coordenadas de um vetor são as suas entradas, qualquer que seja a base.'
+    right: 'Isso só é verdade na base canónica.'
+
+quiz:
+  - q: '$\{(1,2),(3,6)\}$ é…'
+    options: ['l.i.', 'l.d.', 'uma base de $\R^2$']
+    correct: 1
+    explain: '$(3,6)=3(1,2)$.'
+  - q: '4 vetores de $\R^3$ são…'
+    options: ['sempre l.d.', 'sempre l.i.', 'depende']
+    correct: 0
+    explain: 'Mais vetores do que a dimensão: sempre l.d.'
+  - q: 'Qual é $\dim M_{2\times3}$?'
+    options: ['$5$', '$6$', '$3$']
+    correct: 1
+    explain: 'Uma matriz $2\times3$ tem 6 entradas livres.'
+  - q: 'Coordenadas de $(5,4)$ na base $B=\{(1,2),(-1,0)\}$?'
+    options: ['$(5,4)_B$', '$(2,-3)_B$', '$(-3,2)_B$']
+    correct: 1
+    explain: '$2(1,2)-3(-1,0)=(2+3,4)=(5,4)$.'
+
+exercises:
+  - id: bs-1
+    level: 1
+    source: 'Ficha 8, Ex. 1'
+    statement: 'Sem contas, justifique: a) $\{(0,0),(1,0),(0,1)\}$ é l.i.? b) $(1,2)$ e $(2,1)$ formam uma base de $\R^2$? c) $(1,0,0),(0,1,0),(0,0,1),(1,1,1)$ são l.i.? d) $(1,0,1)$ e $(0,1,1)$ geram $\R^3$?'
+    hint1: 'Vetor nulo, múltiplos, e "mais/menos vetores do que a dimensão".'
+    hint2: 'Em $\R^m$: mais de $m$ vetores são l.d.; menos de $m$ não geram.'
+    solution:
+      - 'a) Não: contém o vetor nulo.'
+      - 'b) Sim: 2 vetores não paralelos de $\R^2$ são l.i., e 2 l.i. em dimensão 2 formam base.'
+      - 'c) Não: 4 vetores em $\R^3$ são sempre l.d.'
+      - 'd) Não: 2 vetores nunca geram $\R^3$.'
+    answer: 'a) Não. b) Sim. c) Não. d) Não.'
+  - id: bs-2
+    level: 1
+    source: 'Slides da aula (Problema 1)'
+    statement: 'Estude a independência linear de $v_1=(1,-1,2)$, $v_2=(1,1,1)$, $v_3=(-1,0,1)$.'
+    hint1: 'Matriz quadrada: usa o determinante.'
+    hint2: 'Vetores em coluna: $\begin{vmatrix}1&1&-1\\-1&1&0\\2&1&1\end{vmatrix}$.'
+    solution:
+      - 'Sarrus: para baixo $1+0+1=2$; para cima $-2+0-1=-3$; $|A|=2-(-3)=5\neq0$.'
+      - 'O sistema homogéneo é SPD (só a solução nula).'
+    answer: 'São linearmente independentes (e formam uma base de $\R^3$).'
+  - id: bs-3
+    level: 2
+    source: 'Ficha 8, Ex. 3 ("Quem tem razão?")'
+    statement: 'A Ana diz que $a=(1,0,2)$, $b=(0,1,1)$, $c=(3,1,7)$ formam uma base de $\R^3$ "porque são 3 vetores de $\R^3$". O Bruno diz que são l.i. "porque nenhum é múltiplo de outro". A Carla diz que $r(A)=2$. Quem tem razão?'
+    hint1: 'Tenta escrever $c$ como $\alpha a+\beta b$.'
+    hint2: 'Olha para as duas primeiras coordenadas de $c$.'
+    solution:
+      - '$c=3a+b$: $3(1,0,2)+(0,1,1)=(3,1,7)$ ✓. Logo são l.d. e $r(A)=2$.'
+      - '**A Carla tem razão.** Ana: 3 vetores em $\R^3$ só formam base se forem l.i. Bruno: com 3 vetores não basta ver múltiplos.'
+    answer: 'A Carla ($c=3a+b$, $r(A)=2$, não é base).'
+  - id: bs-4
+    level: 2
+    source: 'Slides da aula (coordenadas)'
+    statement: 'Calcule as coordenadas de $u=(5,4)$ na base $B=\{(1,2),(-1,0)\}$ e a matriz $M_{B_cB}$.'
+    hint1: 'Resolve $(5,4)=\alpha(1,2)+\beta(-1,0)$.'
+    hint2: '$M_{BB_c}=\begin{bmatrix}1&-1\\2&0\end{bmatrix}$ (vetores de $B$ em coluna) e $M_{B_cB}$ é a inversa.'
+    solution:
+      - '$\begin{cases}\alpha-\beta=5\\2\alpha=4\end{cases}\Rightarrow\alpha=2,\ \beta=-3$. $[u]_B=(2,-3)$.'
+      - '$M_{B_cB}=\begin{bmatrix}1&-1\\2&0\end{bmatrix}^{-1}=\frac1{2}\begin{bmatrix}0&1\\-2&1\end{bmatrix}=\begin{bmatrix}0&\frac12\\-1&\frac12\end{bmatrix}$.'
+      - 'Confirma: $M_{B_cB}\begin{bmatrix}5\\4\end{bmatrix}=\begin{bmatrix}2\\-5+2\end{bmatrix}=\begin{bmatrix}2\\-3\end{bmatrix}$ ✓.'
+    answer: '$[u]_B=(2,-3)$; $M_{B_cB}=\begin{bmatrix}0&\frac12\\-1&\frac12\end{bmatrix}$'
+  - id: bs-5
+    level: 3
+    source: 'Slides da aula (Exemplo 2)'
+    statement: 'Sendo $[u]_{B''}=(4,-1)$ na base $B''=\{(1,-1),(0,2)\}$, determine $[u]_B$ com $B=\{(1,2),(-1,0)\}$.'
+    hint1: 'Caminho mais curto: reconstrói $u$ e depois escreve-o na base $B$.'
+    hint2: '$u=4(1,-1)-1(0,2)$.'
+    solution:
+      - '$u=4(1,-1)-(0,2)=(4,-6)$.'
+      - '$(4,-6)=\alpha(1,2)+\beta(-1,0)\Rightarrow2\alpha=-6$, $\alpha=-3$; $\alpha-\beta=4\Rightarrow\beta=-7$.'
+      - 'Confirma: $-3(1,2)-7(-1,0)=(-3+7,-6)=(4,-6)$ ✓.'
+    answer: '$[u]_B=(-3,-7)$'
+  - id: bs-6
+    level: 2
+    source: 'Ficha 8, Ex. 9 (Sebenta 3.3.20)'
+    statement: 'As matrizes $A=\begin{bmatrix}1&1\\1&0\end{bmatrix}$, $B=\begin{bmatrix}1&0\\0&1\end{bmatrix}$, $C=\begin{bmatrix}1&1\\0&0\end{bmatrix}$, $D=\begin{bmatrix}0&1\\0&0\end{bmatrix}$ formam uma base de $M_2$?'
+    hint1: 'Escreve cada matriz como vetor de $\R^4$: $(a,b,c,d)$.'
+    hint2: '4 vetores em dimensão 4: base $\iff$ determinante $\neq0$.'
+    solution:
+      - 'Vetores: $(1,1,1,0)$, $(1,0,0,1)$, $(1,1,0,0)$, $(0,1,0,0)$, em coluna.'
+      - '$\begin{vmatrix}1&1&1&0\\1&0&1&1\\1&0&0&0\\0&1&0&0\end{vmatrix}$: Laplace pela 3.ª linha ($1$ na posição $(3,1)$): $+\begin{vmatrix}1&1&0\\0&1&1\\1&0&0\end{vmatrix}=1\cdot(0-0)-1\cdot(0-1)+0=1$.'
+      - 'Determinante $1\neq0$: são l.i., e 4 l.i. em $\dim M_2=4$ formam base.'
+    answer: 'Sim, formam uma base de $M_2$.'

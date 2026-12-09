@@ -1,0 +1,154 @@
+id: alga-subespacos
+order: 9
+chapter: 3
+section: '3.1'
+title: 'Espaços vetoriais e subespaços'
+short: 'Subespaços vetoriais'
+minutes: 35
+oneLiner: 'Um **espaço vetorial** é um conjunto onde se pode somar e multiplicar por números sem "sair" dele ($\R^n$, as matrizes $M_{m\times n}$, os polinómios $P_n$). Um **subespaço** é um pedaço que também é assim: para o provar, testas **3 condições**: contém o $0$, é fechado para a soma e é fechado para o produto por escalar.'
+
+intuition:
+  analogy: |-
+    Em $\R^2$ e $\R^3$, um vetor $(x,y)$ é uma seta da origem até ao ponto $(x,y)$. Multiplicar por um número estica, encolhe ou inverte a seta; somar faz-se pela regra do paralelogramo.
+
+    Um subespaço é uma "zona" do espaço onde podes somar e esticar à vontade sem sair dela. Em $\R^3$, os únicos subespaços são:
+    - a origem $\{\vec0\}$;
+    - **retas que passam na origem**;
+    - **planos que passam na origem**;
+    - o próprio $\R^3$.
+
+    **Regra de ouro (slides):** todo o subespaço contém o vetor nulo. Uma reta que não passa na origem, como $y=x+1$, nunca é subespaço.
+
+theory:
+  - kind: def
+    title: 'Espaço vetorial'
+    body: 'Um conjunto $V\neq\varnothing$ com uma soma e um produto por escalar cujos resultados ficam em $V$, e que cumprem 8 propriedades (4 da soma: comutativa, associativa, elemento neutro $\vec0$, simétrico; 4 do produto: $\lambda(u+v)=\lambda u+\lambda v$, $(\lambda+\mu)u=\lambda u+\mu u$, $(\lambda\mu)u=\lambda(\mu u)$, $1u=u$). Exemplos: $\R^n$, $M_{m\times n}$, $P_n(x)$, com as operações usuais.'
+  - kind: theorem
+    title: 'Teorema do subespaço'
+    body: |-
+      $S\subseteq V$ é **subespaço vetorial** de $V$ se e só se:
+      1. $S\neq\varnothing$ (na prática: $\vec0\in S$);
+      2. $\forall u,v\in S:\ u+v\in S$;
+      3. $\forall\alpha\in\R,\ \forall u\in S:\ \alpha u\in S$.
+
+      $\{\vec0\}$ e $V$ são sempre subespaços de $V$.
+  - kind: note
+    title: 'Para provar que NÃO é: um contraexemplo'
+    body: 'Basta **um** caso concreto que falhe: $\vec0\notin S$, ou dois vetores de $S$ cuja soma sai de $S$, ou um vetor de $S$ e um escalar (por exemplo negativo) que saem de $S$. Para provar que **é**, usa sempre vetores **genéricos**.'
+  - kind: note
+    title: 'Condições lineares homogéneas dão sempre subespaços'
+    body: 'Conjuntos definidos por equações do tipo "combinação das coordenadas $=0$" ($x+y-z=0$, $a-c=0$…) são sempre subespaços. Desconfia de: termos independentes ($=1$), quadrados ($x=y^2$), produtos ($xy=0$), desigualdades ($x\geq0$) e determinantes.'
+
+method:
+  quando: '"Verifique se $W$ é subespaço de $\R^3$" (ou de $M_2$).'
+  passos:
+    - titulo: 'Escreve o vetor genérico de $W$'
+      faz: 'Resolve a condição em ordem a uma variável. Ex.: $x+y-z=0\iff z=x+y$, logo o genérico é $(x,\,y,\,x+y)$.'
+    - titulo: 'Testa o $\vec0$'
+      faz: 'Substitui $(0,0,0)$ na condição. Se falhar, **não é** subespaço e acabou.'
+    - titulo: 'Testa a soma com dois genéricos'
+      faz: 'Soma $(x,y,x+y)+(x'',y'',x''+y'')$ e mostra que o resultado ainda tem a mesma forma.'
+    - titulo: 'Testa o produto por $\alpha$'
+      faz: '$\alpha(x,y,x+y)=(\alpha x,\alpha y,\alpha x+\alpha y)$: ainda tem a forma. Lembra-te de que $\alpha$ pode ser negativo.'
+    - titulo: 'Conclui'
+      faz: 'As três condições verificam-se: é subespaço.'
+
+example:
+  statement: 'O conjunto $W=\{(x,y,z)\in\R^3:\ x+y-z=0\}$ é subespaço de $\R^3$? *(Slides, Desafio D1; Ficha 7, Ex. 1)*'
+  steps:
+    - title: 'Vetor genérico'
+      body: '$x+y-z=0\iff z=x+y$, logo $W=\{(x,\,y,\,x+y):x,y\in\R\}$.'
+      why: 'As duas primeiras coordenadas são livres e a terceira é a soma delas.'
+    - title: 'i) $W\neq\varnothing$'
+      body: '$(0,0,0)\in W$, porque $0+0-0=0$.'
+      why: 'Teste do vetor nulo.'
+    - title: 'ii) Soma'
+      body: '$(x,y,x+y)+(x'',y'',x''+y'')=\big(x+x'',\ y+y'',\ (x+x'')+(y+y'')\big)\in W$.'
+      why: 'A 3.ª coordenada continua a ser a soma das duas primeiras.'
+    - title: 'iii) Produto por escalar'
+      body: '$\alpha(x,y,x+y)=(\alpha x,\ \alpha y,\ \alpha x+\alpha y)\in W$, para qualquer $\alpha\in\R$.'
+      why: 'Mesma forma.'
+    - title: 'Conclusão'
+      body: '$W$ é subespaço vetorial de $\R^3$ (geometricamente, é um plano que passa na origem).'
+      why: 'Cumpre as três condições.'
+  answer: 'Sim, $W$ é subespaço de $\R^3$.'
+
+mistakes:
+  - wrong: 'Verificar só a soma e esquecer o produto por escalar.'
+    right: 'O critério exige as **duas** (e o $\vec0$).'
+  - wrong: 'Provar que é subespaço com vetores numéricos, por exemplo $(1,1,2)+(0,1,1)$.'
+    right: 'Exemplos numéricos só servem para mostrar que **não** é. Para provar que é, usa vetores genéricos.'
+  - wrong: 'Achar que qualquer reta de $\R^2$ é subespaço.'
+    right: 'Só as que passam na origem.'
+  - wrong: 'Achar que $\alpha$ é sempre positivo.'
+    right: '$\alpha\in\R$: experimenta $\alpha=-1$. É o que faz falhar o semiplano $x\geq0$.'
+
+quiz:
+  - q: 'Qual destes é subespaço de $\R^2$?'
+    options: ['$\{(x,y):y=x+1\}$', '$\{(x,y):y=3x\}$', '$\{(x,y):x\geq0\}$']
+    correct: 1
+    explain: 'É uma reta pela origem. A 1.ª não contém $(0,0)$ e a 3.ª falha com $\alpha=-1$.'
+  - q: 'Para mostrar que um conjunto **não** é subespaço, basta…'
+    options: ['um contraexemplo', 'testar com vetores genéricos', 'calcular um determinante']
+    correct: 0
+    explain: 'Um único caso em que falha chega.'
+  - q: 'Quais são os subespaços de $\R^3$?'
+    options: ['só planos', '$\{\vec0\}$, retas e planos pela origem, e $\R^3$', 'qualquer reta ou plano']
+    correct: 1
+    explain: 'Têm de passar na origem.'
+
+exercises:
+  - id: se-1
+    level: 1
+    source: 'Ficha 7, Ex. 2 (Sebenta 3.3.29)'
+    statement: 'Mostre que $S_1=\{(a,b,0):a,b\in\R\}$ (o plano $XOY$) é subespaço de $\R^3$.'
+    hint1: 'O vetor genérico já está dado: $(a,b,0)$.'
+    hint2: 'Testa $\vec0$, a soma de $(a,b,0)$ com $(a'',b'',0)$ e $\alpha(a,b,0)$.'
+    solution:
+      - 'i) $(0,0,0)\in S_1$ (basta $a=b=0$).'
+      - 'ii) $(a,b,0)+(a'',b'',0)=(a+a'',\,b+b'',\,0)\in S_1$.'
+      - 'iii) $\alpha(a,b,0)=(\alpha a,\,\alpha b,\,0)\in S_1$. Logo é subespaço.'
+    answer: 'É subespaço de $\R^3$.'
+  - id: se-2
+    level: 1
+    source: 'Slides da aula'
+    statement: '$E=\{(x,y)\in\R^2:x\geq0\}$ é subespaço de $\R^2$?'
+    hint1: '$\vec0$ e a soma funcionam. E o produto por um escalar negativo?'
+    hint2: 'Experimenta $(1,0)$ e $\alpha=-1$.'
+    solution:
+      - '$(0,0)\in E$ e a soma de dois vetores com $x\geq0$ tem $x\geq0$.'
+      - 'Mas $(1,0)\in E$ e $(-1)\cdot(1,0)=(-1,0)\notin E$.'
+      - 'Não é fechado para o produto por escalar: **não é subespaço** (é um semiplano).'
+    answer: 'Não é subespaço.'
+  - id: se-3
+    level: 2
+    source: 'Ficha 7, Ex. 3 (Sebenta 3.3.32)'
+    statement: 'Mostre que o conjunto $W$ das matrizes reais $2\times2$ com determinante nulo **não** é subespaço de $M_2$.'
+    hint1: 'Basta um contraexemplo. O $\vec0$ (matriz nula) está em $W$, por isso tenta a soma.'
+    hint2: 'Soma $\begin{bmatrix}1&0\\0&0\end{bmatrix}$ com $\begin{bmatrix}0&0\\0&1\end{bmatrix}$.'
+    solution:
+      - '$A=\begin{bmatrix}1&0\\0&0\end{bmatrix}$ e $B=\begin{bmatrix}0&0\\0&1\end{bmatrix}$ têm $|A|=|B|=0$, logo $A,B\in W$.'
+      - '$A+B=I$ e $|I|=1\neq0$, logo $A+B\notin W$.'
+      - 'Não é fechado para a soma: não é subespaço.'
+    answer: 'Não é subespaço ($A+B=I\notin W$).'
+  - id: se-4
+    level: 1
+    source: 'Novo'
+    statement: '$U=\{(x,y,z)\in\R^3:x+2y=1\}$ é subespaço de $\R^3$?'
+    hint1: 'Começa pelo vetor nulo.'
+    hint2: '$0+2\cdot0=1$?'
+    solution:
+      - '$(0,0,0)$: $0+0=0\neq1$, logo $\vec0\notin U$.'
+      - 'Não é subespaço (é um plano que não passa na origem).'
+    answer: 'Não é subespaço.'
+  - id: se-5
+    level: 2
+    source: 'Ficha 9, Ex. 3 (Sebenta 3.3.35)'
+    statement: 'Mostre que $M=\left\{\begin{bmatrix}a&b\\c&d\end{bmatrix}\in M_2:a+d=0\right\}$ (matrizes de traço nulo) é subespaço de $M_2$.'
+    hint1: 'Genérico: $\begin{bmatrix}a&b\\c&-a\end{bmatrix}$.'
+    hint2: 'Soma dois genéricos e multiplica um por $\alpha$: o elemento $(2,2)$ continua a ser o simétrico do $(1,1)$?'
+    solution:
+      - 'i) A matriz nula tem $0+0=0$: está em $M$.'
+      - 'ii) $\begin{bmatrix}a&b\\c&-a\end{bmatrix}+\begin{bmatrix}a''&b''\\c''&-a''\end{bmatrix}=\begin{bmatrix}a+a''&b+b''\\c+c''&-(a+a'')\end{bmatrix}\in M$.'
+      - 'iii) $\alpha\begin{bmatrix}a&b\\c&-a\end{bmatrix}=\begin{bmatrix}\alpha a&\alpha b\\\alpha c&-\alpha a\end{bmatrix}\in M$. É subespaço.'
+    answer: 'É subespaço de $M_2$.'

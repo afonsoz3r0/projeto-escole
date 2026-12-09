@@ -18,8 +18,8 @@ export const topics: Topic[] = Object.entries(files)
 
 /** Os capítulos da sebenta. "pronto" = já tem temas no site. */
 export const chapters = [
-  { n: 1, title: 'Sistemas de equações lineares. Matrizes', short: 'Cap. 1 · Sistemas e matrizes' },
-  { n: 2, title: 'Determinantes e suas aplicações', short: 'Cap. 2 · Determinantes' },
+  { n: 1, title: 'Matrizes e sistemas de equações lineares', short: 'Cap. 1 · Sistemas e matrizes' },
+  { n: 2, title: 'Determinantes', short: 'Cap. 2 · Determinantes' },
   { n: 3, title: 'Espaços e subespaços vetoriais', short: 'Cap. 3 · Espaços vetoriais' },
   { n: 4, title: 'Aplicações lineares', short: 'Cap. 4 · Aplicações lineares' },
   { n: 5, title: 'Geometria analítica', short: 'Cap. 5 · Geometria analítica' },

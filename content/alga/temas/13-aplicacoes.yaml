@@ -1,0 +1,143 @@
+id: alga-aplicacoes
+order: 13
+chapter: 4
+section: '4.1'
+title: 'Aplicações lineares e matriz associada'
+short: 'Aplicações lineares'
+minutes: 50
+peso: 'Sai sempre'
+oneLiner: 'Uma **aplicação linear** $T:E\to F$ respeita a soma e o produto por escalar: $T(u+v)=T(u)+T(v)$ e $T(\alpha u)=\alpha T(u)$. Fica toda definida pelas **imagens de uma base**, e representa-se por uma **matriz**: as colunas são as imagens dos vetores da base de partida, escritas na base de chegada.'
+
+intuition:
+  analogy: |-
+    Uma aplicação linear é uma "máquina" que transforma vetores sem estragar a estrutura: a imagem de uma soma é a soma das imagens, e esticar antes ou depois dá o mesmo. Por isso as fórmulas são sempre do tipo "combinações das coordenadas, sem constantes": $T(x,y,z)=(x,\ x+y+z)$ é linear, mas $(x+1,y)$ ou $(x^2,y)$ não são.
+
+    O grande truque: **basta saber o que $T$ faz a uma base**. Como qualquer vetor é combinação da base, $T(v)=\alpha_1T(e_1)+\dots+\alpha_nT(e_n)$. É por isso que a matriz chega para guardar a aplicação toda: na base canónica, **a coluna $j$ é $T(e_j)$**, e calcular $T(v)$ é multiplicar a matriz por $v$.
+
+theory:
+  - kind: def
+    title: 'Aplicação linear'
+    body: '$T:E\to F$ (entre espaços vetoriais reais) é **linear** se: 1) $\forall u,v\in E:\ T(u+v)=T(u)+T(v)$; 2) $\forall\alpha\in\R,\forall u\in E:\ T(\alpha u)=\alpha T(u)$. Condição única equivalente: $T(\alpha u+\beta v)=\alpha T(u)+\beta T(v)$.'
+  - kind: theorem
+    title: 'Propriedades'
+    body: '$T(\vec0_E)=\vec0_F$; $\ T(-u)=-T(u)$; $\ T(\alpha_1u_1+\dots+\alpha_nu_n)=\alpha_1T(u_1)+\dots+\alpha_nT(u_n)$. **Dica de exame:** se $T(\vec0)\neq\vec0$, **não é linear**. Mas $T(\vec0)=\vec0$ sozinho **não prova** que é (contraexemplo: $g(x,y)=(x^2,y)$).'
+  - kind: theorem
+    title: 'Uma aplicação linear fica definida pelas imagens de uma base'
+    body: 'Se $\{e_1,\dots,e_n\}$ é base de $E$ e $u_1,\dots,u_n\in F$, existe uma **única** aplicação linear com $T(e_i)=u_i$. Para $v=\alpha_1e_1+\dots+\alpha_ne_n$: $T(v)=\alpha_1T(e_1)+\dots+\alpha_nT(e_n)$.'
+  - kind: def
+    title: 'Matriz associada $[T]_{B_1B_2}$'
+    body: 'Fixadas bases $B_1$ de $E$ ($\dim n$) e $B_2$ de $F$ ($\dim m$), $[T]_{B_1B_2}$ é $m\times n$ e a **coluna $j$** são as coordenadas de $T(e_j)$ na base $B_2$. Então $[T(v)]_{B_2}=[T]_{B_1B_2}\,[v]_{B_1}$. Tipo: (dim. da chegada) $\times$ (dim. da partida).'
+  - kind: theorem
+    title: 'Mudança de bases'
+    body: '$[T]_{B_1B_2}=M_{B_cB_2}\cdot[T]_{B_cB_c}\cdot M_{B_1B_c}$, com $M_{B_cB_2}=(M_{B_2B_c})^{-1}$. A matriz **depende das bases escolhidas**.'
+
+method:
+  quando: '"$T$ é linear?", "determine a matriz de $T$ (nas bases…)", "determine a expressão analítica de $T$", "calcule $T(3e_1-e_2+2e_3)$".'
+  passos:
+    - titulo: 'Linear? Testa primeiro $T(\vec0)$'
+      faz: 'Se der $\neq\vec0$, acabou: não é linear. Se der $\vec0$, prova as duas condições com vetores genéricos $u=(a,b,c)$, $u''=(a'',b'',c'')$.'
+    - titulo: 'Matriz na base canónica'
+      faz: 'Calcula $T(1,0,0)$, $T(0,1,0)$, $T(0,0,1)$ e põe-nos em **coluna**, por ordem.'
+      armadilha: 'Em coluna, não em linha. Atalho: os coeficientes da 1.ª componente de $T(x,y,z)$ formam a 1.ª **linha**.'
+    - titulo: 'Matriz noutras bases'
+      faz: 'Calcula $T$ dos vetores de $B_1$ e escreve cada imagem nas coordenadas de $B_2$ (resolve um sistema). Põe essas coordenadas em coluna.'
+    - titulo: 'Expressão analítica a partir das imagens de uma base'
+      faz: 'Escreve $(x,y,z)$ como combinação da base dada e aplica a linearidade.'
+
+example:
+  statement: 'Seja $T:\R^3\to\R^2$, $T(x,y,z)=(x,\ x+y+z)$. a) Mostre que $T$ é linear. b) Determine $[T]_{B_cB_c}$. c) Determine $[T]_{B_1B_2}$ com $B_1=\{(2,0,0),(1,2,4),(1,-1,4)\}$ e $B_2=\{(3,1),(1,1)\}$. *(Slides da aula)*'
+  steps:
+    - title: 'a) Soma'
+      body: '$T\big((a,b,c)+(a'',b'',c'')\big)=\big(a+a'',\ (a+a'')+(b+b'')+(c+c'')\big)=(a,a+b+c)+(a'',a''+b''+c'')=T(u)+T(u'')$ ✓'
+      why: 'Vetores genéricos.'
+    - title: 'a) Produto por escalar'
+      body: '$T(\alpha a,\alpha b,\alpha c)=(\alpha a,\ \alpha a+\alpha b+\alpha c)=\alpha(a,a+b+c)=\alpha T(u)$ ✓. Logo $T$ é linear.'
+      why: 'As duas condições verificam-se.'
+    - title: 'b) Imagens da base canónica, em coluna'
+      body: '$T(1,0,0)=(1,1)$, $T(0,1,0)=(0,1)$, $T(0,0,1)=(0,1)$: $$[T]_{B_cB_c}=\begin{bmatrix}1&0&0\\1&1&1\end{bmatrix}$$'
+      why: 'Tipo $2\times3$: chegada $\R^2$, partida $\R^3$.'
+    - title: 'c) Imagens dos vetores de $B_1$'
+      body: '$T(2,0,0)=(2,2)$, $T(1,2,4)=(1,7)$, $T(1,-1,4)=(1,4)$.'
+      why: 'Ainda estão na base canónica de $\R^2$.'
+    - title: 'c) Escrever as imagens na base $B_2$'
+      body: '$(2,2)=0(3,1)+2(1,1)$; $\ (1,7)=-3(3,1)+10(1,1)$; $\ (1,4)=-\frac32(3,1)+\frac{11}2(1,1)$. $$[T]_{B_1B_2}=\begin{bmatrix}0&-3&-\frac32\\2&10&\frac{11}2\end{bmatrix}$$'
+      why: 'Resolve $(p,q)=\alpha(3,1)+\beta(1,1)$: $\alpha=\frac{p-q}2$, $\beta=\frac{3q-p}2$.'
+  answer: '$[T]_{B_cB_c}=\begin{bmatrix}1&0&0\\1&1&1\end{bmatrix}$; $[T]_{B_1B_2}=\begin{bmatrix}0&-3&-\frac32\\2&10&\frac{11}2\end{bmatrix}$'
+
+mistakes:
+  - wrong: 'Concluir que é linear só porque $T(\vec0)=\vec0$.'
+    right: 'Isso é necessário mas não chega: prova as duas condições.'
+  - wrong: 'Pôr as imagens em **linha** na matriz.'
+    right: 'Cada imagem é uma **coluna**.'
+  - wrong: 'Usar as entradas do vetor como coordenadas numa base que não é a canónica.'
+    right: 'Escreve primeiro o vetor nessa base (resolve o sistema).'
+  - wrong: 'Verificar só uma das duas condições de linearidade.'
+    right: 'São precisas as duas (ou a condição única com $\alpha u+\beta v$).'
+
+quiz:
+  - q: 'Qual destas é linear?'
+    options: ['$T(x,y)=(x+1,y)$', '$T(x,y)=(2x-y,\,3y)$', '$T(x,y)=(xy,x)$']
+    correct: 1
+    explain: 'Só combinações das coordenadas, sem constantes nem produtos.'
+  - q: 'Qual é o tipo da matriz de $f:\R^3\to\R^2$?'
+    options: ['$3\times2$', '$2\times3$', '$3\times3$']
+    correct: 1
+    explain: '(chegada) $\times$ (partida) $=2\times3$.'
+  - q: 'Se $T(1,0)=(2,1)$ e $T(0,1)=(1,-1)$, quanto vale $T(3,2)$?'
+    options: ['$(8,1)$', '$(6,2)$', '$(5,0)$']
+    correct: 0
+    explain: '$3(2,1)+2(1,-1)=(8,1)$.'
+
+exercises:
+  - id: ap-1
+    level: 1
+    source: 'Ficha 10, Ex. 1 (Sebenta 4.6.3)'
+    statement: 'Determine a matriz, nas bases canónicas, de $g:\R^2\to\R^3$, $g(x,y)=(3x,\ 0,\ x-2y)$ e de $f:\R^3\to\R^2$, $f(x,y,z)=(x+z,\ -2y)$.'
+    hint1: 'Tipo: $g$ dá $3\times2$, $f$ dá $2\times3$.'
+    hint2: 'As linhas são os coeficientes de cada componente.'
+    solution:
+      - '$g(1,0)=(3,0,1)$, $g(0,1)=(0,0,-2)$: $[g]=\begin{bmatrix}3&0\\0&0\\1&-2\end{bmatrix}$.'
+      - '$f(1,0,0)=(1,0)$, $f(0,1,0)=(0,-2)$, $f(0,0,1)=(1,0)$: $[f]=\begin{bmatrix}1&0&1\\0&-2&0\end{bmatrix}$.'
+    answer: '$[g]=\begin{bmatrix}3&0\\0&0\\1&-2\end{bmatrix}$, $[f]=\begin{bmatrix}1&0&1\\0&-2&0\end{bmatrix}$'
+  - id: ap-2
+    level: 1
+    source: 'Ficha 10, Ex. 2 (Sebenta 4.6.4)'
+    statement: '$f:\R^3\to\R^3$ tem matriz $\begin{bmatrix}1&2&0\\0&1&1\\2&0&3\end{bmatrix}$ nas bases canónicas. Determine $f(x,y,z)$.'
+    hint1: 'Multiplica a matriz pela coluna $(x,y,z)$.'
+    hint2: 'Cada linha da matriz dá uma componente.'
+    solution:
+      - '$\begin{bmatrix}1&2&0\\0&1&1\\2&0&3\end{bmatrix}\begin{bmatrix}x\\y\\z\end{bmatrix}=\begin{bmatrix}x+2y\\y+z\\2x+3z\end{bmatrix}$.'
+    answer: '$f(x,y,z)=(x+2y,\ y+z,\ 2x+3z)$'
+  - id: ap-3
+    level: 1
+    source: 'Slides da aula'
+    statement: 'Mostre que $g:\R^2\to\R^2$, $g(x,y)=(x^2,y)$ não é linear, embora $g(0,0)=(0,0)$.'
+    hint1: 'Basta um contraexemplo para a soma.'
+    hint2: 'Experimenta $u=(1,0)$ e $v=(1,1)$.'
+    solution:
+      - '$g\big((1,0)+(1,1)\big)=g(2,1)=(4,1)$.'
+      - '$g(1,0)+g(1,1)=(1,0)+(1,1)=(2,1)\neq(4,1)$.'
+      - 'Falha a 1.ª condição: não é linear.'
+    answer: 'Não é linear ($g(2,1)=(4,1)\neq(2,1)$).'
+  - id: ap-4
+    level: 2
+    source: 'Ficha 10, Ex. 11 (Sebenta 4.6.17)'
+    statement: '$T:\R^2\to\R^3$ com $T(1,0)=(2,1,0)$ e $T(0,1)=(1,-1,3)$. a) Determine $T(x,y)$. b) Determine $[T]_{BB''}$ com $B$ a base canónica de $\R^2$ e $B''=\{(1,0,0),(0,2,0),(0,0,3)\}$.'
+    hint1: '$T(x,y)=xT(1,0)+yT(0,1)$.'
+    hint2: 'Coordenadas de $(p,q,r)$ em $B''$: $(p,\frac q2,\frac r3)$.'
+    solution:
+      - 'a) $T(x,y)=x(2,1,0)+y(1,-1,3)=(2x+y,\ x-y,\ 3y)$.'
+      - 'b) $T(1,0)=(2,1,0)=(2,\tfrac12,0)_{B''}$; $T(0,1)=(1,-1,3)=(1,-\tfrac12,1)_{B''}$.'
+      - '$[T]_{BB''}=\begin{bmatrix}2&1\\\frac12&-\frac12\\0&1\end{bmatrix}$.'
+    answer: '$T(x,y)=(2x+y,\,x-y,\,3y)$; $[T]_{BB''}=\begin{bmatrix}2&1\\\frac12&-\frac12\\0&1\end{bmatrix}$'
+  - id: ap-5
+    level: 3
+    source: 'Ficha 11, Ex. 3'
+    statement: '$T:\R^3\to\R^2$ com $T(1,0,0)=(1,-1)$, $T(1,1,0)=(2,1)$, $T(1,1,1)=(3,0)$. Determine $T(x,y,z)$.'
+    hint1: 'Escreve $(x,y,z)=a(1,0,0)+b(1,1,0)+c(1,1,1)$: sai $c=z$, $b=y-z$, $a=x-y$.'
+    hint2: 'Depois $T(x,y,z)=aT(1,0,0)+bT(1,1,0)+cT(1,1,1)$.'
+    solution:
+      - '$c=z$, $b=y-z$, $a=x-y$.'
+      - '$T(x,y,z)=(x-y)(1,-1)+(y-z)(2,1)+z(3,0)$.'
+      - '1.ª componente: $x-y+2y-2z+3z=x+y+z$. 2.ª: $-x+y+y-z=-x+2y-z$.'
+    answer: '$T(x,y,z)=(x+y+z,\ -x+2y-z)$'

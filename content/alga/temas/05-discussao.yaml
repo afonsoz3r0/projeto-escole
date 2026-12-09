@@ -1,0 +1,173 @@
+id: alga-discussao
+order: 5
+chapter: 1
+section: '1.5'
+title: 'Característica e discussão de sistemas'
+short: 'Discussão de sistemas'
+minutes: 50
+peso: 'Sai quase sempre (com parâmetros)'
+oneLiner: 'A **característica** $r(A)$ é o número de pivots depois de pôr a matriz em escada. Comparando $r(A)$ com $r([A|B])$ e com o número de incógnitas $n$, sabes logo se o sistema é **SPD, SPI ou SI**, mesmo quando tem parâmetros como $a$, $k$ ou $\alpha$.'
+
+intuition:
+  analogy: |-
+    Pensa na escada da matriz ampliada. Há três coisas que podem acontecer:
+    - aparece uma linha $[\,0\ \cdots\ 0\,|\,c\neq0\,]$: o pivot "caiu" na coluna dos termos independentes, por isso $r([A|B])>r(A)$ e o sistema é **impossível**;
+    - não aparece, e há um pivot por incógnita: $r(A)=r([A|B])=n$, **determinado**;
+    - não aparece, mas há colunas sem pivot: $r(A)=r([A|B])<n$, **indeterminado**, com $n-r(A)$ incógnitas livres.
+
+    Com parâmetros, a ideia é a mesma: fazes a escada com as letras lá dentro e vês **para que valores** um pivot se anula. Esses valores são os "casos especiais" que tens de estudar à parte.
+
+theory:
+  - kind: def
+    title: 'Característica'
+    body: 'A **característica** de uma matriz, $r(A)$, é o número de linhas não nulas (de pivots) de qualquer matriz em escada que se obtenha de $A$ por operações elementares. Não depende do caminho que escolhes.'
+  - kind: theorem
+    title: 'Classificação de $AX=B$ ($n$ incógnitas)'
+    body: |-
+      - $r(A)=r([A|B])=n$: **possível determinado**.
+      - $r(A)=r([A|B])<n$: **possível indeterminado**, com **grau de indeterminação** $n-r(A)$.
+      - $r(A)\neq r([A|B])$: **impossível**.
+  - kind: theorem
+    title: 'Sistemas homogéneos ($AX=0$)'
+    body: 'Um sistema homogéneo é **sempre possível** (tem pelo menos a solução nula $X=0$). Se $r(A)=n$ só tem essa (SPD); se $r(A)<n$ tem infinitas (SPI). Se a matriz é quadrada, isto é o mesmo que $|A|\neq0$ ou $|A|=0$.'
+  - kind: note
+    title: 'Atalho para matrizes quadradas'
+    body: 'Se $A$ é quadrada ($n\times n$), calcula primeiro o determinante: os valores do parâmetro com $|A|\neq0$ dão logo **SPD**. Só precisas de fazer a escada nos valores em que $|A|=0$. (Vais ver determinantes no capítulo 2.)'
+  - kind: note
+    title: 'Cuidado ao dividir por expressões com parâmetros'
+    body: 'Nunca dividas uma linha por $a-1$ (ou outra expressão com o parâmetro) sem antes separar o caso $a=1$: aí estarias a dividir por zero.'
+
+method:
+  quando: '"Discuta (classifique) o sistema em função dos parâmetros reais $a$ e $b$."'
+  passos:
+    - titulo: 'Põe o parâmetro o mais em baixo possível'
+      faz: 'Se puderes, troca linhas e colunas (incógnitas) para que os parâmetros fiquem nas últimas linhas. A escada fica com menos contas.'
+    - titulo: 'Faz a escada da ampliada com as letras'
+      faz: 'Usa só operações que não dividem por expressões com parâmetros.'
+    - titulo: 'Encontra os valores críticos'
+      faz: 'Vê para que valores os elementos que deviam ser pivots ficam $0$ (ou calcula $|A|$ se for quadrada).'
+    - titulo: 'Caso geral'
+      faz: 'Fora dos valores críticos, conta pivots: normalmente $r(A)=r([A|B])=n$, SPD.'
+    - titulo: 'Estuda cada valor crítico'
+      faz: 'Substitui o valor na escada e vê a última linha: $[\,0\cdots0\,|\,0\,]$ dá SPI, $[\,0\cdots0\,|\,c\neq0\,]$ dá SI. Se o termo independente tiver outro parâmetro ($b$), separa outra vez os casos.'
+    - titulo: 'Resume numa tabela'
+      faz: 'Por exemplo: "SPD se $a\neq1\wedge a\neq3$; SPI se $a=3\wedge b=0$; SI nos restantes casos".'
+
+example:
+  statement: |-
+    Discuta o sistema em função dos parâmetros reais $a$ e $b$:
+    $$\begin{cases}x+y+z=1\\x+ay+z=2\\3x-3y+az=b\end{cases}$$
+    *(Sebenta, Exercício 1.3.13)*
+  steps:
+    - title: 'Matriz ampliada'
+      body: '$$\left[\begin{array}{ccc|c}1&1&1&1\\1&a&1&2\\3&-3&a&b\end{array}\right]$$'
+      why: 'O 1.º pivot é o $1$ do canto, que não depende de nada.'
+    - title: 'Anular a 1.ª coluna'
+      body: '$$\xrightarrow[L_3\to L_3-3L_1]{L_2\to L_2-L_1}\left[\begin{array}{ccc|c}1&1&1&1\\0&a-1&0&1\\0&-6&a-3&b-3\end{array}\right]$$'
+      why: 'Contas: $L_2-L_1=(0,\,a-1,\,0\,|\,1)$ e $L_3-3L_1=(0,\,-6,\,a-3\,|\,b-3)$.'
+    - title: 'Trocar colunas para fugir do parâmetro'
+      body: |-
+        Troca as colunas de $y$ e $z$ (é só mudar a ordem das incógnitas para $x,z,y$):
+        $$\left[\begin{array}{ccc|c}1&1&1&1\\0&0&a-1&1\\0&a-3&-6&b-3\end{array}\right]\xrightarrow{L_2\leftrightarrow L_3}\left[\begin{array}{ccc|c}1&1&1&1\\0&a-3&-6&b-3\\0&0&a-1&1\end{array}\right]$$
+      why: 'Já está em escada. Os possíveis pivots são $a-3$ e $a-1$: os valores críticos são $a=3$ e $a=1$.'
+    - title: 'Caso $a\neq1$ e $a\neq3$'
+      body: '3 pivots, $r(A)=r([A|B])=3=n$: **SPD** (para qualquer $b$).'
+      why: 'Não há linha do tipo $0=c$ e todas as incógnitas têm pivot.'
+    - title: 'Caso $a=1$'
+      body: 'A última linha fica $[\,0\ 0\ 0\,|\,1\,]$, ou seja $0=1$: $r(A)=2\neq3=r([A|B])$, **SI** (para qualquer $b$).'
+      why: 'O termo independente dessa linha é $1$, que nunca é zero.'
+    - title: 'Caso $a=3$'
+      body: |-
+        $$\left[\begin{array}{ccc|c}1&1&1&1\\0&0&-6&b-3\\0&0&2&1\end{array}\right]\xrightarrow{L_3\to 3L_3+L_2}\left[\begin{array}{ccc|c}1&1&1&1\\0&0&-6&b-3\\0&0&0&b\end{array}\right]$$
+        - $b=0$: $r(A)=r([A|B])=2<3$, **SPI** (grau 1).
+        - $b\neq0$: $r(A)=2\neq3=r([A|B])$, **SI**.
+      why: 'Com $a=3$ a 2.ª linha perde o pivot na 2.ª coluna, por isso é preciso continuar a escada.'
+  answer: 'SPD se $a\neq1\wedge a\neq3$; SPI se $a=3\wedge b=0$; SI se $a=1$, ou se $a=3\wedge b\neq0$.'
+
+mistakes:
+  - wrong: 'Dividir uma linha por $a-1$ sem dizer nada.'
+    right: 'Primeiro trata $a=1$ à parte; só depois, com $a\neq1$, podes dividir.'
+  - wrong: 'Dizer "SI" só porque $r(A)<n$.'
+    right: '$r(A)<n$ só diz que **não é** SPD. Para ser SI tem de haver $r(A)\neq r([A|B])$.'
+  - wrong: 'Esquecer o 2.º parâmetro ($b$) no caso especial.'
+    right: 'Quando a última linha fica $[\,0\ 0\ 0\,|\,b\,]$, a resposta depende de $b$: $b=0$ é SPI, $b\neq0$ é SI.'
+  - wrong: 'Dizer que um sistema homogéneo é impossível.'
+    right: 'Um homogéneo tem sempre a solução nula: é SPD ou SPI, nunca SI.'
+
+quiz:
+  - q: 'Sistema com $3$ incógnitas, $r(A)=2$ e $r([A|B])=3$. É…'
+    options: ['SPD', 'SPI', 'SI']
+    correct: 2
+    explain: 'As características são diferentes: impossível.'
+  - q: 'Sistema com $4$ incógnitas e $r(A)=r([A|B])=2$. Qual é o grau de indeterminação?'
+    options: ['$2$', '$4$', '$0$']
+    correct: 0
+    explain: '$n-r(A)=4-2=2$ incógnitas livres.'
+  - q: 'Um sistema homogéneo $3\times3$ com $|A|=0$ é…'
+    options: ['SI', 'SPD', 'SPI']
+    correct: 2
+    explain: 'Homogéneo é sempre possível; com $|A|=0$ tem $r(A)<3$, logo infinitas soluções.'
+  - q: 'Qual é $r(A)$ para $A=\begin{bmatrix}1&2\\2&4\end{bmatrix}$?'
+    options: ['$0$', '$1$', '$2$']
+    correct: 1
+    explain: '$L_2\to L_2-2L_1$ dá uma linha nula: só um pivot.'
+
+exercises:
+  - id: di-1
+    level: 1
+    source: 'Novo (aquecimento)'
+    statement: 'Discuta, em função de $k\in\R$: $\begin{cases}kx+y=1\\x+ky=1\end{cases}$'
+    hint1: 'Troca as linhas para o pivot do canto ser $1$.'
+    hint2: 'Depois de $L_2\to L_2-kL_1$, o 2.º pivot é $1-k^2$.'
+    solution:
+      - '$\left[\begin{array}{cc|c}1&k&1\\k&1&1\end{array}\right]\xrightarrow{L_2\to L_2-kL_1}\left[\begin{array}{cc|c}1&k&1\\0&1-k^2&1-k\end{array}\right]$'
+      - '$k\neq\pm1$: dois pivots, **SPD**.'
+      - '$k=1$: última linha $[\,0\ 0\,|\,0\,]$, $r(A)=r([A|B])=1<2$, **SPI**.'
+      - '$k=-1$: última linha $[\,0\ 0\,|\,2\,]$, $0=2$, **SI**.'
+    answer: 'SPD se $k\neq\pm1$; SPI se $k=1$; SI se $k=-1$.'
+  - id: di-2
+    level: 1
+    source: 'Slides da aula (Discussão de sistemas)'
+    statement: 'Classifique e resolva: a) $\begin{cases}x-2y-3z=2\\x-4y-13z=14\\-3x+5y+4z=0\end{cases}$ b) o mesmo sistema com a 3.ª equação $-3x+5y+4z=2$.'
+    hint1: 'Anula a 1.ª coluna com $L_2-L_1$ e $L_3+3L_1$.'
+    hint2: 'Depois $2L_3-L_2$ (ou $L_3-\tfrac12L_2$). Vê o que fica na última linha nos dois casos.'
+    solution:
+      - 'a) $\left[\begin{array}{ccc|c}1&-2&-3&2\\1&-4&-13&14\\-3&5&4&0\end{array}\right]\to\left[\begin{array}{ccc|c}1&-2&-3&2\\0&-2&-10&12\\0&-1&-5&6\end{array}\right]\to\left[\begin{array}{ccc|c}1&-2&-3&2\\0&-2&-10&12\\0&0&0&0\end{array}\right]$'
+      - '$r(A)=r([A|B])=2<3$: **SPI** (grau 1). $-2y-10z=12\iff y=-6-5z$; $x=2+2y+3z=-10-7z$.'
+      - 'b) Com termo independente $2$, a 3.ª linha fica $L_3+3L_1=(0,-1,-5\,|\,8)$ e no fim $[\,0\ 0\ 0\,|\,2\,]$ (multiplicando por $2$ e subtraindo $L_2$: $16-12=4$, ou seja $0=4$): **SI**.'
+    answer: 'a) SPI, $C.S.=\{(-10-7z,\,-6-5z,\,z):z\in\R\}$. b) SI, $C.S.=\varnothing$.'
+  - id: di-3
+    level: 2
+    source: 'Sebenta, Exercício 1.3.12'
+    statement: 'Classifique em função dos parâmetros reais $\alpha$ e $\beta$: $\begin{cases}x+2y=1\\-x+\alpha y+z=2\\x+y+z=\beta\end{cases}$'
+    hint1: 'Anula a 1.ª coluna com $L_2+L_1$ e $L_3-L_1$; depois troca $L_2$ com $L_3$, porque $L_3$ não tem parâmetros na 2.ª coluna.'
+    hint2: 'O último pivot que aparece é $\alpha+3$.'
+    solution:
+      - '$\xrightarrow[L_3\to L_3-L_1]{L_2\to L_2+L_1}\left[\begin{array}{ccc|c}1&2&0&1\\0&\alpha+2&1&3\\0&-1&1&\beta-1\end{array}\right]\xrightarrow{L_2\leftrightarrow L_3}\left[\begin{array}{ccc|c}1&2&0&1\\0&-1&1&\beta-1\\0&\alpha+2&1&3\end{array}\right]$'
+      - '$L_3\to L_3+(\alpha+2)L_2$: $\left[\,0\ \ 0\ \ \alpha+3\ \middle|\ 3+(\alpha+2)(\beta-1)\,\right]$.'
+      - '$\alpha\neq-3$: **SPD**.'
+      - '$\alpha=-3$: a última linha fica $[\,0\ 0\ 0\,|\,3-(\beta-1)\,]=[\,0\ 0\ 0\,|\,4-\beta\,]$. Se $\beta=4$, **SPI**; se $\beta\neq4$, **SI**.'
+    answer: 'SPD se $\alpha\neq-3$; SPI se $\alpha=-3\wedge\beta=4$; SI se $\alpha=-3\wedge\beta\neq4$.'
+  - id: di-4
+    level: 2
+    source: 'Novo'
+    statement: 'Para que valores de $k$ o sistema homogéneo $\begin{cases}x+y+z=0\\x+2y+3z=0\\x+3y+kz=0\end{cases}$ tem soluções além da nula? Para esse $k$, resolva-o.'
+    hint1: 'Homogéneo: tem mais soluções quando $r(A)<3$.'
+    hint2: 'A escada dá o último pivot $k-5$.'
+    solution:
+      - '$L_2-L_1=(0,1,2)$, $L_3-L_1=(0,2,k-1)$, e depois $L_3-2L_2=(0,0,k-5)$.'
+      - 'Só há soluções não nulas se $k-5=0$, ou seja $k=5$ (SPI).'
+      - 'Com $k=5$: $y+2z=0\Rightarrow y=-2z$, e $x=-y-z=z$.'
+    answer: '$k=5$; $C.S.=\{(z,\,-2z,\,z):z\in\R\}$'
+  - id: di-5
+    level: 3
+    source: 'Ficha 6 (estilo de teste)'
+    statement: 'Discuta, em função de $a,b\in\R$: $\begin{cases}ax+y+z=1\\x+ay+z=1\\x+y+az=b\end{cases}$'
+    hint1: 'Começa pela equação que tem $1$ no canto: põe a 3.ª linha em cima ($L_1\leftrightarrow L_3$).'
+    hint2: 'O determinante de $A$ é $(a-1)^2(a+2)$: os casos especiais são $a=1$ e $a=-2$.'
+    solution:
+      - '$|A|=(a-1)^2(a+2)$. Se $a\neq1\wedge a\neq-2$: $r(A)=r([A|B])=3$, **SPD**.'
+      - '$a=1$: as três equações ficam $x+y+z=1$, $x+y+z=1$, $x+y+z=b$. Se $b=1$: $r(A)=r([A|B])=1<3$, **SPI** (grau 2). Se $b\neq1$: $0=b-1\neq0$, **SI**.'
+      - '$a=-2$: condensando, $\left[\begin{array}{ccc|c}1&1&-2&b\\1&-2&1&1\\-2&1&1&1\end{array}\right]\to\left[\begin{array}{ccc|c}1&1&-2&b\\0&-3&3&1-b\\0&3&-3&1+2b\end{array}\right]\to\left[\begin{array}{ccc|c}1&1&-2&b\\0&-3&3&1-b\\0&0&0&2+b\end{array}\right]$.'
+      - 'Se $b=-2$: **SPI** (grau 1); se $b\neq-2$: **SI**.'
+    answer: 'SPD se $a\notin\{1,-2\}$; SPI se ($a=1\wedge b=1$) ou ($a=-2\wedge b=-2$); SI nos restantes casos.'

@@ -1,0 +1,189 @@
+id: alga-inversa
+order: 3
+chapter: 1
+section: '1.3'
+title: 'Matriz inversa e equações matriciais'
+short: 'Matriz inversa'
+minutes: 45
+peso: 'Sai quase sempre'
+oneLiner: 'A **inversa** de $A$ é a matriz $A^{-1}$ com $AA^{-1}=A^{-1}A=I$. Calcula-se com Gauss-Jordan: escreves $[A\,|\,I]$ e fazes operações até à esquerda ficar $I$; o que aparece à direita é $A^{-1}$. Só existe se $r(A)=n$. Com ela resolves sistemas ($X=A^{-1}B$) e equações matriciais.'
+
+intuition:
+  analogy: |-
+    Nos números, para resolver $3x=6$ multiplicas por $\frac13$, o inverso de $3$. Com matrizes não há divisão, mas há a **inversa**: para resolver $AX=B$ multiplicas os dois lados **à esquerda** por $A^{-1}$:
+    $$AX=B\ \Longrightarrow\ A^{-1}AX=A^{-1}B\ \Longrightarrow\ X=A^{-1}B.$$
+
+    Porque é que o truque $[A|I]\to[I|A^{-1}]$ funciona? Cada operação elementar é o mesmo que multiplicar à esquerda por uma certa matriz. Se a sequência de operações transforma $A$ em $I$, o "produto" dessas operações é exatamente $A^{-1}$. Aplicando as mesmas operações a $I$, obténs $A^{-1}\cdot I=A^{-1}$.
+
+    Tal como o $0$ não tem inverso, há matrizes sem inversa: as que, em escada, ficam com uma linha de zeros.
+
+theory:
+  - kind: def
+    title: 'Matriz invertível (regular)'
+    body: 'Uma matriz quadrada $A$ de ordem $n$ é **invertível** se existe $A^{-1}$ com $AA^{-1}=A^{-1}A=I_n$. Se existe, é única. Uma matriz sem inversa diz-se **singular**.'
+  - kind: theorem
+    title: 'Quando existe'
+    body: '$A$ é invertível $\iff r(A)=n\iff |A|\neq0$ (o determinante vem no capítulo 2). Se na escada aparecer uma linha toda de zeros do lado de $A$, **não há inversa**.'
+  - kind: theorem
+    title: 'Cálculo por Gauss-Jordan'
+    body: '$$[\,A\,|\,I\,]\ \xrightarrow{\text{operações elementares sobre linhas}}\ [\,I\,|\,A^{-1}\,]$$'
+  - kind: theorem
+    title: 'Propriedades'
+    body: |-
+      - $(A^{-1})^{-1}=A$
+      - $\boxed{(AB)^{-1}=B^{-1}A^{-1}}$ (troca a ordem, como na transposta)
+      - $(A^T)^{-1}=(A^{-1})^T$
+      - $(\lambda A)^{-1}=\frac1\lambda A^{-1}$, com $\lambda\neq0$
+  - kind: example
+    title: 'Fórmula rápida para $2\times2$'
+    body: 'Se $ad-bc\neq0$: $\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\dfrac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$ (troca a diagonal principal, muda o sinal da outra, divide pelo determinante).'
+  - kind: def
+    title: 'Matriz ortogonal'
+    body: 'Uma matriz quadrada invertível é **ortogonal** se $A^{-1}=A^T$, ou seja, $AA^T=A^TA=I$. Para verificar, basta multiplicar $A$ por $A^T$ e ver se dá $I$.'
+  - kind: note
+    title: 'Equações matriciais: o lado conta'
+    body: 'Se $XA=B$, multiplicas **à direita** por $A^{-1}$: $X=BA^{-1}$. Se $AX=B$, multiplicas **à esquerda**: $X=A^{-1}B$. Trocar o lado dá uma resposta errada, porque $A^{-1}B\neq BA^{-1}$ em geral.'
+
+method:
+  quando: '"Calcule a inversa de $A$", "resolva o sistema usando a inversa da matriz dos coeficientes", "resolva em ordem a $X$".'
+  passos:
+    - titulo: 'Escreve $[A\,|\,I]$'
+      faz: 'A matriz à esquerda e a identidade do mesmo tamanho à direita.'
+    - titulo: 'Escada (Gauss) com a linha inteira'
+      faz: 'Anula por baixo dos pivots. Cada operação aplica-se aos dois lados da barra.'
+      armadilha: 'Se aparecer uma linha de zeros do lado esquerdo, para: $A$ não é invertível.'
+    - titulo: 'Anula por cima (Jordan)'
+      faz: 'Agora de baixo para cima: usa cada pivot para pôr zeros na sua coluna, por cima.'
+    - titulo: 'Põe os pivots a 1'
+      faz: 'Divide cada linha pelo seu pivot. À direita ficou $A^{-1}$.'
+    - titulo: 'Confirma'
+      faz: 'Multiplica uma linha de $A$ por uma coluna de $A^{-1}$: tem de dar o elemento correspondente de $I$.'
+    - titulo: 'Para um sistema: $X=A^{-1}B$'
+      faz: 'Multiplica a inversa pela coluna dos termos independentes.'
+
+example:
+  statement: 'Calcule a inversa de $A=\begin{bmatrix}-2&3&-1\\1&-3&1\\-1&2&-1\end{bmatrix}$. *(Sebenta, Exercício 1.3.57)*'
+  steps:
+    - title: 'Escrever $[A|I]$ e trocar $L_1\leftrightarrow L_2$'
+      body: '$$\left[\begin{array}{ccc|ccc}1&-3&1&0&1&0\\-2&3&-1&1&0&0\\-1&2&-1&0&0&1\end{array}\right]$$'
+      why: 'Fica um $1$ no canto, o que evita frações.'
+    - title: 'Anular a 1.ª coluna'
+      body: '$$\xrightarrow[L_3\to L_3+L_1]{L_2\to L_2+2L_1}\left[\begin{array}{ccc|ccc}1&-3&1&0&1&0\\0&-3&1&1&2&0\\0&-1&0&0&1&1\end{array}\right]$$'
+      why: 'Contas: $L_2+2L_1=(0,-3,1\,|\,1,2,0)$ e $L_3+L_1=(0,-1,0\,|\,0,1,1)$.'
+    - title: 'Trocar $L_2\leftrightarrow L_3$ e anular a 2.ª coluna'
+      body: '$$\left[\begin{array}{ccc|ccc}1&-3&1&0&1&0\\0&-1&0&0&1&1\\0&-3&1&1&2&0\end{array}\right]\xrightarrow{L_3\to L_3-3L_2}\left[\begin{array}{ccc|ccc}1&-3&1&0&1&0\\0&-1&0&0&1&1\\0&0&1&1&-1&-3\end{array}\right]$$'
+      why: 'O pivot $-1$ é mais simples do que $-3$. Já está em escada e há 3 pivots: $A$ é invertível.'
+    - title: 'Anular por cima (Jordan)'
+      body: '$$\xrightarrow{L_1\to L_1-3L_2}\left[\begin{array}{ccc|ccc}1&0&1&0&-2&-3\\0&-1&0&0&1&1\\0&0&1&1&-1&-3\end{array}\right]\xrightarrow{L_1\to L_1-L_3}\left[\begin{array}{ccc|ccc}1&0&0&-1&-1&0\\0&-1&0&0&1&1\\0&0&1&1&-1&-3\end{array}\right]$$'
+      why: 'Zeros por cima do 2.º e do 3.º pivot.'
+    - title: 'Pivots a 1'
+      body: '$$\xrightarrow{L_2\to -L_2}\left[\begin{array}{ccc|ccc}1&0&0&-1&-1&0\\0&1&0&0&-1&-1\\0&0&1&1&-1&-3\end{array}\right]$$'
+      why: 'À esquerda está $I$; à direita está $A^{-1}$.'
+    - title: 'Confirmar'
+      body: 'Linha 1 de $A$ com coluna 1 de $A^{-1}$: $(-2)(-1)+3\cdot0+(-1)\cdot1=1$ ✓. Linha 1 com coluna 2: $2-3+1=0$ ✓.'
+      why: 'Basta conferir dois ou três elementos.'
+  answer: '$A^{-1}=\begin{bmatrix}-1&-1&0\\0&-1&-1\\1&-1&-3\end{bmatrix}$'
+
+mistakes:
+  - wrong: '$(AB)^{-1}=A^{-1}B^{-1}$.'
+    right: '$(AB)^{-1}=B^{-1}A^{-1}$.'
+  - wrong: 'De $XA=B$ concluir $X=A^{-1}B$.'
+    right: 'O $A$ está à direita do $X$, por isso multiplicas à direita: $X=BA^{-1}$.'
+  - wrong: 'Escrever $\frac{B}{A}$ ou "dividir por $A$".'
+    right: 'Não existe divisão de matrizes. Usa $A^{-1}$, do lado certo.'
+  - wrong: 'Fazer operações sobre **colunas** a meio do $[A|I]$.'
+    right: 'No método $[A|I]$ só podes usar operações sobre **linhas**.'
+
+quiz:
+  - q: 'Qual é a inversa de $\begin{bmatrix}1&2\\3&4\end{bmatrix}$?'
+    options: ['$\begin{bmatrix}-2&1\\\frac32&-\frac12\end{bmatrix}$', '$\begin{bmatrix}4&-2\\-3&1\end{bmatrix}$', '$\begin{bmatrix}1&\frac12\\\frac13&\frac14\end{bmatrix}$']
+    correct: 0
+    explain: '$ad-bc=-2$, e $\frac1{-2}\begin{bmatrix}4&-2\\-3&1\end{bmatrix}$ dá a 1.ª opção. (Inverter elemento a elemento está errado.)'
+  - q: 'Se $XA=B$ e $A$ é invertível, então…'
+    options: ['$X=A^{-1}B$', '$X=BA^{-1}$', '$X=B-A$']
+    correct: 1
+    explain: 'Multiplica-se à direita por $A^{-1}$.'
+  - q: 'A matriz $\begin{bmatrix}1&2&3\\2&4&6\\1&0&1\end{bmatrix}$ é invertível?'
+    options: ['Sim', 'Não, porque $L_2=2L_1$', 'Só se o traço não for zero']
+    correct: 1
+    explain: '$L_2-2L_1$ dá uma linha nula: $r(A)=2<3$.'
+  - q: 'Se $A^2+A+I=O$, quanto vale $A^{-1}$?'
+    options: ['$-A-I$', '$A+I$', 'Não existe']
+    correct: 0
+    explain: '$A(-A-I)=-A^2-A=I$. (Sebenta, Exercício 1.3.60)'
+
+exercises:
+  - id: iv-1
+    level: 1
+    source: 'Novo (aquecimento)'
+    statement: 'Calcule a inversa de $A=\begin{bmatrix}1&2\\3&4\end{bmatrix}$ pelo método $[A|I]$ e confirme com a fórmula das $2\times2$.'
+    hint1: 'Começa com $L_2\to L_2-3L_1$.'
+    hint2: 'Depois $L_1\to L_1+L_2$ e divide a 2.ª linha por $-2$.'
+    solution:
+      - '$\left[\begin{array}{cc|cc}1&2&1&0\\3&4&0&1\end{array}\right]\xrightarrow{L_2\to L_2-3L_1}\left[\begin{array}{cc|cc}1&2&1&0\\0&-2&-3&1\end{array}\right]\xrightarrow{L_1\to L_1+L_2}\left[\begin{array}{cc|cc}1&0&-2&1\\0&-2&-3&1\end{array}\right]$'
+      - '$L_2\to-\frac12L_2$: $\left[\begin{array}{cc|cc}1&0&-2&1\\0&1&\frac32&-\frac12\end{array}\right]$'
+      - 'Fórmula: $\frac{1}{1\cdot4-2\cdot3}\begin{bmatrix}4&-2\\-3&1\end{bmatrix}=-\frac12\begin{bmatrix}4&-2\\-3&1\end{bmatrix}$, que dá o mesmo.'
+    answer: '$A^{-1}=\begin{bmatrix}-2&1\\\frac32&-\frac12\end{bmatrix}$'
+  - id: iv-2
+    level: 2
+    source: 'Sebenta, Exercício 1.3.70'
+    statement: 'Usando a inversa da matriz dos coeficientes, resolva $\begin{cases}x+2y+z=0\\x+y+z=0\\3x-y+z=6\end{cases}$'
+    hint1: 'Calcula $A^{-1}$ com $[A|I]$; começa por $L_2-L_1$ e $L_3-3L_1$.'
+    hint2: 'Depois $X=A^{-1}B$ com $B=(0,0,6)$: só precisas da 3.ª coluna de $A^{-1}$, multiplicada por $6$.'
+    solution:
+      - '$A^{-1}=\begin{bmatrix}1&-\frac32&\frac12\\1&-1&0\\-2&\frac72&-\frac12\end{bmatrix}$'
+      - '$X=A^{-1}\begin{bmatrix}0\\0\\6\end{bmatrix}=6\begin{bmatrix}\frac12\\0\\-\frac12\end{bmatrix}=\begin{bmatrix}3\\0\\-3\end{bmatrix}$'
+      - 'Confirma: $3-0-3=6$? Na 3.ª equação: $3\cdot3-0+(-3)=6$ ✓.'
+    answer: '$(x,y,z)=(3,0,-3)$'
+  - id: iv-3
+    level: 2
+    source: 'Sebenta, Exercício 1.3.71'
+    statement: 'Resolva, invertendo a matriz dos coeficientes: $\begin{cases}2x+y-z=4\\-x+y+z=2\\y+2z=3\end{cases}$'
+    hint1: 'Troca $L_1\leftrightarrow L_2$ e multiplica por $-1$ para começar com pivot $1$.'
+    hint2: 'Deves chegar a $A^{-1}=\frac15\begin{bmatrix}1&-3&2\\2&4&-1\\-1&-2&3\end{bmatrix}$.'
+    solution:
+      - '$A^{-1}=\frac15\begin{bmatrix}1&-3&2\\2&4&-1\\-1&-2&3\end{bmatrix}$'
+      - '$X=A^{-1}\begin{bmatrix}4\\2\\3\end{bmatrix}=\frac15\begin{bmatrix}4-6+6\\8+8-3\\-4-4+9\end{bmatrix}=\frac15\begin{bmatrix}4\\13\\1\end{bmatrix}$'
+    answer: '$(x,y,z)=\left(\frac45,\frac{13}5,\frac15\right)$'
+  - id: iv-4
+    level: 1
+    source: 'Novo'
+    statement: 'Mostre que $A=\begin{bmatrix}1&2&3\\2&4&6\\1&0&1\end{bmatrix}$ não é invertível.'
+    hint1: 'Compara as duas primeiras linhas.'
+    hint2: 'Faz $L_2\to L_2-2L_1$.'
+    solution:
+      - '$L_2-2L_1=(0,0,0)$: aparece uma linha nula.'
+      - 'Logo $r(A)\leq2<3$ e $A$ não é invertível.'
+    answer: 'Não é invertível ($r(A)=2$).'
+  - id: iv-5
+    level: 3
+    source: 'Sebenta, Exercício 1.3.68'
+    statement: 'Sendo $A$ e $B$ invertíveis, resolva em ordem a $X$: $\left[(A^T)^{-1}X\right]^T+6(AB)^{-1}=A$.'
+    hint1: 'Transposta de um produto: $\left[(A^T)^{-1}X\right]^T=X^T\left[(A^T)^{-1}\right]^T=X^TA^{-1}$.'
+    hint2: '$(AB)^{-1}=B^{-1}A^{-1}$. Depois põe $A^{-1}$ em evidência à direita.'
+    solution:
+      - '$X^TA^{-1}+6B^{-1}A^{-1}=A\iff(X^T+6B^{-1})A^{-1}=A$.'
+      - 'Multiplica à direita por $A$: $X^T+6B^{-1}=A^2\iff X^T=A^2-6B^{-1}$.'
+      - 'Transpõe: $X=(A^2)^T-6(B^{-1})^T=(A^T)^2-6(B^T)^{-1}$.'
+    answer: '$X=(A^T)^2-6\,(B^T)^{-1}$'
+  - id: iv-6
+    level: 2
+    source: 'Sebenta, Exercício 1.3.60'
+    statement: 'Sendo $A$ uma matriz quadrada invertível com $A^2+A+I=O$, determine $A^{-1}$.'
+    hint1: 'Isola o $I$: $I=-A^2-A$.'
+    hint2: 'Põe $A$ em evidência à esquerda.'
+    solution:
+      - '$A^2+A+I=O\iff -A^2-A=I\iff A(-A-I)=I$.'
+      - 'Pela definição de inversa, $A^{-1}=-A-I$.'
+    answer: '$A^{-1}=-A-I$'
+  - id: iv-7
+    level: 1
+    source: 'Slides da aula / Sebenta 1.3.58'
+    statement: 'Mostre que $H=\begin{bmatrix}\frac15&-\frac{2\sqrt6}5\\\frac{2\sqrt6}5&\frac15\end{bmatrix}$ é ortogonal e indique $H^{-1}$.'
+    hint1: 'Basta ver se $HH^T=I$.'
+    hint2: '$\left(\tfrac{2\sqrt6}{5}\right)^2=\tfrac{24}{25}$.'
+    solution:
+      - '$H^T=\begin{bmatrix}\frac15&\frac{2\sqrt6}5\\-\frac{2\sqrt6}5&\frac15\end{bmatrix}$.'
+      - 'Elemento $(1,1)$ de $HH^T$: $\frac1{25}+\frac{24}{25}=1$. Elemento $(1,2)$: $\frac{2\sqrt6}{25}-\frac{2\sqrt6}{25}=0$. Do mesmo modo $(2,1)=0$ e $(2,2)=1$.'
+      - '$HH^T=I$, logo $H$ é ortogonal e $H^{-1}=H^T$.'
+    answer: 'É ortogonal; $H^{-1}=H^T=\begin{bmatrix}\frac15&\frac{2\sqrt6}5\\-\frac{2\sqrt6}5&\frac15\end{bmatrix}$'
