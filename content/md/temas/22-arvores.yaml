@@ -1,0 +1,247 @@
+# Tema 22 — Árvores, travessias e códigos de Huffman (Parte II, slides 104–112, 122–123)
+id: arvores
+order: 22
+title: Árvores, travessias e Huffman
+short: Árvores e travessias
+part: Árvores
+slides: 'Parte II, slides 104–112 e 122–123 (ficha 3)'
+minutes: 60
+
+oneLiner: 'Uma **árvore** é um grafo conexo sem circuitos (com $n$ vértices tem $n-1$ arestas). Com uma raiz escolhida, percorre-se em **preorder** (raiz primeiro), **inorder** (raiz no meio) ou **postorder** (raiz no fim); e o algoritmo de **Huffman** constrói códigos binários curtos para os símbolos mais frequentes.'
+
+intuition:
+  analogy: |-
+    Pensa numa **árvore genealógica** ou nas **pastas** do computador: há uma **raiz** no topo, cada pasta tem **filhos** (subpastas) e as que não têm nada dentro são **folhas**. Não há "voltas": de uma pasta a outra há **um só** caminho.
+
+    **Travessias** = ordens para visitar todos os vértices:
+    - **Preorder**: raiz, depois cada subárvore (da esquerda para a direita), cada uma em preorder. ("Abres a pasta e escreves o nome antes de entrar.")
+    - **Inorder**: 1.ª subárvore, depois a raiz, depois as restantes.
+    - **Postorder**: todas as subárvores, e só no fim a raiz. ("Só apagas a pasta depois de apagares o que tem dentro.")
+
+    Numa **expressão** como $(4+x)^3/(y-1)^2$, a árvore tem os operadores nos vértices internos e os números/variáveis nas folhas. Em postorder obtém-se a **notação postfix** (polaca inversa): $4\ x\ +\ 3\uparrow\ y\ 1\ -\ 2\uparrow\ /$.
+  diagram:
+    type: graph
+    nodes: [{id: '/', x: 50, y: 100}, {id: '↑', x: 25, y: 66}, {id: '↑ ', x: 75, y: 66}, {id: '+', x: 12, y: 33}, {id: '3', x: 38, y: 33}, {id: '−', x: 62, y: 33}, {id: '2', x: 88, y: 33}, {id: '4', x: 0, y: 0}, {id: x, x: 24, y: 0}, {id: y, x: 50, y: 0}, {id: '1', x: 74, y: 0}]
+    edges: [['/', '↑'], ['/', '↑ '], ['↑', '+'], ['↑', '3'], ['↑ ', '−'], ['↑ ', '2'], ['+', '4'], ['+', x], ['−', y], ['−', '1']]
+  caption: 'Ficha 3.10: a árvore de $4\ x+3\uparrow y\ 1-2\uparrow/$, que representa $\dfrac{(4+x)^3}{(y-1)^2}$.'
+
+formal:
+  - kind: def
+    title: Árvore e floresta (slide 105)
+    body: |-
+      **Árvore**: grafo não orientado, **conexo** e **sem circuitos simples**.
+      **Floresta**: grafo não conexo cujas componentes conexas são árvores.
+
+      Propriedades:
+      1. Um grafo não orientado é árvore sse existe um **único** caminho simples entre qualquer par de vértices.
+      2. $G$ é árvore sse $G$ é conexo e **toda a aresta é ponte**.
+      3. Uma árvore com $n$ vértices tem $n-1$ arestas.
+      4. Reciprocamente, um grafo **conexo** com $n$ vértices e $n-1$ arestas é uma árvore.
+  - kind: def
+    title: Árvore com raiz e terminologia (slides 106–109)
+    body: |-
+      Numa **árvore com raiz** escolhe-se um vértice como raiz; isso define a direcção das arestas (por isso não se desenham setas).
+      - **Pai** (ascendente) e **filho** (descendente); **folha**: vértice sem filhos; **vértice interno**: tem filhos.
+      - **Subárvore** com raiz $v$: $v$ e todos os seus descendentes.
+      - **Árvore ordenada com raiz**: os filhos de cada vértice estão ordenados (da esquerda para a direita). Endereços pelo *Universal Address System*: raiz $0$, filhos $1,2,3,\dots$, netos $1.1,1.2,\dots$
+      - **$m$-ária**: cada vértice interno tem **no máximo** $m$ filhos (binária: $m=2$). **$m$-ária completa**: cada vértice interno tem **exactamente** $m$ filhos.
+  - kind: def
+    title: Travessias (slides 109–112)
+    body: |-
+      Seja $T$ ordenada com raiz $r$ e subárvores $T_1,T_2,\dots,T_n$ (da esquerda para a direita).
+      - **Preorder**: visitar $r$; depois $T_1,T_2,\dots,T_n$, cada uma em preorder.
+      - **Inorder**: $T_1$ em inorder; depois $r$; depois $T_2,\dots,T_n$ em inorder.
+      - **Postorder**: $T_1,\dots,T_n$ em postorder; por fim $r$.
+
+      Numa árvore de expressão: preorder dá a notação **prefix**, inorder a **infix** (com parênteses) e postorder a **postfix**.
+  - kind: extra
+    title: Ler e avaliar notação postfix
+    body: |-
+      Lê da esquerda para a direita com uma **pilha**: um número/variável empilha-se; um operador **tira os dois últimos** (o 1.º a sair é o operando da direita), aplica-se e empilha-se o resultado.
+
+      Ex.: $7\ 2\ 3\ \ast\ -\ 4\uparrow\ 9\ 3\ /\ +$: $2\ast3=6$; $7-6=1$; $1^4=1$; $9/3=3$; $1+3=4$.
+  - kind: def
+    title: Códigos de Huffman (slides 122–123)
+    body: |-
+      Entrada: símbolos $a_i$ com frequências $w_i$.
+      1. $F$ := floresta de $n$ árvores, cada uma só com o vértice $a_i$ e peso $w_i$.
+      2. Enquanto $F$ não é uma árvore: substituir as duas árvores $T,T'$ de **menor peso** (com $w(T)\geq w(T')$) por uma árvore com nova raiz, $T$ à **esquerda** (aresta etiquetada **0**) e $T'$ à **direita** (aresta **1**), com peso $w(T)+w(T')$.
+      3. O código de $a_i$ é a sequência de etiquetas no caminho da raiz até $a_i$.
+
+      **Nº médio de bits** $=\sum_i w_i\cdot(\text{comprimento do código de }a_i)$.
+
+example:
+  statement: '**Slide 123, ex. 1.** Codifique com Huffman: E (0,33), D (0,23), C (0,20), A (0,15), W (0,05), Z (0,04). Indique o número médio de bits.'
+  steps:
+    - title: Juntar os dois menores
+      body: 'Z (0,04) e W (0,05) → árvore de peso $0{,}09$ (W à esquerda: 0; Z à direita: 1).'
+      why: 'A de maior peso vai para a esquerda (0), a de menor para a direita (1).'
+    - title: Continuar
+      body: '$0{,}09$ + A (0,15) → $0{,}24$ (A: 0, {W,Z}: 1). Depois C (0,20) + D (0,23) → $0{,}43$ (D: 0, C: 1).'
+      why: 'Em cada passo escolhem-se as duas árvores de menor peso **no momento**: $0{,}09$ e $0{,}15$; depois $0{,}20$ e $0{,}23$.'
+    - title: Últimas fusões
+      body: '$0{,}24$ + E (0,33) → $0{,}57$ (E: 0, {A,W,Z}: 1). Por fim $0{,}57$ (esq., 0) + $0{,}43$ (dir., 1) → $1$.'
+      why: 'Quando só resta uma árvore, o algoritmo pára.'
+    - title: Ler os códigos
+      body: 'E = 00, A = 010, W = 0110, Z = 0111, D = 10, C = 11.'
+      why: 'Concatena as etiquetas da raiz até cada folha.'
+    - title: Nº médio de bits
+      body: '$0{,}33\cdot2+0{,}23\cdot2+0{,}20\cdot2+0{,}15\cdot3+0{,}05\cdot4+0{,}04\cdot4=2{,}33$ bits.'
+      why: 'Média ponderada pelos comprimentos.'
+  answer: 'E=00, D=10, C=11, A=010, W=0110, Z=0111; 2,33 bits.'
+
+mistakes:
+  - wrong: 'No inorder, visitar a raiz no fim.'
+    right: 'Inorder: **1.ª** subárvore, raiz, **restantes**. No fim é o postorder.'
+  - wrong: 'Ao avaliar postfix, trocar a ordem dos operandos em $-$, $/$ e $\uparrow$.'
+    right: 'Em $a\ b\ -$ o resultado é $a-b$: o que sai primeiro da pilha ($b$) é o da direita.'
+  - wrong: 'Em Huffman, juntar sempre o novo nó com o símbolo seguinte da lista.'
+    right: 'Juntam-se sempre as **duas de menor peso no momento**, sejam árvores novas ou símbolos.'
+  - wrong: 'Achar que qualquer grafo com $n-1$ arestas é árvore.'
+    right: 'Tem de ser também **conexo** (ou sem circuitos).'
+
+notebook:
+  - 'Árvore: conexa e sem circuitos · $n$ vértices ⇒ $n-1$ arestas · toda a aresta é ponte'
+  - 'Preorder: R, T1..Tn · Inorder: T1, R, T2..Tn · Postorder: T1..Tn, R'
+  - 'Postfix: pilha; operador usa os dois últimos'
+  - 'Huffman: junta os 2 de menor peso; maior → 0 (esq.), menor → 1 (dir.)'
+  - 'Bits médios $=\sum w_i\cdot|\text{código}_i|$'
+
+quiz:
+  - q: 'Uma árvore com 12 vértices tem quantas arestas?'
+    options: ['11', '12', '13', '24']
+    correct: 0
+    explain: '$n-1$.'
+  - q: 'Na árvore de $(x+y)\ast z$, a travessia postorder dá:'
+    options: ['$\ast + x\ y\ z$', '$x\ y + z\ \ast$', '$x + y\ast z$', '$z\ x\ y + \ast$']
+    correct: 1
+    explain: 'Subárvores primeiro, raiz no fim.'
+  - q: 'Quanto vale $5\ 3\ -\ 2\ \ast$ (postfix)?'
+    options: ['4', '-4', '16', '1']
+    correct: 0
+    explain: '$(5-3)\cdot2=4$.'
+  - q: 'Em Huffman, em cada passo juntam-se:'
+    options: ['as duas árvores de maior peso', 'as duas de menor peso', 'a de menor com a de maior', 'símbolos por ordem alfabética']
+    correct: 1
+    explain: 'Slide 122.'
+  - q: 'Uma árvore binária completa é uma árvore 2-ária em que:'
+    options: ['cada vértice interno tem exactamente 2 filhos', 'todas as folhas estão no mesmo nível', 'há no máximo 2 folhas', 'não há folhas']
+    correct: 0
+    explain: '$m$-ária completa: exactamente $m$ filhos por vértice interno.'
+
+bank:
+  - type: input
+    q: 'Avalie a expressão postfix $7\ 2\ 3\ \ast\ -\ 4\uparrow\ 9\ 3\ /\ +$.'
+    answer: ['4']
+    explain: '$(7-6)^4+3=4$.'
+  - q: 'Um grafo conexo é árvore sse:'
+    options: ['toda a aresta é ponte', 'tem um vértice de grau 1', 'é bipartido', 'é planar']
+    correct: 0
+    explain: 'Slide 105 ii).'
+  - type: input
+    q: 'Uma floresta com 20 vértices e 3 árvores tem quantas arestas?'
+    answer: ['17']
+    explain: 'Cada árvore tem $n_i-1$: $20-3$.'
+
+exercises:
+  - id: ar-1
+    level: 2
+    source: 'Ficha 3.10'
+    statement: 'Considere a expressão em notação postfix $4\ x\ +\ 3\ \uparrow\ y\ 1\ -\ 2\ \uparrow\ /$. Represente a árvore com raiz correspondente e a expressão algébrica que ela representa.'
+    hint1: 'Usa uma pilha: cada operador junta os dois últimos.'
+    hint2: 'O último símbolo ($/$) é a raiz.'
+    solution:
+      - '$4,x,+$ → $(4+x)$; $3,\uparrow$ → $(4+x)^3$.'
+      - '$y,1,-$ → $(y-1)$; $2,\uparrow$ → $(y-1)^2$.'
+      - '$/$ → $\dfrac{(4+x)^3}{(y-1)^2}$.'
+      - 'Árvore: raiz $/$; filho esquerdo $\uparrow$ (com filhos $+$ e $3$; $+$ com filhos $4$ e $x$); filho direito $\uparrow$ (com filhos $-$ e $2$; $-$ com filhos $y$ e $1$). É a figura no topo do tema.'
+    answer: '$\dfrac{(4+x)^3}{(y-1)^2}$'
+  - id: ar-2
+    level: 1
+    source: 'Parte II, slides 110–112'
+    statement: 'Seja $T$ a árvore ordenada com raiz $a$, filhos $b,c,d$; $b$ com filhos $e,f$; $d$ com filhos $g,h,i$. Escreva as travessias preorder, inorder e postorder.'
+    diagram:
+      type: graph
+      nodes: [{id: a, x: 50, y: 100}, {id: b, x: 15, y: 50}, {id: c, x: 50, y: 50}, {id: d, x: 85, y: 50}, {id: e, x: 0, y: 0}, {id: f, x: 30, y: 0}, {id: g, x: 65, y: 0}, {id: h, x: 85, y: 0}, {id: i, x: 100, y: 0}]
+      edges: [[a, b], [a, c], [a, d], [b, e], [b, f], [d, g], [d, h], [d, i]]
+    hint1: 'Faz subárvore a subárvore, sempre da esquerda para a direita.'
+    hint2: 'Inorder de $d$: $g,d,h,i$.'
+    solution:
+      - 'Preorder: $a,b,e,f,c,d,g,h,i$.'
+      - 'Inorder: $(e,b,f),a,c,(g,d,h,i)$ = $e,b,f,a,c,g,d,h,i$.'
+      - 'Postorder: $e,f,b,c,g,h,i,d,a$.'
+    answer: 'Pre $abefcdghi$ · In $ebfacgdhi$ · Post $efbcghida$'
+  - id: ar-3
+    level: 2
+    source: 'Slide 123, ex. 2'
+    statement: 'Codifique com Huffman: K (0,29), M (0,27), C (0,21), B (0,16), Z (0,04), X (0,03). Apresente as etapas e o número médio de bits.'
+    hint1: 'Começa por X + Z.'
+    hint2: 'Ordem das fusões: $0{,}07$; $0{,}23$; $0{,}44$; $0{,}56$; $1$.'
+    solution:
+      - 'X (0,03) + Z (0,04) → 0,07 (Z: 0, X: 1).'
+      - '0,07 + B (0,16) → 0,23 (B: 0, {X,Z}: 1).'
+      - 'C (0,21) + 0,23 → 0,44 ({B,X,Z}: 0, C: 1).'
+      - 'M (0,27) + K (0,29) → 0,56 (K: 0, M: 1).'
+      - '0,44 + 0,56 → 1 ({K,M}: 0, {B,C,X,Z}: 1).'
+      - 'Códigos: K = 00, M = 01, C = 11, B = 100, Z = 1010, X = 1011.'
+      - 'Média: $0{,}29\cdot2+0{,}27\cdot2+0{,}21\cdot2+0{,}16\cdot3+0{,}04\cdot4+0{,}03\cdot4=2{,}30$ bits.'
+    answer: 'K=00, M=01, C=11, B=100, Z=1010, X=1011; 2,30 bits.'
+  - id: ar-4
+    level: 1
+    source: 'Parte II, slide 105'
+    statement: 'Um grafo conexo tem 9 vértices e 8 arestas. É uma árvore? E um grafo com 9 vértices, 8 arestas e um circuito?'
+    hint1: 'Propriedade iv) do slide 105.'
+    hint2: 'Se tem um circuito, não pode ser conexo com 8 arestas.'
+    solution:
+      - 'Conexo com $n=9$ vértices e $n-1=8$ arestas: **é árvore**.'
+      - 'O 2.º não é árvore (tem um circuito). Repara que nem pode ser conexo: um grafo conexo com $n-1$ arestas seria árvore, logo sem circuitos.'
+    answer: 'Sim; não.'
+  - id: ar-5
+    level: 2
+    statement: 'Escreva a expressão $((x+y)\uparrow2)+((x-4)/3)$ em notação prefix e postfix, desenhando a árvore.'
+    hint1: 'Raiz: o $+$ do meio.'
+    hint2: 'Subárvore esquerda $\uparrow(+(x,y),2)$; direita $/(-(x,4),3)$.'
+    solution:
+      - 'Árvore: raiz $+$; esquerda $\uparrow$ com filhos $+$ ($x$, $y$) e $2$; direita $/$ com filhos $-$ ($x$, $4$) e $3$.'
+      - 'Prefix (preorder): $+\ \uparrow\ +\ x\ y\ 2\ /\ -\ x\ 4\ 3$.'
+      - 'Postfix (postorder): $x\ y\ +\ 2\ \uparrow\ x\ 4\ -\ 3\ /\ +$.'
+    answer: 'Prefix $+\uparrow+xy2/-x43$; postfix $xy+2\uparrow x4-3/+$.'
+  - id: ar-6
+    level: 1
+    statement: 'Avalie a expressão postfix $2\ 3\ 4\ \ast\ +\ 5\ -$ e a prefix $-\ \ast\ 2\ /\ 8\ 4\ 3$.'
+    hint1: 'Postfix: pilha da esquerda para a direita.'
+    hint2: 'Prefix: lê da direita para a esquerda com uma pilha (ou pensa na árvore).'
+    solution:
+      - 'Postfix: $3\ast4=12$; $2+12=14$; $14-5=9$.'
+      - 'Prefix: $/\ 8\ 4=2$; $\ast\ 2\ 2=4$; $-\ 4\ 3=1$.'
+    answer: '9 e 1.'
+  - id: ar-7
+    level: 2
+    source: 'Parte II, slide 105'
+    statement: 'Mostre que numa árvore com $n\geq2$ vértices há pelo menos duas folhas (vértices de grau 1).'
+    hint1: 'Soma dos graus $=2(n-1)$.'
+    hint2: 'Se no máximo um vértice tivesse grau 1, os outros teriam grau $\geq2$.'
+    solution:
+      - 'Numa árvore conexa com $n\geq2$ não há vértices de grau 0. $\sum\deg=2(n-1)=2n-2$.'
+      - 'Se houvesse no máximo uma folha: $\sum\deg\geq1+2(n-1)=2n-1>2n-2$. Contradição.'
+      - 'Logo há pelo menos 2 vértices de grau 1. $\blacksquare$'
+    answer: 'Demonstrado.'
+  - id: ar-8
+    level: 2
+    source: 'Parte II, slide 123'
+    statement: 'Com os códigos de Huffman E=00, D=10, C=11, A=010, W=0110, Z=0111, descodifique $0100011101100$.'
+    hint1: 'Nenhum código é prefixo de outro: lê da esquerda e pára quando reconheces um código.'
+    hint2: 'Começa: $010$ = A.'
+    solution:
+      - '$010\,|\,00\,|\,11\,|\,10\,|\,11\,|\,00$: A, E, C, D, C, E.'
+    answer: 'AECDCE'
+  - id: ar-9
+    level: 1
+    source: 'Parte II, slide 109'
+    statement: 'Esboce uma árvore com raiz 3-ária que não seja completa e uma 3-ária completa com 2 vértices internos. Quantos vértices tem esta última?'
+    hint1: 'Completa: cada interno tem exactamente 3 filhos.'
+    hint2: 'Raiz com 3 filhos; um desses filhos com mais 3.'
+    solution:
+      - 'Não completa: raiz com 3 filhos, um deles com só 2 filhos.'
+      - 'Completa com 2 internos: raiz com 3 filhos, um dos quais tem 3 filhos. Total: $1+3+3=7$ vértices (5 folhas).'
+    answer: '7 vértices.'

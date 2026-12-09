@@ -16,6 +16,7 @@ export type Diagram =
   | { type: 'flow'; nodes: string[]; caption?: string }
   | { type: 'dominoes'; caption?: string }
   | { type: 'boxes'; items: { label: string; body: string }[]; caption?: string }
+  | { type: 'graph'; nodes: { id: string; x: number; y: number; color?: number }[]; edges: (string | number)[][]; directed?: boolean; highlight?: string[][]; caption?: string }
   | { type: 'semtree'; vars: string[]; expr: string; label?: string; caption?: string }
 
 export interface Block {

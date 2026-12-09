@@ -172,6 +172,95 @@ temas:
       - id: demonstracoes
         porque: 'Indução é uma técnica de demonstração.'
 
+  # ------------------------------------------------------------ nível 4 (Parte II — 2.º teste)
+  - id: predicados
+    nivel: 4
+    porque: 'Parte II. Traduzir frases com $\forall$/$\exists$ e classificar variáveis livres e ligadas.'
+    minimo:
+      - '"Todo o A é B" = $\forall x(A\to B)$; "há A que é B" = $\exists x(A\wedge B)$.'
+      - 'Abrangência de um quantificador e fecho universal/existencial.'
+    precisa:
+      - id: logica
+        porque: 'As fórmulas usam os mesmos conectivos.'
+  - id: interpretacao-predicados
+    nivel: 4
+    porque: 'Parte II. A ficha 1 inteira é "interprete $H$ segundo $I$".'
+    minimo:
+      - 'Calcular termos e átomos com os valores de $I$.'
+      - '$\forall$ é F com um contraexemplo; $\exists$ é V com um exemplo.'
+    precisa:
+      - id: predicados
+        porque: 'Tens de saber quais variáveis são livres (valor fixo) e quais são ligadas (variam).'
+      - id: semantica
+        porque: 'As regras semânticas são as mesmas.'
+  - id: complexidade
+    nivel: 4
+    porque: 'Parte II. Mostrar $f\in O(g)$ com testemunhas e classificar complexidades.'
+    minimo:
+      - 'Escolher $k$ para tirar módulos e majorar termo a termo.'
+      - 'Ordem $1<\log n<n<n\log n<n^2<2^n<n!$.'
+    precisa: []
+  - id: grafos
+    nivel: 4
+    porque: 'Parte II. Base de todos os temas de grafos e árvores.'
+    minimo:
+      - '$\sum\deg(v)=2e$ e as fórmulas de $K_n$, $C_n$, $W_n$, $Q_n$, $K_{m,n}$.'
+      - 'Bipartido ⇔ 2 cores ⇔ sem circuitos ímpares.'
+    precisa: []
+  - id: representacao-grafos
+    nivel: 4
+    porque: 'Parte II. Matriz de adjacência e isomorfismo saem na ficha 3.'
+    minimo:
+      - 'Escrever a matriz de adjacência e confirmar com os graus.'
+      - 'Dar o isomorfismo $f$ e verificar todas as arestas.'
+    precisa:
+      - id: grafos
+        porque: 'Graus e tipos de grafos.'
+  - id: euler-hamilton
+    nivel: 4
+    porque: 'Parte II. "Tem circuito/caminho Euleriano? Descreva-o" aparece em vários exercícios da ficha 3.'
+    minimo:
+      - 'Euler: todos pares → circuito; dois ímpares → caminho.'
+      - 'Dirac: $\deg(v)\geq n/2$.'
+    precisa:
+      - id: grafos
+        porque: 'Decide-se tudo pelos graus.'
+  - id: planares-coloracao
+    nivel: 4
+    porque: 'Parte II. Fórmula de Euler $r=e-v+2$, $e\leq3v-6$ e número cromático.'
+    minimo:
+      - 'Contar arestas com o aperto de mão e aplicar $r=e-v+2$.'
+      - 'Um triângulo obriga a 3 cores; um $K_4$ a 4.'
+    precisa:
+      - id: grafos
+        porque: 'Precisas de contar arestas pelos graus.'
+  - id: dijkstra
+    nivel: 4
+    porque: 'Parte II. Dois exercícios da ficha 3 são Dijkstra com tabela.'
+    minimo:
+      - 'Fazer a tabela iteração a iteração com $L(v)$ e o anterior.'
+    precisa:
+      - id: grafos
+        porque: 'Caminhos e pesos.'
+  - id: arvores
+    nivel: 4
+    porque: 'Parte II. Notação postfix (ficha 3.10) e códigos de Huffman.'
+    minimo:
+      - 'Preorder, inorder, postorder.'
+      - 'Huffman: juntar sempre os dois de menor peso.'
+    precisa:
+      - id: grafos
+        porque: 'Uma árvore é um grafo especial.'
+  - id: arvores-geradoras
+    nivel: 4
+    porque: 'Parte II. BFS/DFS (ficha 3.7) e árvore geradora mínima (Prim e Kruskal).'
+    minimo:
+      - 'BFS nível a nível; DFS vai fundo e recua.'
+      - 'Prim: aresta mínima que toca a árvore; Kruskal: mínima em qualquer sítio.'
+    precisa:
+      - id: arvores
+        porque: 'Precisas de saber o que é uma árvore.'
+
 hoje:
   - titulo: 'Bases de lógica'
     tempo: '30 min'

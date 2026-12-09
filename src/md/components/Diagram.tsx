@@ -31,6 +31,7 @@ function Inner({ d }: { d: D }) {
     case 'flow': return <Flow nodes={d.nodes} />
     case 'dominoes': return <Dominoes />
     case 'boxes': return <Boxes items={d.items} />
+    case 'graph': return <Graph nodes={d.nodes} edges={d.edges} directed={d.directed} highlight={d.highlight} />
     case 'semtree': return <SemTree vars={d.vars} expr={d.expr} label={d.label} />
   }
 }
@@ -194,6 +195,49 @@ function Hasse({ nodes, edges }: { nodes: { id: string; x: number; y: number }[]
           </g>
         )
       })}
+    </svg>
+  )
+}
+
+/* ---------------- Grafo (posições à mão; arestas [a, b] ou [a, b, peso]) ---------------- */
+const COLORS = ['#e4572e', '#2e86ab', '#3bb273', '#f2a541', '#8e6c8a']
+function Graph({ nodes, edges, directed, highlight = [] }: { nodes: { id: string; x: number; y: number; color?: number }[]; edges: (string | number)[][]; directed?: boolean; highlight?: string[][] }) {
+  const id = useId().replace(/:/g, '')
+  const W = 340, H = 250, r = 15
+  const P = Object.fromEntries(nodes.map((n) => [String(n.id), { x: 28 + (n.x / 100) * (W - 56), y: H - 24 - (n.y / 100) * (H - 48) }]))
+  const hl = (a: string, b: string) => highlight.some(([x, y]) => (x === a && y === b) || (!directed && x === b && y === a))
+  const count: Record<string, number> = {}
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full max-w-[380px] h-auto">
+      <defs><Arrow id={`${id}a`} /></defs>
+      {edges.map(([a0, b0, w], k) => {
+        const a = String(a0), b = String(b0), p = P[a], q = P[b]
+        if (!p || !q) return null
+        const on = hl(a, b), stroke = on ? 'var(--accent)' : 'var(--ink)', sw = on ? 3.2 : 1.5
+        if (a === b) return <circle key={k} cx={p.x} cy={p.y - r - 9} r={10} fill="none" stroke={stroke} strokeWidth={sw} />
+        const key = [a, b].sort().join('|'), n = (count[key] = (count[key] ?? 0) + 1) - 1
+        const dx = q.x - p.x, dy = q.y - p.y, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L
+        const bend = n === 0 ? 0 : (n % 2 ? 1 : -1) * 16 * Math.ceil(n / 2)
+        const sx = p.x + ux * r, sy = p.y + uy * r, ex = q.x - ux * (r + (directed ? 2 : 0)), ey = q.y - uy * (r + (directed ? 2 : 0))
+        const mx = (sx + ex) / 2 - uy * bend, my = (sy + ey) / 2 + ux * bend
+        return (
+          <g key={k}>
+            <path d={`M${sx},${sy} Q${mx},${my} ${ex},${ey}`} fill="none" stroke={stroke} strokeWidth={sw} markerEnd={directed ? `url(#${id}a)` : undefined} />
+            {w !== undefined && (
+              <g>
+                <rect x={mx - 10} y={my - 9} width={20} height={17} rx={4} fill="var(--paper)" />
+                <text x={mx} y={my + 4} textAnchor="middle" fontSize="12.5" fontWeight="600" className="fill-ink">{String(w)}</text>
+              </g>
+            )}
+          </g>
+        )
+      })}
+      {nodes.map((n) => (
+        <g key={String(n.id)}>
+          <circle cx={P[String(n.id)].x} cy={P[String(n.id)].y} r={r} fill={n.color !== undefined ? COLORS[n.color % COLORS.length] : 'var(--paper)'} fillOpacity={n.color !== undefined ? 0.35 : 1} stroke="var(--accent)" strokeWidth="2" />
+          <text x={P[String(n.id)].x} y={P[String(n.id)].y + 5} textAnchor="middle" fontSize="14" fontFamily="serif" className="fill-ink">{String(n.id)}</text>
+        </g>
+      ))}
     </svg>
   )
 }

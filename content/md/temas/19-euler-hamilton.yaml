@@ -1,0 +1,263 @@
+# Tema 19 — Caminhos e circuitos de Euler e de Hamilton (Parte II, slides 74–86)
+id: euler-hamilton
+order: 19
+title: Circuitos de Euler e de Hamilton
+short: Euler e Hamilton
+part: Grafos
+slides: 'Parte II, slides 74–86 (ficha 3)'
+minutes: 60
+
+oneLiner: '**Euler** passa por todas as **arestas** uma só vez (decide-se pelos graus: todos pares → circuito; exactamente dois ímpares → caminho). **Hamilton** passa por todos os **vértices** uma só vez (não há regra simples; Dirac e Ore dão condições suficientes).'
+
+intuition:
+  analogy: |-
+    **Euler = carteiro**: quer percorrer **todas as ruas** (arestas) sem repetir nenhuma.
+    **Hamilton = turista**: quer visitar **todas as cidades** (vértices) sem repetir nenhuma.
+
+    Para Euler há uma regra fácil: sempre que **entras** num vértice tens de **sair** por outra aresta, por isso as arestas de cada vértice gastam-se aos **pares**.
+    - Se **todos** os graus são pares, consegues voltar ao início: **circuito** de Euler.
+    - Se **exactamente dois** são ímpares, há **caminho** de Euler, que começa num deles e acaba no outro.
+    - Se há mais de dois ímpares, não há nem um nem outro.
+
+    As **pontes de Königsberg**: 4 zonas, todas de grau ímpar (3, 3, 3, 5). Não há passeio que use cada ponte uma vez.
+
+    Para Hamilton não há "teste dos graus". Há teoremas que **garantem** que existe (Dirac, Ore) quando os graus são grandes; se falharem, **não** quer dizer que não haja: tenta construir à mão.
+  diagram:
+    type: graph
+    nodes: [{id: a, x: 15, y: 100}, {id: b, x: 50, y: 75}, {id: c, x: 85, y: 100}, {id: d, x: 0, y: 30}, {id: e, x: 50, y: 0}, {id: f, x: 100, y: 30}]
+    edges: [[a, b], [a, e], [c, b], [c, e], [d, b], [d, e], [b, f], [f, e], [b, e]]
+  caption: 'Ficha 3.2: graus $2,5,2,2,5,2$. Só $b$ e $e$ são ímpares: há caminho de Euler de $b$ para $e$, mas não há circuito.'
+
+formal:
+  - kind: def
+    title: Caminho e circuito de Euler (slide 74)
+    body: |-
+      Um **circuito Euleriano** de $G=(V,E)$ é um circuito simples que contém **todas** as arestas de $E$.
+      Um **caminho Euleriano** é um caminho simples que contém todas as arestas de $E$.
+
+      (Num caminho Euleriano passa-se por todas as arestas, **uma única vez cada**.)
+  - kind: theorem
+    title: Teoremas de Euler (slide 77)
+    body: |-
+      Seja $G$ um multigrafo **conexo** com pelo menos dois vértices.
+      - $G$ tem **circuito Euleriano** sse **todos** os vértices têm grau **par**.
+      - $G$ tem **caminho Euleriano** (e não circuito) sse tem **exactamente dois** vértices de grau **ímpar**. Esses dois são o início e o fim do caminho.
+
+      Königsberg: graus $3,3,3,5$, logo não há circuito (nem caminho) Euleriano.
+  - kind: def
+    title: Procedimento de Euler (slides 79–80)
+    body: |-
+      Para um multigrafo conexo com todos os graus pares:
+      1. **circuito** := um circuito qualquer em $G$.
+      2. $H:=G$ menos as arestas do circuito (e vértices que fiquem isolados).
+      3. Enquanto $H$ tem arestas:
+         - **subcircuito** := um circuito de $H$ que começa num vértice que também está em **circuito**;
+         - $H:=H$ menos as arestas do subcircuito;
+         - **circuito** := **circuito** com o subcircuito **inserido** nesse vértice.
+      4. Output: **circuito** é Euleriano. Complexidade $O(m)$, $m=|E|$.
+  - kind: def
+    title: Caminho e circuito de Hamilton (slides 82–83)
+    body: |-
+      Um caminho $x_0,x_1,\dots,x_n$ é **Hamiltoniano** se $V=\{x_0,\dots,x_n\}$ e $x_i\neq x_j$ para $i\neq j$ (passa por **todos os vértices, uma única vez cada**).
+
+      Um circuito $x_0,x_1,\dots,x_n,x_0$ ($n>1$) é **Hamiltoniano** se $x_0,\dots,x_n$ é um caminho Hamiltoniano.
+  - kind: theorem
+    title: Teoremas de Dirac e de Ore (slide 85)
+    body: |-
+      Seja $G$ simples com $n\geq3$ vértices.
+      - **Dirac**: se $\deg(v)\geq\dfrac n2$ para todo o $v$, $G$ tem circuito Hamiltoniano.
+      - **Ore**: se $\deg(u)+\deg(v)\geq n$ para cada par de vértices **não adjacentes** $u,v$, $G$ tem circuito Hamiltoniano.
+
+      São condições **suficientes**, não necessárias: $C_6$ tem todos os graus 2 $<3$ e mesmo assim tem o circuito $x_0,x_1,\dots,x_5,x_0$ (slide 86).
+  - kind: note
+    title: Pistas para mostrar que NÃO há circuito de Hamilton
+    body: |-
+      - Um vértice de **grau 1** (pendente): impossível (precisavas de entrar e sair).
+      - Um vértice de **grau 2**: as suas **duas** arestas têm de estar no circuito.
+      - Um **vértice de corte**: impossível (terias de passar lá duas vezes).
+
+example:
+  statement: '**Ficha 3.2 a) b).** O grafo $G$ acima (arestas $ab,ae,bc,bd,be,bf,ce,de,ef$) tem circuito Euleriano? E caminho Euleriano? Se sim, descreva-o.'
+  steps:
+    - title: Conexo?
+      body: 'Sim: $b$ está ligado a todos os outros vértices.'
+      why: 'Os teoremas de Euler pedem um grafo conexo.'
+    - title: Graus
+      body: '$\deg(a)=2$, $\deg(b)=5$, $\deg(c)=2$, $\deg(d)=2$, $\deg(e)=5$, $\deg(f)=2$.'
+      why: 'Euler decide-se só pelos graus.'
+    - title: Circuito?
+      body: 'Não: há vértices de grau ímpar ($b$ e $e$).'
+      why: 'Circuito Euleriano exige todos os graus pares.'
+    - title: Caminho?
+      body: 'Sim: exactamente dois ímpares, $b$ e $e$. Começa em $b$ e acaba em $e$: $b,a,e,b,c,e,d,b,f,e$.'
+      why: 'Confirma: 9 arestas usadas, todas diferentes ($ba,ae,eb,bc,ce,ed,db,bf,fe$).'
+  answer: 'Sem circuito; caminho $b,a,e,b,c,e,d,b,f,e$.'
+
+mistakes:
+  - wrong: 'Confundir Euler (arestas) com Hamilton (vértices).'
+    right: '**E**uler = **E**dges (arestas). Hamilton = cidades (vértices).'
+  - wrong: 'Começar o caminho de Euler num vértice de grau par.'
+    right: 'Se há dois ímpares, o caminho **tem de** começar num e acabar no outro.'
+  - wrong: 'Concluir "não há circuito de Hamilton" porque Dirac não se aplica.'
+    right: 'Dirac e Ore só garantem existência. Se falham, não concluis nada: tenta construir ou usa as pistas (grau 1, vértice de corte...).'
+  - wrong: 'No procedimento de Euler, juntar o subcircuito no fim do circuito.'
+    right: 'Insere-o no vértice comum: ao chegar lá, faz o subcircuito e depois continua.'
+
+notebook:
+  - 'Euler circuito ⇔ conexo e todos os graus pares'
+  - 'Euler caminho (não circuito) ⇔ conexo e exactamente 2 ímpares (início e fim)'
+  - 'Dirac: $\deg(v)\geq n/2$ · Ore: $\deg u+\deg v\geq n$ (não adjacentes) → há Hamilton'
+  - 'Grau 1 ou vértice de corte → não há circuito de Hamilton'
+  - 'Procedimento de Euler: circuito + subcircuitos inseridos, $O(m)$'
+
+quiz:
+  - q: 'Um grafo conexo com graus $2,4,4,2,6$ tem:'
+    options: ['circuito Euleriano', 'só caminho Euleriano', 'nenhum dos dois', 'circuito Hamiltoniano garantido']
+    correct: 0
+    explain: 'Todos os graus pares.'
+  - q: 'Um grafo conexo com graus $3,2,2,3$ tem caminho Euleriano a começar em:'
+    options: ['qualquer vértice', 'um dos de grau 3', 'um dos de grau 2', 'não tem']
+    correct: 1
+    explain: 'Os dois ímpares são o início e o fim.'
+  - q: 'O teorema de Dirac exige que cada vértice tenha grau pelo menos:'
+    options: ['$n$', '$n/2$', '$2$', '$n-1$']
+    correct: 1
+    explain: 'Slide 85.'
+  - q: '$K_5$ tem circuito Hamiltoniano?'
+    options: ['Sim', 'Não']
+    correct: 0
+    explain: 'Graus 4 $\geq5/2$ (Dirac). Por ex. $a,b,c,d,e,a$.'
+  - q: 'Num circuito de Hamilton passa-se:'
+    options: ['por todas as arestas uma vez', 'por todos os vértices uma vez', 'pelos vértices de grau ímpar', 'por todas as pontes']
+    correct: 1
+    explain: 'Slide 82.'
+
+bank:
+  - q: 'As pontes de Königsberg têm graus $3,3,3,5$. Há caminho Euleriano?'
+    options: ['Sim', 'Não, há 4 vértices de grau ímpar']
+    correct: 1
+    explain: 'Precisava de 0 ou 2 ímpares.'
+  - q: 'Um grafo com um vértice de grau 1 pode ter circuito Hamiltoniano?'
+    options: ['Sim', 'Não']
+    correct: 1
+    explain: 'Num circuito cada vértice usa 2 arestas.'
+  - q: '$K_{3,3}$ tem circuito Euleriano?'
+    options: ['Sim', 'Não']
+    correct: 1
+    explain: 'Todos os graus são 3 (ímpares).'
+  - q: '$K_{2,2}=C_4$ tem circuito Euleriano?'
+    options: ['Sim', 'Não']
+    correct: 0
+    explain: 'Todos os graus são 2.'
+
+exercises:
+  - id: eh-1
+    level: 2
+    source: 'Ficha 3.7 a) b)'
+    statement: 'No grafo $G_1$ (arestas $ab,bc,ad,bd,be,ce,de,df,dg,fg,ei,eh,hi,gh,gj,hj$), há circuito Euleriano? E caminho Euleriano? Descreva-o.'
+    diagram:
+      type: graph
+      nodes: [{id: a, x: 20, y: 100}, {id: b, x: 50, y: 100}, {id: c, x: 80, y: 100}, {id: d, x: 20, y: 66}, {id: e, x: 80, y: 66}, {id: f, x: 5, y: 50}, {id: i, x: 95, y: 50}, {id: g, x: 20, y: 34}, {id: h, x: 80, y: 34}, {id: j, x: 50, y: 0}]
+      edges: [[a, b], [b, c], [a, d], [b, d], [b, e], [c, e], [d, e], [d, f], [d, g], [f, g], [e, i], [e, h], [i, h], [g, h], [g, j], [h, j]]
+    hint1: 'Calcula os graus: só $d$ e $e$ são ímpares (5).'
+    hint2: 'Começa em $d$ e acaba em $e$; não atravesses uma ponte do que falta se tiveres alternativa.'
+    solution:
+      - 'Graus: $a2,b4,c2,d5,e5,f2,g4,h4,i2,j2$; soma 32 = 2·16 ✓. O grafo é conexo.'
+      - 'Não há circuito Euleriano ($d$ e $e$ têm grau ímpar).'
+      - 'Há caminho Euleriano de $d$ para $e$: $d,a,b,c,e,b,d,e,i,h,g,d,f,g,j,h,e$ (16 arestas, todas diferentes).'
+    answer: 'Só caminho: $d,a,b,c,e,b,d,e,i,h,g,d,f,g,j,h,e$.'
+  - id: eh-2
+    level: 2
+    source: 'Ficha 3.7 e)'
+    statement: 'O grafo $G_1$ do exercício anterior tem circuito Hamiltoniano? Descreva-o.'
+    hint1: 'Os vértices de grau 2 ($a,c,f,i,j$) obrigam a usar as duas arestas deles.'
+    hint2: 'Ou seja: $d,a,b$; $b,c,e$; $d,f,g$; $e,i,h$; $g,j,h$ têm de estar no circuito.'
+    solution:
+      - 'Arestas obrigatórias: $da,ab$; $bc,ce$; $df,fg$; $ei,ih$; $gj,jh$.'
+      - 'Juntando: $a,b,c,e,i,h,j,g,f,d,a$. Passa pelos 10 vértices uma vez e volta ao início.'
+    answer: '$a,b,c,e,i,h,j,g,f,d,a$'
+  - id: eh-3
+    level: 2
+    source: 'Ficha 3.3'
+    statement: 'O grafo $G_2$ tem arestas $ab,ad,ae,bc,bd,be,bf,ce,cf,de,ef$. Pode aplicar-se o teorema de Dirac? Se existir circuito Hamiltoniano, descreva-o.'
+    diagram:
+      type: graph
+      nodes: [{id: a, x: 15, y: 100}, {id: b, x: 50, y: 75}, {id: c, x: 85, y: 100}, {id: d, x: 0, y: 30}, {id: e, x: 50, y: 0}, {id: f, x: 100, y: 30}]
+      edges: [[a, d], [a, b], [a, e], [d, b], [d, e], [b, e], [b, c], [b, f], [c, e], [c, f], [e, f]]
+    hint1: '$n=6$, logo Dirac pede $\deg(v)\geq3$ para todos.'
+    hint2: 'Graus: $a3,b5,c3,d3,e5,f3$.'
+    solution:
+      - '$G_2$ é simples com $n=6\geq3$ vértices e todos os graus são $\geq3=\frac62$. Aplica-se Dirac: **há** circuito Hamiltoniano.'
+      - 'Por exemplo: $a,b,c,f,e,d,a$ (arestas $ab,bc,cf,fe,ed,da$, todas existem).'
+    answer: 'Sim; $a,b,c,f,e,d,a$.'
+  - id: eh-4
+    level: 3
+    source: 'Parte II, slide 81'
+    statement: 'Use o procedimento de Euler para encontrar um circuito Euleriano do grafo com arestas $ab,ae,bc,bd,be,cd,df,dg,ef,ei,fg,fi,gh,gk,hi,hj,hk,ij$. Confira antes as condições.'
+    hint1: 'Graus: $a,c,j,k$ têm 2 e os outros têm 4. É conexo.'
+    hint2: 'Começa com o circuito $a,b,c,d,b,e,a$.'
+    solution:
+      - 'Conexo e todos os graus pares ($a2,b4,c2,d4,e4,f4,g4,h4,i4,j2,k2$): existe circuito Euleriano.'
+      - '**circuito** $=a,b,c,d,b,e,a$. Restam 12 arestas.'
+      - '**subcircuito** em $d$: $d,f,e,i,f,g,d$. Inserido: $a,b,c,d,f,e,i,f,g,d,b,e,a$. Restam $gh,gk,hi,hj,hk,ij$.'
+      - '**subcircuito** em $g$: $g,h,i,j,h,k,g$. Inserido: $a,b,c,d,f,e,i,f,g,h,i,j,h,k,g,d,b,e,a$. $H$ fica vazio.'
+      - 'Output: 18 arestas, todas diferentes ✓.'
+    answer: '$a,b,c,d,f,e,i,f,g,h,i,j,h,k,g,d,b,e,a$'
+  - id: eh-5
+    level: 1
+    source: 'Parte II, slides 79–80'
+    statement: 'Aplique o procedimento de Euler ao grafo com arestas $ab,bc,af,fc,cd,de,ce$ começando pelo circuito $a,f,c,b,a$.'
+    hint1: 'Depois de tirar $af,fc,cb,ba$ sobra o triângulo $c,d,e$.'
+    hint2: 'O vértice comum é $c$.'
+    solution:
+      - 'Graus: $a2,b2,c4,d2,e2,f2$, todos pares e conexo.'
+      - '$H=G-\{af,fc,cb,ba\}=\{cd,de,ec\}$. Subcircuito $c,d,e,c$.'
+      - 'Inserindo em $c$: $a,f,c,d,e,c,b,a$. $H=\emptyset$: fim.'
+    answer: '$a,f,c,d,e,c,b,a$'
+  - id: eh-6
+    level: 1
+    source: 'Parte II, slide 77'
+    statement: 'Explique por que razão o problema das sete pontes de Königsberg não tem solução (4 zonas ligadas por 7 pontes, com graus $3,3,3,5$).'
+    hint1: 'Usa o teorema do circuito e o do caminho.'
+    hint2: 'Conta os vértices de grau ímpar.'
+    solution:
+      - 'O multigrafo é conexo; os 4 vértices têm grau ímpar.'
+      - 'Circuito Euleriano exige 0 ímpares; caminho exige exactamente 2. Com 4 ímpares não há nenhum dos dois.'
+    answer: 'Não há (4 vértices de grau ímpar).'
+  - id: eh-7
+    level: 2
+    source: 'Parte II, slides 83, 85'
+    statement: 'Mostre que $K_n$ ($n\geq3$) tem circuito Hamiltoniano. Em que valores de $n$ tem circuito Euleriano?'
+    hint1: 'Em $K_n$ todos têm grau $n-1$.'
+    hint2: 'Euler precisa de $n-1$ par.'
+    solution:
+      - 'Dirac: $n-1\geq\frac n2\iff n\geq2$, logo para $n\geq3$ há circuito de Hamilton (por ex. $v_1,v_2,\dots,v_n,v_1$).'
+      - 'Euler: graus $n-1$ pares $\iff n$ **ímpar**. $K_5$ tem circuito Euleriano; $K_4$ e $K_6$ não.'
+    answer: 'Hamilton sempre; Euler sse $n$ ímpar.'
+  - id: eh-8
+    level: 2
+    source: 'Parte II, slide 86'
+    statement: 'No ciclo $C_6$ podem usar-se os teoremas de Dirac ou de Ore? Tem circuito Hamiltoniano?'
+    hint1: 'Todos os graus são 2 e $n=6$.'
+    hint2: 'Em Ore, testa dois vértices não adjacentes.'
+    solution:
+      - 'Dirac: $2\geq3$? Não. Ore: $2+2=4\geq6$? Não. Nenhum se aplica.'
+      - 'Mas $x_0,x_1,x_2,x_3,x_4,x_5,x_0$ é circuito Hamiltoniano. Os teoremas são só condições suficientes.'
+    answer: 'Não se aplicam, mas tem circuito.'
+  - id: eh-9
+    level: 2
+    statement: 'Mostre que o grafo com arestas $ab,bc,ca,cd,de,ec$ (dois triângulos com o vértice $c$ comum) tem circuito Euleriano mas não tem circuito Hamiltoniano.'
+    hint1: 'Graus: $c$ tem 4, os outros 2.'
+    hint2: '$c$ é vértice de corte.'
+    solution:
+      - 'Todos os graus pares e conexo: circuito Euleriano $a,b,c,d,e,c,a$.'
+      - 'Um circuito Hamiltoniano teria de passar de $\{a,b\}$ para $\{d,e\}$ e voltar, e isso obriga a passar por $c$ duas vezes. Não há.'
+    answer: 'Euler sim ($a,b,c,d,e,c,a$); Hamilton não.'
+  - id: eh-10
+    level: 1
+    statement: 'Para que valores de $m,n$ tem $K_{m,n}$ circuito Euleriano?'
+    hint1: 'Os vértices de um lado têm grau $n$, os do outro grau $m$.'
+    hint2: 'Precisas de todos pares.'
+    solution:
+      - 'Graus: $n$ (lado de $m$ vértices) e $m$ (lado de $n$). Circuito Euleriano sse $m$ e $n$ são **ambos pares**.'
+    answer: '$m$ e $n$ pares.'

@@ -1,0 +1,263 @@
+# Tema 18 — Representação, isomorfismo, caminhos e conectividade (Parte II, slides 56–73)
+id: representacao-grafos
+order: 18
+title: Matrizes, isomorfismo e conectividade
+short: Matrizes, isomorfismo, caminhos
+part: Grafos
+slides: 'Parte II, slides 56–73 (ficha 3)'
+minutes: 70
+
+oneLiner: 'Um grafo escreve-se numa **matriz de adjacência** (1 onde há aresta); dois grafos são **isomorfos** se são o mesmo desenho com nomes trocados; e as potências $A^r$ contam os caminhos de comprimento $r$.'
+
+intuition:
+  analogy: |-
+    O mesmo grafo pode ser desenhado de mil maneiras. Para o computador, guarda-se numa **tabela**:
+    - **lista de adjacência**: cada vértice e a lista dos seus vizinhos;
+    - **matriz de adjacência**: linha $i$, coluna $j$ = número de arestas entre $v_i$ e $v_j$.
+
+    Dois grafos são **isomorfos** quando são "o mesmo grafo com outras etiquetas": consegues renomear os vértices de um ($f:V_1\to V_2$, bijectiva) de forma que as ligações coincidam exactamente. Pensa em duas plantas do mesmo metro, uma desenhada à pressa e outra bonita.
+
+    **Pistas rápidas** de que NÃO são isomorfos: número de vértices diferente, número de arestas diferente, ou lista de graus diferente. Se tudo isso bate certo, tenta construir $f$ (vértice de grau 3 vai para vértice de grau 3, vizinhos vão para vizinhos...).
+
+    Um **caminho** é uma sequência de arestas seguidas; um grafo é **conexo** se consegues ir de qualquer vértice a qualquer outro.
+  diagram:
+    type: matrix
+    name: A_G
+    rows: [a, b, c, d, e, f]
+    cols: [a, b, c, d, e, f]
+    data: [[0,1,0,0,1,0],[1,0,1,1,1,1],[0,1,0,0,1,0],[0,1,0,0,1,0],[1,1,1,1,0,1],[0,1,0,0,1,0]]
+  caption: 'Matriz de adjacência do grafo da ficha 3.2. É simétrica e a soma de cada linha é o grau do vértice.'
+
+formal:
+  - kind: def
+    title: Lista de adjacência (slide 56)
+    body: |-
+      Numa 1.ª coluna os vértices; na 2.ª, os vértices adjacentes a cada um. (Desvantagem: não representa arestas múltiplas.)
+  - kind: def
+    title: Matriz de adjacência (slides 57–60)
+    body: |-
+      Com $V=\{v_1,\dots,v_n\}$, $A_G$ é a matriz $n\times n$ com
+      $$a_{ij}=\begin{cases}m&\text{se } \{v_i,v_j\}\in E\ \ (\text{orientado: } (v_i,v_j)\in E)\\0&\text{caso contrário}\end{cases}$$
+      onde $m$ é o número de arestas (arcos) que ligam $v_i$ a $v_j$.
+      - Não orientado: $A_G$ é **simétrica** e a soma da linha $i$ é $\deg(v_i)$ (lacete conta 1 na diagonal).
+      - Orientado: $\sum_j a_{ij}=\deg^+(v_i)$ (linha) e $\sum_i a_{ij}=\deg^-(v_j)$ (coluna).
+  - kind: def
+    title: Matriz de incidência (slides 61–62)
+    body: |-
+      Com $n$ vértices e $m$ arestas $e_1,\dots,e_m$, $M_G$ é $n\times m$ com $m_{ij}=1$ se $e_j$ incide em $v_i$ e $0$ caso contrário. Cada coluna tem dois 1 (ou um só, se for lacete).
+  - kind: def
+    title: Grafos isomorfos (slides 63–65)
+    body: |-
+      $G_1=(V_1,E_1)$ e $G_2=(V_2,E_2)$ simples são **isomorfos** se existe $f:V_1\to V_2$ **bijectiva** tal que $u,v$ são adjacentes em $G_1$ sse $f(u),f(v)$ são adjacentes em $G_2$. $f$ é um **isomorfismo**.
+
+      **Invariantes**: grafos isomorfos têm o mesmo número de vértices, de arestas e o mesmo conjunto de graus.
+
+      **Confirmação com matrizes**: constrói $A_{G}$ com a ordem $v_1,\dots,v_n$ e $A_H$ com a ordem $f(v_1),\dots,f(v_n)$. Se $A_G=A_H$, $f$ é isomorfismo.
+  - kind: def
+    title: Caminhos e circuitos (slides 66–67)
+    body: |-
+      Um **caminho** de $u$ para $v$ é uma sequência de $n$ arestas $\{x_0,x_1\},\{x_1,x_2\},\dots,\{x_{n-1},x_n\}$ com $x_0=u$, $x_n=v$; $n$ é o **comprimento**. Sem arestas múltiplas, escreve-se só $x_0,x_1,\dots,x_n$.
+      - Se $u=v$ (e $n>0$) é um **circuito**.
+      - É **simples** se as arestas são todas distintas.
+
+      Em grafos orientados é igual, com arcos $(x_{i-1},x_i)$.
+  - kind: def
+    title: Conectividade (slides 68–71)
+    body: |-
+      - $G$ não orientado é **conexo** se há um caminho entre quaisquer dois vértices distintos. (Teorema: então há um caminho **simples**.)
+      - $G$ orientado é **fortemente conexo** se há caminho de $u$ para $v$ **e** de $v$ para $u$, para quaisquer $u,v$; **fracamente conexo** se o grafo não orientado subjacente é conexo.
+      - **Componente conexa**: cada subgrafo conexo máximo de um grafo não conexo.
+      - **Vértice de corte** (ponto de articulação): tirando-o (e às suas arestas), o grafo deixa de ser conexo.
+      - **Aresta de corte** (ponte): tirando-a (sem tirar os vértices), o grafo deixa de ser conexo.
+  - kind: theorem
+    title: Contar caminhos (slide 73)
+    body: |-
+      Se $A_G$ é a matriz de adjacência de $G$ (orientado ou não, com múltiplas e lacetes), o número de caminhos **distintos** de comprimento $r$ de $v_i$ para $v_j$ é a entrada $(i,j)$ de $A_G^{\,r}$.
+
+example:
+  statement: '**Slide 73.** Determine o número de caminhos de comprimento 3 entre cada par de vértices de $K_4$.'
+  diagram:
+    type: graph
+    nodes: [{id: a, x: 0, y: 100}, {id: b, x: 100, y: 100}, {id: c, x: 100, y: 0}, {id: d, x: 0, y: 0}]
+    edges: [[a, b], [a, c], [a, d], [b, c], [b, d], [c, d]]
+  steps:
+    - title: Matriz de adjacência
+      body: '$A=\begin{bmatrix}0&1&1&1\\1&0&1&1\\1&1&0&1\\1&1&1&0\end{bmatrix}$ (ordem $a,b,c,d$).'
+      why: 'Em $K_4$ todos os pares distintos são adjacentes; sem lacetes, diagonal 0.'
+    - title: A²
+      body: '$A^2=\begin{bmatrix}3&2&2&2\\2&3&2&2\\2&2&3&2\\2&2&2&3\end{bmatrix}$.'
+      why: 'Entrada $(i,j)$ = linha $i$ · coluna $j$. Ex.: $(a,a)$: $0+1+1+1=3$ (os 3 caminhos $a,x,a$).'
+    - title: A³ = A²·A
+      body: '$A^3=\begin{bmatrix}6&7&7&7\\7&6&7&7\\7&7&6&7\\7&7&7&6\end{bmatrix}$.'
+      why: '$(a,a)$: $3\cdot0+2+2+2=6$; $(a,b)$: $3\cdot1+2\cdot0+2+2=7$.'
+    - title: Ler o resultado
+      body: 'Entre dois vértices distintos há **7** caminhos de comprimento 3; de um vértice para si próprio (circuitos) há **6**.'
+      why: 'É exactamente o teorema do slide 73.'
+  answer: '7 entre vértices distintos; 6 circuitos de cada vértice para si.'
+
+mistakes:
+  - wrong: 'Concluir que dois grafos são isomorfos só porque têm os mesmos graus.'
+    right: 'Os invariantes só servem para mostrar que **não** são. Para mostrar que **são**, tens de dar $f$ e verificar todas as arestas (ou $A_G=A_H$).'
+  - wrong: 'Na matriz de um grafo orientado, pôr 1 em $(i,j)$ e em $(j,i)$.'
+    right: 'Só em $(i,j)$ se o arco é $(v_i,v_j)$. A matriz não tem de ser simétrica.'
+  - wrong: 'Esquecer que $A^r$ conta caminhos que repetem vértices.'
+    right: 'O teorema conta **todos** os caminhos de comprimento $r$ (por ex. $a,b,a,c$).'
+  - wrong: 'Confundir vértice de corte com ponte.'
+    right: 'Vértice de corte: tiras um **vértice** (e as suas arestas). Ponte: tiras só uma **aresta**.'
+
+notebook:
+  - '$A_G$: $a_{ij}$ = nº de arestas $v_i$–$v_j$; não orientado: simétrica, linha = grau'
+  - 'Orientado: soma da linha = $\deg^+$, soma da coluna = $\deg^-$'
+  - 'Isomorfos: $f$ bijectiva que preserva adjacências · mesmos $|V|$, $|E|$, graus'
+  - 'Caminhos de comprimento $r$ de $v_i$ a $v_j$: entrada $(i,j)$ de $A^r$'
+  - 'Fortemente conexo: ida **e** volta · fracamente: ignorando as setas'
+
+quiz:
+  - q: 'A soma da linha $i$ da matriz de adjacência de um grafo simples não orientado é:'
+    options: ['o número de arestas', '$\deg(v_i)$', '$2\deg(v_i)$', 'sempre 1']
+    correct: 1
+    explain: 'Cada 1 da linha é uma aresta incidente em $v_i$.'
+  - q: 'Dois grafos com o mesmo número de vértices e arestas:'
+    options: ['são sempre isomorfos', 'podem não ser isomorfos', 'nunca são isomorfos', 'são isomorfos se forem conexos']
+    correct: 1
+    explain: 'São condições necessárias, não suficientes.'
+  - q: 'A entrada $(i,j)$ de $A^2$ conta:'
+    options: ['arestas entre $v_i$ e $v_j$', 'caminhos de comprimento 2 de $v_i$ para $v_j$', 'vizinhos de $v_i$', 'circuitos']
+    correct: 1
+    explain: 'Slide 73 com $r=2$.'
+  - q: 'Os arcos $a\to b$, $b\to c$, $c\to a$, $c\to d$ formam um grafo:'
+    options: ['fortemente conexo', 'fracamente conexo mas não fortemente', 'não conexo', 'bipartido completo']
+    correct: 1
+    explain: 'Não há caminho de $d$ para nenhum outro vértice.'
+
+bank:
+  - q: 'Numa matriz de incidência, cada coluna (aresta sem ser lacete) tem:'
+    options: ['um 1', 'dois 1', 'tantos 1 como o grau', 'só zeros']
+    correct: 1
+    explain: 'Uma aresta incide em dois vértices.'
+  - type: input
+    q: 'Em $C_4$ ($a,b,c,d$), quantos caminhos de comprimento 2 há de $a$ para $c$?'
+    answer: ['2']
+    explain: '$a,b,c$ e $a,d,c$.'
+  - q: 'Numa árvore, todas as arestas são:'
+    options: ['pontes', 'lacetes', 'múltiplas', 'arcos']
+    correct: 0
+    explain: 'Tirar qualquer aresta desliga a árvore.'
+
+exercises:
+  - id: rg-1
+    level: 1
+    source: 'Ficha 3.2 e)'
+    statement: 'Construa uma matriz de adjacência do grafo $G$ com arestas $ab,ae,bc,bd,be,bf,ce,de,ef$.'
+    hint1: 'Usa a ordem $a,b,c,d,e,f$.'
+    hint2: 'Põe 1 em $(i,j)$ e $(j,i)$ para cada aresta.'
+    solution:
+      - 'Com a ordem $a,b,c,d,e,f$:'
+      - '$A_G=\begin{bmatrix}0&1&0&0&1&0\\1&0&1&1&1&1\\0&1&0&0&1&0\\0&1&0&0&1&0\\1&1&1&1&0&1\\0&1&0&0&1&0\end{bmatrix}$'
+      - 'Confirmação: somas das linhas $2,5,2,2,5,2$ = graus; total $18=2\cdot9$ ✓.'
+    answer: 'Ver matriz (simétrica, graus 2,5,2,2,5,2).'
+  - id: rg-2
+    level: 1
+    statement: 'Escreva a lista de adjacência e a matriz de incidência do grafo com $V=\{a,b,c,d\}$ e $e_1=\{a,b\}$, $e_2=\{a,c\}$, $e_3=\{b,c\}$, $e_4=\{c,d\}$.'
+    hint1: 'Lista: para cada vértice, os seus vizinhos.'
+    hint2: 'Incidência: linhas = vértices, colunas = arestas.'
+    solution:
+      - 'Lista: $a$: $b,c$; $b$: $a,c$; $c$: $a,b,d$; $d$: $c$.'
+      - '$M_G=\begin{bmatrix}1&1&0&0\\1&0&1&0\\0&1&1&1\\0&0&0&1\end{bmatrix}$ (linhas $a,b,c,d$; colunas $e_1..e_4$).'
+    answer: 'Ver resolução.'
+  - id: rg-3
+    level: 2
+    source: 'Ficha 3.1 (ii)'
+    statement: 'No grafo (b), com arestas $AB,BC,AD,BE,CE,DE,EF,CF$: identifique três caminhos simples de $A$ a $F$ e circuitos simples que incluam $A$ e $E$.'
+    diagram:
+      type: graph
+      nodes: [{id: A, x: 0, y: 100}, {id: B, x: 45, y: 100}, {id: C, x: 100, y: 100}, {id: D, x: 0, y: 0}, {id: E, x: 45, y: 0}, {id: F, x: 100, y: 0}]
+      edges: [[A, B], [B, C], [A, D], [B, E], [C, E], [D, E], [E, F], [C, F]]
+    hint1: 'De $A$ só se sai por $B$ ou por $D$.'
+    hint2: 'Um circuito com $A$ tem de usar $AB$ e $AD$.'
+    solution:
+      - 'Caminhos simples $A\to F$ (há 7): por ex. $A,D,E,F$; $A,B,C,F$; $A,B,E,F$; ($A,B,C,E,F$; $A,B,E,C,F$; $A,D,E,C,F$; $A,D,E,B,C,F$).'
+      - 'Circuitos simples com $A$ e $E$ (como $A$ tem grau 2, usam $AB$ e $AD$): $A,B,E,D,A$; $A,B,C,E,D,A$; $A,B,C,F,E,D,A$.'
+      - 'São os únicos 3 conjuntos de arestas possíveis. Um 4.º "diferente" obtém-se começando noutro vértice ou no sentido oposto, por ex. $E,D,A,B,E$.'
+    answer: 'Ex.: $A,D,E,F$; $A,B,C,F$; $A,B,E,F$ · $A,B,E,D,A$; $A,B,C,E,D,A$; $A,B,C,F,E,D,A$.'
+  - id: rg-4
+    level: 2
+    source: 'Ficha 3.1 (ii)'
+    statement: 'No mesmo grafo (b), identifique o subgrafo que se obtém ao eliminar cada vértice e os vértices de corte.'
+    hint1: 'Elimina o vértice e todas as arestas que nele incidem.'
+    hint2: 'Vê se o que sobra continua ligado.'
+    solution:
+      - 'Sem $A$: $BC,BE,CE,CF,DE,EF$. Sem $B$: $AD,CE,CF,DE,EF$. Sem $C$: $AB,AD,BE,DE,EF$.'
+      - 'Sem $D$: $AB,BC,BE,CE,CF,EF$. Sem $E$: $AB,AD,BC,CF$. Sem $F$: $AB,AD,BC,BE,CE,DE$.'
+      - 'Todos os 6 subgrafos continuam conexos, logo **não há vértices de corte**.'
+    answer: 'Não há vértices de corte.'
+  - id: rg-5
+    level: 3
+    source: 'Ficha 3.8'
+    statement: 'Averigúe se $G_1$ (arestas $AB,AC,AD,BE,CF,DE,DG,EG,FG$) e $G_2$ (arestas $12,23,15,16,37,45,47,56,67$) são isomorfos. Se sim, dê $f:V_1\to V_2$ e mostre que é isomorfismo.'
+    diagram:
+      type: graph
+      nodes: [{id: A, x: 25, y: 100}, {id: B, x: 70, y: 100}, {id: C, x: 0, y: 50}, {id: D, x: 45, y: 50}, {id: E, x: 95, y: 50}, {id: F, x: 25, y: 0}, {id: G, x: 70, y: 0}]
+      edges: [[A, B], [A, C], [A, D], [B, E], [C, F], [D, E], [D, G], [E, G], [F, G]]
+    hint1: 'Graus em $G_1$: $A,D,E,G$ têm 3; $B,C,F$ têm 2. Em $G_2$: $1,5,6,7$ têm 3; $2,3,4$ têm 2.'
+    hint2: 'Em $G_1$, $D,E,G$ formam um triângulo e $A$ não está nele; em $G_2$ o triângulo é $1,5,6$ e o 7 fica de fora. Então $A\mapsto7$.'
+    solution:
+      - 'Invariantes: 7 vértices, 9 arestas e graus $3,3,3,3,2,2,2$ nos dois. Pode ser isomorfo.'
+      - 'Triângulos: $D,E,G$ em $G_1$ e $1,5,6$ em $G_2$. O vértice de grau 3 fora do triângulo: $A\mapsto7$.'
+      - 'Vizinhos de $A$: $B,C,D$; de $7$: $3,4,6$. $D$ é o do triângulo: $D\mapsto6$. Seguindo as ligações: $f$: $A\mapsto7$, $B\mapsto4$, $C\mapsto3$, $D\mapsto6$, $E\mapsto5$, $F\mapsto2$, $G\mapsto1$.'
+      - 'Verificação: $AB\mapsto74$, $AC\mapsto73$, $AD\mapsto76$, $BE\mapsto45$, $CF\mapsto32$, $DE\mapsto65$, $DG\mapsto61$, $EG\mapsto51$, $FG\mapsto21$: todas arestas de $G_2$ ✓. Como $f$ é bijectiva e as 9 arestas vão para as 9 arestas, é isomorfismo.'
+    answer: '$f=(A,B,C,D,E,F,G)\mapsto(7,4,3,6,5,2,1)$'
+  - id: rg-6
+    level: 2
+    statement: 'Mostre que os grafos $G$ (arestas $12,23,34,41,13$) e $H$ (arestas $ab,bc,cd,da,bd$) são isomorfos.'
+    hint1: 'Em $G$, os de grau 3 são 1 e 3; em $H$ são $b$ e $d$.'
+    hint2: 'A aresta "diagonal" $13$ tem de ir para $bd$.'
+    solution:
+      - 'Ambos: 4 vértices, 5 arestas, graus $3,3,2,2$.'
+      - '$f$: $1\mapsto b$, $3\mapsto d$, $2\mapsto a$, $4\mapsto c$.'
+      - 'Arestas: $12\mapsto ba$, $23\mapsto ad$, $34\mapsto dc$, $41\mapsto cb$, $13\mapsto bd$: todas em $H$ ✓.'
+    answer: '$f=(1,2,3,4)\mapsto(b,a,d,c)$'
+  - id: rg-7
+    level: 1
+    statement: 'Mostre que um grafo com graus $3,2,2,1$ e outro com graus $2,2,2,2$ (ambos com 4 vértices e 4 arestas) não são isomorfos.'
+    hint1: 'Compara as listas de graus.'
+    hint2: 'Um isomorfismo preserva graus.'
+    solution:
+      - 'Têm o mesmo número de vértices e arestas, mas o 1.º tem um vértice de grau 3 e o 2.º não.'
+      - 'Um isomorfismo levaria esse vértice a um de grau 3: impossível. Não são isomorfos.'
+    answer: 'Não (graus diferentes).'
+  - id: rg-8
+    level: 2
+    statement: 'Em $C_4$ com vértices $a,b,c,d$ (por esta ordem), use $A^2$ e $A^3$ para contar os caminhos de comprimento 2 e 3 de $a$ para $c$ e de $a$ para $b$.'
+    hint1: '$A=\begin{bmatrix}0&1&0&1\\1&0&1&0\\0&1&0&1\\1&0&1&0\end{bmatrix}$.'
+    hint2: 'Calcula $A^2$ e depois $A^3=A^2A$.'
+    solution:
+      - '$A^2=\begin{bmatrix}2&0&2&0\\0&2&0&2\\2&0&2&0\\0&2&0&2\end{bmatrix}$: de $a$ para $c$ há **2** caminhos de comprimento 2 ($a,b,c$ e $a,d,c$); de $a$ para $b$, **0**.'
+      - '$A^3=\begin{bmatrix}0&4&0&4\\4&0&4&0\\0&4&0&4\\4&0&4&0\end{bmatrix}$: de $a$ para $c$, **0**; de $a$ para $b$, **4**.'
+    answer: 'Comp. 2: $a\to c$ 2, $a\to b$ 0 · comp. 3: $a\to c$ 0, $a\to b$ 4.'
+  - id: rg-9
+    level: 2
+    source: 'Parte II, slides 68–69'
+    statement: 'O grafo orientado com arcos $(a,b),(b,c),(c,a),(c,d),(d,e),(e,c)$ é fortemente conexo?'
+    diagram:
+      type: graph
+      directed: true
+      nodes: [{id: a, x: 0, y: 100}, {id: b, x: 0, y: 0}, {id: c, x: 50, y: 50}, {id: d, x: 100, y: 100}, {id: e, x: 100, y: 0}]
+      edges: [[a, b], [b, c], [c, a], [c, d], [d, e], [e, c]]
+    hint1: 'Vê se de cada vértice se chega a $c$ e se de $c$ se chega a todos.'
+    hint2: 'Há dois circuitos que se tocam em $c$.'
+    solution:
+      - 'Circuitos $a\to b\to c\to a$ e $c\to d\to e\to c$.'
+      - 'De qualquer vértice chega-se a $c$, e de $c$ chega-se a qualquer vértice. Logo, para quaisquer $u,v$: $u\to\dots\to c\to\dots\to v$.'
+      - 'É **fortemente conexo** (e portanto também fracamente).'
+    answer: 'Sim, fortemente conexo.'
+  - id: rg-10
+    level: 2
+    source: 'Parte II, slide 70'
+    statement: 'No grafo com arestas $ab,bc,ca,cd,de,ef,fd$, indique os vértices de corte e as pontes.'
+    hint1: 'São dois triângulos ligados por uma aresta.'
+    hint2: 'Que aresta, se tirada, separa os triângulos?'
+    solution:
+      - 'Triângulos $a,b,c$ e $d,e,f$, ligados pela aresta $cd$.'
+      - 'Ponte: $\{c,d\}$. Vértices de corte: $c$ e $d$ (tirando $c$, $a,b$ ficam separados de $d,e,f$; idem para $d$).'
+    answer: 'Ponte $cd$; vértices de corte $c$ e $d$.'

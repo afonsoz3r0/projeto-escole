@@ -1,0 +1,236 @@
+# Tema 15 — Lógica de predicados: semântica (Parte II, slides 14–24)
+id: interpretacao-predicados
+order: 15
+title: Interpretar fórmulas de predicados
+short: Interpretações de predicados
+part: Lógica de predicados
+slides: 'Parte II, slides 14–24 (ficha 1)'
+minutes: 60
+
+oneLiner: 'Interpretar uma fórmula é escolher um domínio $U$ e dizer o que vale cada símbolo livre (variáveis, constantes, funções, predicados); depois aplicam-se as regras semânticas, de dentro para fora, até sair V ou F.'
+
+intuition:
+  analogy: |-
+    Uma fórmula como $p(x,y)\to q(f(x))$ é uma **frase com peças em branco**. Uma **interpretação $I$** preenche-as todas:
+    - o **domínio** $U$ (de que objetos falamos: $\N$, $\R$, pessoas...);
+    - o valor de cada **variável livre** e **constante**: $I[x]=3$, $I[a]=0$;
+    - o que faz cada **função**: $I[f(x)]=x_I+1$;
+    - quando é V cada **predicado**: $I[p(x,y)]=V\iff x_I<y_I$.
+
+    Depois é só **fazer contas**: substitui, calcula as funções, vê se o predicado dá V ou F, e aplica os conectivos.
+
+    Com quantificadores, $I$ não chega: $(\forall x)H$ obriga a **experimentar todos** os valores $d$ de $U$ para $x$. É isso que a **interpretação estendida** $\langle x\leftarrow d\rangle I$ faz: "igual a $I$, mas agora $x$ vale $d$".
+  diagram:
+    type: flow
+    nodes: ['Escolher $U$ e valores de $I$', 'Calcular os termos ($f$, $g$, constantes)', 'Avaliar cada átomo (V/F)', 'Aplicar $\neg,\wedge,\vee,\to$', 'Quantificadores: testar $\langle x\leftarrow d\rangle I$']
+  caption: 'Interpretar é avaliar de dentro para fora.'
+
+formal:
+  - kind: def
+    title: Interpretação (slide 14)
+    body: |-
+      Uma **interpretação** $I$ sobre um domínio $U$ (não vazio) dá um valor aos **símbolos livres** da fórmula:
+      - se $x$ é variável livre: $I[x]=x_I\in U$;
+      - se $f$ é função $n$-ária: $I[f]=f_I:U^n\to U$;
+      - se $p$ é predicado $n$-ário: $I[p]=p_I:U^n\to\{V,F\}$.
+
+      Nota: o valor de cada variável livre tem de ser um elemento do domínio.
+  - kind: def
+    title: Regras semânticas sem quantificadores (slide 15)
+    body: |-
+      - $I[\neg Q]=V$ sse $I[Q]=F$
+      - $I[Q\vee S]=V$ sse $I[Q]=V$ ou $I[S]=V$
+      - $I[Q\wedge S]=V$ sse $I[Q]=V$ e $I[S]=V$
+      - $I[Q\to S]=V$ sse $I[Q]=F$ ou $I[S]=V$; $I[Q\to S]=F$ sse $I[Q]=V$ e $I[S]=F$
+      - $I[Q\leftrightarrow S]=V$ sse $I[Q]=I[S]$
+  - kind: def
+    title: Interpretação estendida (slide 17)
+    body: |-
+      Dados $I$ sobre $U$, uma variável $x$ e $d\in U$, $\langle x\leftarrow d\rangle I$ é a interpretação tal que
+      $$\langle x\leftarrow d\rangle I[y]=d\ \text{ se } y=x,\qquad \langle x\leftarrow d\rangle I[y]=I[y]\ \text{ se } y\neq x.$$
+      Exemplo: $U=\N$, $I[x]=5$, $I[y]=2$. Então $\langle x\leftarrow10\rangle I=J$ tem $J[x]=10$, $J[y]=2$. E $\langle y\leftarrow4\rangle\langle x\leftarrow1\rangle\langle x\leftarrow10\rangle I$ tem $x=1$, $y=4$: **a extensão mais à esquerda tem precedência** sobre as outras.
+  - kind: def
+    title: Regras semânticas com quantificadores (slide 18)
+    body: |-
+      $$I[(\forall x)H]=V\iff\text{para todo o } d\in U,\ \langle x\leftarrow d\rangle I[H]=V$$
+      $$I[(\forall x)H]=F\iff\text{existe } d\in U,\ \langle x\leftarrow d\rangle I[H]=F$$
+      $$I[(\exists x)H]=V\iff\text{existe } d\in U,\ \langle x\leftarrow d\rangle I[H]=V$$
+      $$I[(\exists x)H]=F\iff\text{para todo o } d\in U,\ \langle x\leftarrow d\rangle I[H]=F$$
+  - kind: def
+    title: Tautologia, factível, contraditória, equivalentes (slide 20)
+    body: |-
+      - $H$ é **tautologia** sse $I[H]=V$ para **toda** a interpretação $I$.
+      - $H$ é **factível** (ou contingência) sse existe **pelo menos uma** $I$ com $I[H]=V$.
+      - $H$ é **contraditória** sse $I[H]=F$ para toda a $I$.
+      - $H$ e $G$ são **logicamente equivalentes** sse $I[H]=I[G]$ para toda a $I$.
+  - kind: extra
+    title: Como escrever a resposta no teste
+    body: |-
+      1. Calcula os **termos**: $I[f(x)]=x_I+1=4$.
+      2. Avalia cada **átomo**: $I[r(f(x),g(y))]=V\iff4>0$, V.
+      3. Aplica a regra do **conectivo** e escreve-a: "$I[H]=V$ porque $I[\neg p(\dots)]=F$ (regra do $\to$)".
+      4. Com $\forall$/$\exists$: escreve "$I[(\forall x)H]=F$ pois existe $d=\dots$ tal que $\langle x\leftarrow d\rangle I[H]=F$".
+
+example:
+  statement: '**Slide 16.** $H=(\neg p(x,y,a,b))\to r(f(x),g(y))$ e $G=p(x,y,a,b)\to(q(x,y)\wedge r(y,a))$, com $U=\N_0$, $I[x]=3$, $I[y]=2$, $I[a]=0$, $I[b]=1$; $I[p(x,y,z,w)]=V\iff x_Iy_I>z_Iw_I$; $I[q(x,y)]=V\iff x_I<y_I$; $I[r(x,y)]=V\iff x_I>y_I$; $I[f(x)]=x_I+1$; $I[g(x)]=x_I-2$. Interprete $H$ e $G$.'
+  steps:
+    - title: O átomo p(x, y, a, b)
+      body: '$x_Iy_I=3\cdot2=6$ e $a_Ib_I=0\cdot1=0$. Como $6>0$, $I[p(x,y,a,b)]=V$.'
+      why: 'Substituímos cada argumento pelo seu valor e usamos a definição de $p_I$.'
+    - title: Interpretar H
+      body: '$I[\neg p(x,y,a,b)]=F$. Uma implicação com antecedente F é V, logo $I[H]=V$ (nem é preciso avaliar $r(f(x),g(y))$).'
+      why: 'Regra: $I[Q\to S]=V$ sse $I[Q]=F$ ou $I[S]=V$.'
+    - title: Confirmar o consequente (opcional)
+      body: '$I[f(x)]=4$, $I[g(y)]=0$, e $4>0$: $I[r(f(x),g(y))]=V$. Também dava V.'
+      why: 'É bom hábito mostrar que sabes calcular os termos.'
+    - title: Interpretar G
+      body: '$I[q(x,y)]=V\iff3<2$: F. Logo $I[q(x,y)\wedge r(y,a)]=F$. Como $I[p(\dots)]=V$, temos V $\to$ F, logo $I[G]=F$.'
+      why: 'Um $\wedge$ com um F é F; uma implicação V $\to$ F é a única que dá F.'
+  answer: '$I[H]=V$ e $I[G]=F$.'
+
+mistakes:
+  - wrong: 'Interpretar uma fórmula com variáveis livres sem usar o valor que $I$ lhes dá.'
+    right: 'As livres têm valor fixo ($I[y]=4$); só as ligadas variam pelo domínio.'
+  - wrong: 'Provar $I[(\forall x)H]=V$ com um só valor de $d$.'
+    right: 'Para $\forall$ ser V tens de argumentar para **todo** o $d\in U$; um contraexemplo basta para F.'
+  - wrong: 'Esquecer o domínio: dizer que $(\exists x)(x<0)$ é V em $\N$.'
+    right: 'O quantificador percorre **só** $U$. Em $\N$ é F; em $\R$ é V.'
+  - wrong: 'Confundir "factível" com "tautologia".'
+    right: 'Factível: **alguma** $I$ dá V. Tautologia: **todas** dão V. Para mostrar que não é tautologia, dá uma $I$ com F.'
+
+notebook:
+  - '$I$: domínio $U$ + valores de livres, constantes, funções e predicados'
+  - '$\langle x\leftarrow d\rangle I$: igual a $I$ mas com $x=d$ (a mais à esquerda manda)'
+  - '$\forall$ V: todos os $d$ · $\forall$ F: um contraexemplo'
+  - '$\exists$ V: um exemplo · $\exists$ F: todos falham'
+  - 'Tautologia: todas as $I$ · Factível: alguma $I$ · Contraditória: nenhuma'
+
+quiz:
+  - q: '$U=\N$, $I[y]=4$, $I[p]$ = "$<$". $I[(\forall x)p(x,y)]$ é:'
+    options: ['V', 'F', 'não se pode calcular', 'depende de $x$']
+    correct: 1
+    explain: 'Com $d=5$: $5<4$ é F. Basta um contraexemplo.'
+  - q: '$U=\N$, $I[p]$ = "$<$". $I[(\forall x)(\exists y)p(x,y)]$ é:'
+    options: ['V', 'F', 'depende de $I[y]$', 'não é fechada']
+    correct: 0
+    explain: 'Para cada $d$ basta $y=d+1$.'
+  - q: 'Para mostrar que $H$ **não** é tautologia basta:'
+    options: ['uma interpretação com $I[H]=V$', 'uma interpretação com $I[H]=F$', 'mostrar que é factível', 'mostrar que é fechada']
+    correct: 1
+    explain: 'Tautologia exige V em **todas**.'
+  - q: '$I[x]=5$, $I[y]=2$. Em $J=\langle y\leftarrow4\rangle\langle x\leftarrow1\rangle\langle x\leftarrow10\rangle I$, $J[x]$ é:'
+    options: ['5', '10', '1', '4']
+    correct: 2
+    explain: 'A extensão mais à esquerda (sobre $x$) é $\langle x\leftarrow1\rangle$.'
+
+bank:
+  - q: '$U=\R$, $I[a]=0$, $I[y]=-5$, $I[f]=+$, $I[p(x,y)]=V\iff x>y$. $I[(\forall x)((p(x,a)\wedge p(y,a))\to p(f(x,y),a))]$ é:'
+    options: ['V', 'F']
+    correct: 0
+    explain: '$p(y,a)$: $-5>0$ é F, logo o antecedente é sempre F e a implicação é sempre V.'
+  - q: 'Uma fórmula contraditória é:'
+    options: ['F em todas as interpretações', 'F em alguma', 'V em alguma', 'não fechada']
+    correct: 0
+    explain: 'Slide 20.'
+  - type: input
+    q: '$I[f(x)]=x_I+1$, $I[g(x)]=x_I-2$, $I[x]=3$, $I[y]=2$. Quanto vale $I[f(x)]+I[g(y)]$?'
+    answer: ['4']
+    explain: '$4+0$.'
+
+exercises:
+  - id: ip-1
+    level: 1
+    source: 'Parte II, slide 19'
+    statement: '$U=\N$, $I[x]=3$, $I[y]=4$, $I[p]=\,<$. Interprete $G=(\forall x)p(x,y)$ e $H=(\forall x)(\exists y)p(x,y)$.'
+    hint1: 'Em $G$, $y$ é livre: vale 4.'
+    hint2: 'Em $H$, para cada $d$, procura um $e$ com $d<e$.'
+    solution:
+      - '$G$: $I[G]=V$ sse para todo o $d\in\N$, $d<4$. Com $d=5$: $5<4$ é F. Logo $I[G]=F$.'
+      - '$H$: para todo o $d\in\N$, existe $e\in\N$ com $d<e$ (por ex. $e=d+1$). Logo $I[H]=V$.'
+      - 'Repara: em $H$, $I[x]=3$ e $I[y]=4$ não interessam (as variáveis estão ligadas).'
+    answer: '$I[G]=F$, $I[H]=V$.'
+  - id: ip-2
+    level: 1
+    source: 'Parte II, ex. 1.4 a) b)'
+    statement: '$U=\N$, $I[y]=J[y]=4$, $I[x]=0$, $J[x]=9$, $I[p(x,y)]=V\iff x_I\leq y_I$ e $I[p]=J[p]$. a) Mostre que $I[p(x,y)]\neq J[p(x,y)]$. b) Interprete $H_3=(\forall x)p(x,y)$ segundo $J$ e $H_4=(\forall y)p(x,y)$ segundo $I$.'
+    hint1: 'a) Só muda o valor de $x$.'
+    hint2: 'b) Em $H_3$, $y$ é livre ($=4$); em $H_4$, $x$ é livre ($=0$).'
+    solution:
+      - 'a) $I[p(x,y)]$: $0\leq4$, V. $J[p(x,y)]$: $9\leq4$, F. São diferentes.'
+      - 'b) $J[H_3]=V$ sse para todo o $d$, $d\leq4$. Com $d=5$ é F, logo $J[H_3]=F$.'
+      - '$I[H_4]=V$ sse para todo o $d$, $0\leq d$. Verdade em $\N$, logo $I[H_4]=V$.'
+    answer: 'a) V ≠ F; b) $J[H_3]=F$, $I[H_4]=V$.'
+  - id: ip-3
+    level: 2
+    source: 'Parte II, ex. 1.4 c)'
+    statement: 'Com $I$ do exercício anterior ($p$ = "$\leq$" em $\N$), interprete $H_1=(\forall x)(\exists y)p(x,y)$ e $H_2=(\forall y)(\exists x)p(x,y)$.'
+    hint1: 'São fechadas: os valores de $I[x]$, $I[y]$ não interessam.'
+    hint2: 'Em $H_1$ escolhe $y=x$; em $H_2$ escolhe $x=0$ (ou $x=y$).'
+    solution:
+      - '$H_1$: para todo o $d$, existe $e$ com $d\leq e$ (por ex. $e=d$): $I[H_1]=V$.'
+      - '$H_2$: para todo o $e$, existe $d$ com $d\leq e$ (por ex. $d=e$): $I[H_2]=V$.'
+    answer: 'Ambas V.'
+  - id: ip-4
+    level: 2
+    source: 'Parte II, ex. 1.2 a)'
+    statement: '$U=\R$, $I[b]=0$, $I[q(x,y)]=V\iff x_I<y_I$, $I[p(x)]=V\iff x_I$ é divisível por 3 (múltiplo inteiro de 3), $I[r(x,y)]=V\iff x_I=y_I$, $I[f]=\ast$ (produto). Interprete $H_1=(\forall x)(\exists y)(q(x,y)\wedge p(y))$ e $H_2=(\forall x)(\forall y)(\neg r(x,b)\to(\exists z)\,r(f(x,z),y))$.'
+    hint1: '$H_1$: para cada real $d$, há um múltiplo de 3 maior do que $d$?'
+    hint2: '$H_2$: se $d\neq0$, existe $z$ com $d\cdot z=e$? Experimenta $z=e/d$.'
+    solution:
+      - '$H_1$: dado $d\in\R$, toma $e=3(\lfloor d/3\rfloor+1)$: é múltiplo de 3 e $e>d$. Logo $\langle y\leftarrow e\rangle\langle x\leftarrow d\rangle I[q\wedge p]=V$ e $I[H_1]=V$.'
+      - '$H_2$: sejam $d,e\in\R$. Se $d=0$, o antecedente $\neg r(x,b)$ é F e a implicação é V.'
+      - 'Se $d\neq0$, com $z=e/d$ temos $d\cdot z=e$, logo $(\exists z)r(f(x,z),y)$ é V e a implicação é V.'
+      - 'Em todos os casos é V: $I[H_2]=V$.'
+    answer: '$I[H_1]=V$, $I[H_2]=V$.'
+  - id: ip-5
+    level: 2
+    source: 'Parte II, ex. 1.6'
+    statement: '$U=\R$, $I[a]=0$, $I[y]=-5$, $I[f]=+$, $I[p(x,y)]=V\iff x_I>y_I$. Interprete $H_1=(\forall x)(\forall y)((p(x,a)\wedge p(y,a))\to p(f(x,y),a))$ e $H_2=(\forall x)((p(x,a)\wedge p(y,a))\to p(f(x,y),a))$.'
+    hint1: '$H_1$ diz: "a soma de dois positivos é positiva".'
+    hint2: 'Em $H_2$, $y$ é livre e vale $-5$.'
+    solution:
+      - '$H_1$: para todos $d,e$: se $d>0$ e $e>0$ então $d+e>0$. Verdade, logo $I[H_1]=V$.'
+      - '$H_2$: $I[p(y,a)]$: $-5>0$ é F, logo para todo o $d$ o antecedente é F e a implicação é V. $I[H_2]=V$.'
+    answer: 'Ambas V.'
+  - id: ip-6
+    level: 2
+    source: 'Parte II, slide 20'
+    statement: 'Mostre que $H=((\forall x)p(x,y))\to((\exists x)p(x,z))$ é factível, mas não é tautologia.'
+    hint1: 'Factível: encontra uma $I$ com $I[H]=V$. Não tautologia: uma com $I[H]=F$.'
+    hint2: 'Para dar F, o antecedente tem de ser V e o consequente F.'
+    solution:
+      - 'Seja $U=\N$ e $I[p(x,y)]=V\iff y_I=0$ (o 1.º argumento não interessa).'
+      - 'Com $I[y]=0$, $I[z]=1$: $(\forall x)p(x,y)$ é V (para todo o $d$, $0=0$), mas $(\exists x)p(x,z)$ é F ($1\neq0$). Então $I[H]=F$: **não é tautologia**.'
+      - 'Com $J$ igual mas $J[z]=0$: o consequente é V, logo $J[H]=V$: **é factível**.'
+    answer: 'Factível ($J$) e não tautologia ($I$).'
+  - id: ip-7
+    level: 3
+    source: 'Parte II, slide 20'
+    statement: 'Mostre que $G=\neg((\forall x)p(x))\leftrightarrow(\exists x)(\neg p(x))$ é uma tautologia.'
+    hint1: 'Mostra que, para qualquer $I$, os dois lados têm o mesmo valor.'
+    hint2: 'Usa as regras do slide 18 para $\forall$ F e para $\exists$ V.'
+    solution:
+      - 'Seja $I$ qualquer, sobre $U$. $I[\neg(\forall x)p(x)]=V$ sse $I[(\forall x)p(x)]=F$.'
+      - 'sse existe $d\in U$ com $\langle x\leftarrow d\rangle I[p(x)]=F$, sse existe $d$ com $\langle x\leftarrow d\rangle I[\neg p(x)]=V$.'
+      - 'sse $I[(\exists x)\neg p(x)]=V$.'
+      - 'Os dois lados são sempre iguais, logo $I[G]=V$ para toda a $I$: tautologia. $\blacksquare$'
+    answer: 'Tautologia.'
+  - id: ip-8
+    level: 1
+    source: 'Parte II, slide 17'
+    statement: '$U=\N$, $I[x]=5$, $I[y]=2$. Determine $J[x]$ e $J[y]$ para a) $J=\langle x\leftarrow10\rangle I$; b) $J=\langle y\leftarrow4\rangle\langle x\leftarrow1\rangle\langle x\leftarrow10\rangle I$.'
+    hint1: 'Só a variável indicada muda.'
+    hint2: 'Se a mesma variável aparece duas vezes, manda a da esquerda.'
+    solution:
+      - 'a) $J[x]=10$, $J[y]=2$.'
+      - 'b) $x$: a extensão mais à esquerda sobre $x$ é $\langle x\leftarrow1\rangle$, logo $J[x]=1$; $J[y]=4$.'
+    answer: 'a) $(10,2)$; b) $(1,4)$.'
+  - id: ip-9
+    level: 3
+    statement: '$U=\{1,2,3\}$, $I[p(x,y)]=V\iff x_I$ divide $y_I$. Interprete $(\exists x)(\forall y)p(x,y)$ e $(\forall y)(\exists x)(p(x,y)\wedge x\neq y)$.'
+    hint1: 'Há algum número que divide 1, 2 e 3?'
+    hint2: 'Na 2.ª, testa $y=1$.'
+    solution:
+      - '1.ª: com $d=1$, $1\mid1$, $1\mid2$, $1\mid3$: V.'
+      - '2.ª: com $y=1$, o único divisor de 1 em $U$ é o próprio 1, e $x\neq y$ falha. Contraexemplo: F.'
+    answer: 'V e F.'

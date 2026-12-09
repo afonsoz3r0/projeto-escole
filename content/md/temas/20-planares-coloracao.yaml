@@ -1,0 +1,247 @@
+# Tema 20 — Grafos planares e coloração (Parte II, slides 87–97)
+id: planares-coloracao
+order: 20
+title: Grafos planares e coloração
+short: Planares e coloração
+part: Grafos
+slides: 'Parte II, slides 87–97 (ficha 3)'
+minutes: 55
+
+oneLiner: 'Um grafo é **planar** se se desenha sem arestas a cruzar; aí vale $r=e-v+2$ (regiões = arestas − vértices + 2) e $e\leq3v-6$. O **número cromático** é o menor número de cores para pintar os vértices sem vizinhos da mesma cor; nos planares nunca passa de 4.'
+
+intuition:
+  analogy: |-
+    **Planar** = consegues desenhá-lo numa folha **sem cruzamentos**. Atenção: um desenho com cruzamentos não prova nada; às vezes basta mudar uma aresta de sítio (por fora) para os cruzamentos desaparecerem.
+
+    Num desenho planar, as arestas cortam a folha em **regiões** (contando a de fora, infinita). Euler descobriu que
+    $$r=e-v+2.$$
+    Num quadrado ($v=4$, $e=4$) há $r=2$ regiões: dentro e fora ✓.
+
+    Daqui sai um "**detector de não-planares**": num planar simples (com $v\geq3$) é preciso $e\leq3v-6$. Se um grafo tem **arestas a mais**, não é planar. $K_5$ tem $10>9$: não é planar.
+
+    **Colorir** é como pintar um **mapa**: países com fronteira comum têm cores diferentes. Cada país é um vértice, cada fronteira uma aresta (o **grafo dual**). O **teorema das quatro cores** diz que 4 cores chegam sempre para um mapa (grafo planar).
+  diagram:
+    type: graph
+    nodes: [{id: a, x: 10, y: 100, color: 0}, {id: b, x: 90, y: 100, color: 1}, {id: c, x: 90, y: 40, color: 2}, {id: e, x: 10, y: 40, color: 3}, {id: d, x: 50, y: 0, color: 0}]
+    edges: [[a, b], [a, e], [a, c], [b, e], [b, c], [e, c], [e, d], [c, d]]
+  caption: 'Slide 95: $a,b,c,e$ formam um $K_4$, logo são precisas 4 cores; $d$ pode repetir a cor de $a$. $\chi(G)=4$, e é planar ($ac$ pode ser desenhada por fora).'
+
+formal:
+  - kind: def
+    title: Grafo planar (slide 87)
+    body: |-
+      Um grafo é **planar** se pode ser representado no plano **sem cruzamento de arestas**. Essa representação diz-se **representação planar**.
+
+      Exemplo: $Q_3$ é planar (desenha-se como um quadrado dentro de outro).
+  - kind: theorem
+    title: Fórmula de Euler (slide 88)
+    body: |-
+      Se $G$ é planar, **conexo** e simples com $e$ arestas e $v$ vértices, e $r$ é o número de regiões de uma representação planar, então
+      $$r=e-v+2.$$
+      Ex.: $W_n$ tem $e=2n$, $v=n+1$, logo $r=2n-(n+1)+2=n+1$.
+  - kind: theorem
+    title: Corolários (slide 89)
+    body: |-
+      Seja $G$ conexo, simples e planar, com $e$ arestas e $v$ vértices.
+      - **Cor. 1**: se $v\geq3$, então $e\leq3v-6$.
+      - **Cor. 2**: $G$ tem um vértice de grau $\leq5$.
+      - **Cor. 3**: se $v\geq3$ e não há circuitos de comprimento 3, então $e\leq2v-4$.
+
+      Usam-se pela **contrarrecíproca** ($p\to q\equiv\neg q\to\neg p$): se $e>3v-6$, **não** é planar.
+  - kind: extra
+    title: K₅ e K₃,₃ não são planares (slide 90)
+    body: |-
+      - $K_5$: $e=10$, $v=5$, e $10\leq3\cdot5-6=9$ é falso. Pelo Cor. 1, não é planar.
+      - $K_{3,3}$: $e=9$, $v=6$, sem triângulos (é bipartido), e $9\leq2\cdot6-4=8$ é falso. Pelo Cor. 3, não é planar.
+
+      (Com o Cor. 1 não se conclui nada para $K_{3,3}$: $9\leq12$ é verdade.)
+  - kind: def
+    title: Subdivisão elementar, homeomorfismo e Kuratowski (slides 91–92)
+    body: |-
+      **Subdivisão elementar**: tirar uma aresta $\{u,v\}$ e juntar um vértice novo $w$ com as arestas $\{u,w\}$ e $\{w,v\}$ ("pôr um ponto a meio da aresta").
+
+      Dois grafos são **homeomórficos** se se obtêm do mesmo grafo (ou de isomorfos) por subdivisões elementares.
+
+      **Teorema (Kuratowski)**: um grafo **não é planar** sse contém um subgrafo homeomórfico a $K_{3,3}$ ou a $K_5$.
+  - kind: def
+    title: Coloração e número cromático (slides 93–97)
+    body: |-
+      Uma **coloração** atribui uma cor a cada vértice de modo que vértices **adjacentes** têm cores **diferentes**. O **número cromático** $\chi(G)$ é o menor número de cores necessário.
+
+      O **grafo dual** de um mapa tem um vértice por região e uma aresta entre regiões com fronteira comum (tocar só num ponto não conta). Colorir o mapa = colorir o dual.
+
+      **Teorema das quatro cores**: o número cromático de um grafo **planar** não é maior do que 4.
+
+      - $\chi(K_n)=n$ (todos são vizinhos de todos). Ex.: $\chi(K_5)=5$, $\chi(K_6)=6$: o teorema das 4 cores só vale para planares.
+      - $\chi(K_{m,n})=2$ (uma cor por lado). Em geral, $\chi=2$ sse é bipartido (com pelo menos uma aresta).
+
+example:
+  statement: '**Ficha 3.4.** Um grafo simples, conexo e planar tem quatro vértices de grau 3 e dois de grau 2. Em quantas regiões divide o plano? Esboce um tal grafo.'
+  steps:
+    - title: Contar vértices e arestas
+      body: '$v=6$. $\sum\deg=4\cdot3+2\cdot2=16=2e$, logo $e=8$.'
+      why: 'Teorema do aperto de mão.'
+    - title: Fórmula de Euler
+      body: '$r=e-v+2=8-6+2=4$.'
+      why: 'Pode usar-se porque o grafo é planar, conexo e simples.'
+    - title: Esboço
+      body: 'Hexágono $a,b,c,d,e,f$ mais as cordas $ac$ e $df$ (desenhadas por dentro, sem se cruzarem). Graus: $a,c,d,f$ têm 3; $b,e$ têm 2. Regiões: 3 interiores + a exterior = 4 ✓.'
+      why: 'Qualquer grafo com estes graus e planar serve; este confirma a conta.'
+      diagram:
+        type: graph
+        nodes: [{id: a, x: 25, y: 100}, {id: b, x: 75, y: 100}, {id: c, x: 100, y: 50}, {id: d, x: 75, y: 0}, {id: e, x: 25, y: 0}, {id: f, x: 0, y: 50}]
+        edges: [[a, b], [b, c], [c, d], [d, e], [e, f], [f, a], [a, c], [d, f]]
+  answer: '4 regiões.'
+
+mistakes:
+  - wrong: 'Dizer que um grafo não é planar porque o desenho dado tem cruzamentos.'
+    right: 'Tenta redesenhar. Para provar que **não** é planar usa os corolários ou Kuratowski.'
+  - wrong: 'Usar $e\leq3v-6$ para concluir que um grafo **é** planar.'
+    right: 'É só condição necessária. $K_{3,3}$ cumpre $9\leq12$ e não é planar.'
+  - wrong: 'Esquecer a região exterior na fórmula de Euler.'
+    right: 'A região infinita, à volta do desenho, também conta.'
+  - wrong: 'Dizer que $\chi(K_6)\leq4$ pelo teorema das 4 cores.'
+    right: 'O teorema só vale para planares; $K_6$ não é planar e $\chi(K_6)=6$.'
+
+notebook:
+  - 'Euler (planar, conexo, simples): $r=e-v+2$'
+  - 'Planar ⇒ $e\leq3v-6$ ($v\geq3$) · sem triângulos ⇒ $e\leq2v-4$'
+  - '$K_5$ e $K_{3,3}$ não são planares · Kuratowski'
+  - 'Planar ⇒ $\chi\leq4$ · $\chi(K_n)=n$ · $\chi(K_{m,n})=2$'
+  - 'Triângulo no grafo ⇒ $\chi\geq3$ · $K_4$ no grafo ⇒ $\chi\geq4$'
+
+quiz:
+  - q: 'Um grafo planar, conexo e simples tem 10 arestas e 6 vértices. Quantas regiões?'
+    options: ['4', '6', '8', '16']
+    correct: 1
+    explain: '$10-6+2=6$.'
+  - q: 'Porque é que $K_5$ não é planar?'
+    options: ['$10>3\cdot5-6=9$', 'tem vértices de grau 4', 'não é bipartido', 'tem 5 vértices']
+    correct: 0
+    explain: 'Cor. 1, pela contrarrecíproca.'
+  - q: '$\chi(K_{4,7})$ é:'
+    options: ['2', '4', '7', '11']
+    correct: 0
+    explain: 'Bipartido completo: uma cor por lado.'
+  - q: 'Um grafo planar tem sempre:'
+    options: ['$\chi\leq4$', '$\chi=4$', '$\chi\leq3$', 'circuito Euleriano']
+    correct: 0
+    explain: 'Teorema das quatro cores.'
+
+bank:
+  - type: input
+    q: 'Quantas regiões tem a representação planar de $Q_3$?'
+    answer: ['6']
+    explain: '$e=12$, $v=8$: $12-8+2=6$.'
+  - q: 'Para $K_{3,3}$, qual dos corolários prova que não é planar?'
+    options: ['Cor. 1 ($e\leq3v-6$)', 'Cor. 3 ($e\leq2v-4$)', 'Cor. 2', 'nenhum']
+    correct: 1
+    explain: 'Não tem triângulos e $9>8$.'
+  - q: '$\chi(C_7)$ é:'
+    options: ['2', '3', '4', '7']
+    correct: 1
+    explain: 'Ciclo ímpar: não é bipartido, mas 3 cores chegam.'
+
+exercises:
+  - id: pc-1
+    level: 1
+    source: 'Ficha 3.5'
+    statement: 'Existe um grafo conexo, simples e planar com seis vértices de grau 5?'
+    hint1: 'Conta as arestas.'
+    hint2: 'Testa $e\leq3v-6$.'
+    solution:
+      - '$2e=6\cdot5=30$, logo $e=15$ (é o $K_6$).'
+      - 'Se fosse planar: $e\leq3\cdot6-6=12$. Mas $15>12$.'
+      - 'Logo **não existe**.'
+    answer: 'Não ($15>12$).'
+  - id: pc-2
+    level: 1
+    source: 'Ficha 3.2 c)'
+    statement: 'Determine o número cromático do grafo com arestas $ab,ae,bc,bd,be,bf,ce,de,ef$, indicando uma coloração.'
+    hint1: 'Há triângulos ($a,b,e$), logo $\chi\geq3$.'
+    hint2: '$b$ e $e$ são vizinhos de todos; os outros só estão ligados a $b$ e $e$.'
+    solution:
+      - 'O triângulo $a,b,e$ obriga a $\chi\geq3$.'
+      - 'Coloração com 3: $b$ azul, $e$ vermelho, $a,c,d,f$ verde ($a,c,d,f$ não são vizinhos entre si).'
+      - '$\chi(G)=3$.'
+    answer: '$\chi=3$'
+  - id: pc-3
+    level: 2
+    source: 'Ficha 3.7 c)'
+    statement: 'Determine o número cromático do grafo $G_1$ (arestas $ab,bc,ad,bd,be,ce,de,df,dg,fg,ei,eh,hi,gh,gj,hj$), com uma coloração.'
+    hint1: '$b,d,e$ é um triângulo.'
+    hint2: 'Tenta com 3 cores, vértice a vértice.'
+    solution:
+      - 'Triângulo $b,d,e$: $\chi\geq3$.'
+      - '3 cores (1, 2, 3): $a$:1, $b$:2, $c$:3, $d$:3, $e$:1, $f$:1, $g$:2, $h$:3, $i$:2, $j$:1.'
+      - 'Confirma cada aresta: $ab$ 1–2, $bc$ 2–3, $ad$ 1–3, $bd$ 2–3, $be$ 2–1, $ce$ 3–1, $de$ 3–1, $df$ 3–1, $dg$ 3–2, $fg$ 1–2, $ei$ 1–2, $eh$ 1–3, $hi$ 3–2, $gh$ 2–3, $gj$ 2–1, $hj$ 3–1 ✓. $\chi(G_1)=3$.'
+    answer: '$\chi=3$'
+  - id: pc-4
+    level: 2
+    source: 'Parte II, slide 95'
+    statement: 'No grafo com arestas $ab,ac,ae,bc,be,ce,cd,ed$, determine o número cromático e diga se é planar.'
+    hint1: '$a,b,c,e$ são todos vizinhos entre si.'
+    hint2: 'Planar: redesenha uma das diagonais por fora.'
+    solution:
+      - '$a,b,c,e$ formam $K_4$: precisam de 4 cores. $d$ (vizinho de $c,e$) pode ter a cor de $a$. $\chi=4$.'
+      - 'É planar: $K_4$ desenha-se sem cruzamentos (a aresta $ac$ por fora) e $d$ fica numa região que toca $c$ e $e$.'
+      - 'Confirmação: $v=5$, $e=8$, $r=8-5+2=5$; e $8\leq9$.'
+    answer: '$\chi=4$; planar.'
+  - id: pc-5
+    level: 1
+    source: 'Parte II, slide 90'
+    statement: 'Mostre que $K_{3,3}$ não é planar. Porque não basta o Corolário 1?'
+    hint1: '$v=6$, $e=9$.'
+    hint2: '$K_{3,3}$ é bipartido, logo não tem triângulos.'
+    solution:
+      - 'Cor. 1: $9\leq3\cdot6-6=12$ é verdade, não se conclui nada.'
+      - 'Cor. 3 (sem triângulos): se fosse planar, $9\leq2\cdot6-4=8$. Falso. Logo não é planar.'
+    answer: 'Pelo Cor. 3 ($9>8$).'
+  - id: pc-6
+    level: 1
+    statement: 'Um grafo planar, conexo e simples tem 10 vértices, todos de grau 3. Quantas regiões tem uma representação planar?'
+    hint1: '$2e=30$.'
+    hint2: '$r=e-v+2$.'
+    solution:
+      - '$e=15$; $r=15-10+2=7$.'
+    answer: '7 regiões.'
+  - id: pc-7
+    level: 2
+    statement: 'Pode um grafo simples e conexo com 8 vértices e 20 arestas ser planar? E com 8 vértices e 13 arestas, sem triângulos?'
+    hint1: '$3v-6=18$.'
+    hint2: '$2v-4=12$.'
+    solution:
+      - '$20>18$: não pode ser planar.'
+      - 'Sem triângulos: $13>12$: também não pode ser planar.'
+    answer: 'Não e não.'
+  - id: pc-8
+    level: 2
+    statement: 'Determine $\chi(C_5)$, $\chi(C_6)$, $\chi(W_5)$ e $\chi(K_{3,3})$.'
+    hint1: 'Ciclos pares são bipartidos.'
+    hint2: 'Em $W_5$, o centro é vizinho de todos os do $C_5$.'
+    solution:
+      - '$\chi(C_6)=2$ (bipartido); $\chi(C_5)=3$ (ciclo ímpar).'
+      - '$\chi(W_5)$: o $C_5$ precisa de 3 cores e o centro, vizinho de todos, de uma 4.ª: $4$.'
+      - '$\chi(K_{3,3})=2$.'
+    answer: '3, 2, 4, 2.'
+  - id: pc-9
+    level: 2
+    source: 'Parte II, slide 88'
+    statement: 'Use a fórmula de Euler para calcular o número de regiões de $W_n$ e de $Q_3$.'
+    hint1: '$W_n$: $v=n+1$, $e=2n$.'
+    hint2: '$Q_3$: $v=8$, $e=12$.'
+    solution:
+      - '$W_n$: $r=2n-(n+1)+2=n+1$ ($n$ triângulos + a exterior).'
+      - '$Q_3$: $r=12-8+2=6$ (como as 6 faces de um cubo).'
+    answer: '$n+1$ e 6.'
+  - id: pc-10
+    level: 3
+    source: 'Parte II, slides 91–92'
+    statement: 'Seja $G$ o grafo obtido de $K_{3,3}$ subdividindo uma aresta (pondo um vértice no meio). $G$ é planar?'
+    hint1: '$G$ é homeomórfico a $K_{3,3}$.'
+    hint2: 'Kuratowski.'
+    solution:
+      - '$G$ obtém-se de $K_{3,3}$ por uma subdivisão elementar, logo é homeomórfico a $K_{3,3}$ (e é subgrafo de si próprio).'
+      - 'Pelo teorema de Kuratowski, $G$ **não é planar**.'
+      - '(Cor. 3 não chega: $v=7$, $e=10$, $10\leq10$.)'
+    answer: 'Não é planar.'

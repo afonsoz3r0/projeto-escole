@@ -1,0 +1,277 @@
+# Tema 14 — Lógica de predicados: sintaxe (Parte II, slides 4–13)
+id: predicados
+order: 14
+title: Lógica de predicados — fórmulas e variáveis
+short: Predicados e quantificadores
+part: Lógica de predicados
+slides: 'Parte II, slides 4–13'
+minutes: 50
+
+oneLiner: 'Na lógica de predicados as frases falam de **objetos**: $p(x)$ é uma "frase com buraco" que só fica V ou F quando dizes quem é $x$, e os quantificadores $\forall$ ("para todo") e $\exists$ ("existe") tapam esse buraco.'
+
+intuition:
+  analogy: |-
+    Na lógica proposicional, $P$ era uma frase inteira: "Está a chover". Aqui partimos a frase em **sujeito** e **predicado**:
+    - $p(x)$ = "$x$ é maior do que 0". Sozinho **não é V nem F**: depende do $x$. É uma **função proposicional** $p:U\to\{V,F\}$.
+    - $p(3)$ já é V; $p(-1)$ é F.
+
+    Há duas maneiras de "fechar" o buraco sem escolher um $x$ concreto:
+    - $(\forall x)\,p(x)$: "**todos** os $x$ de $U$ são maiores do que 0".
+    - $(\exists x)\,p(x)$: "**existe pelo menos um** $x$ maior do que 0".
+
+    Uma variável que está "presa" por um quantificador chama-se **ligada**; uma que está solta (sem quantificador que a apanhe) chama-se **livre**. Uma fórmula sem variáveis livres diz-se **fechada**: já é uma afirmação completa.
+  diagram:
+    type: boxes
+    items:
+      - {label: 'Termos (objetos)', body: 'variáveis $x,y$, constantes $a,b$, funções $f(x,y)=x+y$'}
+      - {label: 'Átomos (V/F)', body: 'predicados aplicados a termos: $p(f(x,y),z)$'}
+      - {label: 'Fórmulas', body: 'átomos ligados com $\neg,\wedge,\vee,\to,\leftrightarrow$ e quantificadores $(\forall x)$, $(\exists x)$'}
+  caption: 'Funções dão **objetos**; predicados dão **valores lógicos** (slide 7).'
+
+formal:
+  - kind: def
+    title: Predicado e quantificadores (slide 4)
+    body: |-
+      **Predicado**: função proposicional de domínio $U$, $p:U\to\{V,F\}$. Pode ter $n$ argumentos: $p(x,y)$ = "$x$ é menor do que $y$".
+
+      **Quantificador universal**: $(\forall x)\,p(x)$, isto é, $p(x)$ é verdade para todo o $x\in U$.
+
+      **Quantificador existencial**: $(\exists x)\,p(x)$, isto é, existe um $x\in U$ para o qual $p(x)$ é verdade.
+  - kind: def
+    title: Alfabeto e fórmulas (slides 5–7)
+    body: |-
+      O alfabeto tem: pontuação; $V$ e $F$; variáveis $x,y,z,w,x_1,\dots$; símbolos de **predicado** $p,q,r,\dots$; símbolos de **função** $f,g,h,\dots$; símbolos proposicionais $P,Q,R,\dots$; conectivos $\neg,\wedge,\vee,\to,\leftrightarrow,\forall,\exists$. Cada função ou predicado tem uma **aridade** (número de argumentos).
+
+      **Fórmulas** (regras de construção):
+      - todo o átomo é uma fórmula;
+      - se $H$ é fórmula, $\neg H$ é fórmula;
+      - se $H$ e $G$ são fórmulas, $H\wedge G$, $H\vee G$, $H\to G$, $H\leftrightarrow G$ são fórmulas;
+      - se $H$ é fórmula e $x$ variável, $(\forall x)H$ e $(\exists x)H$ são fórmulas.
+
+      Exemplo (slide 6): com $p(x,y)$ = "$x<y$" e $f(x,y)=x+y$, o átomo $p(f(x,y),z)$ lê-se "$x+y$ é menor do que $z$".
+  - kind: theorem
+    title: Correspondência entre quantificadores (slide 8)
+    body: |-
+      $$((\forall x)H)\equiv\neg((\exists x)\neg H)\qquad((\exists x)H)\equiv\neg((\forall x)\neg H)$$
+      Consequentemente:
+      $$\neg((\forall x)H)\equiv(\exists x)\neg H\qquad\neg((\exists x)H)\equiv(\forall x)\neg H$$
+  - kind: def
+    title: Abrangência, ocorrência livre e ligada (slides 10–11)
+    body: |-
+      A **abrangência** de $(\forall x)$ ou $(\exists x)$ é a fórmula que vem logo a seguir ao quantificador (o "pedaço" que ele controla).
+
+      - Uma **ocorrência** de $x$ em $E$ é **ligada** se está na abrangência de um $(\forall x)$ ou $(\exists x)$; senão é **livre**.
+      - A **variável** $x$ é **ligada** em $E$ se tem pelo menos uma ocorrência ligada; é **livre** se tem pelo menos uma ocorrência livre. (Pode ser as duas coisas!)
+  - kind: def
+    title: Símbolos livres, fórmula fechada e fecho (slides 12–13)
+    body: |-
+      **Símbolos livres** de $E$: as variáveis livres, os símbolos de função e os símbolos de predicado.
+
+      $E$ é **fechada** se não tem variáveis livres.
+
+      Se $\{x_1,\dots,x_n\}$ são as variáveis livres de $H$:
+      - **fecho universal**: $(\forall^*)H=(\forall x_1)(\forall x_2)\dots(\forall x_n)H$;
+      - **fecho existencial**: $(\exists^*)H=(\exists x_1)(\exists x_2)\dots(\exists x_n)H$.
+  - kind: extra
+    title: Truque para traduzir frases
+    body: |-
+      - "**Todo** o A é B": $(\forall x)(A(x)\to B(x))$. Com $\forall$ usa-se quase sempre $\to$.
+      - "**Há** um A que é B": $(\exists x)(A(x)\wedge B(x))$. Com $\exists$ usa-se quase sempre $\wedge$.
+      - "Nenhum A é B": $(\forall x)(A(x)\to\neg B(x))$, ou $\neg(\exists x)(A(x)\wedge B(x))$.
+
+example:
+  statement: '**Slides 10–13.** Seja $E=(\forall x)(\exists y)\big((\forall z)p(x,y,w,z)\to(\forall y)q(z,y,x,z_1)\big)$. Indique a abrangência de cada quantificador, as variáveis livres e ligadas, os símbolos livres e os fechos universal e existencial.'
+  diagram:
+    type: table
+    head: ['Quantificador', 'Abrangência']
+    rows:
+      - ['$(\forall x)$', '$(\exists y)((\forall z)p(x,y,w,z)\to(\forall y)q(z,y,x,z_1))$']
+      - ['$(\exists y)$', '$((\forall z)p(x,y,w,z)\to(\forall y)q(z,y,x,z_1))$']
+      - ['$(\forall z)$', '$p(x,y,w,z)$']
+      - ['$(\forall y)$', '$q(z,y,x,z_1)$']
+  steps:
+    - title: Abrangências
+      body: 'Cada quantificador controla a fórmula que vem logo a seguir (tabela acima). Repara: $(\forall z)$ só apanha $p(\dots)$, **não** o $q(\dots)$.'
+      why: 'O $(\forall z)$ está colado a $p(x,y,w,z)$; o parêntese fecha antes da seta.'
+    - title: Ocorrência a ocorrência
+      body: |-
+        - $x$: em $p$ e em $q$, ambas dentro de $(\forall x)$: **ligada**.
+        - $y$: em $p$ (dentro de $(\exists y)$) e em $q$ (dentro de $(\forall y)$): **ligada**.
+        - $w$: só em $p$, nenhum $(\forall w)$/$(\exists w)$: **livre**.
+        - $z$: em $p$ está dentro de $(\forall z)$ (**ligada**); em $q$ está fora (**livre**).
+        - $z_1$: **livre**.
+      why: 'Para cada ocorrência pergunta: "há um quantificador com **esta** variável cuja abrangência me contém?"'
+    - title: Classificar as variáveis
+      body: 'Livres: $w$, $z$, $z_1$. Ligadas: $x$, $y$, $z$. ($z$ é livre **e** ligada.) $E$ **não** é fechada.'
+      why: 'Basta uma ocorrência livre para a variável ser livre, e uma ligada para ser ligada.'
+    - title: Símbolos livres e fechos
+      body: 'Símbolos livres: $w,z,z_1,p,q$. Fecho universal: $(\forall w)(\forall z)(\forall z_1)E$. Fecho existencial: $(\exists w)(\exists z)(\exists z_1)E$.'
+      why: 'O fecho quantifica **só as variáveis livres**, à frente de tudo; o resultado já é fechado.'
+  answer: 'Livres: $w,z,z_1$; ligadas: $x,y,z$; fecho universal $(\forall w)(\forall z)(\forall z_1)E$.'
+
+mistakes:
+  - wrong: 'Achar que uma variável é **ou** livre **ou** ligada.'
+    right: 'Classifica cada **ocorrência**. A variável pode ser as duas coisas (como $z$ no exemplo).'
+  - wrong: 'Estender a abrangência de $(\forall z)p(\dots)$ até ao fim da fórmula.'
+    right: 'A abrangência é só a fórmula **imediatamente a seguir**: um átomo, ou o que está dentro do parêntese.'
+  - wrong: 'Traduzir "todo o estudante é artista" por $(\forall x)(p(x)\wedge q(x))$.'
+    right: 'Isso diz "toda a gente é estudante e artista". O certo é $(\forall x)(p(x)\to q(x))$.'
+  - wrong: 'Negar $(\forall x)H$ como $(\forall x)\neg H$.'
+    right: '$\neg(\forall x)H\equiv(\exists x)\neg H$: o quantificador troca e o $\neg$ entra.'
+  - wrong: 'Pôr no fecho universal todas as variáveis da fórmula.'
+    right: 'Só as **livres**. As ligadas já têm quantificador.'
+
+notebook:
+  - '$\neg(\forall x)H\equiv(\exists x)\neg H$ · $\neg(\exists x)H\equiv(\forall x)\neg H$'
+  - '"Todo o A é B": $\forall x(A\to B)$ · "Há A que é B": $\exists x(A\wedge B)$'
+  - 'Abrangência = fórmula logo a seguir ao quantificador'
+  - 'Livre: há ocorrência fora de qualquer quantificador dessa variável · Fechada: sem livres'
+  - 'Fecho universal: $(\forall x_1)\dots(\forall x_n)H$ com as livres'
+
+quiz:
+  - q: 'Em $(\forall x)p(x,y)$, a variável $y$ é:'
+    options: ['ligada', 'livre', 'livre e ligada', 'uma constante']
+    correct: 1
+    explain: 'Não há $(\forall y)$ nem $(\exists y)$: a ocorrência de $y$ é livre.'
+  - q: '$\neg(\exists x)\,p(x)$ é equivalente a:'
+    options: ['$(\exists x)\neg p(x)$', '$(\forall x)\neg p(x)$', '$\neg(\forall x)p(x)$', '$(\forall x)p(x)$']
+    correct: 1
+    explain: 'Slide 8: $\neg((\exists x)H)\equiv(\forall x)\neg H$.'
+  - q: '"Todo o estudante comunicativo é artista" ($p$ estudante, $r$ comunicativo, $q$ artista):'
+    options: ['$(\forall x)(p(x)\wedge r(x)\wedge q(x))$', '$(\forall x)((p(x)\wedge r(x))\to q(x))$', '$(\exists x)((p(x)\wedge r(x))\to q(x))$', '$(\forall x)(q(x)\to p(x)\wedge r(x))$']
+    correct: 1
+    explain: 'Com "todo" usa-se $\to$: se é estudante e comunicativo, então é artista.'
+  - q: 'Uma fórmula é **fechada** quando:'
+    options: ['não tem quantificadores', 'não tem variáveis livres', 'não tem predicados', 'é uma tautologia']
+    correct: 1
+    explain: 'Slide 12.'
+  - q: 'Num predicado, $f(x,y)=x+y$ é:'
+    options: ['um átomo', 'um termo (dá um objeto)', 'um quantificador', 'uma fórmula fechada']
+    correct: 1
+    explain: 'Funções dão objetos (termos); predicados dão V/F (slide 7).'
+
+bank:
+  - q: 'Em $(\forall x)p(x)\wedge q(x)$, a ocorrência de $x$ em $q(x)$ é:'
+    options: ['ligada', 'livre', 'não existe', 'depende de $U$']
+    correct: 1
+    explain: 'A abrangência de $(\forall x)$ é só $p(x)$.'
+  - q: 'O fecho existencial de $p(x,y)\to(\forall y)q(y)$ é:'
+    options: ['$(\exists x)(\exists y)(p(x,y)\to(\forall y)q(y))$', '$(\exists x)(p(x,y)\to(\forall y)q(y))$', '$(\forall x)(\forall y)(\dots)$', 'a fórmula já é fechada']
+    correct: 0
+    explain: '$x$ e $y$ (em $p$) são livres, logo entram as duas.'
+  - type: input
+    q: 'Quantos símbolos livres tem $(\forall x)p(x,y)$? (conta variáveis livres, funções e predicados)'
+    answer: ['2']
+    explain: '$y$ e $p$.'
+  - q: '"Nenhum pássaro nocturno voa" ($n$ nocturno, $p$ voa) é:'
+    options: ['$(\forall x)(n(x)\to\neg p(x))$', '$(\exists x)(n(x)\wedge\neg p(x))$', '$(\forall x)(\neg n(x)\to p(x))$', '$\neg(\forall x)(n(x)\to p(x))$']
+    correct: 0
+    explain: 'Equivale a $\neg(\exists x)(n(x)\wedge p(x))$.'
+
+exercises:
+  - id: pred-1
+    level: 1
+    source: 'Parte II, slide 9'
+    statement: 'Traduza para linguagem corrente, em $U$ = {alunos da escola STG}, a fórmula $(\forall x)\big(p(x)\vee(\exists y)(p(y)\wedge q(x,y))\big)$, sendo $p(x)$ = "$x$ possui computador portátil" e $q(x,y)$ = "$x$ e $y$ são amigos".'
+    hint1: 'Lê de fora para dentro: "para todo o aluno $x$, ...".'
+    hint2: '$(\exists y)(p(y)\wedge q(x,y))$ = "$x$ tem um amigo que possui portátil".'
+    solution:
+      - '$(\forall x)$: "Todo o aluno da escola STG..."'
+      - '$p(x)\vee\dots$: "...possui computador portátil **ou**..."'
+      - '$(\exists y)(p(y)\wedge q(x,y))$: "...tem um amigo que possui computador portátil."'
+    answer: '"Todo o aluno da escola STG tem computador portátil ou tem um amigo que tem."'
+  - id: pred-2
+    level: 1
+    source: 'Parte II, slide 9'
+    statement: 'Encontre fórmulas que exprimam a frase: "O quadrado de qualquer número real não nulo é um real positivo."'
+    hint1: 'Domínio $U=\R$. "Qualquer" pede $\forall$; "não nulo" é a condição.'
+    hint2: 'Estrutura: $(\forall x)(\text{condição}\to\text{conclusão})$.'
+    solution:
+      - 'Directamente: $(\forall x)\big(x\neq0\to x^2>0\big)$.'
+      - 'Com predicados: seja $r(x,y)$ = "$x=y$", $p(x,y)$ = "$x>y$", $f(x,y)=x\cdot y$ e a constante $a=0$: $(\forall x)\big(\neg r(x,a)\to p(f(x,x),a)\big)$.'
+    answer: '$(\forall x)(x\neq0\to x^2>0)$'
+  - id: pred-3
+    level: 1
+    source: 'Parte II, slide 9'
+    statement: 'Em $U$ = {aves}, $p(x)$ = "$x$ voa" e $n(x)$ = "$x$ é nocturno". Traduza $(\forall x)H$ e $\neg(\exists x)\neg H$ com $H=p(x)$ e com $H=n(x)$.'
+    hint1: 'As duas fórmulas são equivalentes (slide 8): devem dizer o mesmo por outras palavras.'
+    hint2: '$\neg(\exists x)\neg p(x)$ = "não existe ave que não voe".'
+    solution:
+      - '$H=p(x)$: "Todas as aves voam" e "Não existe nenhuma ave que não voe".'
+      - '$H=n(x)$: "Todas as aves são nocturnas" e "Não há nenhuma ave que não seja nocturna".'
+      - 'Em cada caso as duas frases dizem o mesmo: $(\forall x)H\equiv\neg(\exists x)\neg H$.'
+    answer: 'São equivalentes, duas a duas.'
+  - id: pred-4
+    level: 1
+    source: 'Parte II, ex. 1.1'
+    statement: 'Com $J[s(x)]=V$ sse $x$ é monitor, $q$ artista, $p$ estudante, $r$ comunicativo (domínio: pessoas), traduza: a) "Há monitor que é estudante mas não é comunicativo." b) "Todo o estudante comunicativo é artista."'
+    hint1: '"Há" pede $\exists$ e $\wedge$; "mas" é um $\wedge$.'
+    hint2: '"Todo" pede $\forall$ e $\to$.'
+    solution:
+      - 'a) $(\exists x)\big(s(x)\wedge p(x)\wedge\neg r(x)\big)$.'
+      - 'b) $(\forall x)\big((p(x)\wedge r(x))\to q(x)\big)$.'
+    answer: 'a) $(\exists x)(s(x)\wedge p(x)\wedge\neg r(x))$; b) $(\forall x)((p(x)\wedge r(x))\to q(x))$.'
+  - id: pred-5
+    level: 2
+    source: 'Parte II, ex. 1.3'
+    statement: 'Com $J[s(x)]=V$ sse $x$ gosta de brócolos (domínio: estudantes da ESTG), traduza: a) "Nem todos os estudantes gostam de brócolos." b) "Todo o estudante não gosta de brócolos." A proposição de a) implica a de b)?'
+    hint1: 'a) é a negação de "todos gostam".'
+    hint2: 'Procura um "mundo" onde a) é V e b) é F.'
+    solution:
+      - 'a) $\neg(\forall x)s(x)\equiv(\exists x)\neg s(x)$: "há pelo menos um que não gosta".'
+      - 'b) $(\forall x)\neg s(x)$: "nenhum gosta".'
+      - 'Não implica: se uns gostam e outros não, a) é V e b) é F.'
+    answer: 'a) $(\exists x)\neg s(x)$; b) $(\forall x)\neg s(x)$; a) não implica b).'
+  - id: pred-6
+    level: 2
+    source: 'Parte II, ex. 1.5'
+    statement: 'Domínio: pessoas. $P(x)$ = "$x$ é atleta profissional", $Q(x)$ = "$x$ joga futebol". Traduza e indique o valor lógico: a) $\forall x(P(x)\to Q(x))$; b) $\forall x(P(x)\wedge Q(x))$.'
+    hint1: 'Para um $\forall$ ser F basta um contraexemplo.'
+    hint2: 'Pensa num tenista profissional, e numa pessoa que não é atleta.'
+    solution:
+      - 'a) "Todo o atleta profissional joga futebol." **F**: um tenista profissional é atleta e não joga futebol.'
+      - 'b) "Toda a gente é atleta profissional e joga futebol." **F**: basta uma pessoa que não seja atleta.'
+    answer: 'a) F; b) F.'
+  - id: pred-7
+    level: 2
+    source: 'Parte II, ex. 1.2 b)'
+    statement: 'Identifique as variáveis livres e ligadas de $H_2=(\forall x)(\forall y)\big(\neg r(x,b)\to(\exists z)\,r(f(x,z),y)\big)$. $H_2$ é fechada?'
+    hint1: '$b$ é uma constante, não uma variável.'
+    hint2: 'Vê se cada $x$, $y$, $z$ está dentro de um quantificador da própria letra.'
+    solution:
+      - '$x$: ambas as ocorrências estão na abrangência de $(\forall x)$: ligada.'
+      - '$y$: dentro de $(\forall y)$: ligada. $z$: dentro de $(\exists z)$: ligada.'
+      - 'Não há variáveis livres, logo $H_2$ é **fechada**. ($b$ é constante, $r$ e $f$ são símbolos livres.)'
+    answer: 'Todas ligadas ($x,y,z$); $H_2$ é fechada.'
+  - id: pred-8
+    level: 2
+    source: 'Parte II, slide 19 a)'
+    statement: 'Indique se são fechadas: $G=(\forall x)p(x,y)$ e $H=(\forall x)(\exists y)p(x,y)$.'
+    hint1: 'Procura variáveis sem quantificador próprio.'
+    hint2: 'Em $G$ não há $(\forall y)$ nem $(\exists y)$.'
+    solution:
+      - '$G$: $y$ é livre, logo $G$ **não** é fechada.'
+      - '$H$: $x$ ligada por $(\forall x)$, $y$ por $(\exists y)$: **fechada**.'
+    answer: '$G$ não é fechada; $H$ é fechada.'
+  - id: pred-9
+    level: 3
+    statement: 'Para $E=(\exists x)\big(p(x,y)\wedge(\forall y)q(y,z)\big)\to r(x)$: a) abrangências; b) variáveis livres e ligadas; c) fecho universal.'
+    hint1: 'O parêntese grande depois de $(\exists x)$ fecha **antes** da seta.'
+    hint2: 'Então o $x$ em $r(x)$ está fora do $(\exists x)$.'
+    solution:
+      - 'a) $(\exists x)$: $p(x,y)\wedge(\forall y)q(y,z)$. $(\forall y)$: $q(y,z)$.'
+      - 'b) $x$: ligada em $p$, livre em $r(x)$ (livre e ligada). $y$: livre em $p$, ligada em $q$ (livre e ligada). $z$: livre.'
+      - 'Livres: $x,y,z$. Ligadas: $x,y$.'
+      - 'c) $(\forall x)(\forall y)(\forall z)E$.'
+    answer: 'Livres $x,y,z$; ligadas $x,y$; fecho $(\forall x)(\forall y)(\forall z)E$.'
+  - id: pred-10
+    level: 3
+    statement: 'Escreva a negação de "Todo o estudante tem um amigo que tem portátil", $(\forall x)\big(e(x)\to(\exists y)(a(x,y)\wedge p(y))\big)$, empurrando o $\neg$ até aos átomos, e traduza-a.'
+    hint1: '$\neg\forall=\exists\neg$ e $\neg\exists=\forall\neg$.'
+    hint2: '$\neg(A\to B)\equiv A\wedge\neg B$ e $\neg(A\wedge B)\equiv\neg A\vee\neg B$.'
+    solution:
+      - '$\neg(\forall x)(\dots)\equiv(\exists x)\neg\big(e(x)\to(\exists y)(a(x,y)\wedge p(y))\big)$'
+      - '$\equiv(\exists x)\big(e(x)\wedge\neg(\exists y)(a(x,y)\wedge p(y))\big)$'
+      - '$\equiv(\exists x)\big(e(x)\wedge(\forall y)(\neg a(x,y)\vee\neg p(y))\big)$.'
+      - '"Há um estudante tal que nenhum dos seus amigos tem portátil."'
+    answer: '$(\exists x)(e(x)\wedge(\forall y)(\neg a(x,y)\vee\neg p(y)))$'

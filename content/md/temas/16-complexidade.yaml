@@ -1,0 +1,260 @@
+# Tema 16 — Algoritmos e complexidade computacional (Parte II, slides 25–41)
+id: complexidade
+order: 16
+title: Algoritmos, Big-O e complexidade
+short: Big-O e complexidade
+part: Algoritmos e complexidade
+slides: 'Parte II, slides 25–41'
+minutes: 60
+
+oneLiner: 'A notação Big-O compara a rapidez com que funções crescem: $f\in O(g)$ quer dizer que, a partir de certo ponto $k$, $f$ nunca passa de $C$ vezes $g$. Serve para dizer quantas operações um algoritmo faz quando o input fica grande.'
+
+intuition:
+  analogy: |-
+    Dois algoritmos resolvem o mesmo problema com $n$ dados:
+    - algoritmo 1: $100n^2+17n+4$ operações;
+    - algoritmo 2: $n^3$ operações.
+
+    Para $n=10$, o 1.º faz $10174$ e o 2.º só $1000$: parece pior! Mas para $n=1000$ o 1.º faz cerca de $10^8$ e o 2.º $10^9$. **Para $n$ grande, só conta o termo que cresce mais depressa**: $n^2$ contra $n^3$.
+
+    O Big-O é isso: esquecer constantes e termos pequenos e ficar com a "**forma do crescimento**". $f\in O(g)$ é "$f$ cresce, no máximo, como $g$".
+
+    As **testemunhas** $C$ e $k$ são a prova: "a partir de $x>k$, $|f(x)|\leq C|g(x)|$".
+  diagram:
+    type: table
+    head: ['Função', 'Nome', '$n=10$', '$n=100$']
+    rows:
+      - ['$1$', 'constante', '1', '1']
+      - ['$\log_2 n$', 'logarítmica', '≈3,3', '≈6,6']
+      - ['$n$', 'linear', '10', '100']
+      - ['$n\log_2 n$', '', '≈33', '≈664']
+      - ['$n^2$', 'polinomial', '100', '10 000']
+      - ['$2^n$', 'exponencial', '1024', '≈1,3·10³⁰']
+      - ['$n!$', 'factorial', '3 628 800', '≈9,3·10¹⁵⁷']
+  caption: 'As funções habituais (slide 34), da mais lenta para a mais rápida a crescer.'
+
+formal:
+  - kind: def
+    title: Algoritmo (slide 26)
+    body: |-
+      Um **algoritmo** é uma sequência finita de instruções precisas para fazer um cálculo ou resolver um problema. Propriedades: tem **input** (de um conjunto específico) e **output** (a solução); os passos são **definidos com precisão**; é **correcto** (dá o output certo para cada input); é **finito** (termina após um número finito de passos); é **efectivo** (cada passo faz-se de forma exacta e em tempo limitado); é **geral** (aplica-se a todos os problemas idênticos, não só a um input).
+  - kind: def
+    title: Algoritmo greedy (slides 27–28)
+    body: |-
+      Em cada passo escolhe-se a **melhor opção possível naquele momento**, sem olhar para todas as sequências de passos.
+
+      **Troco**: com moedas $c_1>c_2>\dots>c_r$, em cada passo usa-se a moeda de maior valor que não excede o que falta. Para 367 cêntimos (moedas do euro): $2€+1€+50+10+5+2$.
+
+      **Teorema** (slide 28): com as moedas do euro, o algoritmo greedy faz o troco de $n$ com o **menor número de moedas** possível.
+  - kind: def
+    title: Notação Big-O (slide 30)
+    body: |-
+      $f(x)$ é $O(g(x))$ se existem constantes $C$ e $k$ tais que
+      $$|f(x)|\leq C\,|g(x)|\quad\text{para todo o } x>k.$$
+      $C$ e $k$ são as **testemunhas**. Se há um par, há infinitos (qualquer $C$ ou $k$ maior também serve).
+  - kind: theorem
+    title: Teoremas Big-O (slide 33)
+    body: |-
+      - Se $f(x)=a_nx^n+\dots+a_1x+a_0$, então $f(x)\in O(x^n)$.
+      - Se $f_1\in O(g_1)$ e $f_2\in O(g_2)$, então $f_1+f_2\in O(\max\{|g_1|,|g_2|\})$.
+      - Se $f_1,f_2\in O(g)$, então $f_1+f_2\in O(g)$.
+      - Se $f_1\in O(g_1)$ e $f_2\in O(g_2)$, então $f_1f_2\in O(g_1g_2)$.
+  - kind: def
+    title: Big-Theta, "da ordem de" (slide 36)
+    body: |-
+      $f(x)$ é $\Theta(g(x))$ se existem $C_1,C_2>0$ e $k$ tais que
+      $$C_1|g(x)|\leq|f(x)|\leq C_2|g(x)|\quad\text{para todo o } x>k.$$
+      Diz-se que $f$ é **da ordem de** $g$. Se $f\in\Theta(g)$ então $f\in O(g)$.
+
+      **Teorema**: se $a_n\neq0$, $a_nx^n+\dots+a_0$ é da ordem de $x^n$.
+  - kind: def
+    title: Complexidade temporal e terminologia (slides 37–38)
+    body: |-
+      Analisa-se o **pior caso** (worst-case): o maior número de operações para um input de tamanho $n$.
+
+      Exemplo: multiplicar duas matrizes $n\times n$ dá $n^2$ entradas, cada uma com $n$ multiplicações e $n-1$ adições: $n^3$ multiplicações e $n^2(n-1)$ adições, $n^2(2n-1)$ operações, logo $\Theta(n^3)$.
+
+      Terminologia: $\Theta(1)$ **constante**, $\Theta(\log n)$ **logarítmica**, $\Theta(n)$ **linear**, $\Theta(n^b)$ **polinomial**, $\Theta(a^n)$ ($a>1$) **exponencial**, $\Theta(n!)$ **factorial**.
+  - kind: note
+    title: Decidíveis, paragem e P vs NP (slides 39–41)
+    body: |-
+      - Nos slides, um problema resolúvel por um algoritmo de complexidade **polinomial** chama-se **decidível** (tratável); se não se conhece algoritmo polinomial chama-se **indecidível** (intratável), e trata-se com força bruta ou soluções aproximadas.
+      - **Problema da paragem**: não existe um procedimento que, dado um programa $P$ e um input $I$, decida se $P$ pára com $I$ (Turing, 1936, por contradição).
+      - **Classe P**: problemas decidíveis (algoritmo polinomial). **Classe NP**: uma solução pode ser **verificada** em tempo polinomial (mesmo sem algoritmo polinomial conhecido para a encontrar). Teorema de Cook–Levin: SAT é NP-completo.
+
+example:
+  statement: '**Slide 38.** Mostre que $2x^2+x-7\in O(x^2)$, indicando testemunhas $C$ e $k$.'
+  steps:
+    - title: Livrar-me do módulo
+      body: 'Para $x>2$: $2x^2+x-7>8+2-7>0$, logo $|2x^2+x-7|=2x^2+x-7$; e $|x^2|=x^2$.'
+      why: 'Escolher $k$ de modo a que tudo seja positivo deixa trabalhar sem módulos (o "analisar a dispensa do módulo" do slide 32).'
+    - title: Majorar termo a termo
+      body: 'Para $x>1$: $x<x^2$ e $-7<0$. Logo $2x^2+x-7<2x^2+x^2+0=3x^2$.'
+      why: 'Troca cada termo por um múltiplo de $x^2$ que seja maior ou igual.'
+    - title: Testemunhas
+      body: '$|2x^2+x-7|\leq3|x^2|$ para todo o $x>2$. Testemunhas: $C=3$, $k=2$.'
+      why: 'É exactamente a definição com $C=3$ e $k=2$.'
+  answer: '$C=3$, $k=2$ (há infinitos pares que servem).'
+
+mistakes:
+  - wrong: 'Escrever $O(3x^2+5)$.'
+    right: 'Simplifica: as constantes e os termos menores desaparecem. É $O(x^2)$.'
+  - wrong: 'Achar que $f\in O(g)$ obriga a $f\leq g$ para **todo** o $x$.'
+    right: 'Só a partir de $k$, e com a constante $C$ à frente.'
+  - wrong: 'Dizer que $x^3\in O(x^2)$ porque "para $x<1$ é menor".'
+    right: 'Para qualquer $C$, $x^3>Cx^2$ quando $x>C$. Logo $x^3\notin O(x^2)$.'
+  - wrong: 'Confundir $O$ com $\Theta$.'
+    right: '$O$ é só limite **superior**; $\Theta$ é superior **e** inferior. $x\in O(x^2)$ mas $x\notin\Theta(x^2)$.'
+
+notebook:
+  - '$f\in O(g)$: $|f(x)|\leq C|g(x)|$ para $x>k$ ($C,k$ testemunhas)'
+  - 'Polinómio de grau $n$: $O(x^n)$ e $\Theta(x^n)$'
+  - '$1<\log n<n<n\log n<n^2<2^n<n!$'
+  - 'Soma: $O(\max)$ · Produto: $O(g_1g_2)$'
+  - 'Produto de matrizes $n\times n$: $n^2(2n-1)$ operações, $\Theta(n^3)$'
+
+quiz:
+  - q: 'Qual destas é $O(n^2)$?'
+    options: ['$n^3$', '$100n^2+17n+4$', '$2^n$', '$n!$']
+    correct: 1
+    explain: 'Polinómio de grau 2.'
+  - q: 'Ordena do crescimento mais lento para o mais rápido:'
+    options: ['$n,\log n,2^n,n!$', '$\log n,n,n\log n,2^n$', '$n\log n,n,n^2,n!$', '$2^n,n^2,n,1$']
+    correct: 1
+    explain: 'Slide 34.'
+  - q: 'Para $5x\in O(x^2)$, o slide usa as testemunhas:'
+    options: ['$C=5$, $k=0$', '$C=1$, $k=5$', '$C=1$, $k=1$', 'não há testemunhas']
+    correct: 1
+    explain: 'Para $x>5$, $5x<x\cdot x=x^2$.'
+  - q: 'O algoritmo greedy para o troco de 367 cêntimos usa quantas moedas?'
+    options: ['5', '6', '7', '8']
+    correct: 1
+    explain: '$2€+1€+50+10+5+2$.'
+  - q: 'Multiplicar duas matrizes $n\times n$ (algoritmo usual) é:'
+    options: ['$\Theta(n)$', '$\Theta(n^2)$', '$\Theta(n^3)$', '$\Theta(2^n)$']
+    correct: 2
+    explain: '$n^2(2n-1)$ operações.'
+
+bank:
+  - q: '$\log_2 n\in O(n)$ porque:'
+    options: ['$n<2^n$, logo $\log_2n<n$', '$\log$ é decrescente', '$n\log n<n$', 'não é verdade']
+    correct: 0
+    explain: 'Slide 35: aplica $\log_2$ a $n<2^n$.'
+  - q: 'O problema da paragem:'
+    options: ['é decidível em tempo polinomial', 'não tem algoritmo que o resolva (Turing)', 'está na classe P', 'é resolvido pelo greedy']
+    correct: 1
+    explain: 'Slide 40.'
+  - type: input
+    q: 'Quantas operações (adições + multiplicações) faz o produto de duas matrizes $3\times3$?'
+    answer: ['45']
+    explain: '$n^2(2n-1)=9\cdot5=45$.'
+  - q: 'Na classe NP, uma solução candidata pode ser:'
+    options: ['verificada em tempo polinomial', 'encontrada em tempo constante', 'nunca verificada', 'só encontrada por greedy']
+    correct: 0
+    explain: 'Slide 41.'
+
+exercises:
+  - id: cx-1
+    level: 1
+    source: 'Parte II, slides 27–28'
+    statement: 'Aplique o algoritmo greedy para fazer um troco de 367 cêntimos com as moedas do euro ($200, 100, 50, 20, 10, 5, 2, 1$ cêntimos). Quantas moedas usa?'
+    hint1: 'Em cada passo, a maior moeda que não passa do que falta.'
+    hint2: 'Começa: $367\geq200$.'
+    solution:
+      - '$367-200=167$; $167-100=67$; $67-50=17$; $17-10=7$; $7-5=2$; $2-2=0$.'
+      - 'Moedas: $2€,1€,50,10,5,2$ cêntimos: **6 moedas**.'
+    answer: '6 moedas.'
+  - id: cx-2
+    level: 1
+    source: 'Parte II, slide 38'
+    statement: 'Mostre que $3x+7\in O(x)$, indicando testemunhas.'
+    hint1: 'Para $x>7$, $7<x$.'
+    hint2: 'Então $3x+7<3x+x$.'
+    solution:
+      - 'Para $x>7$: $3x+7>0$ e $7<x$, logo $|3x+7|=3x+7<3x+x=4x=4|x|$.'
+      - 'Testemunhas $C=4$, $k=7$.'
+    answer: '$C=4$, $k=7$.'
+  - id: cx-3
+    level: 1
+    source: 'Parte II, slide 32'
+    statement: 'Mostre que $6x^2\in O(x^3)$.'
+    hint1: 'Para $x>1$, $x^2<x^3$.'
+    hint2: 'Multiplica por 6.'
+    solution:
+      - 'Para $x>1$: $x^2<x^3$, logo $6x^2<6x^3$ (e tudo é positivo, não há módulos a tratar).'
+      - 'Testemunhas $C=6$, $k=1$.'
+    answer: '$C=6$, $k=1$.'
+  - id: cx-4
+    level: 2
+    source: 'Parte II, slide 32'
+    statement: 'Mostre que $x^3\notin O(6x^2)$.'
+    hint1: 'Por absurdo: supõe que há $C$ e $k$.'
+    hint2: 'Divide $x^3\leq6Cx^2$ por $x^2$.'
+    solution:
+      - 'Suponhamos que existem $C,k$ com $x^3\leq C\cdot6x^2$ para todo o $x>k$.'
+      - 'Dividindo por $x^2>0$: $x\leq6C$ para todo o $x>k$.'
+      - 'Impossível: basta $x>\max\{k,6C\}$. Logo não há testemunhas e $x^3\notin O(6x^2)$. $\blacksquare$'
+    answer: 'Demonstrado por absurdo.'
+  - id: cx-5
+    level: 2
+    source: 'Parte II, slide 35'
+    statement: 'Sabendo que $n<2^n$ para todo o inteiro positivo $n$, mostre que $n\in O(2^n)$ e que $\log_2 n\in O(n)$.'
+    hint1: 'A 1.ª sai directamente com $C=1$.'
+    hint2: 'Para a 2.ª, aplica $\log_2$ (crescente) a $n<2^n$.'
+    solution:
+      - '$n<2^n$ para $n\geq1$: testemunhas $C=1$, $k=0$. Logo $n\in O(2^n)$.'
+      - 'Aplicando $\log_2$: $\log_2n<n$ para $n\geq1$. Como $\log_2n\geq0$ aí, $|\log_2n|\leq1\cdot|n|$: $\log_2n\in O(n)$ com $C=1$, $k=1$.'
+    answer: '$C=1$ em ambos.'
+  - id: cx-6
+    level: 3
+    source: 'Parte II, slide 35'
+    statement: 'Mostre que $\log(n!)\in O(n\log n)$.'
+    hint1: '$n!=1\cdot2\cdots n\leq n\cdot n\cdots n=n^n$.'
+    hint2: '$\log$ é crescente e $\log(n^n)=n\log n$.'
+    solution:
+      - 'Para $n\geq1$: $n!=1\cdot2\cdots n\leq n^n$.'
+      - 'Aplicando $\log$: $\log(n!)\leq\log(n^n)=n\log n$.'
+      - 'Para $n>1$ tudo é $\geq0$: testemunhas $C=1$, $k=1$.'
+    answer: '$C=1$, $k=1$.'
+  - id: cx-7
+    level: 2
+    source: 'Parte II, slide 33'
+    statement: 'Use os teoremas Big-O para encontrar uma estimativa de $f(n)=3n\log(n!)+(n^2+3)\log n$.'
+    hint1: '$\log(n!)\in O(n\log n)$ (exercício anterior).'
+    hint2: 'Produto: multiplica os O; soma: fica com o maior.'
+    solution:
+      - '$3n\in O(n)$ e $\log(n!)\in O(n\log n)$, logo $3n\log(n!)\in O(n^2\log n)$.'
+      - '$n^2+3\in O(n^2)$ e $\log n\in O(\log n)$, logo $(n^2+3)\log n\in O(n^2\log n)$.'
+      - 'Soma de dois $O(n^2\log n)$: $f(n)\in O(n^2\log n)$.'
+    answer: '$O(n^2\log n)$'
+  - id: cx-8
+    level: 1
+    source: 'Parte II, slide 37'
+    statement: 'Quantas multiplicações e adições usa o algoritmo usual para multiplicar duas matrizes $n\times n$? Classifique a complexidade.'
+    hint1: 'Cada entrada é $\sum_{k=1}^n a_{ik}b_{kj}$.'
+    hint2: 'Há $n^2$ entradas.'
+    solution:
+      - 'Cada entrada: $n$ multiplicações e $n-1$ adições.'
+      - 'Total: $n^3$ multiplicações e $n^2(n-1)$ adições, ou $n^2(2n-1)$ operações.'
+      - 'É $\Theta(n^3)$: complexidade polinomial.'
+    answer: '$n^2(2n-1)$, $\Theta(n^3)$.'
+  - id: cx-9
+    level: 2
+    source: 'Parte II, slide 31'
+    statement: 'No pior caso, quantas comparações faz a pesquisa linear (procurar $x$ numa lista $a_1,\dots,a_n$, comparando "$i\leq n$" e "$x\neq a_i$" em cada volta, e no fim "$i\leq n$")? Qual a complexidade?'
+    hint1: 'O pior caso é $x$ não estar na lista.'
+    hint2: 'Em cada uma das $n$ voltas há 2 comparações; depois mais umas no fim.'
+    solution:
+      - 'Se $x$ não está na lista, o ciclo dá $n$ voltas com 2 comparações cada: $2n$.'
+      - 'Ao sair: mais 1 comparação $i\leq n$ no while e 1 no if: total $2n+2$.'
+      - '$2n+2\in\Theta(n)$: complexidade **linear**.'
+    answer: '$2n+2$ comparações, $\Theta(n)$.'
+  - id: cx-10
+    level: 1
+    statement: 'Classifique (constante, logarítmica, linear, polinomial, exponencial, factorial): a) $5n^3+2$; b) $3\cdot2^n+n^5$; c) $17$; d) $\log_2n+3$.'
+    hint1: 'Fica com o termo dominante.'
+    hint2: '$2^n$ cresce mais do que qualquer potência de $n$.'
+    solution:
+      - 'a) $\Theta(n^3)$: polinomial. b) $\Theta(2^n)$: exponencial.'
+      - 'c) $\Theta(1)$: constante. d) $\Theta(\log n)$: logarítmica.'
+    answer: 'polinomial, exponencial, constante, logarítmica.'

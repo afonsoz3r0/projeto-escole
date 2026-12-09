@@ -31,7 +31,7 @@ formal:
   - kind: note
     title: Nota sobre este tema
     body: |-
-      Estas regras estão no **formulário oficial** do exame, mas não aparecem nos slides da Parte I. Explicamos o essencial para conseguires usá-las; confirma com o professor em que parte da matéria entram.
+      Estas regras estão no **formulário oficial** do exame. Nos slides aparecem na **Parte II** (slides 14–20), onde se aplicam a fórmulas com predicados e funções: vê os temas *Lógica de predicados* e *Interpretar fórmulas de predicados*.
   - kind: def
     title: Regras semânticas sem quantificadores (formulário)
     body: |-

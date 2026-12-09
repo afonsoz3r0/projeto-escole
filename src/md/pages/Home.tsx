@@ -9,7 +9,11 @@ const GROUPS: { name: string; desc: string; ids: (t: { order: number }) => boole
   { name: 'Conjuntos', desc: 'A linguagem base de tudo o resto.', ids: (t) => t.order <= 2 },
   { name: 'Relações binárias', desc: 'Ligar elementos: propriedades, fechos, equivalências e ordens.', ids: (t) => t.order >= 3 && t.order <= 6 },
   { name: 'Lógica', desc: 'Proposições, equivalências, semântica e inferência.', ids: (t) => t.order >= 7 && t.order <= 10 },
-  { name: 'Demonstrações', desc: 'Provar coisas: directa, contraposição, absurdo e indução.', ids: (t) => t.order >= 11 },
+  { name: 'Demonstrações', desc: 'Provar coisas: directa, contraposição, absurdo e indução.', ids: (t) => t.order >= 11 && t.order <= 13 },
+  { name: 'Lógica de predicados', desc: 'Parte II · quantificadores, variáveis livres e interpretações.', ids: (t) => t.order >= 14 && t.order <= 15 },
+  { name: 'Algoritmos e complexidade', desc: 'Parte II · greedy, notação Big-O e classes de complexidade.', ids: (t) => t.order === 16 },
+  { name: 'Grafos', desc: 'Parte II · graus, representações, isomorfismo, Euler, Hamilton, planaridade, cores e Dijkstra.', ids: (t) => t.order >= 17 && t.order <= 21 },
+  { name: 'Árvores', desc: 'Parte II · travessias, Huffman, árvores geradoras (DFS, BFS, Prim, Kruskal).', ids: (t) => t.order >= 22 },
 ]
 
 export default function Home() {
@@ -59,7 +63,7 @@ export default function Home() {
         <div className="flex items-end justify-between gap-4 mb-6">
           <div>
             <h2 className="font-display text-[1.9rem] font-semibold tracking-tight">Mapa da matéria</h2>
-            <p className="text-ink-3 text-sm mt-1">12 temas · Parte I dos apontamentos (T. A. Mesquita) + formulário oficial.</p>
+            <p className="text-ink-3 text-sm mt-1">{topics.length} temas · Partes I e II dos apontamentos (T. A. Mesquita) + formulário oficial.</p>
           </div>
           <button onClick={() => { if (confirm('Apagar o teu progresso de Matemática Discreta? (Fica apagado na tua conta.)')) resetProgress() }} className="text-xs text-ink-3 hover:text-bad shrink-0">Repor progresso</button>
         </div>

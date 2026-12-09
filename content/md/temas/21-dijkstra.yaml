@@ -1,0 +1,232 @@
+# Tema 21 — Caminho de custo mínimo: algoritmo de Dijkstra (Parte II, slides 98–103)
+id: dijkstra
+order: 21
+title: Caminho mais curto — Dijkstra
+short: Dijkstra
+part: Grafos
+slides: 'Parte II, slides 98–103 (ficha 3)'
+minutes: 45
+
+oneLiner: 'Dijkstra encontra o caminho de **menor custo** a partir de um vértice: em cada iteração "fixa" o vértice ainda não fixado com a menor etiqueta $L$ e actualiza os vizinhos com $L(u)+w(u,v)$ se isso for menor.'
+
+intuition:
+  analogy: |-
+    Imagina uma **mancha de tinta** a espalhar-se a partir de $a$ pelas estradas, à mesma velocidade. As cidades vão sendo "apanhadas" pela ordem da sua distância a $a$. Quando uma cidade é apanhada, a sua distância fica **definitiva**.
+
+    Na prática fazes uma **tabela**:
+    - cada vértice tem uma etiqueta $L(v)$ = melhor distância **conhecida até agora** (no início $L(a)=0$ e $\infty$ para os outros);
+    - em cada iteração escolhes o vértice **fora de $S$** com **menor** $L$, metes-no em $S$ (fica fixo);
+    - para cada vizinho $v$ fora de $S$: se $L(u)+w(u,v)<L(v)$, actualizas $L(v)$ e anotas o **vértice anterior** $[u]$.
+
+    No fim, para ler o caminho, andas para trás pelos vértices anteriores.
+
+    É um algoritmo **greedy**: em cada passo faz a melhor escolha local, e aqui isso dá mesmo a solução óptima (com pesos não negativos).
+  diagram:
+    type: graph
+    nodes: [{id: a, x: 0, y: 50}, {id: b, x: 30, y: 100}, {id: c, x: 70, y: 100}, {id: d, x: 30, y: 0}, {id: e, x: 70, y: 0}, {id: z, x: 100, y: 50}]
+    edges: [[a, b, 4], [a, d, 2], [b, c, 3], [b, e, 3], [d, e, 3], [c, z, 2], [e, z, 1]]
+    highlight: [[a, d], [d, e], [e, z]]
+  caption: 'Figura 14 (slide 98): o caminho mais curto de $a$ a $z$ é $a,d,e,z$, com custo $L(z)=6$.'
+
+formal:
+  - kind: def
+    title: O problema (slides 98–99)
+    body: |-
+      $G=(V,E)$ simples, conexo, com uma função **peso** $w:E\to[0,+\infty[$ (custo, distância). Quer-se o caminho de **custo total mínimo** entre dois vértices $a$ e $z$. Se $\{u,v\}$ não é aresta, $w(u,v)=\infty$.
+  - kind: def
+    title: Algoritmo de Dijkstra (slide 99)
+    body: |-
+      1. $L(a):=0$; $L(v):=\infty$ para $v\neq a$; $S:=\emptyset$.
+      2. Enquanto $z\notin S$:
+         - $u:=$ vértice fora de $S$ com $L(u)$ **mínimo**;
+         - $S:=S\cup\{u\}$;
+         - para cada $v\notin S$: se $L(u)+w(u,v)<L(v)$, então $L(v):=L(u)+w(u,v)$.
+      3. $L(z)$ é o comprimento do caminho mais curto de $a$ a $z$.
+
+      Guardando em cada actualização o **vértice anterior** (slides 101–102), reconstrói-se o caminho.
+  - kind: theorem
+    title: Complexidade (slide 103)
+    body: |-
+      O algoritmo de Dijkstra é **greedy** e usa $O(n^2)$ operações (adições e comparações) para encontrar o menor comprimento entre dois vértices num grafo conexo simples não orientado com $n$ vértices.
+  - kind: extra
+    title: Como apresentar no teste
+    body: |-
+      Faz uma tabela com uma coluna por iteração. Em cada coluna escreve o vértice que entra em $S$ e, para cada vértice, $L(v)$ e o anterior entre parênteses rectos: $5\,[d]$. Sublinha (ou marca) o valor quando o vértice fica fixo. No fim escreve: "caminho $a,\dots,z$, custo $L(z)$".
+
+example:
+  statement: '**Slides 98–100.** Aplique o algoritmo de Dijkstra ao grafo da Figura 14 para encontrar o caminho mais curto de $a$ a $z$.'
+  diagram:
+    type: table
+    head: ['$v$', 'inicial', '1.ª: $u=a$', '2.ª: $u=d$', '3.ª: $u=b$', '4.ª: $u=e$', '5.ª: $u=z$']
+    rows:
+      - ['$S$', '$\emptyset$', '$\{a\}$', '$\{a,d\}$', '$\{a,d,b\}$', '$\{a,d,b,e\}$', '$+z$']
+      - ['$a$', '0', '**0**', '0', '0', '0', '0']
+      - ['$b$', '$\infty$', '4 [a]', '4 [a]', '**4**', '4', '4']
+      - ['$c$', '$\infty$', '$\infty$', '$\infty$', '7 [b]', '7 [b]', '7']
+      - ['$d$', '$\infty$', '2 [a]', '**2**', '2', '2', '2']
+      - ['$e$', '$\infty$', '$\infty$', '5 [d]', '5 [d]', '**5**', '5']
+      - ['$z$', '$\infty$', '$\infty$', '$\infty$', '$\infty$', '6 [e]', '**6**']
+  steps:
+    - title: Início
+      body: '$L(a)=0$, todos os outros $\infty$, $S=\emptyset$. O mínimo fora de $S$ é $a$: entra em $S$.'
+      why: 'Começamos sempre pelo vértice de partida.'
+    - title: Iteração 1 (u = a)
+      body: 'Vizinhos de $a$: $L(b)=0+4=4\,[a]$, $L(d)=0+2=2\,[a]$. O menor fora de $S$ é $d$ (2).'
+      why: '$4<\infty$ e $2<\infty$: actualiza.'
+    - title: Iteração 2 (u = d)
+      body: '$d$ entra em $S$. Vizinho $e$: $2+3=5<\infty$, $L(e)=5\,[d]$. O menor fora de $S$ é $b$ (4).'
+      why: 'Só se actualizam vértices **fora** de $S$.'
+    - title: Iteração 3 (u = b)
+      body: '$b$ entra. $c$: $4+3=7\,[b]$. $e$: $4+3=7$, não é $<5$, fica $5$. Menor: $e$ (5).'
+      why: 'Só se troca quando o novo valor é **estritamente** menor.'
+    - title: Iteração 4 (u = e)
+      body: '$e$ entra. $z$: $5+1=6\,[e]$. Menor fora de $S$: $z$ (6) — entra e paramos.'
+      why: 'Quando $z$ entra em $S$, $L(z)$ é definitivo.'
+    - title: Ler o caminho
+      body: '$z\leftarrow e\leftarrow d\leftarrow a$: caminho $a,d,e,z$, custo 6.'
+      why: 'Segue os vértices anteriores de trás para a frente.'
+  answer: 'Caminho $a,d,e,z$; $L(z)=6$.'
+
+mistakes:
+  - wrong: 'Escolher o próximo vértice só entre os vizinhos do último.'
+    right: 'Escolhe o de menor $L$ entre **todos** os que estão fora de $S$.'
+  - wrong: 'Alterar o $L$ de um vértice que já está em $S$.'
+    right: 'Os vértices de $S$ estão fixos; nunca mais mudam.'
+  - wrong: 'Esquecer de anotar o vértice anterior.'
+    right: 'Sem ele sabes o custo mas não consegues dizer o caminho.'
+  - wrong: 'Somar o peso da aresta ao $L$ do vizinho em vez do $L(u)$.'
+    right: 'O candidato é $L(u)+w(u,v)$, com $u$ o vértice que acabou de entrar.'
+
+notebook:
+  - 'Início: $L(a)=0$, resto $\infty$, $S=\emptyset$'
+  - 'Iteração: $u$ = mínimo fora de $S$; $S\cup\{u\}$; $L(v)=\min\{L(v),L(u)+w(u,v)\}$'
+  - 'Anotar o anterior $[u]$ sempre que $L(v)$ desce'
+  - 'Pára quando $z$ entra em $S$ · greedy · $O(n^2)$'
+
+quiz:
+  - q: 'Em cada iteração, o vértice que entra em $S$ é:'
+    options: ['o vizinho mais próximo do último', 'o de menor $L$ fora de $S$', 'o de maior grau', 'o seguinte por ordem alfabética']
+    correct: 1
+    explain: 'Slide 99.'
+  - q: 'Se $L(u)=5$, $w(u,v)=3$ e $L(v)=7$, o novo $L(v)$ é:'
+    options: ['7', '8', '5', '3']
+    correct: 0
+    explain: '$5+3=8$ não é menor do que 7.'
+  - q: 'O algoritmo de Dijkstra usa:'
+    options: ['$O(n)$ operações', '$O(n^2)$ operações', '$O(2^n)$ operações', '$O(n!)$ operações']
+    correct: 1
+    explain: 'Slide 103.'
+  - q: 'Dijkstra é um algoritmo:'
+    options: ['greedy', 'de força bruta', 'recursivo de Euler', 'de coloração']
+    correct: 0
+    explain: 'Escolhe sempre o mínimo local.'
+
+bank:
+  - type: input
+    q: 'Na Figura 14, qual é $L(c)$ no fim?'
+    answer: ['7']
+    explain: '$a,b,c$: $4+3$.'
+  - q: 'Dijkstra funciona correctamente com pesos:'
+    options: ['negativos', 'não negativos', 'só iguais a 1', 'complexos']
+    correct: 1
+    explain: 'O problema exige $w\geq0$.'
+  - type: input
+    q: 'No grafo da ficha 3.6, qual o custo mínimo de $A$ a $C$?'
+    answer: ['4']
+    explain: '$A,B,C$: $2+2$.'
+
+exercises:
+  - id: dj-1
+    level: 2
+    source: 'Ficha 3.6'
+    statement: 'Aplique Dijkstra para o caminho de menor custo entre $A$ e $E$, com custos $AB=2$, $AC=5$, $BC=2$, $BD=4$, $CD=5$, $CE=5$, $DE=2$. Descreva o caminho e o custo. Indique também o caminho de menor custo entre $A$ e $C$.'
+    diagram:
+      type: graph
+      nodes: [{id: A, x: 0, y: 100}, {id: B, x: 100, y: 100}, {id: C, x: 50, y: 50}, {id: E, x: 0, y: 0}, {id: D, x: 100, y: 0}]
+      edges: [[A, B, 2], [A, C, 5], [B, C, 2], [B, D, 4], [C, E, 5], [C, D, 5], [E, D, 2]]
+    hint1: 'Depois de $A$ entra $B$ (2).'
+    hint2: 'Com $B$: $L(C)=4\,[B]$, $L(D)=6\,[B]$.'
+    solution:
+      - 'Iter. 1 ($A$): $L(B)=2\,[A]$, $L(C)=5\,[A]$.'
+      - 'Iter. 2 ($B$): $L(C)=\min(5,2+2)=4\,[B]$; $L(D)=2+4=6\,[B]$.'
+      - 'Iter. 3 ($C$, 4): $L(D)=\min(6,9)=6$; $L(E)=4+5=9\,[C]$.'
+      - 'Iter. 4 ($D$, 6): $L(E)=\min(9,6+2)=8\,[D]$. Iter. 5: entra $E$ (8).'
+      - '$A\to E$: $E\leftarrow D\leftarrow B\leftarrow A$, caminho $A,B,D,E$, custo **8**. $A\to C$: $A,B,C$, custo **4**.'
+    answer: '$A,B,D,E$ (8); $A,B,C$ (4).'
+  - id: dj-2
+    level: 3
+    source: 'Ficha 3.11'
+    statement: 'Aplique Dijkstra para o caminho de menor custo entre $a$ e $g$, com custos $ab=5$, $ac=10$, $bc=15$, $bd=5$, $cd=7$, $bf=6$, $cg=12$, $ce=30$, $df=9$, $dg=8$, $fg=14$, $eg=20$.'
+    diagram:
+      type: graph
+      nodes: [{id: a, x: 50, y: 100}, {id: b, x: 15, y: 70}, {id: c, x: 85, y: 70}, {id: d, x: 50, y: 40}, {id: e, x: 100, y: 30}, {id: f, x: 15, y: 0}, {id: g, x: 85, y: 0}]
+      edges: [[a, b, 5], [a, c, 10], [b, c, 15], [b, d, 5], [c, d, 7], [b, f, 6], [c, g, 12], [c, e, 30], [d, f, 9], [d, g, 8], [f, g, 14], [e, g, 20]]
+    hint1: 'Entram, por ordem: $a$ (0), $b$ (5), depois $c$ e $d$ empatados a 10.'
+    hint2: 'Com $d$: $L(g)=10+8=18$, melhor do que $22$ (via $c$).'
+    solution:
+      - 'Iter. 1 ($a$, 0): $L(b)=5\,[a]$, $L(c)=10\,[a]$.'
+      - 'Iter. 2 ($b$, 5): $L(c)=\min(10,20)=10$; $L(d)=10\,[b]$; $L(f)=11\,[b]$.'
+      - 'Iter. 3 ($c$, 10): $L(d)=\min(10,17)=10$; $L(e)=40\,[c]$; $L(g)=22\,[c]$.'
+      - 'Iter. 4 ($d$, 10): $L(f)=\min(11,19)=11$; $L(g)=\min(22,18)=18\,[d]$.'
+      - 'Iter. 5 ($f$, 11): $L(g)=\min(18,25)=18$. Iter. 6: entra $g$ (18).'
+      - 'Caminho: $g\leftarrow d\leftarrow b\leftarrow a$: $a,b,d,g$, custo **18**.'
+    answer: '$a,b,d,g$; custo 18.'
+  - id: dj-3
+    level: 1
+    statement: 'No grafo com custos $ab=3$, $ac=1$, $bc=1$, $bd=2$, $cd=5$, $dz=1$, $cz=7$, aplique Dijkstra de $a$ para $z$.'
+    hint1: 'Primeiro entra $c$ (1).'
+    hint2: 'Via $c$, $L(b)=2$.'
+    solution:
+      - '$a$: $L(b)=3$, $L(c)=1$. Entra $c$: $L(b)=\min(3,2)=2\,[c]$, $L(d)=6\,[c]$, $L(z)=8\,[c]$.'
+      - 'Entra $b$ (2): $L(d)=\min(6,4)=4\,[b]$. Entra $d$ (4): $L(z)=\min(8,5)=5\,[d]$. Entra $z$.'
+      - 'Caminho $a,c,b,d,z$, custo **5**.'
+    answer: '$a,c,b,d,z$; 5.'
+  - id: dj-4
+    level: 1
+    source: 'Parte II, slide 102'
+    statement: 'Na Figura 14, indique para cada vértice a distância mínima a $a$ e o vértice anterior no caminho.'
+    hint1: 'Usa a tabela do exemplo.'
+    hint2: 'O anterior é o que está entre parênteses rectos na última actualização.'
+    solution:
+      - '$a$: 0, —; $b$: 4, $a$; $c$: 7, $b$; $d$: 2, $a$; $e$: 5, $d$; $z$: 6, $e$.'
+    answer: 'Ver resolução.'
+  - id: dj-5
+    level: 2
+    statement: 'Justifique: num passo de Dijkstra, um vértice de $S$ nunca vê o seu $L$ diminuir.'
+    hint1: 'Todos os pesos são $\geq0$.'
+    hint2: 'Quando $u$ entra em $S$, todos os outros fora de $S$ têm $L\geq L(u)$.'
+    solution:
+      - 'Quando $u$ entra em $S$, $L(u)$ é o menor entre os de fora. Qualquer outro caminho até $u$ passaria por um vértice $x$ fora de $S$ com $L(x)\geq L(u)$ e depois somaria pesos $\geq0$.'
+      - 'Logo nenhum caminho dá menos do que $L(u)$: o valor é definitivo. (Por isso o algoritmo não funciona com pesos negativos.)'
+    answer: 'Porque os pesos são não negativos.'
+  - id: dj-6
+    level: 2
+    statement: 'Com os custos $AB=4$, $AC=2$, $BC=1$, $BD=5$, $CD=8$, $CE=10$, $DE=2$, $DZ=6$, $EZ=2$, encontre o caminho mais curto de $A$ a $Z$.'
+    hint1: 'Entram $A$, $C$ (2), $B$ (3).'
+    hint2: 'Via $B$: $L(D)=8$.'
+    solution:
+      - '$A$: $L(B)=4$, $L(C)=2$. Entra $C$: $L(B)=3\,[C]$, $L(D)=10\,[C]$, $L(E)=12\,[C]$.'
+      - 'Entra $B$ (3): $L(D)=8\,[B]$. Entra $D$ (8): $L(E)=10\,[D]$, $L(Z)=14\,[D]$.'
+      - 'Entra $E$ (10): $L(Z)=12\,[E]$. Entra $Z$ (12).'
+      - 'Caminho $A,C,B,D,E,Z$, custo **12**.'
+    answer: '$A,C,B,D,E,Z$; 12.'
+  - id: dj-7
+    level: 1
+    source: 'Parte II, slide 103'
+    statement: 'Quantas operações, em ordem de grandeza, usa Dijkstra num grafo com 100 vértices? E se os vértices duplicarem?'
+    hint1: '$O(n^2)$.'
+    hint2: '$(2n)^2=4n^2$.'
+    solution:
+      - 'Da ordem de $100^2=10\,000$ operações.'
+      - 'Com $200$ vértices, cerca de $4$ vezes mais ($40\,000$).'
+    answer: '$\sim10^4$; quadruplica.'
+  - id: dj-8
+    level: 2
+    source: 'Ficha 3.6'
+    statement: 'No grafo da ficha 3.6, quais são as distâncias mínimas de $A$ a todos os vértices?'
+    hint1: 'Já tens a tabela do exercício dj-1.'
+    hint2: 'Lê a última coluna.'
+    solution:
+      - '$L(A)=0$, $L(B)=2$, $L(C)=4$, $L(D)=6$, $L(E)=8$.'
+      - 'Caminhos: $B$: $A,B$; $C$: $A,B,C$; $D$: $A,B,D$; $E$: $A,B,D,E$.'
+    answer: '0, 2, 4, 6, 8.'

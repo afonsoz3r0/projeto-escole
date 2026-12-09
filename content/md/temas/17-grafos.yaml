@@ -1,0 +1,255 @@
+# Tema 17 — Grafos: conceitos, graus e grafos especiais (Parte II, slides 43–55)
+id: grafos
+order: 17
+title: Grafos — conceitos, graus e tipos
+short: Grafos e graus
+part: Grafos
+slides: 'Parte II, slides 43–55 (ficha 3)'
+minutes: 60
+
+oneLiner: 'Um grafo é um conjunto de **vértices** (pontos) ligados por **arestas** (linhas); o **grau** de um vértice é o número de arestas que lá chegam, e a soma dos graus é sempre o **dobro** do número de arestas.'
+
+intuition:
+  analogy: |-
+    Pensa numa **rede de amizades**: cada pessoa é um **vértice** e cada amizade é uma **aresta**. O **grau** de uma pessoa é o número de amigos que tem.
+
+    Se somares os amigos de toda a gente, cada amizade é contada **duas vezes** (uma por cada amigo). Por isso
+    $$\sum_v\deg(v)=2e.$$
+    É o **teorema do aperto de mão** (handshaking): numa festa, a soma dos apertos de mão de cada pessoa é o dobro do número de apertos de mão.
+
+    Consequência: a soma dos graus é **par**, logo o número de vértices com grau **ímpar** tem de ser **par**.
+
+    Se as ligações tiverem sentido (A segue B no Instagram, mas B não segue A), usamos **arcos** $(a,b)$ com seta: é um grafo **orientado**.
+  diagram:
+    type: graph
+    nodes: [{id: A, x: 0, y: 60}, {id: B, x: 45, y: 100}, {id: C, x: 100, y: 60}, {id: D, x: 80, y: 0}, {id: E, x: 20, y: 0}]
+    edges: [[A, B], [A, C], [A, D], [B, C], [B, E], [C, E], [C, D]]
+  caption: 'Ficha 3.1 (a): $\deg(A)=3$, $\deg(B)=3$, $\deg(C)=4$, $\deg(D)=\deg(E)=2$. Soma $14=2\cdot7$ arestas.'
+
+formal:
+  - kind: def
+    title: Grafo (slide 43)
+    body: |-
+      Um **grafo** $G=(V,E)$ é formado por um conjunto não vazio $V$ de **vértices** e um conjunto $E$ de **arestas**; cada aresta é definida por um ou dois vértices de $V$.
+      - Grafo **não orientado**: a aresta é um conjunto, $\{a,b\}$.
+      - Grafo **orientado**: cada aresta chama-se **arco** e é um par ordenado, $(a,b)$.
+  - kind: def
+    title: Tipos de grafos (slide 44)
+    body: |-
+      Ver a tabela abaixo: o que distingue cada tipo é haver ou não arestas múltiplas e lacetes.
+
+      **Grafo de precedência** (slide 45): cada instrução é um vértice e há um arco $u\to v$ se $v$ não pode ser executada antes de $u$.
+    diagram:
+      type: table
+      head: ['Tipo', 'Ligação entre vértices', 'Múltiplas', 'Lacetes']
+      rows:
+        - ['grafo simples', 'arestas', 'não', 'não']
+        - ['multigrafo', 'arestas', 'sim', 'não']
+        - ['pseudografo', 'arestas', 'sim', 'sim']
+        - ['grafo simples orientado', 'arcos', 'não', 'não']
+        - ['grafo orientado', 'arcos', 'não', 'sim']
+        - ['multigrafo orientado', 'arcos', 'sim', 'sim']
+  - kind: def
+    title: Adjacência e grau (slides 47–48)
+    body: |-
+      **Não orientado**: se $\{u,v\}\in E$, $u$ e $v$ são **adjacentes** e a aresta é **incidente** em $u$ e $v$. O **grau** $\deg(v)$ é o número de arestas incidentes em $v$; um **lacete** conta **2**. $\deg(v)=0$: vértice **isolado**; $\deg(v)=1$: vértice **pendente**.
+
+      **Orientado**: em $(u,v)$, $u$ é o vértice inicial e $v$ o final. **Grau de entrada** $\deg^-(v)$ = arcos que **chegam** a $v$; **grau de saída** $\deg^+(v)$ = arcos que **saem** de $v$. Um lacete conta 1 em cada.
+  - kind: theorem
+    title: Teorema do aperto de mão e corolário (slides 49–51)
+    body: |-
+      Se $G=(V,E)$ é não orientado com $e$ arestas (vale também para pseudografos):
+      $$2e=\sum_{v\in V}\deg(v).$$
+      **Corolário**: o número de vértices de grau ímpar é **par**.
+
+      Se $G$ é orientado: $\displaystyle|E|=\sum_{v\in V}\deg^-(v)=\sum_{v\in V}\deg^+(v)$.
+  - kind: def
+    title: Grafos simples especiais (slide 52)
+    body: |-
+      - $K_n$, **grafo completo**: todos os pares de vértices distintos são adjacentes. Tem $\frac{n(n-1)}2$ arestas.
+      - $C_n$, **ciclo** ($n\geq3$): $v_1v_2,\ v_2v_3,\dots,v_{n-1}v_n,\ v_nv_1$. Tem $n$ arestas.
+      - $W_n$, **roda** ($n\geq3$): $C_n$ mais um vértice $v_{n+1}$ ligado a todos. Tem $n+1$ vértices e $2n$ arestas.
+      - $Q_n$, **$n$-cubo**: vértices são as $2^n$ strings binárias de comprimento $n$; adjacentes se diferem **num único bit**. Tem $n2^{n-1}$ arestas.
+  - kind: def
+    title: Bipartido, subgrafo e união (slides 53–55)
+    body: |-
+      $G$ simples é **bipartido** se $V=V_1\cup V_2$, $V_1\cap V_2=\emptyset$, e toda a aresta liga um vértice de $V_1$ a um de $V_2$ (não há arestas dentro de $V_1$ nem dentro de $V_2$).
+
+      **Teoremas**: $G$ é bipartido sse se pode colorir com **2 cores** sem vértices adjacentes da mesma cor; sse **não tem circuitos de comprimento ímpar**.
+
+      $K_{m,n}$, **bipartido completo**: $|V_1|=m$, $|V_2|=n$, cada vértice de $V_1$ ligado a todos de $V_2$. Tem $mn$ arestas.
+
+      **Subgrafo**: $H=(W,F)$ com $W\subseteq V$, $F\subseteq E$. **União**: $G_1\cup G_2=(V_1\cup V_2,E_1\cup E_2)$.
+
+example:
+  statement: '**Ficha 3.1 (i).** Para o grafo (a) da figura acima, descreva $V$ e $E$, indique o grau de cada vértice e confirme o teorema do aperto de mão.'
+  steps:
+    - title: Conjunto dos vértices
+      body: '$V=\{A,B,C,D,E\}$.'
+      why: 'São os pontos do desenho.'
+    - title: Conjunto das arestas
+      body: '$E=\{\{A,B\},\{A,C\},\{A,D\},\{B,C\},\{B,E\},\{C,D\},\{C,E\}\}$: 7 arestas.'
+      why: 'Grafo não orientado: cada aresta é um conjunto de dois vértices. Atenção às que se cruzam no desenho ($A$–$D$ e $B$–$E$): o cruzamento **não** é vértice.'
+    - title: Graus
+      body: '$\deg(A)=3$, $\deg(B)=3$, $\deg(C)=4$, $\deg(D)=2$, $\deg(E)=2$.'
+      why: 'Contar, para cada vértice, as arestas onde ele aparece.'
+    - title: Confirmar
+      body: '$3+3+4+2+2=14=2\cdot7$ ✓. Há 2 vértices de grau ímpar ($A$, $B$): um número par ✓.'
+      why: 'Teorema do aperto de mão e corolário.'
+  answer: '7 arestas; graus 3, 3, 4, 2, 2.'
+
+mistakes:
+  - wrong: 'Contar um lacete como grau 1 num grafo não orientado.'
+    right: 'Um lacete $\{v,v\}$ conta **2** para $\deg(v)$.'
+  - wrong: 'Ver um vértice onde duas arestas se cruzam no desenho.'
+    right: 'Os vértices são só os pontos marcados. Um cruzamento não é vértice.'
+  - wrong: 'Dizer que $W_n$ tem $n$ vértices.'
+    right: '$W_n$ é $C_n$ mais o centro: $n+1$ vértices e $2n$ arestas.'
+  - wrong: 'Achar que um grafo com um triângulo pode ser bipartido.'
+    right: 'Um circuito de comprimento ímpar impede a 2-coloração: não é bipartido.'
+
+notebook:
+  - '$\sum\deg(v)=2e$ · nº de vértices de grau ímpar é par'
+  - 'Orientado: $\sum\deg^-=\sum\deg^+=|E|$'
+  - '$K_n$: $\frac{n(n-1)}2$ arestas · $C_n$: $n$ · $W_n$: $2n$ · $Q_n$: $n2^{n-1}$ · $K_{m,n}$: $mn$'
+  - 'Bipartido ⇔ 2 cores ⇔ sem circuitos ímpares'
+  - 'Simples: sem múltiplas nem lacetes · multigrafo: múltiplas · pseudografo: múltiplas e lacetes'
+
+quiz:
+  - q: 'Um grafo tem vértices de graus $3,3,2,2,2$. Quantas arestas tem?'
+    options: ['5', '6', '12', '10']
+    correct: 1
+    explain: '$12/2=6$.'
+  - q: 'Quantas arestas tem $K_6$?'
+    options: ['6', '12', '15', '30']
+    correct: 2
+    explain: '$\frac{6\cdot5}2=15$.'
+  - q: 'Qual destes **não** é bipartido?'
+    options: ['$C_6$', '$K_{2,3}$', '$C_5$', '$Q_3$']
+    correct: 2
+    explain: '$C_5$ é um circuito de comprimento ímpar.'
+  - q: 'Um grafo que admite arestas múltiplas e lacetes é um:'
+    options: ['grafo simples', 'multigrafo', 'pseudografo', 'grafo bipartido']
+    correct: 2
+    explain: 'Slide 44.'
+  - q: 'Num grafo orientado, $\sum_v\deg^+(v)$ é igual a:'
+    options: ['$2|E|$', '$|E|$', '$|V|$', '$\sum_v\deg^-(v)+|E|$']
+    correct: 1
+    explain: 'Cada arco sai de um só vértice.'
+
+bank:
+  - type: input
+    q: 'Quantas arestas tem $W_5$?'
+    answer: ['10']
+    explain: '$2n=10$.'
+  - type: input
+    q: 'Quantas arestas tem $Q_3$?'
+    answer: ['12']
+    explain: '$3\cdot2^2=12$.'
+  - q: 'Pode existir um grafo **simples** com graus $3,3,3,1$?'
+    options: ['Sim', 'Não']
+    correct: 1
+    explain: 'A soma (10) é par, mas não chega: com 4 vértices, um vértice de grau 3 liga-se a **todos** os outros, incluindo o de grau 1. Três vértices de grau 3 dariam grau 3 ao último. Soma par é condição necessária, não suficiente.'
+  - q: 'Um vértice de grau 1 diz-se:'
+    options: ['isolado', 'pendente', 'de corte', 'folha de Euler']
+    correct: 1
+    explain: 'Slide 47.'
+
+exercises:
+  - id: gr-1
+    level: 1
+    source: 'Ficha 3.9'
+    statement: 'Existe um grafo (não orientado) com seis vértices, dos quais três têm grau 2 e os restantes três têm grau 1? Se sim, esboce-o.'
+    hint1: 'Soma os graus.'
+    hint2: 'Corolário do aperto de mão.'
+    solution:
+      - 'Soma dos graus: $3\cdot2+3\cdot1=9$, que é ímpar.'
+      - 'Mas $\sum\deg(v)=2e$ tem de ser par. Equivalente: teria 3 vértices de grau ímpar, número ímpar.'
+      - 'Logo **não existe** tal grafo.'
+    answer: 'Não existe (soma dos graus ímpar).'
+  - id: gr-2
+    level: 1
+    statement: 'Um grafo simples tem 10 vértices, todos de grau 6. Quantas arestas tem?'
+    hint1: '$2e=\sum\deg(v)$.'
+    hint2: '$\sum\deg(v)=10\cdot6$.'
+    solution:
+      - '$2e=60$, logo $e=30$.'
+    answer: '30 arestas.'
+  - id: gr-3
+    level: 1
+    source: 'Parte II, slide 52'
+    statement: 'Indique o número de vértices e de arestas de $K_5$, $C_7$, $W_4$, $Q_3$ e $K_{3,5}$.'
+    hint1: 'Usa as fórmulas do caderno.'
+    hint2: '$W_n$ tem $n+1$ vértices; $Q_n$ tem $2^n$.'
+    solution:
+      - '$K_5$: 5 vértices, $\frac{5\cdot4}2=10$ arestas. $C_7$: 7 e 7.'
+      - '$W_4$: 5 vértices, 8 arestas. $Q_3$: 8 vértices, $3\cdot4=12$ arestas.'
+      - '$K_{3,5}$: 8 vértices, $15$ arestas.'
+    answer: '(5,10), (7,7), (5,8), (8,12), (8,15).'
+  - id: gr-4
+    level: 2
+    source: 'Ficha 3.2 d)'
+    statement: 'O grafo $G$ com $V=\{a,b,c,d,e,f\}$ e arestas $ab,ae,bc,bd,be,bf,ce,de,ef$ é bipartido?'
+    diagram:
+      type: graph
+      nodes: [{id: a, x: 15, y: 100}, {id: b, x: 50, y: 75}, {id: c, x: 85, y: 100}, {id: d, x: 0, y: 30}, {id: e, x: 50, y: 0}, {id: f, x: 100, y: 30}]
+      edges: [[a, b], [a, e], [c, b], [c, e], [d, b], [d, e], [b, f], [f, e], [b, e]]
+    hint1: 'Procura um triângulo.'
+    hint2: '$a$, $b$, $e$.'
+    solution:
+      - '$a$–$b$–$e$–$a$ é um circuito de comprimento 3 (ímpar).'
+      - 'Um grafo bipartido não tem circuitos de comprimento ímpar (com 2 cores, $a$, $b$, $e$ teriam de ter 3 cores diferentes). Logo $G$ **não é bipartido**.'
+    answer: 'Não (triângulo $a,b,e$).'
+  - id: gr-5
+    level: 2
+    statement: 'Mostre que $C_6$ é bipartido e que $C_5$ não é.'
+    hint1: 'Pinta os vértices alternadamente.'
+    hint2: 'Em $C_5$, o 5.º vértice é vizinho do 1.º.'
+    solution:
+      - '$C_6$: $v_1,v_3,v_5$ de azul e $v_2,v_4,v_6$ de vermelho. Cada aresta liga um ímpar a um par: bipartido com $V_1=\{v_1,v_3,v_5\}$, $V_2=\{v_2,v_4,v_6\}$.'
+      - '$C_5$: alternando, $v_1$ azul, $v_2$ verm., $v_3$ azul, $v_4$ verm., $v_5$ azul; mas $v_5v_1$ liga dois azuis. É um circuito ímpar: não é bipartido.'
+    answer: '$C_n$ é bipartido sse $n$ é par.'
+  - id: gr-6
+    level: 1
+    statement: 'Num grafo orientado com $V=\{a,b,c\}$ e arcos $(a,b),(a,c),(b,c),(c,a),(c,c)$, calcule $\deg^-$ e $\deg^+$ de cada vértice e confirme o teorema.'
+    diagram:
+      type: graph
+      directed: true
+      nodes: [{id: a, x: 0, y: 20}, {id: b, x: 50, y: 100}, {id: c, x: 100, y: 20}]
+      edges: [[a, b], [a, c], [b, c], [c, a], [c, c]]
+    hint1: '$\deg^+$: setas que saem; $\deg^-$: setas que chegam.'
+    hint2: 'O lacete $(c,c)$ conta 1 em cada.'
+    solution:
+      - '$a$: $\deg^+=2$, $\deg^-=1$. $b$: $\deg^+=1$, $\deg^-=1$. $c$: $\deg^+=2$ ($(c,a),(c,c)$), $\deg^-=3$ ($(a,c),(b,c),(c,c)$).'
+      - '$\sum\deg^+=5=\sum\deg^-=|E|$ ✓.'
+    answer: 'Ambas as somas dão 5.'
+  - id: gr-7
+    level: 2
+    source: 'Parte II, slide 52'
+    statement: 'Desenhe $Q_2$ e $Q_3$ e indique o grau de cada vértice de $Q_n$.'
+    hint1: 'Vértices de $Q_2$: 00, 01, 10, 11.'
+    hint2: 'Uma string de $n$ bits pode mudar em $n$ posições.'
+    solution:
+      - '$Q_2$: 00–01, 00–10, 01–11, 10–11 (um quadrado).'
+      - '$Q_3$: 8 vértices (000 a 111), um cubo: cada um ligado aos 3 que diferem num bit.'
+      - 'Em $Q_n$, cada vértice tem grau $n$. Então $2e=n2^n$, ou seja, $e=n2^{n-1}$.'
+    answer: 'Grau $n$; $n2^{n-1}$ arestas.'
+  - id: gr-8
+    level: 3
+    statement: 'Um grafo simples tem 15 arestas e todos os vértices têm grau 3 ou 5. Se há 4 vértices de grau 5, quantos vértices tem?'
+    hint1: '$2e=30$.'
+    hint2: '$4\cdot5+3k=30$.'
+    solution:
+      - '$\sum\deg=30$. Os 4 de grau 5 dão 20; faltam $10$ para os de grau 3: $3k=10$.'
+      - '$k=10/3$ não é inteiro: **é impossível**. Não existe tal grafo.'
+    answer: 'Não existe.'
+  - id: gr-9
+    level: 2
+    source: 'Parte II, slide 54'
+    statement: 'Esboce $K_{2,3}$ e $K_{3,3}$ e indique o número de arestas e o grau de cada vértice.'
+    hint1: 'Dois grupos; cada vértice de um grupo liga a todos do outro.'
+    hint2: 'Em $K_{m,n}$, os vértices do lado $m$ têm grau $n$.'
+    solution:
+      - '$K_{2,3}$: lados $\{a_1,a_2\}$ e $\{b_1,b_2,b_3\}$; $2\cdot3=6$ arestas; $\deg(a_i)=3$, $\deg(b_j)=2$.'
+      - '$K_{3,3}$: $9$ arestas; todos os vértices de grau 3.'
+    answer: '$K_{2,3}$: 6 arestas; $K_{3,3}$: 9 arestas.'
