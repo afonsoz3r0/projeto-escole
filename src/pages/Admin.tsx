@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { fmt1, topics } from '../lib/content'
+import { topics as mdTopics } from '../md/lib/content'
+import { mastery as mdMastery } from '../md/lib/progress'
 import { dataPT, mastery, req, useAccount, type Progress } from '../lib/account'
 import { ICheck, IUser, IX, ILock } from '../components/Icons'
 import { Eyebrow, Ring } from '../components/Ui'
@@ -14,9 +16,11 @@ const gerarPass = () => {
   const r = crypto.getRandomValues(new Uint8Array(10))
   return Array.from(r, (b) => a[b % a.length]).join('').replace(/(.{5})/, '$1-')
 }
+/** Resumo de todas as disciplinas juntas (AM + MD). */
 function resumo(p: Progress | null) {
-  const m = Math.round(topics.reduce((s, t) => s + mastery(t, p?.topics?.[t.id]), 0) / Math.max(1, topics.length))
-  const ex = topics.reduce((s, t) => s + Object.values(p?.topics?.[t.id]?.exercises ?? {}).filter(Boolean).length, 0)
+  const pct = [...topics.map((t) => mastery(t, p?.topics?.[t.id])), ...mdTopics.map((t) => mdMastery(t, p?.topics?.[t.id]))]
+  const m = Math.round(pct.reduce((s, x) => s + x, 0) / Math.max(1, pct.length))
+  const ex = [...topics, ...mdTopics].reduce((s, t) => s + Object.values(p?.topics?.[t.id]?.exercises ?? {}).filter(Boolean).length, 0)
   return { m, ex, plano: Object.values(p?.plano ?? {}).filter(Boolean).length }
 }
 const STATUS = {

@@ -2,7 +2,7 @@ import { parse } from 'yaml'
 import type { DecorarSecao, FormulaSection, Plano, Professores, Provas, Topic, Exercise } from './types'
 
 // Todos os temas: basta criar um novo ficheiro .yaml em content/temas/ e aparece no site.
-const topicFiles = import.meta.glob('../../content/temas/*.yaml', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
+const topicFiles = import.meta.glob('../../content/am/temas/*.yaml', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
 
 /** Erros de YAML (ex.: depois de editares um ficheiro). O site mostra-os num aviso em vez de ficar em branco. */
 export const contentErrors: string[] = []
@@ -22,11 +22,11 @@ export const chapters = [
   { n: 5 as const, title: 'Cálculo diferencial em ℝⁿ', short: 'Cap. 5 · Várias variáveis' },
 ]
 
-import formularioRaw from '../../content/formulario.yaml?raw'
-import provasRaw from '../../content/provas.yaml?raw'
-import planoRaw from '../../content/plano.yaml?raw'
-import decorarRaw from '../../content/decorar.yaml?raw'
-import professoresRaw from '../../content/professores.yaml?raw'
+import formularioRaw from '../../content/am/formulario.yaml?raw'
+import provasRaw from '../../content/am/provas.yaml?raw'
+import planoRaw from '../../content/am/plano.yaml?raw'
+import decorarRaw from '../../content/am/decorar.yaml?raw'
+import professoresRaw from '../../content/am/professores.yaml?raw'
 
 function safe<T>(name: string, raw: string, fallback: T): T {
   try { return parse(raw) as T } catch (e) { contentErrors.push(`${name}: ${(e as Error).message.split('\n')[0]}`); return fallback }

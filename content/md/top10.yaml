@@ -1,0 +1,62 @@
+# Os 10 tipos de exercício mais prováveis, a partir das fichas dos slides (1.x a 5.x).
+# "exercise" é o id de um exercício de um tema.
+- rank: 1
+  title: Operações entre conjuntos concretos
+  why: 'Ficha 1.1: aparece logo na primeira ficha e quase de certeza no exame. Pontos garantidos se não te esqueceres do universo $U$.'
+  topic: conjuntos
+  exercise: conj-1
+  pattern: 'Escreve $U$, $A$ e $B$ alinhados → $\cup$, $\cap$, $\setminus$ → complementares no fim, sempre em relação a $U$ (usa De Morgan para poupar contas).'
+- rank: 2
+  title: Problema de contagem com inclusão–exclusão
+  why: 'Ficha 1.5 e formulário oficial: a fórmula de $|A\cup B|$ e $|A\cup B\cup C|$ está lá por alguma razão.'
+  topic: cardinalidade
+  exercise: card-3
+  pattern: 'Dar nomes aos conjuntos → Venn → **começar pelo meio** → "apenas" = tirar o meio → "nenhum" = total − união → verificar que as zonas somam o total.'
+- rank: 3
+  title: Classificar uma relação (R, S, AS, T)
+  why: 'Fichas 2.2, 2.3, 2.5, 2.7 e 2.11. É o exercício mais repetido das fichas.'
+  topic: relacoes
+  exercise: rel-7
+  pattern: 'Desenha as setas. R: todos os laços? S: toda a seta tem volta? AS: alguma ida-e-volta entre diferentes? T: todo o caminho de 2 setas tem atalho? Para "não", dá um contraexemplo.'
+- rank: 4
+  title: Composição, potências e fecho transitivo
+  why: 'Slides 28 e 33 (exemplos para resolver nas aulas) + produto booleano no formulário.'
+  topic: composicao
+  exercise: comp-7
+  pattern: 'Tabela "de onde se vai" → $R^{n+1}=R^n\circ R$ → parar quando não aparecem pares novos → $R^*=R\cup\dots\cup R^n$. Com matrizes: $M_{S\circ R}=M_R\odot M_S$.'
+- rank: 5
+  title: Congruências e classes de equivalência
+  why: 'Fichas 2.4, 2.5 e 2.12; o professor dedica 7 slides a isto.'
+  topic: equivalencia
+  exercise: eq-3
+  pattern: 'Resto entre $0$ e $m-1$ → $a\equiv b\iff m\mid(a-b)$ → uma classe por resto → as classes são uma partição.'
+- rank: 6
+  title: Diagrama de Hasse + máximo/mínimo/maximais
+  why: 'Fichas 2.9 e 2.10 e os exemplos dos slides 46–51.'
+  topic: ordens
+  exercise: ord-5
+  pattern: 'Verificar ordem parcial → por níveis → só ligações diretas → maximais (nada acima), minimais (nada abaixo) → há máximo só se houver um único maximal acima de todos.'
+- rank: 7
+  title: Tabelas de verdade
+  why: 'Fichas 3.3 e 3.4 e slide 68. É a base de toda a lógica.'
+  topic: logica
+  exercise: lp-5
+  pattern: '$2^n$ linhas pela ordem VV, VF, FV, FF → colunas auxiliares de dentro para fora → $\to$ só é F em V→F.'
+- rank: 8
+  title: Provar equivalências com o formulário
+  why: 'Ficha 3.5 (7 alíneas!) e slide 73. Pede "usando as propriedades do formulário".'
+  topic: tautologias
+  exercise: taut-9
+  pattern: 'Tirar $\to$ e $\leftrightarrow$ → De Morgan para dentro → distributiva → simplificar com $P\wedge\neg P\equiv\mathbf F$ → escrever o nome da lei em cada passo.'
+- rank: 9
+  title: Validar uma argumentação com regras de inferência
+  why: 'Fichas 4.1 a 4.4. A tabela de regras está no formulário.'
+  topic: inferencia
+  exercise: inf-4
+  pattern: 'Numerar premissas → Simplificação para separar $\wedge$ → MP / MT / SD para avançar → indicar sempre (Regra, linhas). Para falácia: valores com premissas V e conclusão F.'
+- rank: 10
+  title: Prova por indução de uma soma
+  why: 'Fichas 5.1 e 5.2 e slide 91. Estrutura fixa = pontos fáceis.'
+  topic: inducao
+  exercise: ind-4
+  pattern: '**Base** → **H.I.** (supor $P(n)$) → **Tese** ($P(n+1)$) → soma até $n+1$ = (soma até $n$) + último termo → usar H.I. → álgebra → conclusão.'

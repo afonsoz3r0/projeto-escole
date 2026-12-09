@@ -1,0 +1,306 @@
+# Tema 8 — Tautologias e equivalências (slides 69–76)
+id: tautologias
+order: 8
+title: Tautologias e equivalências lógicas
+short: Tautologias e equivalências
+part: Lógica
+slides: '69–76, ficha 3.4–3.5'
+minutes: 60
+
+oneLiner: 'Uma tautologia é uma fórmula que dá **sempre V**; duas fórmulas são **equivalentes** ($\equiv$) quando dão sempre o mesmo valor, e prova-se isso com tabelas ou "reescrevendo" com as leis do formulário.'
+
+intuition:
+  analogy: |-
+    Pensa nas leis do formulário como as regras de **simplificar frações**: $\frac{6}{8}=\frac{3}{4}$ porque podes dividir em cima e em baixo por 2. Aqui fazes o mesmo com fórmulas: trocas um pedaço por outro equivalente, **um passo de cada vez**, e escreves ao lado o nome da lei.
+
+    - **Tautologia**: "Amanhã chove ou não chove", sempre verdadeira.
+    - **Contradição**: "Chove e não chove", sempre falsa.
+    - **Contingência**: tudo o resto (depende).
+
+    Duas maneiras de provar $A\equiv B$:
+    1. **Tabela de verdade**: as colunas de $A$ e $B$ são iguais em todas as linhas.
+    2. **Cadeia de equivalências**: $A\equiv\dots\equiv\dots\equiv B$, justificando cada passo com o formulário.
+  diagram:
+    type: flow
+    nodes: ['$\neg(P\to Q)$', '$\neg(\neg P\vee Q)$', '$\neg\neg P\wedge\neg Q$', '$P\wedge\neg Q$']
+  caption: 'Uma cadeia de equivalências (slide 73): condicional → De Morgan → dupla negação.'
+
+formal:
+  - kind: def
+    title: Tautologia, contradição, contingência (slide 69)
+    body: |-
+      Uma proposição composta é uma **tautologia** se e somente se tem valor lógico **V** qualquer que seja o valor lógico das suas variáveis proposicionais.
+
+      É uma **contradição** se e somente se tem valor lógico **F** qualquer que seja o valor das suas variáveis.
+
+      É uma **contingência** se e somente se não é uma tautologia nem uma contradição.
+
+      Exemplos: $P\vee\neg P$ é uma tautologia; $P\wedge\neg P$ é uma contradição.
+  - kind: def
+    title: Proposições equivalentes (slide 70)
+    body: |-
+      Duas proposições compostas $P$ e $Q$ dizem-se **equivalentes** se $P\leftrightarrow Q$ é uma tautologia. Escreve-se $P\equiv Q$.
+
+      Por outras palavras: $P$ tem valor lógico verdade se e só se $Q$ tem valor lógico verdade.
+  - kind: theorem
+    title: Leis básicas (slide 71)
+    body: |-
+      $$P\wedge\mathbf V\equiv P\qquad P\wedge\mathbf F\equiv\mathbf F\qquad P\vee\mathbf F\equiv P\qquad P\vee\mathbf V\equiv\mathbf V$$
+      $$P\vee P\equiv P\qquad P\wedge P\equiv P\qquad P\wedge\neg P\equiv\mathbf F\qquad P\vee\neg P\equiv\mathbf V\qquad \neg(\neg P)\equiv P$$
+  - kind: theorem
+    title: Formulário de equivalências (slide 72, formulário oficial)
+    body: |-
+      - **Comutativas**: $P\wedge Q\equiv Q\wedge P$, $P\vee Q\equiv Q\vee P$
+      - **Associativas**: $(P\wedge Q)\wedge R\equiv P\wedge(Q\wedge R)$, $(P\vee Q)\vee R\equiv P\vee(Q\vee R)$
+      - **Distributivas**: $P\wedge(Q\vee R)\equiv(P\wedge Q)\vee(P\wedge R)$, $P\vee(Q\wedge R)\equiv(P\vee Q)\wedge(P\vee R)$
+      - **De Morgan**: $\neg(P\wedge Q)\equiv\neg P\vee\neg Q$, $\neg(P\vee Q)\equiv\neg P\wedge\neg Q$
+      - **Absorção**: $P\vee(P\wedge Q)\equiv P$, $P\wedge(P\vee Q)\equiv P$
+      - **Condicional**: $P\to Q\equiv\neg P\vee Q$
+      - **Bicondicional**: $P\leftrightarrow Q\equiv(P\to Q)\wedge(Q\to P)$
+  - kind: note
+    title: Com só $\{\neg,\vee\}$ (slide 74)
+    body: |-
+      Todos os conectivos se escrevem com $\neg$ e $\vee$:
+      $$P\wedge Q\equiv\neg(\neg P\vee\neg Q),\qquad P\to Q\equiv\neg P\vee Q$$
+      $$P\leftrightarrow Q\equiv\neg\big(\neg(\neg P\vee Q)\vee\neg(\neg Q\vee P)\big)$$
+
+example:
+  statement: '**Slide 73 / Ficha 3.5 (ii).** Demonstre que $\neg(P\vee(\neg P\wedge Q))\equiv\neg P\wedge\neg Q$, desenvolvendo uma série de equivalências lógicas.'
+  steps:
+    - title: De Morgan no exterior
+      body: '$$\neg(P\vee(\neg P\wedge Q))\equiv\neg P\wedge\neg(\neg P\wedge Q)$$'
+      why: 'O $\neg$ de fora está a negar um "ou". De Morgan: $\neg(A\vee B)\equiv\neg A\wedge\neg B$, com $A=P$ e $B=\neg P\wedge Q$.'
+    - title: De Morgan outra vez
+      body: '$$\equiv\neg P\wedge(\neg\neg P\vee\neg Q)$$'
+      why: 'Agora nega-se um "e": $\neg(\neg P\wedge Q)\equiv\neg\neg P\vee\neg Q$.'
+    - title: Dupla negação
+      body: '$$\equiv\neg P\wedge(P\vee\neg Q)$$'
+      why: '$\neg(\neg P)\equiv P$ (slide 71).'
+    - title: Distributiva
+      body: '$$\equiv(\neg P\wedge P)\vee(\neg P\wedge\neg Q)$$'
+      why: '$A\wedge(B\vee C)\equiv(A\wedge B)\vee(A\wedge C)$ com $A=\neg P$. Queremos "isolar" o $\neg P\wedge P$, que sabemos que é F.'
+    - title: Complemento e identidade
+      body: '$$\equiv\mathbf F\vee(\neg P\wedge\neg Q)\equiv\neg P\wedge\neg Q$$'
+      why: '$\neg P\wedge P\equiv\mathbf F$ e $\mathbf F\vee X\equiv X$ (slide 71).'
+    - title: Ligação à ficha 3.5 (ii)
+      body: '$$\neg P\wedge\neg Q\equiv\neg(P\vee Q)$$'
+      why: 'De Morgan ao contrário: é exatamente a forma pedida na ficha 3.5 (ii).'
+  answer: '$\neg(P\vee(\neg P\wedge Q))\equiv\neg P\wedge\neg Q\equiv\neg(P\vee Q)$. $\blacksquare$'
+
+mistakes:
+  - wrong: 'Escrever $\neg(P\wedge Q)\equiv\neg P\wedge\neg Q$.'
+    right: 'De Morgan **troca** o conectivo: $\neg P\vee\neg Q$.'
+  - wrong: 'Escrever $\neg(P\to Q)\equiv\neg P\to\neg Q$.'
+    right: 'Passa primeiro a $\neg P\vee Q$: $\neg(P\to Q)\equiv P\wedge\neg Q$.'
+  - wrong: 'Saltar vários passos de uma vez sem dizer que lei se usou.'
+    right: 'No exame, cada $\equiv$ deve ter o nome da lei ao lado. É isso que dá cotação.'
+  - wrong: 'Confundir $P\to Q$ com a recíproca $Q\to P$.'
+    right: 'Equivalente a $P\to Q$ é a **contrarrecíproca** $\neg Q\to\neg P$, não a recíproca.'
+
+notebook:
+  - 'Tautologia: sempre V · Contradição: sempre F · Contingência: depende'
+  - '$A\equiv B$ sse $A\leftrightarrow B$ é tautologia'
+  - '$P\to Q\equiv\neg P\vee Q\equiv\neg Q\to\neg P$'
+  - '$\neg(P\to Q)\equiv P\wedge\neg Q$'
+  - 'Estratégia: tirar $\to$ e $\leftrightarrow$ → De Morgan para dentro → distributiva → simplificar com $P\wedge\neg P\equiv\mathbf F$, $P\vee\neg P\equiv\mathbf V$'
+
+quiz:
+  - q: '$P\to Q$ é equivalente a:'
+    options: ['$Q\to P$', '$\neg P\to\neg Q$', '$\neg Q\to\neg P$', '$P\wedge\neg Q$']
+    correct: 2
+    explain: 'Contrarrecíproca (ficha 3.5 i).'
+  - q: '$(P\wedge Q)\to P$ é:'
+    options: ['tautologia', 'contradição', 'contingência']
+    correct: 0
+    explain: 'Se $P\wedge Q$ é V então $P$ é V; nunca há V→F.'
+  - q: '$\neg(P\to Q)\equiv$'
+    options: ['$\neg P\to\neg Q$', '$P\wedge\neg Q$', '$\neg P\vee Q$', '$\neg P\wedge Q$']
+    correct: 1
+    explain: '$\neg(\neg P\vee Q)\equiv P\wedge\neg Q$.'
+  - q: '$P\vee(P\wedge Q)\equiv$'
+    options: ['$Q$', '$P\wedge Q$', '$P$', '$\mathbf V$']
+    correct: 2
+    explain: 'Absorção.'
+  - q: '$P\leftrightarrow\neg P$ é:'
+    options: ['tautologia', 'contradição', 'contingência']
+    correct: 1
+    explain: '$P$ e $\neg P$ nunca são iguais.'
+
+bank:
+  - q: 'Duas fórmulas $A$ e $B$ são equivalentes quando:'
+    options: ['$A\to B$ é tautologia', '$A\leftrightarrow B$ é tautologia', '$A\wedge B$ é tautologia', 'têm as mesmas variáveis']
+    correct: 1
+    explain: 'Slide 70.'
+  - q: '$P\wedge Q$ escrito só com $\{\neg,\vee\}$:'
+    options: ['$\neg(\neg P\vee\neg Q)$', '$\neg P\vee\neg Q$', '$\neg(P\vee Q)$', '$\neg\neg P\vee Q$']
+    correct: 0
+    explain: 'De Morgan + dupla negação.'
+  - q: '$\neg(P\to Q)\to\neg Q$ é:'
+    options: ['tautologia', 'contradição', 'contingência']
+    correct: 0
+    explain: 'Ficha 3.4 (iii): o antecedente é $P\wedge\neg Q$, que obriga a $\neg Q$.'
+  - q: 'Que lei justifica $P\wedge(Q\vee R)\equiv(P\wedge Q)\vee(P\wedge R)$?'
+    options: ['De Morgan', 'Distributiva', 'Absorção', 'Associativa']
+    correct: 1
+    explain: 'Formulário.'
+
+exercises:
+  - id: taut-1
+    level: 1
+    statement: 'Classifique (tautologia, contradição ou contingência): (a) $P\vee\neg P$; (b) $P\wedge\neg P$; (c) $P\to Q$; (d) $P\to P$.'
+    hint1: 'Experimenta todos os valores (são 2 ou 4 linhas).'
+    hint2: 'Uma só linha diferente das outras chega para ser contingência.'
+    solution:
+      - '(a) V em todas as linhas: tautologia.'
+      - '(b) F em todas: contradição.'
+      - '(c) V,F,V,V: contingência.'
+      - '(d) V→V e F→F dão V: tautologia.'
+    answer: '(a) tautologia, (b) contradição, (c) contingência, (d) tautologia.'
+    value: [T, C, K, T]
+  - id: taut-2
+    level: 1
+    source: Ficha 3.4
+    statement: 'Mostre por tabela de verdade que são tautologias: (i) $\neg P\to(P\to Q)$; (ii) $(P\wedge Q)\to(P\to Q)$; (iii) $\neg(P\to Q)\to\neg Q$.'
+    hint1: 'Faz uma coluna para cada sub-fórmula.'
+    hint2: 'Basta ver que nunca acontece V→F.'
+    solution:
+      - '(i) Se $\neg P$ é V então $P$ é F e $P\to Q$ é V. Nunca há V→F.'
+      - '(ii) Se $P\wedge Q$ é V, então $P$ e $Q$ são V e $P\to Q$ é V.'
+      - '(iii) $\neg(P\to Q)$ só é V na linha $P=$V, $Q=$F, onde $\neg Q$ é V.'
+    solutionDiagram:
+      type: truthtable
+      vars: [P, Q]
+      cols:
+        - {label: '\neg P\to(P\to Q)', expr: '~P -> (P -> Q)'}
+        - {label: '(P\wedge Q)\to(P\to Q)', expr: '(P & Q) -> (P -> Q)'}
+        - {label: '\neg(P\to Q)\to\neg Q', expr: '~(P -> Q) -> ~Q'}
+    answer: 'As três colunas são VVVV.'
+    value: [true, true, true]
+  - id: taut-3
+    level: 2
+    source: Slide 70
+    statement: 'Mostre que $(\neg P\vee Q)\leftrightarrow(P\to Q)$ é uma tautologia.'
+    hint1: 'Calcula $\neg P\vee Q$ e $P\to Q$ nas 4 linhas.'
+    hint2: 'Se as duas colunas são iguais, o $\leftrightarrow$ dá sempre V.'
+    solution:
+      - '$\neg P\vee Q$: V,F,V,V.'
+      - '$P\to Q$: V,F,V,V.'
+      - 'Iguais em todas as linhas ⇒ o bicondicional é sempre V.'
+    solutionDiagram:
+      type: truthtable
+      vars: [P, Q]
+      cols:
+        - {label: '\neg P\vee Q', expr: '~P | Q'}
+        - {label: 'P\to Q', expr: 'P -> Q'}
+        - {label: '(\neg P\vee Q)\leftrightarrow(P\to Q)', expr: '(~P | Q) <-> (P -> Q)'}
+      highlight: 2
+    answer: 'Tautologia.'
+    value: true
+  - id: taut-4
+    level: 2
+    source: Slide 71
+    statement: 'Demonstre que $P\wedge(Q\vee R)\equiv(P\wedge Q)\vee(P\wedge R)$ através de uma tabela de verdade.'
+    hint1: '3 variáveis → 8 linhas.'
+    hint2: 'Com $P=$F as duas fórmulas dão F.'
+    solution:
+      - 'Nas linhas com $P=$F, ambos os lados são F.'
+      - 'Nas linhas com $P=$V, o lado esquerdo vale $Q\vee R$ e o direito $Q\vee R$ também.'
+      - 'As colunas coincidem nas 8 linhas.'
+    solutionDiagram:
+      type: truthtable
+      vars: [P, Q, R]
+      cols:
+        - {label: 'P\wedge(Q\vee R)', expr: 'P & (Q | R)'}
+        - {label: '(P\wedge Q)\vee(P\wedge R)', expr: '(P & Q) | (P & R)'}
+    answer: 'Ambas as colunas: V V V F F F F F.'
+    value: [true, true, true, false, false, false, false, false]
+  - id: taut-5
+    level: 2
+    source: Slide 73 (1)
+    statement: 'Demonstre que $\neg(P\to Q)$ e $P\wedge\neg Q$ são logicamente equivalentes, desenvolvendo uma série de equivalências.'
+    hint1: 'Primeiro tira a implicação.'
+    hint2: 'Depois De Morgan e dupla negação.'
+    solution:
+      - '$\neg(P\to Q)\equiv\neg(\neg P\vee Q)$ (condicional).'
+      - '$\equiv\neg\neg P\wedge\neg Q$ (De Morgan).'
+      - '$\equiv P\wedge\neg Q$ (dupla negação). $\blacksquare$'
+    answer: 'Demonstrado.'
+    value: ['~(P -> Q)', 'P & ~Q']
+  - id: taut-6
+    level: 2
+    source: Ficha 3.5 (i)
+    statement: 'Demonstre que $P\to Q\equiv\neg Q\to\neg P$ usando o formulário.'
+    hint1: 'Trabalha o lado direito.'
+    hint2: '$\neg Q\to\neg P\equiv\neg\neg Q\vee\neg P$.'
+    solution:
+      - '$\neg Q\to\neg P\equiv\neg(\neg Q)\vee\neg P$ (condicional).'
+      - '$\equiv Q\vee\neg P$ (dupla negação).'
+      - '$\equiv\neg P\vee Q$ (comutativa).'
+      - '$\equiv P\to Q$ (condicional). $\blacksquare$'
+    answer: 'Demonstrado (é a base da prova por contraposição).'
+    value: ['P -> Q', '~Q -> ~P']
+  - id: taut-7
+    level: 3
+    source: Ficha 3.5 (iii)
+    statement: 'Demonstre que $(P\wedge Q)\to(P\vee Q)\equiv\mathbf V$ (é uma tautologia) usando equivalências.'
+    hint1: 'Tira a implicação e aplica De Morgan.'
+    hint2: 'Reagrupa para obteres $P\vee\neg P$.'
+    solution:
+      - '$(P\wedge Q)\to(P\vee Q)\equiv\neg(P\wedge Q)\vee(P\vee Q)$ (condicional).'
+      - '$\equiv(\neg P\vee\neg Q)\vee(P\vee Q)$ (De Morgan).'
+      - '$\equiv(\neg P\vee P)\vee(\neg Q\vee Q)$ (comutativa e associativa).'
+      - '$\equiv\mathbf V\vee\mathbf V\equiv\mathbf V$. $\blacksquare$'
+    answer: 'Tautologia.'
+    value: ['(P & Q) -> (P | Q)', 'V']
+  - id: taut-8
+    level: 3
+    source: Ficha 3.5 (iv)
+    statement: 'Demonstre que $P\leftrightarrow Q\equiv(P\wedge Q)\vee(\neg P\wedge\neg Q)$.'
+    hint1: 'Bicondicional → duas condicionais → $(\neg P\vee Q)\wedge(\neg Q\vee P)$.'
+    hint2: 'Distribui e elimina os termos do tipo $Q\wedge\neg Q$.'
+    solution:
+      - '$P\leftrightarrow Q\equiv(P\to Q)\wedge(Q\to P)\equiv(\neg P\vee Q)\wedge(\neg Q\vee P)$.'
+      - 'Distributiva: $\equiv\big((\neg P\vee Q)\wedge\neg Q\big)\vee\big((\neg P\vee Q)\wedge P\big)$.'
+      - 'Distributiva outra vez: $\equiv(\neg P\wedge\neg Q)\vee(Q\wedge\neg Q)\vee(\neg P\wedge P)\vee(Q\wedge P)$.'
+      - '$Q\wedge\neg Q\equiv\mathbf F$ e $\neg P\wedge P\equiv\mathbf F$: $\equiv(\neg P\wedge\neg Q)\vee(P\wedge Q)$.'
+      - 'Comutativa: $\equiv(P\wedge Q)\vee(\neg P\wedge\neg Q)$. $\blacksquare$'
+    answer: 'Demonstrado (as alíneas iv e vi da ficha são a mesma equivalência).'
+    value: ['P <-> Q', '(P & Q) | (~P & ~Q)']
+  - id: taut-9
+    level: 3
+    source: Ficha 3.5 (v)
+    statement: 'Demonstre que $(P\to R)\wedge(Q\to R)\equiv(P\vee Q)\to R$.'
+    hint1: 'Tira as implicações dos dois lados.'
+    hint2: 'Usa a distributiva "ao contrário": $(A\vee R)\wedge(B\vee R)\equiv(A\wedge B)\vee R$.'
+    solution:
+      - '$(P\to R)\wedge(Q\to R)\equiv(\neg P\vee R)\wedge(\neg Q\vee R)$ (condicional).'
+      - '$\equiv(\neg P\wedge\neg Q)\vee R$ (distributiva, com $R$ em comum).'
+      - '$\equiv\neg(P\vee Q)\vee R$ (De Morgan).'
+      - '$\equiv(P\vee Q)\to R$ (condicional). $\blacksquare$'
+    answer: 'Demonstrado.'
+    value: ['(P -> R) & (Q -> R)', '(P | Q) -> R']
+  - id: taut-10
+    level: 3
+    source: Ficha 3.5 (vii)
+    statement: 'Demonstre que $\neg(P\leftrightarrow Q)\equiv P\leftrightarrow\neg Q$.'
+    hint1: 'Usa o resultado do exercício 8 nos dois lados.'
+    hint2: 'Mostra que os dois lados dão $(P\wedge\neg Q)\vee(\neg P\wedge Q)$.'
+    solution:
+      - 'Pelo ex. 8 com $\neg Q$ no lugar de $Q$: $P\leftrightarrow\neg Q\equiv(P\wedge\neg Q)\vee(\neg P\wedge Q)$.'
+      - '$\neg(P\leftrightarrow Q)\equiv\neg\big((P\wedge Q)\vee(\neg P\wedge\neg Q)\big)\equiv(\neg P\vee\neg Q)\wedge(P\vee Q)$ (De Morgan duas vezes).'
+      - 'Distributiva: $\equiv(\neg P\wedge P)\vee(\neg P\wedge Q)\vee(\neg Q\wedge P)\vee(\neg Q\wedge Q)$.'
+      - '$\equiv(\neg P\wedge Q)\vee(P\wedge\neg Q)$, que é o mesmo que o 1.º passo. $\blacksquare$'
+    answer: 'Demonstrado.'
+    value: ['~(P <-> Q)', 'P <-> ~Q']
+  - id: taut-11
+    level: 2
+    source: Slide 74
+    statement: 'Exprima $P\wedge Q$, $P\to Q$ e $P\leftrightarrow Q$ usando apenas os conectivos $\neg$ e $\vee$.'
+    hint1: '$P\wedge Q\equiv\neg\neg(P\wedge Q)$ e aplica De Morgan ao de dentro.'
+    hint2: '$P\leftrightarrow Q$ é uma conjunção de duas implicações; usa o primeiro resultado.'
+    solution:
+      - '$P\wedge Q\equiv\neg(\neg P\vee\neg Q)$.'
+      - '$P\to Q\equiv\neg P\vee Q$.'
+      - '$P\leftrightarrow Q\equiv(\neg P\vee Q)\wedge(\neg Q\vee P)\equiv\neg\big(\neg(\neg P\vee Q)\vee\neg(\neg Q\vee P)\big)$.'
+    answer: 'Ver passos.'
+    value: [['P & Q', '~(~P | ~Q)'], ['P -> Q', '~P | Q'], ['P <-> Q', '~(~(~P | Q) | ~(~Q | P))']]

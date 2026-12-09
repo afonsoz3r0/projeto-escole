@@ -1,4 +1,4 @@
-# Limite — Análise Matemática sem medo
+# Limite — Matemática sem medo
 
 Site de estudo para o **Teste A** de Análise Matemática (ESTG-IPVC, Eng.ª Informática):
 capítulo 1 (funções de uma variável) e capítulo 5 (cálculo diferencial em ℝⁿ).
@@ -40,18 +40,36 @@ em `data/am.db`) e o Vite (porta 5180), que reencaminha os pedidos `/api` para a
 
 ## Mudar a data do teste
 
-Em `content/provas.yaml`, preenche `teste.data` no formato `AAAA-MM-DD` (por ex. `'2026-11-26'`).
+Em `content/am/provas.yaml`, preenche `teste.data` no formato `AAAA-MM-DD` (por ex. `'2026-11-26'`).
 A contagem decrescente aparece logo na página inicial e na página dos testes.
+
+## Disciplinas
+
+O site está dividido por disciplinas. Cada uma tem o seu endereço, o seu menu e a sua cor.
+O login, o ranking e o perfil são os mesmos para todas.
+
+| Disciplina | Endereço | Conteúdo | Código das páginas |
+|---|---|---|---|
+| Análise Matemática | `#/am` | `content/am/` | `src/pages/` |
+| Matemática Discreta | `#/md` | `content/md/` | `src/md/` |
+| Álgebra Linear e Geometria Analítica | `#/alga` | (ainda sem conteúdo) | `src/pages/Alga.tsx` |
+
+- A lista das disciplinas está em `src/lib/disciplinas.ts`; as cores estão em `src/index.css` (`.disc-md`, `.disc-alga`).
+- O progresso de todas fica na conta da pessoa: os temas em `progress.topics` (os ids dos temas não se podem repetir
+  entre disciplinas) e o resto de MD (modo exame, cartões, frequências) em `progress.md`.
+- Os endereços antigos (`#/tema/…`, `#/testes`, …) continuam a funcionar: vão dar a Análise Matemática.
 
 ## Editar conteúdo
 
-Tudo o que é texto está em `content/` (YAML): `temas/*.yaml`, `provas.yaml`, `plano.yaml`, `formulario.yaml`.
-Depois de editar, corre as verificações:
+Tudo o que é texto está em `content/am/` e `content/md/` (YAML). Depois de editar, corre as verificações
+(verificam as duas disciplinas):
 
 ```bash
 npm run check     # YAML, fórmulas KaTeX, gráficos e ligações entre ficheiros
 npm run verify    # confirma as contas com o sympy (precisa de: pip install sympy pyyaml)
 ```
+
+Para publicar: `git add -A && git commit -m "…" && git push` (ver `COMO-FUNCIONA-O-DEPLOY.md`).
 
 ## Pôr online numa VPS
 

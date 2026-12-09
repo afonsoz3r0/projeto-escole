@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { login, register } from '../lib/account'
 import { topics } from '../lib/content'
+import { topics as mdTopics } from '../md/lib/content'
 import { Logo } from '../components/Logo'
 import { ICheck, IMoon, ISun, ILock } from '../components/Icons'
 
@@ -20,12 +21,12 @@ function Hero() {
         <Logo size={40} />
         <div>
           <div className="font-display text-2xl font-semibold leading-none">Limite</div>
-          <div className="text-[12px] opacity-75 mt-1">Análise Matemática · Eng.ª Informática · ESTG-IPVC</div>
+          <div className="text-[12px] opacity-75 mt-1">Matemática · Eng.ª Informática · ESTG-IPVC</div>
         </div>
       </div>
       <div className="relative mt-8 lg:mt-0 max-w-lg">
-        <h1 className="font-display text-[2.1rem] sm:text-[3.4rem] leading-[1.02] font-semibold tracking-tight">Análise Matemática<br /><span className="text-[#ffcfa8]">sem medo.</span></h1>
-        <p className="mt-3 text-[15.5px] sm:text-[17px] opacity-90 leading-relaxed">Toda a matéria do <b>Teste A</b> (capítulos 1 e 5) explicada passo a passo, com {topics.reduce((s, t) => s + t.exercises.length, 0)} exercícios resolvidos, testes antigos e simulações com cronómetro.</p>
+        <h1 className="font-display text-[2.1rem] sm:text-[3.4rem] leading-[1.02] font-semibold tracking-tight">Matemática<br /><span className="text-[#ffcfa8]">sem medo.</span></h1>
+        <p className="mt-3 text-[15.5px] sm:text-[17px] opacity-90 leading-relaxed"><b>Análise Matemática</b>, <b>Matemática Discreta</b> e <b>Álgebra</b> num só sítio: a matéria explicada passo a passo, com {topics.reduce((s, t) => s + t.exercises.length, 0) + mdTopics.reduce((s, t) => s + t.exercises.length, 0)} exercícios resolvidos, testes antigos e simulações com cronómetro.</p>
         <ul className="hidden lg:block mt-6 space-y-2.5 text-[15px]">
           {['Acesso por convite: só entra quem o administrador aprovar.', 'Cada tema: ideia simples → método → exemplo resolvido → exercícios.', 'Testes com nota: vês a evolução ao longo do tempo.'].map((t) => (
             <li key={t} className="flex gap-2.5"><span className="mt-0.5 w-5 h-5 rounded-full bg-white/20 flex items-center justify-center shrink-0"><ICheck className="w-3.5 h-3.5" /></span>{t}</li>

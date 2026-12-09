@@ -9,14 +9,14 @@ interface Entry { title: string; sub: string; to: string; text: string; kind: st
 function buildIndex(): Entry[] {
   const out: Entry[] = []
   for (const t of topics) {
-    out.push({ kind: 'Tema', title: t.title, sub: t.oneLiner, to: `/tema/${t.id}`, text: plain(`${t.title} ${t.short} ${t.oneLiner} ${t.intuition.analogy}`) })
-    for (const b of t.theory) out.push({ kind: 'Teoria', title: b.title ?? t.title, sub: t.title, to: `/tema/${t.id}#s-teoria`, text: plain(`${b.title ?? ''} ${b.body}`) })
-    if (t.method) out.push({ kind: 'Método', title: `Método: ${t.short}`, sub: snippet(t.method.quando), to: `/tema/${t.id}#s-metodo`, text: plain(`método receita ${t.method.quando} ${t.method.passos.map((p) => `${p.titulo} ${p.faz}`).join(' ')}`) })
-    t.exercises.forEach((e, i) => out.push({ kind: 'Exercício', title: `${t.short} · Exercício ${i + 1}`, sub: snippet(e.statement), to: `/tema/${t.id}#ex-${e.id}`, text: plain(`${e.source ?? ''} ${e.statement}`) }))
-    t.mistakes.forEach((m) => out.push({ kind: 'Erro comum', title: snippet(m.wrong, 70), sub: t.title, to: `/tema/${t.id}#s-erros`, text: plain(`${m.wrong} ${m.right}`) }))
+    out.push({ kind: 'Tema', title: t.title, sub: t.oneLiner, to: `/am/tema/${t.id}`, text: plain(`${t.title} ${t.short} ${t.oneLiner} ${t.intuition.analogy}`) })
+    for (const b of t.theory) out.push({ kind: 'Teoria', title: b.title ?? t.title, sub: t.title, to: `/am/tema/${t.id}#s-teoria`, text: plain(`${b.title ?? ''} ${b.body}`) })
+    if (t.method) out.push({ kind: 'Método', title: `Método: ${t.short}`, sub: snippet(t.method.quando), to: `/am/tema/${t.id}#s-metodo`, text: plain(`método receita ${t.method.quando} ${t.method.passos.map((p) => `${p.titulo} ${p.faz}`).join(' ')}`) })
+    t.exercises.forEach((e, i) => out.push({ kind: 'Exercício', title: `${t.short} · Exercício ${i + 1}`, sub: snippet(e.statement), to: `/am/tema/${t.id}#ex-${e.id}`, text: plain(`${e.source ?? ''} ${e.statement}`) }))
+    t.mistakes.forEach((m) => out.push({ kind: 'Erro comum', title: snippet(m.wrong, 70), sub: t.title, to: `/am/tema/${t.id}#s-erros`, text: plain(`${m.wrong} ${m.right}`) }))
   }
-  for (const p of provas.provas) out.push({ kind: 'Teste', title: p.titulo, sub: p.origem ?? p.data, to: `/testes/${p.id}`, text: plain(`teste prova exame ${p.titulo} ${p.origem ?? ''} ${p.questoes.map((q) => q.alineas.map((a) => a.enunciado).join(' ')).join(' ')}`) })
-  for (const s of formulario) out.push({ kind: 'Formulário', title: s.title, sub: s.items.map((i) => i.label).filter(Boolean).join(' · ').slice(0, 110), to: '/formulario', text: plain(`${s.title} ${s.items.map((i) => `${i.label ?? ''} ${i.tex}`).join(' ')}`) })
+  for (const p of provas.provas) out.push({ kind: 'Teste', title: p.titulo, sub: p.origem ?? p.data, to: `/am/testes/${p.id}`, text: plain(`teste prova exame ${p.titulo} ${p.origem ?? ''} ${p.questoes.map((q) => q.alineas.map((a) => a.enunciado).join(' ')).join(' ')}`) })
+  for (const s of formulario) out.push({ kind: 'Formulário', title: s.title, sub: s.items.map((i) => i.label).filter(Boolean).join(' · ').slice(0, 110), to: '/am/formulario', text: plain(`${s.title} ${s.items.map((i) => `${i.label ?? ''} ${i.tex}`).join(' ')}`) })
   return out
 }
 

@@ -1,0 +1,230 @@
+# Tema 11 — Técnicas de demonstração (slides 87–90)
+id: demonstracoes
+order: 11
+title: Técnicas de demonstração
+short: Demonstrações
+part: Demonstrações
+slides: '87–90, ficha 5.3–5.4'
+minutes: 55
+
+oneLiner: 'Para provar "se $P$ então $Q$" há três caminhos: **directo** (de $P$ chegar a $Q$), **contraposição** (de $\neg Q$ chegar a $\neg P$) e **absurdo** (supor o contrário e chegar a uma contradição).'
+
+intuition:
+  analogy: |-
+    Imagina que queres provar "se a porta está trancada, então a chave não está na fechadura do lado de fora".
+
+    - **Directa**: partes da porta trancada e, passo a passo, chegas à conclusão.
+    - **Contraposição**: mostras a frase equivalente "se a chave está na fechadura, então a porta não está trancada" (às vezes é mais fácil).
+    - **Absurdo**: supões que a porta está trancada **e** a chave está lá fora, e mostras que isso é impossível.
+
+    A ferramenta n.º 1 nos exemplos do professor: **par** é $n=2k$; **ímpar** é $n=2k+1$. Quase todas as provas começam por "escrever o número nesta forma".
+  diagram:
+    type: boxes
+    items:
+      - {label: 'Directa', body: 'Supor $P$ ⇒ … ⇒ $Q$'}
+      - {label: 'Contraposição', body: 'Supor $\neg Q$ ⇒ … ⇒ $\neg P$ (porque $P\to Q\equiv\neg Q\to\neg P$)'}
+      - {label: 'Absurdo', body: 'Supor $P$ e $\neg Q$ (ou a negação do que queremos) ⇒ … ⇒ contradição'}
+      - {label: 'Par / ímpar', body: '$n=2k$ / $n=2k+1$, $k\in\mathbb Z$'}
+  caption: 'Escolhe a técnica pelo "lado" mais fácil de manipular.'
+
+formal:
+  - kind: def
+    title: Par e ímpar (slide 87)
+    body: |-
+      Um número inteiro $n$ (ou é par ou é ímpar) é:
+      - **par** se existe um inteiro $k$ tal que $n=2k$;
+      - **ímpar** se existe um inteiro $k$ tal que $n=2k+1$.
+  - kind: def
+    title: Prova directa (slide 88)
+    body: |-
+      Provar a implicação $P\to Q$ de forma directa consiste em mostrar que se $P$ é verdade, então $Q$ é verdade, garantindo-se que na implicação o valor lógico falso nunca ocorre, **dentro do domínio estabelecido no teorema**.
+
+      **Proposição 1.** "Se $n$ é um inteiro ímpar, então $n^2$ é ímpar."
+      $n=2k+1\Rightarrow n^2=4k^2+4k+1=2(2k^2+2k)+1$, ímpar com $\tilde k=2k^2+2k$.
+  - kind: def
+    title: Prova por contraposição (slide 89)
+    body: |-
+      Baseia-se na equivalência $P\to Q\equiv\neg Q\to\neg P$.
+
+      **Proposição 2.** "Se $3n+2$ é ímpar, então $n$ é ímpar."
+      Supomos $n$ par: $n=2k$, logo $3n+2=6k+2=2(3k+1)$ é par. Concluímos a negação do antecedente.
+
+      **Proposição 3.** "Se $n^2$ é par, então $n$ é par." (exercício do slide)
+  - kind: def
+    title: Prova por contradição / redução ao absurdo (slide 90)
+    body: |-
+      Supõe-se que a **negação** do que se quer provar é verdade e chega-se a uma contradição.
+
+      **Exemplo:** "$\sqrt2$ é irracional." Supomos $\sqrt2=\frac ab$ com $\mathrm{m.d.c.}(a,b)=1$. Então $2b^2=a^2$, $a$ é par ($a=2c$), $2b^2=4c^2$, $b^2=2c^2$, $b$ é par. Mas então $a$ e $b$ são pares, o que contradiz $\mathrm{m.d.c.}(a,b)=1$.
+
+example:
+  statement: '**Proposição 3 (slide 89).** Demonstre por contraposição: "Seja $n$ um inteiro. Se $n^2$ é par, então $n$ é par."'
+  steps:
+    - title: Identificar P e Q
+      body: '$P$: "$n^2$ é par". $Q$: "$n$ é par".'
+      why: 'Antes de escolher a técnica, separa a hipótese da conclusão.'
+    - title: Porquê contraposição?
+      body: 'Diretamente teríamos $n^2=2k$ e "tirar a raiz" não dá nada útil. Mas $\neg Q$ = "$n$ é ímpar" dá $n=2k+1$, fácil de elevar ao quadrado.'
+      why: 'Escolhemos o lado onde há uma fórmula simples para trabalhar.'
+    - title: Escrever a contrarrecíproca
+      body: '$\neg Q\to\neg P$: "Se $n$ é ímpar, então $n^2$ é ímpar."'
+      why: '$P\to Q\equiv\neg Q\to\neg P$ (tema 8). Provar esta é o mesmo que provar a original.'
+    - title: Provar directamente a contrarrecíproca
+      body: '$n=2k+1\Rightarrow n^2=4k^2+4k+1=2(2k^2+2k)+1$.'
+      why: 'Mostramos que $n^2$ tem a forma $2\tilde k+1$ com $\tilde k=2k^2+2k\in\mathbb Z$.'
+    - title: Concluir
+      body: 'Logo $n^2$ é ímpar. Provámos $\neg Q\to\neg P$, portanto $P\to Q$. $\blacksquare$'
+      why: 'Termina sempre a dizer explicitamente o que provaste. Vale cotação.'
+  answer: 'Se $n$ é ímpar, $n^2=2(2k^2+2k)+1$ é ímpar; por contraposição, $n^2$ par ⇒ $n$ par.'
+
+mistakes:
+  - wrong: 'Provar com exemplos ("para $n=3$ dá, para $n=5$ dá…").'
+    right: 'Exemplos não provam um "para todo". Usa $n=2k+1$ com $k$ genérico.'
+  - wrong: 'Na contraposição, provar a recíproca $Q\to P$.'
+    right: 'É $\neg Q\to\neg P$ (nega **e** troca).'
+  - wrong: 'Usar o mesmo $k$ para dois números diferentes ("$a=2k$, $b=2k$").'
+    right: 'Números diferentes têm $k$ diferentes: $a=2k$, $b=2l$.'
+  - wrong: 'No absurdo, não dizer qual é a contradição.'
+    right: 'Escreve: "isto contradiz …" e aponta a hipótese que foi violada.'
+
+notebook:
+  - 'Par: $n=2k$ · Ímpar: $n=2k+1$'
+  - 'Directa: $P\Rightarrow\dots\Rightarrow Q$'
+  - 'Contraposição: $\neg Q\Rightarrow\dots\Rightarrow\neg P$'
+  - 'Absurdo: supor o contrário ⇒ contradição'
+  - 'Racional: $\frac ab$ com $a,b\in\mathbb Z$, $b\neq0$'
+
+quiz:
+  - q: 'Na prova por contraposição de $P\to Q$ provamos:'
+    options: ['$Q\to P$', '$\neg P\to\neg Q$', '$\neg Q\to\neg P$', '$P\wedge\neg Q$']
+    correct: 2
+    explain: 'Slide 89.'
+  - q: 'Para escrever "$n$ é ímpar" usamos:'
+    options: ['$n=2k$', '$n=2k+1$', '$n=k+1$', '$n=k^2$']
+    correct: 1
+    explain: 'Slide 87.'
+  - q: 'Na prova de que $\sqrt2$ é irracional, a contradição é:'
+    options: ['$a$ e $b$ serem ímpares', '$a$ e $b$ serem ambos pares, contra $\mathrm{m.d.c.}(a,b)=1$', '$\sqrt2>1$', '$b=0$']
+    correct: 1
+    explain: 'Slide 90.'
+  - q: '"Mostrei para $n=1,2,3$, logo é verdade para todos" é:'
+    options: ['prova directa', 'indução', 'não é uma prova', 'contraposição']
+    correct: 2
+    explain: 'Casos particulares não provam um "para todo".'
+
+bank:
+  - q: 'Que técnica é: "Suponho que $n$ é par e mostro que $3n+2$ é par"?'
+    options: ['directa', 'contraposição de "se $3n+2$ ímpar, $n$ ímpar"', 'absurdo', 'indução']
+    correct: 1
+    explain: 'Proposição 2 do slide 89.'
+  - q: 'A soma de dois inteiros ímpares é:'
+    options: ['ímpar', 'par', 'depende']
+    correct: 1
+    explain: '$(2k+1)+(2l+1)=2(k+l+1)$.'
+  - q: 'Na redução ao absurdo começamos por supor:'
+    options: ['a hipótese', 'a negação do que queremos provar', 'a conclusão', 'um caso particular']
+    correct: 1
+    explain: 'Slide 90.'
+
+exercises:
+  - id: dem-1
+    level: 1
+    statement: 'Prove directamente: a soma de dois inteiros pares é par.'
+    hint1: 'Escreve $a=2k$ e $b=2l$.'
+    hint2: 'Põe o 2 em evidência.'
+    solution:
+      - 'Sejam $a=2k$, $b=2l$ com $k,l\in\mathbb Z$.'
+      - '$a+b=2k+2l=2(k+l)$.'
+      - 'Como $k+l\in\mathbb Z$, $a+b$ é par. $\blacksquare$'
+    answer: 'Demonstrado.'
+  - id: dem-2
+    level: 1
+    statement: 'Prove directamente: se $n$ é ímpar, então $n^2$ é ímpar (Proposição 1).'
+    hint1: '$n=2k+1$.'
+    hint2: 'Desenvolve o quadrado e põe 2 em evidência nos primeiros termos.'
+    solution:
+      - '$n=2k+1$, $k\in\mathbb Z$.'
+      - '$n^2=4k^2+4k+1=2(2k^2+2k)+1$.'
+      - 'Com $\tilde k=2k^2+2k\in\mathbb Z$, $n^2=2\tilde k+1$ é ímpar. $\blacksquare$'
+    answer: 'Demonstrado.'
+    value: ['(2*k+1)**2', '2*(2*k**2+2*k)+1']
+  - id: dem-3
+    level: 2
+    statement: 'Prove por contraposição: se $3n+2$ é ímpar, então $n$ é ímpar (Proposição 2).'
+    hint1: 'Contrarrecíproca: se $n$ é par então $3n+2$ é par.'
+    hint2: '$n=2k$.'
+    solution:
+      - 'Supomos $n$ par: $n=2k$.'
+      - '$3n+2=6k+2=2(3k+1)$, par.'
+      - 'Provámos "$n$ par ⇒ $3n+2$ par", que é equivalente ao enunciado. $\blacksquare$'
+    answer: 'Demonstrado.'
+    value: ['3*(2*k)+2', '2*(3*k+1)']
+  - id: dem-4
+    level: 2
+    source: Ficha 5.3
+    statement: 'Prove de modo directo que a soma de dois números racionais é um número racional.'
+    hint1: 'Racional = $\frac ab$ com $a,b$ inteiros e $b\neq0$.'
+    hint2: 'Soma de frações: denominador comum.'
+    solution:
+      - 'Sejam $r=\frac ab$ e $s=\frac cd$ com $a,b,c,d\in\mathbb Z$, $b,d\neq0$.'
+      - '$r+s=\frac{ad+bc}{bd}$.'
+      - '$ad+bc\in\mathbb Z$ e $bd\in\mathbb Z$ com $bd\neq0$ (produto de não nulos).'
+      - 'Logo $r+s$ é racional. $\blacksquare$'
+    answer: 'Demonstrado.'
+    value: ['a/b + c/d', '(a*d+b*c)/(b*d)']
+  - id: dem-5
+    level: 2
+    source: Ficha 5.4
+    statement: 'Prove pelo método da contradição: se $n$ é inteiro positivo e $n^2$ é ímpar, então $n$ é ímpar.'
+    hint1: 'Supõe que $n^2$ é ímpar **e** $n$ é par.'
+    hint2: 'Calcula $n^2$ com $n=2k$.'
+    solution:
+      - 'Suponhamos, por absurdo, que $n^2$ é ímpar e $n$ é par, $n=2k$.'
+      - 'Então $n^2=4k^2=2(2k^2)$ é par.'
+      - '$n^2$ seria par e ímpar ao mesmo tempo: contradição.'
+      - 'Logo $n$ é ímpar. $\blacksquare$'
+    answer: 'Demonstrado.'
+    value: ['(2*k)**2', '2*(2*k**2)']
+  - id: dem-6
+    level: 2
+    statement: 'Prove: o produto de dois inteiros ímpares é ímpar.'
+    hint1: '$a=2k+1$, $b=2l+1$.'
+    hint2: 'Desenvolve e agrupa os termos com 2.'
+    solution:
+      - '$ab=(2k+1)(2l+1)=4kl+2k+2l+1$.'
+      - '$=2(2kl+k+l)+1$, ímpar. $\blacksquare$'
+    answer: 'Demonstrado.'
+    value: ['(2*k+1)*(2*l+1)', '2*(2*k*l+k+l)+1']
+  - id: dem-7
+    level: 3
+    statement: 'Prove por contraposição: se $n^2$ é par, então $n$ é par (Proposição 3, slide 89).'
+    hint1: 'Contrarrecíproca: se $n$ é ímpar, $n^2$ é ímpar.'
+    hint2: 'Já provaste isto no exercício 2!'
+    solution:
+      - 'A contrarrecíproca é "se $n$ é ímpar, então $n^2$ é ímpar".'
+      - '$n=2k+1\Rightarrow n^2=2(2k^2+2k)+1$, ímpar.'
+      - 'Como $P\to Q\equiv\neg Q\to\neg P$, o enunciado está provado. $\blacksquare$'
+    answer: 'Demonstrado.'
+  - id: dem-8
+    level: 3
+    source: Slide 90
+    statement: 'Demonstre por redução ao absurdo que $\sqrt2$ é irracional.'
+    hint1: 'Supõe $\sqrt2=\frac ab$ com a fração irredutível ($\mathrm{m.d.c.}(a,b)=1$).'
+    hint2: 'Eleva ao quadrado e usa a Proposição 3 duas vezes.'
+    solution:
+      - 'Suponhamos $\sqrt2=\frac ab$, $a,b$ inteiros, $\mathrm{m.d.c.}(a,b)=1$.'
+      - 'Então $2=\frac{a^2}{b^2}$, ou seja $a^2=2b^2$: $a^2$ é par, logo (Prop. 3) $a$ é par, $a=2c$.'
+      - '$2b^2=4c^2\Rightarrow b^2=2c^2$: $b^2$ é par, logo $b$ é par.'
+      - '$a$ e $b$ pares contradiz $\mathrm{m.d.c.}(a,b)=1$. Logo $\sqrt2$ é irracional. $\blacksquare$'
+    answer: 'Demonstrado.'
+  - id: dem-9
+    level: 3
+    statement: 'Prove: para todo o inteiro $n$, $n^2+n$ é par.'
+    hint1: 'Faz dois casos: $n$ par e $n$ ímpar.'
+    hint2: 'Ou repara que $n^2+n=n(n+1)$ (dois consecutivos).'
+    solution:
+      - 'Caso $n=2k$: $n^2+n=4k^2+2k=2(2k^2+k)$, par.'
+      - 'Caso $n=2k+1$: $n^2+n=4k^2+4k+1+2k+1=4k^2+6k+2=2(2k^2+3k+1)$, par.'
+      - 'Em ambos os casos é par. $\blacksquare$ (Prova por casos: um extra útil.)'
+    answer: 'Demonstrado.'
+    value: [['(2*k)**2+2*k', '2*(2*k**2+k)'], ['(2*k+1)**2+2*k+1', '2*(2*k**2+3*k+1)']]

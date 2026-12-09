@@ -1,0 +1,285 @@
+# Tema 7 — Lógica proposicional: conectivos e tabelas de verdade (slides 62–68)
+id: logica
+order: 7
+title: Proposições, conectivos e tabelas de verdade
+short: Lógica proposicional
+part: Lógica
+slides: '62–68, ficha 3.1–3.3'
+minutes: 55
+
+oneLiner: 'Uma proposição é uma frase que é ou verdadeira (V) ou falsa (F); os conectivos ($\neg,\wedge,\vee,\to,\leftrightarrow,\oplus$) colam proposições, e a tabela de verdade testa **todas** as combinações de V/F.'
+
+intuition:
+  analogy: |-
+    Pensa nos conectivos como **interruptores**:
+    - $\neg P$ inverte a luz.
+    - $P\wedge Q$ (e): dois interruptores **em série**, só acende se os dois estiverem ligados.
+    - $P\vee Q$ (ou): **em paralelo**, acende se pelo menos um estiver ligado.
+    - $P\oplus Q$ (ou exclusivo): acende se **exatamente um** estiver ligado.
+
+    O mais traiçoeiro é a **implicação** $P\to Q$. Pensa numa **promessa**: "Se passares o exame, ($P$) dou-te uma bicicleta ($Q$)".
+    - Passaste e deram-te a bicicleta: promessa cumprida (V).
+    - Passaste e **não** te deram a bicicleta: **promessa quebrada** (F). É o **único** caso F!
+    - Não passaste: a promessa não foi posta à prova, por isso não foi quebrada (V), haja ou não bicicleta.
+  diagram:
+    type: truthtable
+    vars: [P, Q]
+    cols:
+      - {label: '\neg P', expr: '~P'}
+      - {label: 'P\wedge Q', expr: 'P & Q'}
+      - {label: 'P\vee Q', expr: 'P | Q'}
+      - {label: 'P\to Q', expr: 'P -> Q'}
+      - {label: 'P\leftrightarrow Q', expr: 'P <-> Q'}
+      - {label: 'P\oplus Q', expr: 'P ^ Q'}
+    highlight: 3
+  caption: 'As tabelas dos slides 64–65 numa só. A coluna destacada ($\to$) só tem F na linha V, F.'
+
+formal:
+  - kind: def
+    title: Proposição (slide 62)
+    body: |-
+      Uma **proposição** é uma afirmação declarativa que é verdadeira (**V**) ou falsa (**F**), mas não ambas as coisas.
+
+      Exemplos: "$1+1=2$" (V) e "Toronto é a capital do Canadá" (F) são proposições. "$x+1=6$" **não** é uma proposição (depende de $x$).
+
+      Denotam-se por $P,Q,R$. Com operadores lógicos formam-se **proposições compostas**.
+  - kind: def
+    title: Operadores lógicos (slide 63)
+    body: 'Os conectivos que vais usar em todo o semestre (decora a última coluna):'
+    diagram:
+      type: table
+      head: ['Operador', 'Símbolo', 'Nome', 'Significado']
+      rows:
+        - ['Negação', '$\neg$ ou $\sim$', 'Negação', '"Não $P$"']
+        - ['Conjunção', '$\wedge$', 'Conjunção', '"$P$ e $Q$"']
+        - ['Disjunção', '$\vee$', 'Disjunção', '"$P$ ou $Q$"']
+        - ['Condicional', '$\to$', 'Implicação', '"Se $P$, então $Q$"']
+        - ['Bicondicional', '$\leftrightarrow$', 'Equivalência', '"$P$ se e só se $Q$"']
+        - ['XOR', '$\oplus$', 'Disjunção exclusiva', '"Ou $P$ ou $Q$"']
+  - kind: def
+    title: Precedência e número de linhas (slides 67, 71)
+    body: |-
+      Na ausência de parênteses: **(1)** $\neg$; **(2)** $\wedge$; **(3)** $\vee$; **(4)** $\to$; **(5)** $\leftrightarrow$.
+
+      Se a proposição composta tem $n$ variáveis proposicionais, a tabela de verdade tem $2^n$ linhas.
+  - kind: extra
+    title: Frases típicas para "se… então"
+    body: |-
+      $P\to Q$ lê-se: "se $P$ então $Q$", "$P$ implica $Q$", "$Q$ sempre que $P$", "$P$ é **suficiente** para $Q$", "$Q$ é **necessário** para $P$", "$P$ só se $Q$".
+
+      "Necessário **e** suficiente" = $\leftrightarrow$.
+
+example:
+  statement: '**Slide 67.** Construa a tabela de verdade de $(P\vee\neg Q)\to(P\wedge Q)$.'
+  steps:
+    - title: Contar variáveis e linhas
+      body: 'Variáveis: $P,Q$ → $2^2=4$ linhas, pela ordem VV, VF, FV, FF.'
+      why: 'Usa sempre a mesma ordem que os slides: assim não te esqueces de nenhuma combinação.'
+    - title: Colunas auxiliares, de dentro para fora
+      body: 'Colunas: $\neg Q$, depois $P\vee\neg Q$, depois $P\wedge Q$, e no fim a implicação.'
+      why: 'Cada coluna só usa colunas que já estão calculadas. É como resolver parênteses.'
+    - title: Preencher
+      body: |-
+        - $\neg Q$: F, V, F, V
+        - $P\vee\neg Q$: V, V, F, V
+        - $P\wedge Q$: V, F, F, F
+      why: '$\vee$ só é F quando os dois são F (linha 3). $\wedge$ só é V quando os dois são V (linha 1).'
+    - title: Coluna final
+      body: '$(P\vee\neg Q)\to(P\wedge Q)$: V→V = **V**, V→F = **F**, F→F = **V**, V→F = **F**.'
+      why: 'A implicação só é F quando a esquerda é V e a direita é F (linhas 2 e 4).'
+      diagram:
+        type: truthtable
+        vars: [P, Q]
+        cols:
+          - {label: '\neg Q', expr: '~Q'}
+          - {label: 'P\vee\neg Q', expr: 'P | ~Q'}
+          - {label: 'P\wedge Q', expr: 'P & Q'}
+          - {label: '(P\vee\neg Q)\to(P\wedge Q)', expr: '(P | ~Q) -> (P & Q)'}
+        highlight: 3
+  answer: 'Coluna final: V, F, V, F (é uma contingência).'
+
+mistakes:
+  - wrong: 'Pôr F em $P\to Q$ quando $P$ é F.'
+    right: 'Com $P$ falso a implicação é **sempre V** ("promessa não testada").'
+  - wrong: 'Ler "$P$ só se $Q$" como $Q\to P$.'
+    right: '"$P$ só se $Q$" é $P\to Q$. "$P$ se $Q$" é que é $Q\to P$.'
+  - wrong: 'Ignorar a precedência: ler $\neg P\wedge Q$ como $\neg(P\wedge Q)$.'
+    right: '$\neg$ liga primeiro: $\neg P\wedge Q=(\neg P)\wedge Q$.'
+  - wrong: 'Usar o "ou" do português como exclusivo.'
+    right: 'Em lógica $\vee$ é inclusivo (ou ambos). O exclusivo é $\oplus$.'
+  - wrong: 'Esquecer linhas com 3 variáveis.'
+    right: '$2^3=8$ linhas: $P$ = VVVVFFFF, $Q$ = VVFFVVFF, $R$ = VFVFVFVF.'
+
+notebook:
+  - '$\wedge$: só V se ambos V · $\vee$: só F se ambos F · $\oplus$: V se diferentes'
+  - '$P\to Q$: só F em **V→F** · $P\leftrightarrow Q$: V se iguais'
+  - 'Precedência: $\neg,\wedge,\vee,\to,\leftrightarrow$'
+  - '$n$ variáveis → $2^n$ linhas; ordem VV, VF, FV, FF'
+  - '"$P$ suficiente para $Q$" = "$Q$ necessário para $P$" = $P\to Q$'
+
+quiz:
+  - q: 'Qual destas **não** é uma proposição?'
+    options: ['$2+2=5$', '"Lisboa é a capital de Portugal"', '$x+1=6$', '"7 é primo"']
+    correct: 2
+    explain: 'Depende de $x$; não tem um valor V/F fixo.'
+  - q: 'Se $P$ é F e $Q$ é V, $P\to Q$ é:'
+    options: ['V', 'F', 'depende', 'indefinido']
+    correct: 0
+    explain: 'Antecedente falso, implicação verdadeira.'
+  - q: 'Quantas linhas tem a tabela de verdade de $(P\to Q)\wedge(R\vee S)$?'
+    options: ['4', '8', '16', '32']
+    correct: 2
+    explain: '4 variáveis, $2^4=16$.'
+  - q: '$\neg P\vee Q\wedge R$ lê-se como:'
+    options: ['$\neg(P\vee Q)\wedge R$', '$(\neg P)\vee(Q\wedge R)$', '$((\neg P)\vee Q)\wedge R$', '$\neg(P\vee Q\wedge R)$']
+    correct: 1
+    explain: 'Primeiro $\neg$, depois $\wedge$, depois $\vee$.'
+  - q: '"O facto de a temperatura estar abaixo de zero ($P$) é necessário e suficiente para que esteja a nevar ($Q$)":'
+    options: ['$P\to Q$', '$Q\to P$', '$P\leftrightarrow Q$', '$P\wedge Q$']
+    correct: 2
+    explain: 'Necessário e suficiente = bicondicional (slide 66, n.º 7).'
+
+bank:
+  - q: '$P\oplus Q$ é V quando:'
+    options: ['ambos V', 'ambos F', 'exatamente um é V', 'pelo menos um é V']
+    correct: 2
+    explain: 'Ou exclusivo.'
+  - q: '"Se a temperatura estiver abaixo de zero, também está a nevar":'
+    options: ['$Q\to P$', '$P\to Q$', '$P\wedge Q$', '$\neg P\vee\neg Q$']
+    correct: 1
+    explain: 'Slide 66, n.º 5.'
+  - q: 'Com $P=$V, $Q=$F, $R=$V, $P\to(\neg Q\vee R)$ vale:'
+    options: ['V', 'F']
+    correct: 0
+    explain: '$\neg Q\vee R=$ V, e V→V = V.'
+  - q: '$P\leftrightarrow Q$ é F quando:'
+    options: ['$P$ e $Q$ têm o mesmo valor', '$P$ e $Q$ têm valores diferentes', 'ambos F', 'nunca']
+    correct: 1
+    explain: 'Bicondicional = "iguais".'
+
+exercises:
+  - id: lp-1
+    level: 1
+    statement: 'Quais são proposições? (a) "Braga fica no Minho." (b) "Fecha a porta!" (c) "$3>7$". (d) "$x^2=4$". (e) "Que horas são?"'
+    hint1: 'Uma proposição tem de ser declarativa e ter valor V ou F.'
+    hint2: 'Ordens e perguntas não são V nem F. Uma frase com variável livre também não.'
+    solution:
+      - '(a) Sim (V). (c) Sim (F).'
+      - '(b) Não: é uma ordem. (e) Não: é uma pergunta.'
+      - '(d) Não: depende do valor de $x$.'
+    answer: 'São proposições (a) e (c).'
+  - id: lp-2
+    level: 1
+    source: Slide 66
+    statement: |-
+      $P$: "A temperatura está abaixo de zero." $Q$: "Está a nevar." Escreva em símbolos:
+      1. Está abaixo de zero e está a nevar. 2. Está abaixo de zero, mas não está a nevar. 3. Não está abaixo de zero e não está a nevar. 4. Ou está a nevar ou está abaixo de zero (ou ambas). 5. Se estiver abaixo de zero, também está a nevar. 6. Ou está abaixo de zero ou está a nevar, mas não está a nevar se estiver abaixo de zero. 7. Estar abaixo de zero é necessário e suficiente para que esteja a nevar.
+    hint1: '"mas" = $\wedge$. "ou … (ou ambas)" = $\vee$.'
+    hint2: 'Em 6, "não está a nevar se estiver abaixo de zero" é $P\to\neg Q$.'
+    solution:
+      - '1. $P\wedge Q$  2. $P\wedge\neg Q$  3. $\neg P\wedge\neg Q$  4. $P\vee Q$'
+      - '5. $P\to Q$'
+      - '6. $(P\vee Q)\wedge(P\to\neg Q)$'
+      - '7. $P\leftrightarrow Q$'
+    answer: 'Ver passos.'
+  - id: lp-3
+    level: 1
+    source: Ficha 3.2
+    statement: '$P$: "nadar no rio é permitido"; $Q$: "as águas do rio encontram-se interditas por níveis altos de poluição". Escreva em português: (i) $\neg P\vee Q$; (ii) $P\to\neg Q$; (iii) $\neg Q\to\neg P$; (iv) $\neg P\wedge(P\vee\neg Q)$.'
+    hint1: 'Traduz símbolo a símbolo: $\neg$ = "não", $\to$ = "se… então".'
+    hint2: 'Em (iv) há um "e" principal e um "ou" dentro de parênteses.'
+    solution:
+      - '(i) Não é permitido nadar no rio ou as águas estão interditas por poluição.'
+      - '(ii) Se é permitido nadar no rio, então as águas não estão interditas.'
+      - '(iii) Se as águas não estão interditas, então não é permitido nadar no rio.'
+      - '(iv) Não é permitido nadar no rio, e (é permitido nadar ou as águas não estão interditas).'
+    answer: 'Ver passos.'
+  - id: lp-4
+    level: 1
+    source: Ficha 3.1
+    statement: 'Use as leis de De Morgan para negar: (i) "Amanhã, o Abel fará corrida ou andará de bicicleta." (ii) "A leitura melhora a memória e reduz o stress."'
+    hint1: '$\neg(P\vee Q)\equiv\neg P\wedge\neg Q$.'
+    hint2: '$\neg(P\wedge Q)\equiv\neg P\vee\neg Q$.'
+    solution:
+      - '(i) É da forma $P\vee Q$; negação $\neg P\wedge\neg Q$: "Amanhã, o Abel não fará corrida **e** não andará de bicicleta."'
+      - '(ii) É da forma $P\wedge Q$; negação $\neg P\vee\neg Q$: "A leitura não melhora a memória **ou** não reduz o stress."'
+    answer: 'Ver passos (troca "ou" por "e" e vice-versa, negando cada parte).'
+  - id: lp-5
+    level: 2
+    source: Ficha 3.3
+    statement: 'Construa a tabela de verdade de: (i) $(P\wedge Q)\to(P\vee Q)$; (ii) $(P\vee Q)\to(P\wedge Q)$; (iii) $(P\to Q)\to(Q\to P)$.'
+    hint1: 'Faz as colunas auxiliares primeiro ($P\wedge Q$, $P\vee Q$, $P\to Q$, $Q\to P$).'
+    hint2: 'A implicação só dá F em V→F.'
+    solution:
+      - '(i) $P\wedge Q$: V,F,F,F; $P\vee Q$: V,V,V,F. Implicação: V,V,V,V, **tautologia**.'
+      - '(ii) $P\vee Q\to P\wedge Q$: V→V=V, V→F=F, V→F=F, F→F=V: **V,F,F,V**.'
+      - '(iii) $P\to Q$: V,F,V,V; $Q\to P$: V,V,F,V. Implicação: V,V,F,V.'
+    solutionDiagram:
+      type: truthtable
+      vars: [P, Q]
+      cols:
+        - {label: '(P\wedge Q)\to(P\vee Q)', expr: '(P & Q) -> (P | Q)'}
+        - {label: '(P\vee Q)\to(P\wedge Q)', expr: '(P | Q) -> (P & Q)'}
+        - {label: '(P\to Q)\to(Q\to P)', expr: '(P -> Q) -> (Q -> P)'}
+    answer: '(i) VVVV; (ii) VFFV; (iii) VVFV.'
+    value: {i: [true,true,true,true], ii: [true,false,false,true], iii: [true,true,false,true]}
+  - id: lp-6
+    level: 2
+    source: Slide 68
+    statement: 'Elabore a tabela de verdade de: (1) $\neg P\vee Q$; (2) $\neg Q\to\neg P$; (3) $P\to(\neg Q\vee R)$; (4) $(P\to Q)\wedge(\neg P\to R)$.'
+    hint1: '(3) e (4) têm 3 variáveis: 8 linhas.'
+    hint2: 'Repara que (1) e (2) dão a mesma coluna que $P\to Q$.'
+    solution:
+      - '(1) $\neg P\vee Q$: V,F,V,V. (2) $\neg Q\to\neg P$: V,F,V,V. São iguais a $P\to Q$!'
+      - '(3) Só é F quando $P=$V e $\neg Q\vee R=$F, isto é, $P=$V, $Q=$V, $R=$F (linha 2).'
+      - '(4) Com $P=$V vale $Q$; com $P=$F vale $R$.'
+    solutionDiagram:
+      type: truthtable
+      vars: [P, Q, R]
+      cols:
+        - {label: '\neg P\vee Q', expr: '~P | Q'}
+        - {label: '\neg Q\to\neg P', expr: '~Q -> ~P'}
+        - {label: 'P\to(\neg Q\vee R)', expr: 'P -> (~Q | R)'}
+        - {label: '(P\to Q)\wedge(\neg P\to R)', expr: '(P -> Q) & (~P -> R)'}
+    answer: '(3): F só na linha V V F. (4): V V F F V F V F.'
+    value: {c3: [true,false,true,true,true,true,true,true], c4: [true,true,false,false,true,false,true,false]}
+  - id: lp-7
+    level: 2
+    statement: 'Coloque todos os parênteses implícitos em $\neg P\wedge Q\vee R\to S\leftrightarrow T$.'
+    hint1: 'Ordem: $\neg$, $\wedge$, $\vee$, $\to$, $\leftrightarrow$.'
+    hint2: 'Começa pelo que liga mais forte.'
+    solution:
+      - '$\neg$: $(\neg P)$.'
+      - '$\wedge$: $((\neg P)\wedge Q)$.'
+      - '$\vee$: $(((\neg P)\wedge Q)\vee R)$.'
+      - '$\to$ e depois $\leftrightarrow$: $\big((((\neg P)\wedge Q)\vee R)\to S\big)\leftrightarrow T$.'
+    answer: '$\big((((\neg P)\wedge Q)\vee R)\to S\big)\leftrightarrow T$'
+  - id: lp-8
+    level: 2
+    statement: 'Sabendo que $P$ é V, $Q$ é F e $R$ é V, calcule o valor de: (a) $(P\to Q)\wedge(\neg P\to R)$; (b) $P\to(\neg Q\vee R)$; (c) $(P\oplus Q)\leftrightarrow\neg R$.'
+    hint1: 'Substitui e resolve de dentro para fora.'
+    hint2: '$P\oplus Q$ com valores diferentes dá V.'
+    solution:
+      - '(a) $P\to Q$ = V→F = F, logo a conjunção é **F**.'
+      - '(b) $\neg Q\vee R$ = V∨V = V; V→V = **V**.'
+      - '(c) $P\oplus Q$ = V; $\neg R$ = F; V↔F = **F**.'
+    answer: '(a) F; (b) V; (c) F.'
+    value: [false, true, false]
+  - id: lp-9
+    level: 3
+    statement: 'Mostre com uma tabela de verdade que $P\oplus Q$ tem os mesmos valores que $(P\vee Q)\wedge\neg(P\wedge Q)$ e que $\neg(P\leftrightarrow Q)$.'
+    hint1: 'Faz uma tabela de 4 linhas com as três colunas.'
+    hint2: 'Todas devem dar F, V, V, F.'
+    solution:
+      - '$P\oplus Q$: F,V,V,F.'
+      - '$(P\vee Q)\wedge\neg(P\wedge Q)$: (V∧F), (V∧V), (V∧V), (F∧V) = F,V,V,F.'
+      - '$\neg(P\leftrightarrow Q)$: $\neg$(V,F,F,V) = F,V,V,F. As três colunas coincidem.'
+    solutionDiagram:
+      type: truthtable
+      vars: [P, Q]
+      cols:
+        - {label: 'P\oplus Q', expr: 'P ^ Q'}
+        - {label: '(P\vee Q)\wedge\neg(P\wedge Q)', expr: '(P | Q) & ~(P & Q)'}
+        - {label: '\neg(P\leftrightarrow Q)', expr: '~(P <-> Q)'}
+    answer: 'As três colunas são F, V, V, F.'
+    value: [false, true, true, false]

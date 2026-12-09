@@ -1,0 +1,35 @@
+intro: |-
+  A ordem abaixo **não é** a ordem dos slides, e é de propósito: a lógica vem cedo porque as definições de relações (reflexiva, transitiva…) estão escritas com $\forall$, $\to$ e $\wedge$. Se perceberes a lógica primeiro, as relações ficam muito mais fáceis.
+
+  Em cada tema: lê a intuição → faz o exemplo passo a passo com o caderno → mini-quiz → pelo menos 5 exercícios sem ver a resolução.
+steps:
+  - week: Semana 1
+    title: A linguagem base
+    topics: [conjuntos, cardinalidade]
+    goal: Dominar operações entre conjuntos, $\mathcal P(A)$ e problemas de contagem com inclusão–exclusão. São pontos fáceis no exame.
+  - week: Semana 2
+    title: Lógica proposicional
+    topics: [logica, tautologias, inferencia]
+    goal: Tabelas de verdade sem erros, provar equivalências com o formulário e validar argumentações.
+  - week: Semana 3
+    title: Relações binárias
+    topics: [relacoes, composicao]
+    goal: Classificar uma relação (R, S, AS, T) em 2 minutos, compor relações com matrizes e calcular fechos.
+  - week: Semana 4
+    title: Equivalências e ordens
+    topics: [equivalencia, ordens]
+    goal: Classes de equivalência, congruências, diagramas de Hasse e ordenação topológica.
+  - week: Semana 5
+    title: Provar coisas
+    topics: [demonstracoes, inducao, semantica]
+    goal: Saber escolher entre prova directa, contraposição, absurdo e indução, e escrever a prova com a estrutura certa.
+  - week: Última semana
+    title: Treino de exame
+    topics: []
+    goal: Fazer os **10 exercícios que mais saem**, 2–3 simulações no **Modo exame** e rever os temas que o plano te mostrar a amarelo.
+tips:
+  - Leva o formulário oficial na cabeça; sabe **onde** está cada regra, para não perderes tempo.
+  - "Em \"classificar uma relação\", justifica sempre com um par concreto quando a resposta é **não** (contraexemplo)."
+  - Nas tabelas de verdade usa sempre a ordem V V / V F / F V / F F, como nos slides.
+  - "Na indução escreve explicitamente: **Base**, **Hipótese de indução**, **Passo**. Vale pontos mesmo que te enganes nas contas."
+  - "Na composição $S\\circ R$: primeiro aplica-se $R$, depois $S$, e por isso $M_{S\\circ R}=M_R\\odot M_S$."

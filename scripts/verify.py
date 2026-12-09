@@ -7,7 +7,7 @@ import glob, os, sys
 import yaml
 import sympy as sp
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'content')
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'content', 'am')
 x, y, z, u, v, t, s, lam = sp.symbols('x y z u v t s lambda', real=True)
 NS = {'x': x, 'y': y, 'z': z, 'u': u, 'v': v, 't': t, 's': s, 'E': sp.E, 'pi': sp.pi, 'oo': sp.oo,
       'asin': sp.asin, 'acos': sp.acos, 'atan': sp.atan, 'acot': sp.acot, 'log': sp.log, 'exp': sp.exp, 'sqrt': sp.sqrt, 'cbrt': sp.cbrt}

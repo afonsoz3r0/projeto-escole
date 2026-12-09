@@ -23,7 +23,7 @@ export default function Testes() {
     const p = provaById(id)!
     const n = attempts.filter((a) => a.provaId === id).length, b = best(id)
     return (
-      <Link to={`/testes/${id}`} className="card p-5 sm:p-6 hover:border-accent transition flex flex-col">
+      <Link to={`/am/testes/${id}`} className="card p-5 sm:p-6 hover:border-accent transition flex flex-col">
         <div className="flex items-start gap-3">
           <div className="flex-1">
             <div className="text-xs text-ink-3">{p.origem ?? p.data}</div>
@@ -101,7 +101,7 @@ function AlineaView({ qn, a, mode, delivered, nota, setNota }: { qn: string; a: 
           {a.diagram && <Diagram d={a.diagram} />}
           <div className="no-print mt-2 flex flex-wrap items-center gap-2 text-xs text-ink-3">
             <span className="chip bg-sunk">{fmt1(a.cot)} val.</span>
-            {t && <Link to={`/tema/${t.id}`} className="chip border border-line hover:border-accent hover:text-accent">tema: {t.short}</Link>}
+            {t && <Link to={`/am/tema/${t.id}`} className="chip border border-line hover:border-accent hover:text-accent">tema: {t.short}</Link>}
           </div>
           {show && (
             <div className="no-print mt-3">
@@ -187,12 +187,12 @@ function ProvaInner({ id }: { id: string }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [notas])
 
-  if (!p) return <Page><p>Teste não encontrado. <Link to="/testes" className="text-accent">Voltar</Link></p></Page>
+  if (!p) return <Page><p>Teste não encontrado. <Link to="/am/testes" className="text-accent">Voltar</Link></p></Page>
   const hist = attempts.filter((a) => a.provaId === p.id)
 
   return (
     <Page>
-      <Link to="/testes" className="no-print text-sm text-ink-3 hover:text-accent">← Testes e simulações</Link>
+      <Link to="/am/testes" className="no-print text-sm text-ink-3 hover:text-accent">← Testes e simulações</Link>
       <div className="mt-3">
         <Eyebrow>{p.tipo === 'simulacao' ? 'Simulação nova' : 'Teste antigo'} · {p.origem ?? p.data}</Eyebrow>
         <h1 className="font-display text-[2.2rem] sm:text-[2.7rem] font-semibold tracking-tight leading-tight mt-1">{p.titulo}</h1>

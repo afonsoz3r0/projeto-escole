@@ -1,0 +1,224 @@
+# Página "Onde focar": prioridade de cada tema para a 1.ª frequência e o que precisas de saber antes.
+# Os valores médios NÃO estão aqui: são calculados automaticamente a partir de frequencias.yaml (provas oficiais).
+# nivel: 1 = vale mais pontos · 2 = sai, vale menos · 3 = base (precisas dele para os outros) · 4 = não sai nesta frequência
+# precisa: temas que tens de perceber ANTES deste (e porquê).
+
+intro: 'Não precisas de saber tudo igual. Há temas que valem **muito mais pontos** do que outros (composição/fechos e Hasse, por exemplo). Mas para os perceberes precisas de umas bases. Esta página diz-te **o que vale mais** e **o que tens de saber antes**.'
+
+niveis:
+  - nivel: 1
+    nome: 'Prioridade máxima'
+    desc: 'Valem mais pontos e saem **sempre**. Se tiveres pouco tempo, começa por estes.'
+  - nivel: 2
+    nome: 'Sai, vale menos'
+    desc: 'Uma alínea de 1 a 2,5 valores cada. São rápidas de aprender: pontos baratos.'
+  - nivel: 3
+    nome: 'Base (precisas para os de cima)'
+    desc: 'Quase nunca têm pergunta só para eles, mas **sem eles não consegues fazer** os temas de prioridade máxima.'
+  - nivel: 4
+    nome: 'Não sai nesta frequência'
+    desc: 'Ficam para o 2.º teste (janeiro). Ignora por agora.'
+
+temas:
+  # ------------------------------------------------------------ nível 1
+  - id: formas-normais
+    nivel: 1
+    porque: 'É a pergunta de lógica do teste: **interpretação com uma pista**, **FNC/FND**, **árvore semântica** e **nand / conectivos completos**. Sozinha vale entre 3,5 e 7 valores.'
+    minimo:
+      - 'Fazer a árvore semântica de uma fórmula com 3 letras e dizer se é tautologia, contradição ou satisfazível.'
+      - 'Passar uma fórmula para FNC: tirar $\to$, empurrar o $\neg$ para dentro, distribuir.'
+      - 'Escrever $\neg p$ e $p\vee q$ só com nand.'
+      - 'Responder a "sabendo que $I[\dots]=V$, o que concluis de $I[H]$?"'
+    precisa:
+      - id: logica
+        porque: 'Tens de saber de cor quando é que $\wedge$, $\vee$, $\to$, $\leftrightarrow$ dão V ou F. Sem isto não consegues avaliar nada.'
+      - id: tautologias
+        porque: 'A FNC/FND faz-se com as leis do formulário: $P\to Q\equiv\neg P\vee Q$, De Morgan e distributiva.'
+      - id: semantica
+        porque: '$I[H]$ quer dizer "o valor de $H$ nesta interpretação". A árvore semântica e a pergunta da pista são isso.'
+
+  - id: composicao
+    nivel: 1
+    porque: 'Sai sempre uma **composição com matrizes** (com inversa, potência e interseção) e um **fecho** (reflexivo, simétrico ou transitivo). Entre 3 e 4,5 valores.'
+    minimo:
+      - 'Escrever a matriz de uma relação (linha = 1.º elemento, coluna = 2.º).'
+      - 'Fazer o produto booleano $M_R\odot M_S$ com o truque "OU das linhas".'
+      - 'Lembrar a ordem: $S\circ R$ é **primeiro $R$, depois $S$**, logo $M_{S\circ R}=M_R\odot M_S$.'
+      - 'Fecho reflexivo (juntar laços), simétrico (juntar setas ao contrário), transitivo (juntar atalhos até não haver mais).'
+    precisa:
+      - id: relacoes
+        porque: 'Precisas de saber o que é um par $(a,b)$, como se desenha a matriz e o que é a inversa $R^{-1}$.'
+      - id: conjuntos
+        porque: 'A interseção $\cap$ e a união $\cup$ de relações são as mesmas de conjuntos (as relações são conjuntos de pares).'
+
+  - id: ordens
+    nivel: 1
+    porque: 'Sai **sempre** um diagrama de Hasse com máximo, mínimo, maximais, minimais, **supremo**, ínfimo, majorantes e minorantes. Cerca de 3 a 3,5 valores.'
+    minimo:
+      - 'Arrumar os elementos por níveis e desenhar o Hasse (só as ligações "imediatas").'
+      - 'Distinguir maximal (nada acima dele) de máximo (está acima de todos).'
+      - 'Supremo = o **menor** dos majorantes. Ínfimo = o **maior** dos minorantes.'
+      - 'Dar uma ordenação topológica: ir tirando um minimal de cada vez.'
+    precisa:
+      - id: relacoes
+        porque: 'Uma ordem parcial é uma relação reflexiva, antissimétrica e transitiva. Tens de saber o que é cada uma.'
+      - id: conjuntos
+        porque: 'Muitas vezes a ordem é $\subseteq$ ("está contido em"), por isso tens de saber ver quando um conjunto está dentro de outro.'
+
+  # ------------------------------------------------------------ nível 2
+  - id: relacoes
+    nivel: 2
+    porque: 'Sai sempre "classifica esta relação em $\mathbb Z$" (reflexiva, simétrica, antissimétrica, transitiva). Cerca de 2 valores. E é a **base** de composição e de Hasse.'
+    minimo:
+      - 'Saber de cor as 4 propriedades em linguagem de setas.'
+      - 'Para cada "não": dar **um** contraexemplo com números pequenos (0, 1, −1, 2).'
+      - 'Para cada "sim": explicar porque é que funciona para todos.'
+    precisa:
+      - id: conjuntos
+        porque: 'Uma relação é um subconjunto de $A\times B$ (o produto cartesiano), ou seja, um conjunto de pares.'
+
+  - id: inferencia
+    nivel: 2
+    porque: 'Sai sempre "mostra, recorrendo às regras de inferência, que $\dots\vdash\dots$". Cerca de 1 a 1,5 valores.'
+    minimo:
+      - 'Saber MP, MT, Simplificação, Adição, Conjunção, SH e SD.'
+      - 'Escrever a prova em linhas numeradas, com a regra e as linhas usadas à direita.'
+      - 'Partir um $\leftrightarrow$ em duas setas: $P\leftrightarrow Q\equiv(P\to Q)\wedge(Q\to P)$.'
+    precisa:
+      - id: logica
+        porque: 'As regras só fazem sentido se souberes o que é $\to$, $\wedge$ e $\vee$.'
+      - id: tautologias
+        porque: 'Muitas vezes precisas de trocar uma fórmula por outra equivalente (De Morgan, contrapositivo) a meio da prova.'
+
+  - id: cardinalidade
+    nivel: 2
+    porque: 'Uma alínea de contas: $card(A\cup B)$, $card(\mathcal P(X))$, $card(A\times B)$. Cerca de 1,3 valores e é das mais fáceis.'
+    minimo:
+      - '$card(A\cup B)=card(A)+card(B)-card(A\cap B)$'
+      - '$card(\mathcal P(X))=2^{card(X)}$ e $card(A\times B)=card(A)\cdot card(B)$'
+      - 'Desenhar o Venn e preencher **primeiro o meio**.'
+    precisa:
+      - id: conjuntos
+        porque: 'Tens de saber o que é $\cup$, $\cap$, $\setminus$, $\mathcal P$ e $\times$ antes de os contar.'
+
+  - id: conjuntos
+    nivel: 2
+    porque: '"Indica o valor lógico, justificando" de uma igualdade de conjuntos. Cerca de 1,25 valores. Quase sempre é **falsa** e basta um contraexemplo.'
+    minimo:
+      - 'Saber calcular $\cup$, $\cap$, $\setminus$, $\oplus$ com conjuntos pequenos como $\{1\}$ e $\emptyset$.'
+      - 'Dar um contraexemplo: escolher conjuntos, calcular os dois lados, mostrar que dão diferente.'
+    precisa: []
+
+  # ------------------------------------------------------------ nível 3
+  - id: logica
+    nivel: 3
+    porque: 'Não costuma ter pergunta própria, mas **toda a parte de lógica (≈ 7 valores) depende disto**: a tabela de cada conectivo.'
+    minimo:
+      - '$\wedge$ só é V se os dois forem V. $\vee$ só é F se os dois forem F.'
+      - '$P\to Q$ só é F em **V → F**. $P\leftrightarrow Q$ é V quando são iguais.'
+      - 'Precedência: $\neg$, depois $\wedge$, depois $\vee$, depois $\to$, depois $\leftrightarrow$.'
+    precisa: []
+
+  - id: tautologias
+    nivel: 3
+    porque: 'Saiu sozinho uma vez (2022/23). Mas as **leis de equivalência** são o que usas nas provas de inferência.'
+    minimo:
+      - '$P\to Q\equiv\neg P\vee Q$ (a mais usada de todas).'
+      - 'De Morgan: $\neg(P\wedge Q)\equiv\neg P\vee\neg Q$ e $\neg(P\vee Q)\equiv\neg P\wedge\neg Q$.'
+      - 'Distributiva: $P\vee(Q\wedge R)\equiv(P\vee Q)\wedge(P\vee R)$.'
+    precisa:
+      - id: logica
+        porque: 'Uma tautologia é "dá sempre V". Para o verificares precisas das tabelas dos conectivos.'
+
+  - id: semantica
+    nivel: 3
+    porque: 'A notação $I[H]$ aparece em todas as frequências. Se não souberes o que quer dizer, perdes pontos nas alíneas de lógica.'
+    minimo:
+      - '$I[H]$ = o valor (V ou F) de $H$ quando as letras têm os valores que $I$ diz.'
+      - '$I[P\wedge Q]=V$ obriga a $I[P]=V$ **e** $I[Q]=V$.'
+    precisa:
+      - id: logica
+        porque: 'Calcular $I[H]$ é só aplicar as tabelas dos conectivos a uma linha.'
+
+  - id: equivalencia
+    nivel: 3
+    porque: 'Saiu numa das três frequências (classes de equivalência, 3 valores). Vale a pena saber o básico porque é rápido.'
+    minimo:
+      - 'Equivalência = reflexiva + simétrica + transitiva.'
+      - '$[a]$ = todos os que estão relacionados com $a$. As classes não se tocam e cobrem tudo.'
+    precisa:
+      - id: relacoes
+        porque: 'Uma relação de equivalência é definida pelas propriedades R, S e T.'
+
+  # ------------------------------------------------------------ nível 2 (novos este ano)
+  - id: demonstracoes
+    nivel: 2
+    porque: 'Não saiu nas últimas três frequências, mas **este ano entra na matéria**. Conta com uma prova curta: directa, por contraposição ou por absurdo (ex.: "se $n^2$ é par, então $n$ é par").'
+    minimo:
+      - 'Escrever par como $n=2k$ e ímpar como $n=2k+1$, e chegar à forma $2(\dots)$ ou $2(\dots)+1$.'
+      - 'Fazer o contrapositivo: de $P\to Q$ passar a $\neg Q\to\neg P$ (trocar **e** negar).'
+      - 'Saber começar uma prova por absurdo: "suponhamos que não…".'
+    precisa:
+      - id: logica
+        porque: 'Contraposição e absurdo usam $\neg$ e $\to$.'
+  - id: inducao
+    nivel: 2
+    porque: '**Este ano sai.** Quase sempre é provar a fórmula de uma soma. A estrutura (Base, Hipótese, Passo) vale pontos mesmo que te enganes nas contas.'
+    minimo:
+      - 'Escrever as três partes: **Base**, **Hipótese de indução**, **Passo**.'
+      - 'Escrever a tese trocando todos os $n$ por $(n+1)$.'
+      - 'No passo: separar o último termo, usar a HI e pôr $(n+1)$ em evidência.'
+    precisa:
+      - id: demonstracoes
+        porque: 'Indução é uma técnica de demonstração.'
+
+hoje:
+  - titulo: 'Bases de lógica'
+    tempo: '30 min'
+    temas: [logica, semantica]
+    receitas: [tabela-verdade]
+    faz: 'Decora a tabela dos 5 conectivos (cartões) e faz a receita da tabela de verdade sem olhar.'
+  - titulo: 'Pista + árvore semântica'
+    tempo: '60 min'
+    temas: [formas-normais]
+    receitas: [interpretacao, arvore-semantica]
+    faz: 'As duas alíneas que saem sempre na pergunta de lógica.'
+  - titulo: 'FNC/FND e nand'
+    tempo: '45 min'
+    temas: [tautologias, formas-normais]
+    receitas: [fnc-fnd, nand]
+    faz: 'Treina o método "tirar setas → $\neg$ para dentro → distribuir" e decora as duas fórmulas do nand.'
+  - titulo: 'Prova com regras de inferência'
+    tempo: '30 min'
+    temas: [inferencia]
+    receitas: [prova-inferencia]
+    faz: 'Faz as provas das 3 frequências antigas (Zona Frequência).'
+  - titulo: 'Relações: classificar e fechos'
+    tempo: '45 min'
+    temas: [relacoes, composicao]
+    receitas: [classificar-relacao, fechos]
+    faz: 'Um contraexemplo para cada "não"; fecho transitivo pelo método "a quem consigo chegar".'
+  - titulo: 'Composição com matrizes'
+    tempo: '45 min'
+    temas: [composicao]
+    receitas: [composicao-matrizes]
+    faz: 'O truque "OU das linhas" até o fazeres sem pensar.'
+  - titulo: 'Hasse'
+    tempo: '45 min'
+    temas: [ordens]
+    receitas: [hasse]
+    faz: 'Desenha os 3 Hasse das frequências antigas e responde a supremo/minorantes.'
+  - titulo: 'Conjuntos e cardinalidade'
+    tempo: '30 min'
+    temas: [conjuntos, cardinalidade]
+    receitas: [contraexemplo-conjuntos, cardinalidade]
+    faz: 'Pontos baratos: contraexemplo com $\{1\}$ e $\emptyset$, e as 3 fórmulas de contagem.'
+  - titulo: 'Demonstrações e indução'
+    tempo: '45 min'
+    temas: [demonstracoes, inducao]
+    receitas: [demonstracao, inducao]
+    faz: 'Uma prova por contraposição e duas induções de somas, escritas por extenso com Base / HI / Passo.'
+  - titulo: 'Simulação a sério'
+    tempo: '60 min'
+    temas: []
+    faz: 'Zona Frequência → Simulação 2026 em modo prova, com o relógio. Depois corrige e revê só o que erraste.'

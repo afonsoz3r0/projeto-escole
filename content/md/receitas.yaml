@@ -1,0 +1,1053 @@
+# Receitas de cálculo: cada tipo de conta que sai na 1.ª frequência, explicado passo a passo.
+# Estrutura de cada receita:
+#   quando     → como reconheces a pergunta no enunciado
+#   frase      → o que se faz, em 1 frase
+#   cola       → o que tens de saber de cor (texto rico) + colaDiagram opcional
+#   passos     → a receita genérica (faz / porque / armadilha)
+#   exemplos   → exemplos resolvidos em passos minúsculos (title / body / why)
+#   checklist  → verificar antes de entregar
+#   treino     → perguntas rápidas (mc ou input)
+#   exercicios → ids de exercícios dos temas para treinar
+#   value      → respostas verificadas por scripts/verify.py
+
+# ======================================================================
+- id: tabela-verdade
+  titulo: 'Fazer uma tabela de verdade'
+  tema: logica
+  quando: 'O enunciado diz "construa a tabela de verdade", "classifique a fórmula" ou "mostre que é tautologia". Também serve como **plano B** sempre que não sabes fazer de outra maneira.'
+  frase: 'Escreves todas as combinações de V e F das letras e calculas a fórmula **aos bocadinhos**, de dentro para fora, uma coluna de cada vez.'
+  cola: |-
+    A tabela dos conectivos (tens de a saber **sem olhar**):
+
+    - $\neg P$: troca. V passa a F, F passa a V.
+    - $P\wedge Q$ ("e"): **só V se os dois forem V**.
+    - $P\vee Q$ ("ou"): **só F se os dois forem F**.
+    - $P\to Q$ ("se… então"): **só F em V → F** (promessa quebrada).
+    - $P\leftrightarrow Q$ ("se e só se"): V quando são **iguais**.
+
+    Precedência (quem "cola" primeiro): $\neg$, depois $\wedge$, depois $\vee$, depois $\to$, depois $\leftrightarrow$.
+  colaDiagram:
+    type: truthtable
+    vars: [P, Q]
+    cols:
+      - {label: '\neg P', expr: '~P'}
+      - {label: 'P\wedge Q', expr: 'P & Q'}
+      - {label: 'P\vee Q', expr: 'P | Q'}
+      - {label: 'P\to Q', expr: 'P -> Q'}
+      - {label: 'P\leftrightarrow Q', expr: 'P <-> Q'}
+  passos:
+    - titulo: 'Conta as letras diferentes'
+      faz: 'Se tens $n$ letras, a tabela tem $2^n$ linhas. 2 letras → 4 linhas; 3 letras → 8 linhas.'
+      porque: 'Cada letra pode ser V ou F, e as escolhas multiplicam: $2\times2\times2$.'
+    - titulo: 'Preenche as colunas das letras'
+      faz: 'Primeira letra: metade V, metade F. Segunda: metade disso (VV FF VV FF). Última: alterna (V F V F…).'
+      porque: 'Assim tens a certeza de que aparecem todas as combinações, sem repetir nenhuma.'
+      armadilha: 'Com 3 letras a primeira coluna é VVVV FFFF, não VFVF…'
+    - titulo: 'Parte a fórmula em pedaços'
+      faz: 'Escreve no topo uma coluna para cada pedaço, do mais pequeno ao maior. A última coluna é a fórmula inteira.'
+      porque: 'Ninguém calcula uma fórmula grande de uma vez. Calcula-se cada pedaço usando colunas que já tens.'
+      armadilha: 'Respeita os parênteses e a precedência: $P\wedge Q\to R$ é $(P\wedge Q)\to R$.'
+    - titulo: 'Preenche coluna a coluna'
+      faz: 'Para cada coluna, olha só para as duas colunas que ela junta e aplica a regra do conectivo, linha a linha.'
+      porque: 'Assim cada conta é minúscula: "V e F dá…?"'
+    - titulo: 'Lê a última coluna e classifica'
+      faz: 'Tudo V → **tautologia**. Tudo F → **contradição**. Mistura → **contingência** (satisfazível).'
+      porque: 'É a definição: tautologia é verdadeira em todas as interpretações.'
+  exemplos:
+    - enunciado: 'Classifique $H=(p\to q)\wedge\neg q\to\neg p$.'
+      passos:
+        - title: 'Pôr os parênteses que faltam'
+          body: 'O $\wedge$ cola antes do $\to$, por isso $H=\big((p\to q)\wedge\neg q\big)\to\neg p$. A seta "principal" é a do meio.'
+          why: 'Precedência: $\neg$, $\wedge$, $\vee$, $\to$, $\leftrightarrow$. O $\wedge$ é mais forte do que o $\to$.'
+        - title: 'Quantas linhas?'
+          body: 'Letras: $p$ e $q$. São 2 letras, logo $2^2=4$ linhas: VV, VF, FV, FF.'
+          why: 'Cada letra tem 2 hipóteses e as hipóteses multiplicam.'
+        - title: 'Os pedaços'
+          body: 'Colunas, do mais pequeno para o maior: $p\to q$, depois $\neg q$, depois $(p\to q)\wedge\neg q$, depois $\neg p$, e por fim $H$.'
+          why: 'Cada coluna nova só precisa de colunas que já estão feitas.'
+        - title: 'Coluna $p\to q$'
+          body: 'Só é F quando $p=$V e $q=$F, ou seja, na 2.ª linha. Fica: V, F, V, V.'
+          why: '"Se… então" só falha quando prometes (V) e não cumpres (F).'
+        - title: 'Colunas $\neg q$ e $\neg p$'
+          body: '$q$ é V, F, V, F, logo $\neg q$ é F, V, F, V. $p$ é V, V, F, F, logo $\neg p$ é F, F, V, V.'
+          why: 'O $\neg$ só troca.'
+        - title: 'Coluna $(p\to q)\wedge\neg q$'
+          body: 'Junta V,F,V,V com F,V,F,V. Só é V se os dois forem V: linha 1 (V e F) F; linha 2 (F e V) F; linha 3 (V e F) F; linha 4 (V e V) **V**. Fica: F, F, F, V.'
+          why: '"E" só é V quando as duas partes são V.'
+        - title: 'Coluna final $H$'
+          body: 'Seta da coluna anterior (F,F,F,V) para $\neg p$ (F,F,V,V). Linhas 1-3: começa em F, logo V. Linha 4: V → V, logo V. Fica: **V, V, V, V**.'
+          why: 'Uma seta que começa em F é sempre V. Só falharia em V → F, e isso não aparece.'
+      solutionDiagram:
+        type: truthtable
+        vars: [p, q]
+        cols:
+          - {label: 'p\to q', expr: 'p -> q'}
+          - {label: '\neg q', expr: '~q'}
+          - {label: '(p\to q)\wedge\neg q', expr: '(p -> q) & ~q'}
+          - {label: '\neg p', expr: '~p'}
+          - {label: 'H', expr: '(p -> q) & ~q -> ~p'}
+        highlight: 4
+      resposta: 'A última coluna é toda V: $H$ é uma **tautologia** (é a regra do Modus Tollens).'
+  checklist:
+    - 'Tenho $2^n$ linhas?'
+    - 'A 1.ª coluna é metade V, metade F, e a última alterna?'
+    - 'Pus os parênteses implícitos antes de começar?'
+    - 'Na seta, só pus F nas linhas V → F?'
+    - 'Escrevi a classificação por extenso (tautologia / contradição / contingência)?'
+  treino:
+    - q: 'Quantas linhas tem a tabela de $(p\vee q)\to(r\wedge s)$?'
+      type: input
+      answer: ['16']
+      explain: '4 letras: $2^4=16$.'
+    - q: 'Quanto vale $F\to F$?'
+      options: ['V', 'F']
+      correct: 0
+      explain: 'Seta que começa em F é sempre V.'
+    - q: 'Se a última coluna é V, F, V, V a fórmula é:'
+      options: ['tautologia', 'contradição', 'contingência']
+      correct: 2
+      explain: 'Tem V e F, logo depende da linha: contingência (satisfazível).'
+  exercicios: [lp-5, lp-6, taut-2, taut-3]
+  value: {expr: '(p -> q) & ~q -> ~p', class: T}
+
+# ======================================================================
+- id: interpretacao
+  titulo: 'A pergunta da pista: "sabendo que $I[\dots]=V$, o que concluis de $I[H]$?"'
+  tema: formas-normais
+  quando: 'Aparece **em todas as frequências** (0,5 valores): "Seja $I$ uma interpretação tal que $I[z\wedge y]=V$. O que pode concluir relativamente a $I[H_3]$?"'
+  frase: 'Tiras da pista o valor de algumas letras, substituis na fórmula e usas atalhos para as letras que não sabes.'
+  cola: |-
+    $I[H]$ lê-se "o valor de $H$ na interpretação $I$". É só **uma linha** da tabela de verdade.
+
+    O que a pista te diz:
+
+    - $I[P\wedge Q]=V$ → $P$ é V **e** $Q$ é V (sabes as duas!).
+    - $I[P\vee Q]=F$ → $P$ é F **e** $Q$ é F (sabes as duas!).
+    - $I[P\to Q]=F$ → $P$ é V e $Q$ é F (sabes as duas!).
+    - $I[\neg P]=V$ → $P$ é F.
+
+    **Atalhos** quando não sabes uma letra $X$ (estes não dependem de $X$):
+
+    - $X\wedge F=F$ e $X\vee V=V$
+    - $F\to X=V$ e $X\to V=V$
+  passos:
+    - titulo: 'Traduz a pista'
+      faz: 'Transforma a pista em valores de letras. Escreve, por exemplo: $p=$V, $q=$F, $r=$?'
+      porque: 'Um "e" que é V obriga as duas partes a serem V. É por isso que dão a pista com um $\wedge$.'
+    - titulo: 'Substitui na fórmula'
+      faz: 'Reescreve $H$ trocando as letras conhecidas por V ou F. Deixa as desconhecidas como estão.'
+      porque: 'Fica uma fórmula muito mais pequena, só com as letras que faltam.'
+    - titulo: 'Calcula os pedaços que já consegues'
+      faz: 'De dentro para fora. Quando um pedaço tem uma letra desconhecida, vê se algum atalho resolve.'
+      porque: 'Muitas vezes a letra desconhecida não interessa: por exemplo $r\wedge F$ é F seja $r$ o que for.'
+    - titulo: 'Conclui'
+      faz: 'Se chegaste a V ou a F, essa é a resposta. Se ainda depende de uma letra, experimenta essa letra = V e = F.'
+      porque: 'Se der o mesmo nos dois casos, a resposta é esse valor. Se der diferente, a resposta é "**não se pode concluir**: depende de $I[r]$".'
+      armadilha: '"Não se pode concluir" também é uma resposta certa, mas tens de mostrar os dois casos.'
+  exemplos:
+    - enunciado: 'Seja $H=(p\to q)\vee(r\wedge\neg p)$ e $I$ tal que $I[p\wedge\neg q]=V$. O que pode concluir sobre $I[H]$?'
+      passos:
+        - title: 'Traduzir a pista'
+          body: '$I[p\wedge\neg q]=V$ → $I[p]=V$ e $I[\neg q]=V$, ou seja $I[q]=F$. De $r$ não sabemos nada.'
+          why: 'Um $\wedge$ verdadeiro obriga as duas partes a serem verdadeiras.'
+        - title: 'Substituir'
+          body: '$I[H]=(V\to F)\vee(r\wedge\neg V)$.'
+          why: 'Trocámos $p$ por V e $q$ por F. O $r$ fica.'
+        - title: 'Primeiro pedaço'
+          body: '$V\to F=F$.'
+          why: 'É o único caso em que a seta dá F.'
+        - title: 'Segundo pedaço'
+          body: '$\neg V=F$, logo $r\wedge F=F$, **seja $r$ o que for**.'
+          why: 'Atalho: um "e" com um F é sempre F.'
+        - title: 'Juntar'
+          body: '$F\vee F=F$.'
+          why: '"Ou" só é F quando os dois são F, que é o caso.'
+      resposta: '$I[H]=F$ (não depende de $I[r]$).'
+  checklist:
+    - 'Escrevi claramente que letras a pista me dá?'
+    - 'Justifiquei cada pedaço (ex.: "porque $V\to F=F$")?'
+    - 'Se sobrou uma letra, mostrei os dois casos?'
+  treino:
+    - q: 'Com $I[p\wedge\neg q]=V$, o que se conclui de $I[(q\vee\neg p)\leftrightarrow(r\wedge p)]$?'
+      options: ['É V', 'É F', 'Depende de $I[r]$']
+      correct: 2
+      explain: '$q\vee\neg p=F\vee F=F$ e $r\wedge p=r\wedge V=r$. Fica $F\leftrightarrow r$: é V se $r=$F e F se $r=$V. Depende de $r$.'
+    - q: '$I[a\vee b]=F$. Quanto vale $I[a]$?'
+      options: ['V', 'F', 'Não se sabe']
+      correct: 1
+      explain: 'Um "ou" só é F quando as duas partes são F.'
+    - q: 'Quanto vale $X\to V$, seja $X$ o que for?'
+      options: ['V', 'F', 'Depende de $X$']
+      correct: 0
+      explain: 'Uma seta que acaba em V nunca falha.'
+  exercicios: [sem-1, sem-2, lp-8]
+  value: [{expr: '(p -> q) | (r & ~p)', fix: {p: true, q: false}, result: false}, {expr: '(q | ~p) <-> (r & p)', fix: {p: true, q: false}, result: depende}]
+
+# ======================================================================
+- id: arvore-semantica
+  titulo: 'Construir uma árvore semântica e classificar'
+  tema: formas-normais
+  quando: '"Construa a árvore semântica de $H_4=H_1\wedge H_2$ e classifique-a quanto à sua natureza." Sai sempre e vale 1,5 a 2 valores.'
+  frase: 'É uma tabela de verdade em forma de árvore: escolhes uma letra, abres dois ramos (V e F) e **fechas o ramo assim que o valor já está decidido**.'
+  cola: |-
+    - Cada nó: uma letra. Ramo esquerdo: letra = V. Ramo direito: letra = F.
+    - Um ramo **fecha** quando a fórmula já tem valor, seja qual for o valor das letras que faltam. Escreves V ou F na folha.
+    - Todas as folhas V → **tautologia**. Todas F → **contradição**. Há V e F → **satisfazível** (contingente).
+  passos:
+    - titulo: 'Escolhe a primeira letra com cabeça'
+      faz: 'Escolhe a letra que "mata" mais coisas, por exemplo uma que aparece num $\wedge$ sozinha ou negada.'
+      porque: 'Se essa letra decidir logo a fórmula num dos ramos, a árvore fica muito mais pequena.'
+    - titulo: 'Em cada ramo, simplifica'
+      faz: 'Substitui a letra por V (ou F) e simplifica com os atalhos: $X\wedge F=F$, $X\wedge V=X$, $X\vee V=V$, $X\vee F=X$, $F\to X=V$, $V\to X=X$.'
+      porque: 'Escrever a fórmula simplificada em cada ramo é a tua justificação, e é o que o professor quer ver.'
+    - titulo: 'Fecha ou continua'
+      faz: 'Se ficou V ou F: folha. Se ainda depende de letras: escolhe a próxima letra e abre mais dois ramos.'
+      porque: 'Não vale a pena continuar um ramo que já está decidido.'
+    - titulo: 'Classifica'
+      faz: 'Olha só para as folhas e escreve a conclusão por extenso.'
+      porque: 'É a definição de tautologia/contradição/satisfazível.'
+  exemplos:
+    - enunciado: 'Construa a árvore semântica de $H=(p\vee q)\wedge(p\to r)\wedge\neg r$ e classifique-a.'
+      passos:
+        - title: 'Ramo $p=$V'
+          body: '$p\vee q=V$. $p\to r=V\to r=r$. Fica $H=V\wedge r\wedge\neg r=r\wedge\neg r$.'
+          why: '$V\to X$ é igual a $X$, e $V\wedge X$ é igual a $X$.'
+        - title: 'Fechar $p=$V'
+          body: '$r\wedge\neg r$ é sempre F (não pode ser V e F ao mesmo tempo). **Folha F.**'
+          why: 'O valor já não depende de $r$ nem de $q$, por isso o ramo fecha.'
+        - title: 'Ramo $p=$F'
+          body: '$p\vee q=F\vee q=q$. $p\to r=F\to r=V$. Fica $H=q\wedge V\wedge\neg r=q\wedge\neg r$.'
+          why: '$F\vee X=X$ e uma seta que começa em F é sempre V.'
+        - title: 'Abrir $q$ dentro de $p=$F'
+          body: 'Com $q=$F: $F\wedge\neg r=F$, **folha F**. Com $q=$V: fica $\neg r$, ainda depende de $r$.'
+          why: 'Um "e" com F é F. Mas $V\wedge\neg r$ é só $\neg r$.'
+        - title: 'Abrir $r$'
+          body: 'Com $r=$V: $\neg r=F$, **folha F**. Com $r=$F: $\neg r=V$, **folha V**.'
+          why: 'Agora já não sobra nenhuma letra.'
+        - title: 'Classificar'
+          body: 'Folhas: F, F, V, F. Há pelo menos um V e pelo menos um F.'
+          why: 'Mistura de V e F é a definição de satisfazível (contingente).'
+      solutionDiagram:
+        type: semtree
+        vars: [p, q, r]
+        expr: '(p | q) & (p -> r) & ~r'
+        label: 'H'
+      resposta: '$H$ é **satisfazível** (contingente): é V só com $p=$F, $q=$V, $r=$F.'
+  checklist:
+    - 'Escrevi em cada ramo a fórmula simplificada?'
+    - 'Fechei os ramos assim que ficaram decididos?'
+    - 'Cada folha tem V ou F?'
+    - 'Escrevi a classificação por extenso?'
+  treino:
+    - q: 'Numa árvore, todas as folhas são F. A fórmula é:'
+      options: ['tautologia', 'contradição', 'satisfazível']
+      correct: 1
+      explain: 'Nunca é V: contradição.'
+    - q: 'No ramo $a=$F, quanto fica $(a\wedge b)\to c$?'
+      options: ['$c$', 'V', 'F', '$b\to c$']
+      correct: 1
+      explain: '$a\wedge b=F$, e $F\to c$ é sempre V. O ramo fecha logo com V.'
+  exercicios: [fn-5, fn-6]
+  value: {expr: '(p | q) & (p -> r) & ~r', class: K}
+
+# ======================================================================
+- id: fnc-fnd
+  titulo: 'Passar para FNC ou FND'
+  tema: formas-normais
+  quando: '"Escreva $H$ na forma normal conjuntiva" (ou disjuntiva). Vale 1 a 1,5 valores.'
+  frase: 'Tiras as setas, empurras os $\neg$ para dentro das letras e distribuis até ficar "E de OUs" (FNC) ou "OU de Es" (FND).'
+  cola: |-
+    - **Literal**: uma letra ou uma letra negada ($p$, $\neg p$).
+    - **FNC** (conjuntiva): um **E de parênteses com OUs** lá dentro. Ex.: $(p\vee q)\wedge(\neg q\vee r)$.
+    - **FND** (disjuntiva): um **OU de parênteses com Es** lá dentro. Ex.: $(p\wedge\neg q)\vee(q\wedge r)$.
+
+    Leis que usas sempre (estão no formulário):
+
+    - $P\leftrightarrow Q\equiv(P\to Q)\wedge(Q\to P)$
+    - $P\to Q\equiv\neg P\vee Q$ e $\neg(P\to Q)\equiv P\wedge\neg Q$
+    - De Morgan: $\neg(P\wedge Q)\equiv\neg P\vee\neg Q$, $\neg(P\vee Q)\equiv\neg P\wedge\neg Q$
+    - Dupla negação: $\neg\neg P\equiv P$
+    - Distributiva: $P\vee(Q\wedge R)\equiv(P\vee Q)\wedge(P\vee R)$ e $P\wedge(Q\vee R)\equiv(P\wedge Q)\vee(P\wedge R)$
+  passos:
+    - titulo: 'Tira os $\leftrightarrow$'
+      faz: 'Troca cada $P\leftrightarrow Q$ por $(P\to Q)\wedge(Q\to P)$.'
+      porque: 'Nas formas normais só podem existir $\neg$, $\wedge$ e $\vee$.'
+    - titulo: 'Tira os $\to$'
+      faz: 'Troca cada $P\to Q$ por $\neg P\vee Q$.'
+      porque: 'É a lei mais usada de todas. Decora-a.'
+    - titulo: 'Empurra os $\neg$ para dentro'
+      faz: 'De Morgan e dupla negação até cada $\neg$ estar colado a uma letra.'
+      porque: 'Numa forma normal, o $\neg$ só pode estar à frente de uma letra.'
+      armadilha: 'De Morgan troca o conectivo: $\neg(P\wedge Q)$ fica com $\vee$, não com $\wedge$.'
+    - titulo: 'Distribui'
+      faz: 'Para **FNC**: o $\vee$ "entra" nos $\wedge$: $P\vee(Q\wedge R)\to(P\vee Q)\wedge(P\vee R)$. Para **FND** é ao contrário.'
+      porque: 'Tens de chegar à forma certa: FNC tem os $\wedge$ por fora, FND tem os $\vee$ por fora.'
+    - titulo: 'Arruma'
+      faz: 'Apaga parênteses inúteis e cláusulas sempre V (como $\neg q\vee q$ numa FNC).'
+      porque: '$X\wedge V\equiv X$: uma cláusula sempre verdadeira não muda nada.'
+  exemplos:
+    - enunciado: 'Escreva $H=\neg(p\to q)\vee(q\wedge r)$ na FND e na FNC.'
+      passos:
+        - title: 'Tirar a seta'
+          body: '$\neg(p\to q)\equiv p\wedge\neg q$. Fica $H\equiv(p\wedge\neg q)\vee(q\wedge r)$.'
+          why: 'Negar "se $p$ então $q$" é dizer "$p$ aconteceu e $q$ não" (está no formulário).'
+        - title: 'Já é FND?'
+          body: 'Sim: é um OU de dois parênteses, cada um com um E de literais. **FND: $(p\wedge\neg q)\vee(q\wedge r)$.**'
+          why: 'FND = OU de Es.'
+        - title: 'Para a FNC: distribuir'
+          body: 'Chamamos $X=p\wedge\neg q$. $X\vee(q\wedge r)\equiv(X\vee q)\wedge(X\vee r)$.'
+          why: 'Distributiva do $\vee$ sobre o $\wedge$: o "ou" entra nos dois lados do "e".'
+        - title: 'Distribuir outra vez'
+          body: '$X\vee q=(p\wedge\neg q)\vee q\equiv(p\vee q)\wedge(\neg q\vee q)$. E $X\vee r\equiv(p\vee r)\wedge(\neg q\vee r)$.'
+          why: 'A mesma distributiva, agora com o $q$ (e depois com o $r$) a entrar.'
+        - title: 'Juntar e limpar'
+          body: 'Fica $(p\vee q)\wedge(\neg q\vee q)\wedge(p\vee r)\wedge(\neg q\vee r)$. Como $\neg q\vee q\equiv V$, apaga-se.'
+          why: '$\neg q\vee q$ é sempre V e $V\wedge Y\equiv Y$.'
+      resposta: 'FND: $(p\wedge\neg q)\vee(q\wedge r)$. FNC: $(p\vee q)\wedge(p\vee r)\wedge(\neg q\vee r)$.'
+    - enunciado: 'Plano B (pela tabela): escreva $p\leftrightarrow q$ na FND.'
+      passos:
+        - title: 'Fazer a tabela'
+          body: '$p\leftrightarrow q$ é V nas linhas VV e FF.'
+          why: '"Se e só se" é V quando os dois são iguais.'
+        - title: 'Uma parcela por linha V'
+          body: 'Linha VV → $p\wedge q$. Linha FF → $\neg p\wedge\neg q$. Letra V entra normal, letra F entra com $\neg$.'
+          why: 'Cada parcela é V exatamente nessa linha e F em todas as outras.'
+        - title: 'Juntar com OU'
+          body: '$(p\wedge q)\vee(\neg p\wedge\neg q)$.'
+          why: 'A fórmula é V quando estamos numa das linhas V.'
+      resposta: '$p\leftrightarrow q\equiv(p\wedge q)\vee(\neg p\wedge\neg q)$. (Para a FNC usa as linhas **F** e os literais **trocados**: $(\neg p\vee q)\wedge(p\vee\neg q)$.)'
+  checklist:
+    - 'Já não há $\to$ nem $\leftrightarrow$?'
+    - 'Todos os $\neg$ estão colados a uma letra?'
+    - 'FNC: os $\wedge$ estão por fora? FND: os $\vee$ estão por fora?'
+    - 'Escrevi o nome de cada lei que usei?'
+  treino:
+    - q: 'Qual destas está em FNC?'
+      options: ['$(p\wedge q)\vee r$', '$(p\vee\neg q)\wedge r$', '$\neg(p\vee q)$', '$p\to q$']
+      correct: 1
+      explain: 'É um E de cláusulas ($p\vee\neg q$ e $r$). As outras têm OU por fora, um $\neg$ antes de parênteses ou uma seta.'
+    - q: '$\neg(a\wedge\neg b)$ fica, depois de empurrar o $\neg$:'
+      options: ['$\neg a\wedge b$', '$\neg a\vee b$', '$a\vee\neg b$', '$\neg a\vee\neg b$']
+      correct: 1
+      explain: 'De Morgan troca $\wedge$ por $\vee$ e nega cada parte: $\neg a\vee\neg\neg b=\neg a\vee b$.'
+  exercicios: [fn-1, fn-2, fn-3, fn-4]
+  value: [['~(p -> q) | (q & r)', '(p & ~q) | (q & r)', dnf], ['~(p -> q) | (q & r)', '(p | q) & (p | r) & (~q | r)', cnf], ['p <-> q', '(p & q) | (~p & ~q)', dnf], ['p <-> q', '(~p | q) & (p | ~q)', cnf]]
+
+# ======================================================================
+- id: nand
+  titulo: 'Mostrar que um conjunto de conectivos é completo (nand, nor…)'
+  tema: formas-normais
+  quando: '"Sabendo que $\{\neg,\vee\}$ é completo, mostre que $\{\text{nand}\}$ é completo." Vale até 3 valores e a resposta é **sempre a mesma**.'
+  frase: 'Escreves $\neg p$ e $p\vee q$ usando só o conectivo novo. Se consegues, ele é completo.'
+  cola: |-
+    $p\ \text{nand}\ q\equiv\neg(p\wedge q)$ ("não os dois").
+
+    As duas fórmulas a decorar:
+
+    $$\neg p\equiv p\ \text{nand}\ p$$
+
+    $$p\vee q\equiv(p\ \text{nand}\ p)\ \text{nand}\ (q\ \text{nand}\ q)$$
+  passos:
+    - titulo: 'Diz a ideia'
+      faz: 'Escreve: "Como $\{\neg,\vee\}$ é completo, basta escrever $\neg$ e $\vee$ só com nand."'
+      porque: 'Se o conectivo novo consegue imitar $\neg$ e $\vee$, consegue imitar tudo o que eles fazem.'
+    - titulo: 'Escreve o $\neg$'
+      faz: '$p\ \text{nand}\ p\equiv\neg(p\wedge p)\equiv\neg p$.'
+      porque: '$p\wedge p$ é só $p$ (idempotência).'
+    - titulo: 'Escreve o $\vee$'
+      faz: '$p\vee q\equiv\neg(\neg p\wedge\neg q)\equiv(\neg p)\ \text{nand}\ (\neg q)\equiv(p\ \text{nand}\ p)\ \text{nand}\ (q\ \text{nand}\ q)$.'
+      porque: 'De Morgan ao contrário transforma o $\vee$ num "não (… e …)", que é exatamente o nand. Depois trocas cada $\neg$ pelo passo anterior.'
+    - titulo: 'Conclui'
+      faz: 'Escreve: "Logo $\{\text{nand}\}$ é completo."'
+      porque: 'Sem a frase final a prova fica incompleta.'
+  exemplos:
+    - enunciado: 'Escreva $p\to q$ usando apenas nand.'
+      passos:
+        - title: 'Tirar a seta'
+          body: '$p\to q\equiv\neg p\vee q$. Outra forma (De Morgan): $p\to q\equiv\neg(p\wedge\neg q)$.'
+          why: '$\neg(p\wedge\neg q)$ diz "não acontece $p$ sem $q$", que é exatamente a seta.'
+        - title: 'Reconhecer o nand'
+          body: '$\neg(p\wedge\neg q)=p\ \text{nand}\ (\neg q)$.'
+          why: 'Nand é "não (… e …)".'
+        - title: 'Trocar o $\neg q$'
+          body: '$\neg q\equiv q\ \text{nand}\ q$. Fica $p\to q\equiv p\ \text{nand}\ (q\ \text{nand}\ q)$.'
+          why: 'É a primeira das duas fórmulas a decorar.'
+      resposta: '$p\to q\equiv p\ \text{nand}\ (q\ \text{nand}\ q)$.'
+  checklist:
+    - 'Escrevi as duas fórmulas ($\neg$ e $\vee$)?'
+    - 'Justifiquei com idempotência e De Morgan?'
+    - 'Escrevi a frase final "logo é completo"?'
+  treino:
+    - q: '$p\ \text{nand}\ p$ é equivalente a:'
+      options: ['$p$', '$\neg p$', 'V', 'F']
+      correct: 1
+      explain: '$\neg(p\wedge p)=\neg p$.'
+    - q: 'Com nor ($p\ \text{nor}\ q\equiv\neg(p\vee q)$), $p\ \text{nor}\ p$ é:'
+      options: ['$p$', '$\neg p$', 'V', 'F']
+      correct: 1
+      explain: '$\neg(p\vee p)=\neg p$. Mesmo truque do nand.'
+  exercicios: [fn-8, fn-9, fn-10, taut-11]
+  value: [['p -> q', '~(p & ~(q & q))'], ['p & q', '~(~(p & q) & ~(p & q))'], ['~p', '~(p & p)'], ['p | q', '~(~(p & p) & ~(q & q))']]
+
+# ======================================================================
+- id: prova-inferencia
+  titulo: 'Prova com regras de inferência ($\dots\vdash\dots$)'
+  tema: inferencia
+  quando: '"Mostre, recorrendo às regras de inferência, que $H_3, z\vdash\neg y$." Vale 1 a 1,5 valores.'
+  frase: 'Começas pelas premissas e vais tirando conclusões, uma por linha, cada uma com o nome da regra, até chegares ao que te pedem.'
+  cola: |-
+    O símbolo $\vdash$ lê-se "daqui conclui-se". À esquerda estão as **premissas**, à direita a **conclusão**.
+  colaDiagram:
+    type: table
+    head: ['Regra', 'Se tens…', 'Podes escrever…']
+    rows:
+      - ['Modus Ponens (MP)', '$P\to Q$ e $P$', '$Q$']
+      - ['Modus Tollens (MT)', '$P\to Q$ e $\neg Q$', '$\neg P$']
+      - ['Simplificação (Simp)', '$P\wedge Q$', '$P$ (ou $Q$)']
+      - ['Conjunção (Conj)', '$P$ e $Q$', '$P\wedge Q$']
+      - ['Adição (Ad)', '$P$', '$P\vee Q$ (qualquer $Q$!)']
+      - ['Silogismo hipotético (SH)', '$P\to Q$ e $Q\to R$', '$P\to R$']
+      - ['Silogismo disjuntivo (SD)', '$P\vee Q$ e $\neg P$', '$Q$']
+  passos:
+    - titulo: 'Escreve as premissas numeradas'
+      faz: '1. (premissa), 2. (premissa)… Escreve as fórmulas por extenso, não só "$H_3$".'
+      porque: 'Assim consegues ver as peças e referir-te a elas pelo número.'
+    - titulo: 'Olha para a conclusão e pergunta "de onde pode vir?"'
+      faz: 'Procura a conclusão (ou um pedaço dela) dentro das premissas. Se está à direita de uma seta, vais precisar de MP. Se está negada à esquerda de uma seta, MT.'
+      porque: 'Trabalhar de trás para a frente diz-te que regra usar.'
+    - titulo: 'Parte o que for grande'
+      faz: '$\leftrightarrow$: parte em duas setas e usa Simp para ficar com a que precisas. $\wedge$: Simp.'
+      porque: 'As regras trabalham com setas e com letras soltas, não com bicondicionais.'
+    - titulo: 'Fabrica o que falta'
+      faz: 'Se precisas de $z\vee\neg x$ e só tens $z$, usa **Adição**. Se precisas de $\neg(a\vee b)$, procura um MT.'
+      porque: 'A Adição deixa-te "inventar" o resto de um OU. É o truque mais esquecido.'
+    - titulo: 'Escreve cada linha com a justificação'
+      faz: 'Formato: número, fórmula, (regra, linhas usadas). Termina com $\blacksquare$.'
+      porque: 'Sem justificação a linha não conta.'
+  exemplos:
+    - enunciado: 'Mostre que $(a\vee b)\to c,\ \neg c\vdash\neg a$.'
+      passos:
+        - title: 'Premissas'
+          body: '1. $(a\vee b)\to c$ (premissa)  2. $\neg c$ (premissa)'
+          why: 'Começa-se sempre por copiar as premissas.'
+        - title: 'De onde vem $\neg a$?'
+          body: 'O $a$ está à esquerda da seta e temos o contrário da direita ($\neg c$). Isso cheira a **Modus Tollens**.'
+          why: 'MT: se a seta é verdadeira e o fim é falso, o início também é falso.'
+        - title: 'Modus Tollens'
+          body: '3. $\neg(a\vee b)$ (MT 1, 2)'
+          why: 'Temos $P\to Q$ com $P=a\vee b$, $Q=c$, e temos $\neg Q$.'
+        - title: 'De Morgan'
+          body: '4. $\neg a\wedge\neg b$ (De Morgan, 3)'
+          why: 'Não ser "$a$ ou $b$" é não ser $a$ e não ser $b$.'
+        - title: 'Simplificação'
+          body: '5. $\neg a$ (Simp 4) $\blacksquare$'
+          why: 'De um E podes ficar só com uma parte.'
+      resposta: 'MT → De Morgan → Simplificação.'
+  checklist:
+    - 'Cada linha tem a regra e os números das linhas?'
+    - 'Usei Simplificação só em $\wedge$ (nunca em $\vee$)?'
+    - 'A última linha é exatamente a conclusão pedida?'
+  treino:
+    - q: 'Tens $p$. Que regra te deixa escrever $p\vee\neg r$?'
+      options: ['Simplificação', 'Adição', 'Conjunção', 'Modus Ponens']
+      correct: 1
+      explain: 'Adição: de $P$ concluis $P\vee$ qualquer coisa.'
+    - q: 'De $p\to q$ e $q$ concluir $p$ é:'
+      options: ['Modus Ponens', 'Modus Tollens', 'uma falácia']
+      correct: 2
+      explain: 'É a falácia da afirmação do consequente. MP é com $p$, não com $q$.'
+  exercicios: [inf-3, inf-4, inf-5, inf-8]
+  value: {premissas: ['(a | b) -> c', '~c'], conclusao: '~a'}
+
+# ======================================================================
+- id: classificar-relacao
+  titulo: 'Classificar uma relação em $\mathbb Z$ (R, S, AS, T)'
+  tema: relacoes
+  quando: '"Considere $S=\{(a,b)\in\mathbb Z^2: a\cdot b\le0\}$. Classifique $S$ quanto à reflexividade, simetria, antissimetria e transitividade." Cerca de 2 valores.'
+  frase: 'Para cada propriedade: ou mostras que funciona para **todos** (com letras), ou dás **um** exemplo com números em que falha.'
+  cola: |-
+    $(a,b)\in R$ lê-se "$a$ está relacionado com $b$" (há uma seta de $a$ para $b$).
+
+    - **Reflexiva**: todos têm laço, $(a,a)\in R$ para todo o $a$.
+    - **Simétrica**: toda a seta tem volta: se $(a,b)\in R$ então $(b,a)\in R$.
+    - **Antissimétrica**: não há ida-e-volta entre **diferentes**: se $(a,b)$ e $(b,a)$ estão em $R$, então $a=b$.
+    - **Transitiva**: todo o caminho de 2 setas tem atalho: se $(a,b)$ e $(b,c)$ estão em $R$, então $(a,c)\in R$.
+
+    Números bons para contraexemplos: $0$, $1$, $-1$, $2$, $-2$.
+  passos:
+    - titulo: 'Traduz a condição para português'
+      faz: 'Ex.: $a\le b+1$ é "o 1.º não passa o 2.º por mais de 1".'
+      porque: 'É muito mais fácil imaginar números quando percebes o que a condição diz.'
+    - titulo: 'Reflexiva: mete $b=a$'
+      faz: 'Troca $b$ por $a$ na condição. Se ficar sempre verdade, é reflexiva. Se houver um $a$ que falhe, dá esse $a$.'
+      porque: 'Reflexiva é só sobre os pares $(a,a)$.'
+    - titulo: 'Simétrica: troca $a$ com $b$'
+      faz: 'Pergunta: se a condição é verdade para $(a,b)$, também é para $(b,a)$? Experimenta um par "torto" como $(0,5)$.'
+      porque: 'Condições com $a\cdot b$, $a+b$, $|a-b|$ são simétricas (a ordem não importa). Com $\le$, $<$, $a-b$ normalmente não são.'
+    - titulo: 'Antissimétrica: procura ida-e-volta'
+      faz: 'Procura dois números **diferentes** em que $(a,b)$ e $(b,a)$ funcionam os dois. Se encontras, não é AS.'
+      porque: 'Basta um par para estragar a antissimetria.'
+      armadilha: 'Simétrica e antissimétrica **não** são contrárias: uma relação pode ser as duas, ou nenhuma.'
+    - titulo: 'Transitiva: procura um caminho sem atalho'
+      faz: 'Escolhe $(a,b)$ e $(b,c)$ que funcionam e vê se $(a,c)$ falha. Usa o $0$ como "ponte" no meio.'
+      porque: 'O $0$ costuma ser a ponte perfeita: está relacionado com quase todos.'
+  exemplos:
+    - enunciado: 'Classifique $R=\{(a,b)\in\mathbb Z^2: a\le b+1\}$.'
+      passos:
+        - title: 'Reflexiva?'
+          body: 'Com $b=a$: $a\le a+1$. Isto é verdade para qualquer $a$. **É reflexiva.**'
+          why: 'Funciona para todos com letras, por isso é uma demonstração (não é só um exemplo).'
+        - title: 'Simétrica?'
+          body: '$(0,5)\in R$ porque $0\le6$. Mas $(5,0)\notin R$ porque $5\le1$ é falso. **Não é simétrica.**'
+          why: 'Um único contraexemplo chega para dizer "não".'
+        - title: 'Antissimétrica?'
+          body: '$(1,0)\in R$ ($1\le1$) e $(0,1)\in R$ ($0\le2$), mas $1\neq0$. **Não é antissimétrica.**'
+          why: 'Encontrámos uma ida-e-volta entre números diferentes.'
+        - title: 'Transitiva?'
+          body: '$(2,1)\in R$ ($2\le2$) e $(1,0)\in R$ ($1\le1$), mas $(2,0)\notin R$ ($2\le1$ é falso). **Não é transitiva.**'
+          why: 'Um caminho de 2 setas ($2\to1\to0$) sem atalho ($2\to0$).'
+      resposta: 'Reflexiva: sim. Simétrica, antissimétrica e transitiva: não.'
+  checklist:
+    - 'Para cada "sim" escrevi uma justificação com letras?'
+    - 'Para cada "não" dei números concretos e mostrei a conta?'
+    - 'No contraexemplo da AS, os números são diferentes?'
+  treino:
+    - q: 'A relação $a+b<0$ em $\mathbb Z$ é simétrica?'
+      options: ['Sim', 'Não']
+      correct: 0
+      explain: '$a+b=b+a$, logo se $(a,b)$ funciona, $(b,a)$ também.'
+    - q: 'Para mostrar que $a\cdot b\le0$ **não** é transitiva, qual destes serve?'
+      options: ['$(1,0),(0,1)$ e $(1,1)\notin R$', '$(1,-1),(-1,1)$', '$(0,0)$']
+      correct: 0
+      explain: '$1\cdot0\le0$ e $0\cdot1\le0$, mas $1\cdot1=1>0$. O 0 serve de ponte.'
+  exercicios: [rel-3, rel-5, rel-7, rel-9]
+  value: {cond: 'a <= b + 1', props: [true, false, false, false]}
+
+# ======================================================================
+- id: fechos
+  titulo: 'Fecho reflexivo, simétrico e transitivo'
+  tema: composicao
+  quando: '"Determine o fecho reflexivo / simétrico / transitivo de $R$." Cerca de 1,5 valores.'
+  frase: 'Juntas a $R$ só os pares que faltam para ela ter a propriedade, e mais nenhum.'
+  cola: |-
+    - Fecho **reflexivo**: $R\cup\triangle$ → junta os laços $(a,a)$ que faltam.
+    - Fecho **simétrico**: $R\cup R^{-1}$ → junta a seta ao contrário de cada seta.
+    - Fecho **transitivo**: $R^*=R\cup R^2\cup\dots\cup R^n$ → junta todos os atalhos (onde se chega por um caminho).
+  passos:
+    - titulo: 'Escreve $R$ em extensão'
+      faz: 'Se $R$ vem dada por uma condição, lista todos os pares (num conjunto pequeno).'
+      porque: 'Os fechos fazem-se com pares concretos.'
+    - titulo: 'Reflexivo'
+      faz: 'Para cada elemento $a$ do conjunto, se $(a,a)$ não está, junta-o.'
+      porque: '$\triangle=\{(a,a)\}$ é a "diagonal": todos os laços.'
+    - titulo: 'Simétrico'
+      faz: 'Para cada $(a,b)$, se $(b,a)$ não está, junta-o.'
+      porque: '$R^{-1}$ são as setas viradas ao contrário.'
+    - titulo: 'Transitivo, pelo método "a quem consigo chegar"'
+      faz: 'Para cada elemento, segue as setas o mais longe possível e escreve **todos** os elementos a que chegas. Cada um dá um par.'
+      porque: 'É o mesmo que $R\cup R^2\cup R^3\cup\dots$, mas muito mais rápido de fazer à mão.'
+      armadilha: 'Se consegues voltar ao ponto de partida (um ciclo), o laço $(a,a)$ também entra.'
+  exemplos:
+    - enunciado: 'Em $A=\{1,2,3,4\}$, $R=\{(1,2),(2,3),(3,3),(4,1)\}$. Determine os três fechos.'
+      diagram:
+        type: digraph
+        nodes: ['1', '2', '3', '4']
+        edges: [['1','2'],['2','3'],['3','3'],['4','1']]
+      passos:
+        - title: 'Reflexivo'
+          body: 'Laços que já existem: $(3,3)$. Faltam $(1,1),(2,2),(4,4)$. Fecho reflexivo: $\{(1,1),(1,2),(2,2),(2,3),(3,3),(4,1),(4,4)\}$.'
+          why: 'Só juntamos os laços que faltam.'
+        - title: 'Simétrico'
+          body: 'Viramos cada seta: $(2,1),(3,2),(1,4)$ ($(3,3)$ virado é ele próprio). Fecho simétrico: $\{(1,2),(2,1),(2,3),(3,2),(3,3),(4,1),(1,4)\}$.'
+          why: 'Cada seta passa a ter a seta de volta.'
+        - title: 'Transitivo: a partir do 1'
+          body: '$1\to2\to3\to3$. Chego a $2$ e $3$. Pares: $(1,2),(1,3)$.'
+          why: 'Segue as setas até não haver mais nada novo.'
+        - title: 'Transitivo: a partir do 2 e do 3'
+          body: '$2\to3$: chego a $3$. Par $(2,3)$. $3\to3$: chego a $3$. Par $(3,3)$.'
+          why: 'O 3 só tem o laço, por isso não sai de lá.'
+        - title: 'Transitivo: a partir do 4'
+          body: '$4\to1\to2\to3$. Chego a $1,2,3$. Pares: $(4,1),(4,2),(4,3)$.'
+          why: 'O 4 consegue ir longe porque o 1 continua o caminho.'
+      resposta: 'Fecho transitivo $R^*=\{(1,2),(1,3),(2,3),(3,3),(4,1),(4,2),(4,3)\}$ (7 pares).'
+  checklist:
+    - 'No reflexivo juntei os laços de **todos** os elementos do conjunto?'
+    - 'No transitivo segui cada caminho até ao fim?'
+    - 'Não juntei pares a mais (o fecho é o mais pequeno possível)?'
+  treino:
+    - q: 'Em $\{1,2,3\}$, quantos pares tem o fecho reflexivo de $R=\{(1,2),(2,2)\}$?'
+      type: input
+      answer: ['4']
+      explain: 'Juntam-se $(1,1)$ e $(3,3)$: ficam 4 pares.'
+    - q: 'No fecho transitivo de $\{(1,2),(2,1)\}$ entra o laço $(1,1)$?'
+      options: ['Sim', 'Não']
+      correct: 0
+      explain: '$1\to2\to1$: do 1 chego ao próprio 1. Entram $(1,1)$ e $(2,2)$.'
+  exercicios: [comp-6, comp-7, comp-9]
+  value: {A: [1, 2, 3, 4], R: [[1,2],[2,3],[3,3],[4,1]], refl: [[1,1],[1,2],[2,2],[2,3],[3,3],[4,1],[4,4]], sim: [[1,2],[1,4],[2,1],[2,3],[3,2],[3,3],[4,1]], trans: [[1,2],[1,3],[2,3],[3,3],[4,1],[4,2],[4,3]]}
+
+# ======================================================================
+- id: composicao-matrizes
+  titulo: 'Composição com matrizes ($S\circ R$, inversa, interseção)'
+  tema: composicao
+  quando: '"Recorrendo à representação matricial, calcule $T\cap(S^2\circ T^{-1})$." É a alínea maior de relações: 3 a 4 valores.'
+  frase: 'Escreves as matrizes, multiplicas com o truque "OU das linhas" e no fim lês os pares onde há 1.'
+  cola: |-
+    - Matriz: **linha = 1.º elemento**, **coluna = 2.º**. Põe 1 onde há par, 0 onde não há.
+    - $S\circ R$ = **primeiro $R$, depois $S$**. Por isso $M_{S\circ R}=M_R\odot M_S$ (a ordem troca!).
+    - $R^2=R\circ R$, logo $M_{R^2}=M_R\odot M_R$.
+    - $R^{-1}$: a matriz **transposta** (linhas viram colunas).
+    - $R\cap S$: 1 só onde as duas têm 1. $R\cup S$: 1 onde pelo menos uma tem 1.
+
+    **Truque "OU das linhas"** para $A\odot B$: para fazer a linha $i$ do resultado, olha para a linha $i$ de $A$. Em cada coluna $k$ onde há um 1, copia a linha $k$ de $B$. Junta essas linhas com OU (basta um 1 para dar 1).
+  passos:
+    - titulo: 'Fixa a ordem dos elementos'
+      faz: 'Escreve a ordem das linhas/colunas (ex.: $-3,-1,0,2$) e usa sempre a mesma.'
+      porque: 'Se trocares a ordem a meio, as contas ficam todas erradas.'
+    - titulo: 'Escreve a ordem das matrizes'
+      faz: 'Lê a composição **da direita para a esquerda** e escreve as matrizes nessa ordem. $S\circ R$ → $M_R\odot M_S$.'
+      porque: 'A relação mais à direita é a primeira a ser aplicada.'
+      armadilha: 'É o erro mais comum de todo o teste. Escreve a ordem antes de fazer contas.'
+    - titulo: 'Faz as inversas primeiro'
+      faz: 'Se aparece $T^{-1}$, transpõe $M_T$: a linha 1 passa a coluna 1, etc.'
+      porque: '$(a,b)\in T\iff(b,a)\in T^{-1}$.'
+    - titulo: 'Multiplica com "OU das linhas"'
+      faz: 'Linha a linha, como na cola.'
+      porque: 'Um 1 na posição $(i,j)$ quer dizer "existe um caminho $i\to k\to j$".'
+    - titulo: 'Interseção / união no fim'
+      faz: 'Compara posição a posição. Depois lê os pares onde há 1, usando a ordem do passo 1.'
+      porque: 'O enunciado pede quase sempre o resultado "sob a forma de um conjunto de pares".'
+  exemplos:
+    - enunciado: 'Em $A=\{1,2,3\}$: $R=\{(1,1),(1,3),(2,1),(2,2)\}$ e $S=\{(1,2),(2,3),(3,3)\}$. Calcule $S\circ R$ e $(S\circ R)\cap R^{-1}$.'
+      passos:
+        - title: 'Ordem'
+          body: 'Linhas e colunas: $1,2,3$. $S\circ R$ = primeiro $R$, depois $S$, logo $M_{S\circ R}=M_R\odot M_S$.'
+          why: 'Lê-se da direita para a esquerda.'
+        - title: 'As matrizes'
+          body: '$M_R=\begin{pmatrix}1&0&1\\1&1&0\\0&0&0\end{pmatrix}$, $M_S=\begin{pmatrix}0&1&0\\0&0&1\\0&0&1\end{pmatrix}$.'
+          why: '$(1,3)\in R$ → 1 na linha 1, coluna 3. O 3 não se relaciona com ninguém em $R$: linha 3 toda a 0.'
+        - title: 'Linha 1 do produto'
+          body: 'Linha 1 de $M_R$ é $(1,0,1)$: há 1 nas colunas 1 e 3. Copia as linhas 1 e 3 de $M_S$: $(0,1,0)$ e $(0,0,1)$. OU: $(0,1,1)$.'
+          why: 'Do 1 vou ao 1 ou ao 3 (por $R$); do 1 vou ao 2 e do 3 vou ao 3 (por $S$).'
+        - title: 'Linhas 2 e 3'
+          body: 'Linha 2 de $M_R$: $(1,1,0)$ → linhas 1 e 2 de $M_S$: $(0,1,0)$ OU $(0,0,1)=(0,1,1)$. Linha 3: $(0,0,0)$ → não copia nada: $(0,0,0)$.'
+          why: 'Uma linha sem 1s dá uma linha de 0s.'
+        - title: 'Ler $S\circ R$'
+          body: '$M_{S\circ R}=\begin{pmatrix}0&1&1\\0&1&1\\0&0&0\end{pmatrix}$, logo $S\circ R=\{(1,2),(1,3),(2,2),(2,3)\}$.'
+          why: 'Cada 1 na linha $i$, coluna $j$ é o par $(i,j)$.'
+        - title: 'Inversa e interseção'
+          body: '$M_{R^{-1}}=M_R^T=\begin{pmatrix}1&1&0\\0&1&0\\1&0&0\end{pmatrix}$. Interseção (1 só onde as duas têm 1): $\begin{pmatrix}0&1&0\\0&1&0\\0&0&0\end{pmatrix}$.'
+          why: 'Transpor = a linha 1 de $M_R$ passa a ser a coluna 1.'
+      resposta: '$S\circ R=\{(1,2),(1,3),(2,2),(2,3)\}$ e $(S\circ R)\cap R^{-1}=\{(1,2),(2,2)\}$.'
+  checklist:
+    - 'Escrevi a ordem das matrizes ($M_R\odot M_S$ para $S\circ R$)?'
+    - 'Usei sempre a mesma ordem de linhas/colunas?'
+    - 'Transpus as inversas?'
+    - 'Dei a resposta como conjunto de pares?'
+  treino:
+    - q: '$M_{S\circ R}$ é igual a:'
+      options: ['$M_S\odot M_R$', '$M_R\odot M_S$']
+      correct: 1
+      explain: 'Primeiro $R$, depois $S$: $M_R$ vem primeiro.'
+    - q: 'Se a linha 2 de $A$ é $(0,0,0)$, a linha 2 de $A\odot B$ é:'
+      options: ['toda 0', 'toda 1', 'igual à linha 2 de $B$']
+      correct: 0
+      explain: 'Não há 1s para copiar linhas de $B$.'
+  exercicios: [comp-2, comp-3, comp-4, comp-5]
+  value: {A: [1, 2, 3], R: [[1,1],[1,3],[2,1],[2,2]], S: [[1,2],[2,3],[3,3]], SoR: [[1,2],[1,3],[2,2],[2,3]], cap: [[1,2],[2,2]]}
+
+# ======================================================================
+- id: hasse
+  titulo: 'Diagrama de Hasse e elementos notáveis'
+  tema: ordens
+  quando: '"Represente o diagrama de Hasse e determine o máximo, o mínimo, os maximais, os minimais e o supremo de…". Sai sempre: cerca de 3 valores.'
+  frase: 'Arrumas os elementos por andares (os mais pequenos em baixo), ligas cada um só aos que estão **imediatamente** acima, e lês as respostas no desenho.'
+  cola: |-
+    No desenho, "estar abaixo" = "ser menor" (dividir, estar contido).
+
+    - **Minimal**: não tem nada por baixo. **Mínimo**: está por baixo de **todos** (só existe se houver um único minimal… e esse estiver abaixo de todos).
+    - **Maximal**: nada por cima. **Máximo**: por cima de todos.
+    - **Majorantes** de $B$: elementos que estão acima (ou são iguais) de **todos** os de $B$.
+    - **Supremo** de $B$: o **menor** dos majorantes (se houver um menor).
+    - **Minorantes** de $B$: abaixo (ou iguais) de todos os de $B$. **Ínfimo**: o **maior** dos minorantes.
+  passos:
+    - titulo: 'Arruma por andares'
+      faz: 'Com $\subseteq$: andar = número de elementos do conjunto. Com "divide": os que não são divididos por mais ninguém em baixo, depois os seguintes, etc.'
+      porque: 'Assim as linhas do Hasse vão sempre para cima e nunca se cruzam muito.'
+    - titulo: 'Liga só os vizinhos imediatos'
+      faz: 'Liga $x$ a $y$ (acima) se $x\preceq y$ e **não há nenhum** $z$ no meio com $x\preceq z\preceq y$.'
+      porque: 'O Hasse não desenha laços nem atalhos: eles ficam subentendidos.'
+      armadilha: 'Exemplo: com "divide", não ligues 2 a 12 se 4 ou 6 estiverem no conjunto.'
+    - titulo: 'Lê maximais e minimais'
+      faz: 'Minimais = os pontos sem linhas a descer. Maximais = os pontos sem linhas a subir.'
+      porque: 'É mesmo só olhar para o desenho.'
+    - titulo: 'Máximo e mínimo'
+      faz: 'Se há **um só** maximal e todos sobem até ele, é o máximo. Se há dois ou mais maximais, **não há máximo**. Igual para o mínimo.'
+      porque: 'O máximo tem de estar acima de todos, incluindo dos outros maximais.'
+    - titulo: 'Supremo / ínfimo de um conjunto $B$'
+      faz: 'Pinta os elementos de $B$. Majorantes: os pontos aos quais **todos** os pintados conseguem subir. Supremo: o mais baixo desses (tem de estar abaixo de todos os outros majorantes).'
+      porque: 'Se não houver majorantes, ou se houver dois "mais baixos" lado a lado, **não há supremo**.'
+  exemplos:
+    - enunciado: 'Em $D=\{2,3,4,6,12,18\}$ com a ordem "divide" ($a\mid b$): desenhe o Hasse, indique maximais, minimais, máximo, mínimo, o supremo de $\{4,6\}$ e o ínfimo de $\{12,18\}$.'
+      passos:
+        - title: 'Andares'
+          body: 'Em baixo: $2,3$ (ninguém do conjunto os divide). Meio: $4,6$. Em cima: $12,18$.'
+          why: '4 só é dividido por 2; 6 por 2 e 3; 12 e 18 por vários.'
+        - title: 'Ligações imediatas'
+          body: '$2-4$, $2-6$, $3-6$, $4-12$, $6-12$, $6-18$.'
+          why: 'Não ligamos $2-12$ (passa pelo 4), nem $3-18$ (passa pelo 6), nem $2-18$ (passa pelo 6).'
+        - title: 'Maximais, minimais, máximo, mínimo'
+          body: 'Maximais: $12,18$. Minimais: $2,3$. Há dois maximais → **não há máximo**. Há dois minimais → **não há mínimo**.'
+          why: '12 não divide 18 e 18 não divide 12, por isso nenhum está acima do outro.'
+        - title: 'Supremo de $\{4,6\}$'
+          body: 'Majorantes: múltiplos de 4 **e** de 6 dentro de $D$: só o $12$. Supremo $=12$.'
+          why: '18 não é múltiplo de 4, por isso não é majorante.'
+        - title: 'Ínfimo de $\{12,18\}$'
+          body: 'Minorantes: divisores de 12 **e** de 18 em $D$: $2,3,6$. O maior (que é dividido pelos outros dois) é o $6$. Ínfimo $=6$.'
+          why: '2 divide 6 e 3 divide 6, por isso o 6 está acima dos outros minorantes.'
+      solutionDiagram:
+        type: hasse
+        nodes:
+          - {id: '2', x: 30, y: 0}
+          - {id: '3', x: 70, y: 0}
+          - {id: '4', x: 20, y: 50}
+          - {id: '6', x: 65, y: 50}
+          - {id: '12', x: 35, y: 100}
+          - {id: '18', x: 85, y: 100}
+        edges: [['2','4'],['2','6'],['3','6'],['4','12'],['6','12'],['6','18']]
+      resposta: 'Maximais $12,18$; minimais $2,3$; sem máximo nem mínimo; $\sup\{4,6\}=12$; $\inf\{12,18\}=6$.'
+  checklist:
+    - 'Tirei os atalhos (nenhuma linha "salta" um andar quando há alguém no meio)?'
+    - 'Distingui maximal de máximo?'
+    - 'Para o supremo, verifiquei que é majorante de **todos** os elementos de $B$?'
+  treino:
+    - q: 'No exemplo, qual é o supremo de $\{2,3\}$?'
+      type: input
+      answer: ['6']
+      explain: 'Majorantes: $6,12,18$. O menor é o 6 (divide 12 e 18).'
+    - q: 'No exemplo, o supremo de $\{12,18\}$ existe?'
+      options: ['Sim, é 36', 'Sim, é 18', 'Não existe']
+      correct: 2
+      explain: 'Nenhum elemento de $D$ é múltiplo de 12 e de 18 ao mesmo tempo (36 não está em $D$).'
+  exercicios: [ord-3, ord-5, ord-8, ord-10]
+  value: {D: [2, 3, 4, 6, 12, 18], cover: [[2,4],[2,6],[3,6],[4,12],[6,12],[6,18]], maximais: [12, 18], minimais: [2, 3], sup46: 12, inf1218: 6, sup23: 6}
+
+# ======================================================================
+- id: cardinalidade
+  titulo: 'Contas de cardinalidade ($card$, $\mathcal P$, $\times$)'
+  tema: cardinalidade
+  quando: '"Se $card(X)=\dots$ e $card(X\setminus Y)=\dots$, então $card(\mathcal P(X)\times(X\cup Y))=90$." Cerca de 1,3 valores e é das mais fáceis.'
+  frase: 'Desenhas o Venn com 3 zonas (só $X$, meio, só $Y$), preenches os números e aplicas as fórmulas.'
+  cola: |-
+    $card(A)$ = quantos elementos tem $A$ (também se escreve $|A|$).
+
+    - $card(A\cup B)=card(A)+card(B)-card(A\cap B)$
+    - $card(A\setminus B)=card(A)-card(A\cap B)$
+    - $card(\mathcal P(A))=2^{card(A)}$ (número de subconjuntos)
+    - $card(A\times B)=card(A)\cdot card(B)$ (número de pares)
+  colaDiagram:
+    type: venn2
+    shade: [ab]
+    labels: [X, Y]
+  passos:
+    - titulo: 'Desenha o Venn com 3 zonas'
+      faz: 'Zona "só $X$" = $X\setminus Y$; zona do meio = $X\cap Y$; zona "só $Y$" = $Y\setminus X$.'
+      porque: 'Com estas 3 zonas consegues calcular qualquer outra coisa.'
+    - titulo: 'Preenche primeiro o meio'
+      faz: 'Usa os dados para descobrir $card(X\cap Y)$. Depois as outras duas zonas.'
+      porque: 'O meio está dentro de $X$ e dentro de $Y$; se não o souberes, contas tudo a dobrar.'
+    - titulo: 'Calcula o que pedem, de dentro para fora'
+      faz: 'Ex.: para $card(\mathcal P(X)\times(X\cup Y))$, calcula $card(\mathcal P(X))$ e $card(X\cup Y)$ e só depois multiplica.'
+      porque: 'Cada fórmula precisa do número "lá de dentro".'
+    - titulo: 'Responde à pergunta'
+      faz: 'Se é um V/F, compara com o número do enunciado e escreve "Falsa: dá 80, não 90".'
+      porque: 'A justificação são as contas.'
+  exemplos:
+    - enunciado: '$card(X)=5$, $card(Y)=4$, $card(X\cap Y)=2$. Calcule $card(X\cup Y)$, $card(X\setminus Y)$ e $card(\mathcal P(X\setminus Y)\times(X\cap Y))$.'
+      passos:
+        - title: 'Zonas'
+          body: 'Meio: $2$. Só $X$: $5-2=3$. Só $Y$: $4-2=2$.'
+          why: 'O que está em $X$ e não no meio é "só $X$".'
+        - title: 'União'
+          body: '$card(X\cup Y)=5+4-2=7$ (ou $3+2+2=7$).'
+          why: 'Somar $X$ e $Y$ conta o meio duas vezes, por isso tira-se uma.'
+        - title: 'Diferença'
+          body: '$card(X\setminus Y)=3$.'
+          why: 'É a zona "só $X$".'
+        - title: 'Partes'
+          body: '$card(\mathcal P(X\setminus Y))=2^3=8$.'
+          why: 'Um conjunto com 3 elementos tem $2^3$ subconjuntos.'
+        - title: 'Produto cartesiano'
+          body: '$card(\mathcal P(X\setminus Y)\times(X\cap Y))=8\cdot2=16$.'
+          why: 'Número de pares = (escolhas para o 1.º) × (escolhas para o 2.º).'
+      resposta: '$card(X\cup Y)=7$, $card(X\setminus Y)=3$, $card(\mathcal P(X\setminus Y)\times(X\cap Y))=16$.'
+  checklist:
+    - 'Calculei o meio primeiro?'
+    - 'Usei $2^n$ para $\mathcal P$ e multiplicação para $\times$?'
+    - 'Mostrei todas as contas?'
+  treino:
+    - q: '$card(A)=3$. Quanto é $card(\mathcal P(A))$?'
+      type: input
+      answer: ['8']
+      explain: '$2^3=8$.'
+    - q: '$card(A)=4$, $card(A\setminus B)=1$. Quanto é $card(A\cap B)$?'
+      type: input
+      answer: ['3']
+      explain: '$4-1=3$.'
+  exercicios: [card-2, card-3, card-9]
+  value: {X: 5, Y: 4, meio: 2, uniao: 7, dif: 3, final: 16}
+
+# ======================================================================
+- id: contraexemplo-conjuntos
+  titulo: 'Igualdade de conjuntos: verdadeira ou falsa?'
+  tema: conjuntos
+  quando: '"Indique, justificando, o valor lógico de $X\oplus(Y\cup Z)=(X\oplus Y)\cup(X\oplus Z)$." Cerca de 1 a 1,5 valores.'
+  frase: 'Primeiro experimenta conjuntos minúsculos. Se der diferente, é falsa e esse é o contraexemplo. Se der sempre igual, prova com "$x\in\dots$".'
+  cola: |-
+    - $A\setminus B$: os de $A$ que **não** estão em $B$.
+    - $A\oplus B$: os que estão **só num** dos dois (= $(A\cup B)\setminus(A\cap B)$).
+    - $\overline A$: os do universo que não estão em $A$.
+
+    Conjuntos bons para experimentar: $\{1\}$ e $\emptyset$ (vazio).
+  passos:
+    - titulo: 'Experimenta com $\{1\}$ e $\emptyset$'
+      faz: 'Dá a cada letra o valor $\{1\}$ ou $\emptyset$. Começa com combinações "desequilibradas" (uma letra cheia, outra vazia).'
+      porque: 'Com só um elemento as contas são de cabeça, e quase sempre aparece o contraexemplo.'
+    - titulo: 'Calcula os dois lados separados'
+      faz: 'Escreve "Lado esquerdo = …" e "Lado direito = …" com as contas todas.'
+      porque: 'O contraexemplo só conta se mostrares que os dois lados dão diferente.'
+    - titulo: 'Se der diferente: falsa'
+      faz: 'Escreve: "Com $X=\dots$, $Y=\dots$, o lado esquerdo dá … e o direito dá …, logo a igualdade é falsa."'
+      porque: 'Para mostrar que algo **nem sempre** é verdade, basta um caso.'
+    - titulo: 'Se der sempre igual: prova'
+      faz: 'Cadeia: $x\in$ lado esquerdo $\iff\dots\iff x\in$ lado direito, usando as definições (e, ou, não).'
+      porque: 'Para mostrar que é **sempre** verdade não chegam exemplos: precisas de letras.'
+  exemplos:
+    - enunciado: 'Indique o valor lógico de $X\cup(Y\setminus Z)=(X\cup Y)\setminus Z$.'
+      passos:
+        - title: 'Escolher conjuntos'
+          body: 'Experimentamos $X=\{1\}$, $Y=\emptyset$, $Z=\{1\}$.'
+          why: 'O $Z$ tira coisas do lado direito. Se o mesmo elemento estiver em $X$, talvez o lado esquerdo o mantenha.'
+        - title: 'Lado esquerdo'
+          body: '$Y\setminus Z=\emptyset\setminus\{1\}=\emptyset$. $X\cup\emptyset=\{1\}$.'
+          why: 'Tirar coisas do vazio dá vazio.'
+        - title: 'Lado direito'
+          body: '$X\cup Y=\{1\}$. $\{1\}\setminus\{1\}=\emptyset$.'
+          why: 'Tiramos o 1, não sobra nada.'
+        - title: 'Comparar'
+          body: '$\{1\}\neq\emptyset$.'
+          why: 'Os dois lados deram diferente com estes conjuntos.'
+      resposta: '**Falsa**. Contraexemplo: $X=\{1\}$, $Y=\emptyset$, $Z=\{1\}$ dá $\{1\}$ à esquerda e $\emptyset$ à direita.'
+  checklist:
+    - 'Escrevi os conjuntos escolhidos?'
+    - 'Calculei os dois lados por extenso?'
+    - 'Escrevi "Falsa" ou "Verdadeira" com todas as letras?'
+  treino:
+    - q: 'Quanto é $\{1\}\oplus\{1\}$?'
+      options: ['$\{1\}$', '$\emptyset$', '$\{1,1\}$']
+      correct: 1
+      explain: 'O 1 está nos dois, por isso não está "só num".'
+    - q: 'Quanto é $\{1\}\oplus\emptyset$?'
+      options: ['$\{1\}$', '$\emptyset$']
+      correct: 0
+      explain: 'O 1 está só no primeiro.'
+  exercicios: [conj-1, conj-9, conj-10]
+  value: {X: [1], Y: [], Z: [1], esq: [1], dir: []}
+
+# ======================================================================
+- id: classes-equivalencia
+  titulo: 'Classes de equivalência (e restos de negativos)'
+  tema: equivalencia
+  quando: '"Determine as classes de equivalência de $R$" ou "o conjunto quociente". Saiu em 2022/23 (3 valores).'
+  frase: 'Juntas no mesmo saco todos os elementos que estão relacionados entre si. Na congruência módulo $m$, o saco é o **resto da divisão por $m$**.'
+  cola: |-
+    - $[a]$ = todos os $x$ relacionados com $a$.
+    - Duas classes ou são **iguais** ou **não se tocam**. Juntas cobrem tudo (formam uma partição).
+    - $a\equiv b\pmod m$ quer dizer "$a$ e $b$ dão o mesmo resto a dividir por $m$".
+    - Resto de um negativo: escreve $a=q\cdot m+r$ com $0\le r<m$. Ex.: $-2=3\cdot(-1)+1$, resto **1**.
+  passos:
+    - titulo: 'Pega no primeiro elemento que ainda não tem saco'
+      faz: 'Escreve a classe dele: todos os elementos relacionados com ele.'
+      porque: 'Cada elemento pertence a exatamente uma classe.'
+    - titulo: 'Repete com o próximo que sobra'
+      faz: 'Ignora os que já estão num saco. Pára quando todos tiverem saco.'
+      porque: 'As classes não se repetem: se já está num saco, a classe dele é esse saco.'
+    - titulo: 'Com módulo $m$: agrupa por resto'
+      faz: 'Calcula o resto de cada número (cuidado com os negativos) e junta os que têm o mesmo resto.'
+      porque: 'Há exatamente $m$ classes possíveis: restos $0,1,\dots,m-1$.'
+      armadilha: 'O resto nunca é negativo: $-1$ a dividir por 3 tem resto 2, não $-1$.'
+  exemplos:
+    - enunciado: 'Em $A=\{-3,-2,-1,0,1,2,3,4,5\}$, $aRb\iff a\equiv b\pmod3$. Determine as classes.'
+      passos:
+        - title: 'Restos dos negativos'
+          body: '$-3=3\cdot(-1)+0$ → resto 0. $-2=3\cdot(-1)+1$ → resto 1. $-1=3\cdot(-1)+2$ → resto 2.'
+          why: 'Escolhemos $q$ de forma a que o resto fique entre 0 e 2.'
+        - title: 'Restos dos positivos'
+          body: '0, 3 → resto 0. 1, 4 → resto 1. 2, 5 → resto 2.'
+          why: 'Divisão normal por 3.'
+        - title: 'Juntar por resto'
+          body: '$[0]=\{-3,0,3\}$, $[1]=\{-2,1,4\}$, $[2]=\{-1,2,5\}$.'
+          why: 'Mesma classe = mesmo resto.'
+        - title: 'Verificar'
+          body: '3 classes, sem elementos repetidos, $3+3+3=9$ elementos.'
+          why: 'As classes têm de formar uma partição de $A$.'
+      resposta: '$A/R=\{\{-3,0,3\},\{-2,1,4\},\{-1,2,5\}\}$.'
+  checklist:
+    - 'Os restos estão todos entre $0$ e $m-1$?'
+    - 'Cada elemento aparece numa só classe?'
+    - 'O total de elementos bate certo?'
+  treino:
+    - q: 'Qual é o resto de $-7$ a dividir por $3$?'
+      type: input
+      answer: ['2']
+      explain: '$-7=3\cdot(-3)+2$.'
+  exercicios: [eq-1, eq-3, eq-4]
+  value: {A: [-3, -2, -1, 0, 1, 2, 3, 4, 5], m: 3, classes: [[-3, 0, 3], [-2, 1, 4], [-1, 2, 5]]}
+
+# ======================================================================
+- id: demonstracao
+  titulo: 'Provar uma afirmação: directa, contraposição ou absurdo'
+  tema: demonstracoes
+  quando: '"Prove que se $n$ é … então $n$ é …", "prove por contraposição", "demonstre por redução ao absurdo". Uma alínea de 1,5 a 2,5 valores.'
+  frase: 'Escreve o que sabes com letras ($n=2k$ ou $n=2k+1$), faz as contas e mostra que chegas à forma do que queres provar.'
+  cola: |-
+    - **Par:** $n=2k$. **Ímpar:** $n=2k+1$ (com $k$ inteiro).
+    - **Directa:** supões $P$ e chegas a $Q$.
+    - **Contraposição:** $P\to Q\equiv\neg Q\to\neg P$. Supões **não $Q$** e chegas a **não $P$**.
+    - **Absurdo:** supões que a conclusão é **falsa** e chegas a uma contradição.
+    - **Racional:** $x=\frac{a}{b}$ com $a,b$ inteiros e $b\neq0$.
+  passos:
+    - titulo: 'Separa o "se" do "então"'
+      faz: 'Escreve: "Hipótese ($P$): …" e "Quero provar ($Q$): …".'
+      porque: 'Se trocares os dois, provas outra coisa e a alínea vale zero.'
+      armadilha: 'Na contraposição **trocas e negas** os dois: de "$P\to Q$" passas a "$\neg Q\to\neg P$". Não basta negar.'
+    - titulo: 'Escolhe o método'
+      faz: 'Se o enunciado diz o método, usa esse. Se não diz: tenta a directa. Se a hipótese for complicada (ex.: "$3n+2$ é ímpar"), a contraposição costuma ser mais fácil.'
+      porque: 'Na contraposição começas pelo lado simples ($n$ par/ímpar) e fazes contas para a frente.'
+    - titulo: 'Escreve a suposição com letras'
+      faz: '"Suponhamos que $n$ é par, ou seja, $n=2k$ para algum $k\in\mathbb Z$."'
+      porque: 'Sem o $k$ não há contas. É isto que transforma palavras em álgebra.'
+    - titulo: 'Faz as contas até aparecer a forma $2(\dots)$ ou $2(\dots)+1$'
+      faz: 'Substitui $n=2k$ e simplifica. Põe o 2 em evidência: $2(\text{qualquer coisa inteira})$ é par; $2(\text{qualquer coisa})+1$ é ímpar.'
+      porque: 'Ser par **é** ser da forma $2m$. Mostrar essa forma é a prova.'
+    - titulo: 'Fecha a frase'
+      faz: 'Escreve: "Logo … é par/ímpar. Provámos $\neg Q\to\neg P$, que é equivalente a $P\to Q$. $\blacksquare$"'
+      porque: 'Na contraposição tens de dizer que a equivalência te devolve a afirmação original.'
+  exemplos:
+    - enunciado: 'Prove por contraposição: se $7n+4$ é ímpar, então $n$ é ímpar.'
+      passos:
+        - title: 'Hipótese e tese'
+          body: '$P$: "$7n+4$ é ímpar". $Q$: "$n$ é ímpar".'
+          why: 'Separamos o "se" do "então".'
+        - title: 'Contrapositivo'
+          body: '$\neg Q\to\neg P$: "se $n$ é **par**, então $7n+4$ é **par**".'
+          why: 'Negar "ímpar" dá "par". Trocamos a ordem.'
+        - title: 'Suposição com letras'
+          body: 'Suponhamos $n$ par: $n=2k$, $k\in\mathbb Z$.'
+          why: 'É a definição de par.'
+        - title: 'Contas'
+          body: '$7n+4=7(2k)+4=14k+4=2(7k+2)$.'
+          why: 'Pusemos o 2 em evidência. $7k+2$ é inteiro.'
+        - title: 'Conclusão'
+          body: 'Logo $7n+4$ é par. Provámos $\neg Q\to\neg P$, que é equivalente a $P\to Q$. $\blacksquare$'
+          why: 'Contraposição: $P\to Q\equiv\neg Q\to\neg P$.'
+      resposta: 'Se $n=2k$, então $7n+4=2(7k+2)$ é par. Pela contraposição, se $7n+4$ é ímpar, $n$ é ímpar.'
+  checklist:
+    - 'Escrevi qual é a hipótese e qual é a tese?'
+    - 'Na contraposição, troquei **e** neguei as duas partes?'
+    - 'Escrevi $n=2k$ (ou $2k+1$) com "$k\in\mathbb Z$"?'
+    - 'Cheguei a $2(\dots)$ ou $2(\dots)+1$ e terminei com uma frase?'
+  treino:
+    - q: 'Qual é o contrapositivo de "se $n^2$ é par, então $n$ é par"?'
+      options: ['Se $n$ é par, então $n^2$ é par', 'Se $n$ é ímpar, então $n^2$ é ímpar', 'Se $n^2$ é ímpar, então $n$ é ímpar']
+      correct: 1
+      explain: 'Trocas a ordem **e** negas as duas: $\neg Q\to\neg P$. A primeira opção é o recíproco (não é equivalente).'
+    - q: 'Numa prova por absurdo de "$\sqrt2$ é irracional", começas por supor…'
+      options: ['que $\sqrt2$ é irracional', 'que $\sqrt2=\frac ab$ com $a,b$ inteiros sem divisores comuns', 'que $\sqrt2=2$']
+      correct: 1
+      explain: 'No absurdo supões o **contrário** do que queres provar (que é racional) e chegas a uma contradição.'
+    - q: '$2(3k+1)+1$ é…'
+      options: ['par', 'ímpar']
+      correct: 1
+      explain: 'Tem a forma $2m+1$ com $m=3k+1$.'
+  exercicios: [dem-1, dem-2, dem-3, dem-5, dem-7, dem-8]
+  value: {expr: '7*(2*k)+4', forma: '2*(7*k+2)'}
+
+# ======================================================================
+- id: inducao
+  titulo: 'Prova por indução'
+  tema: inducao
+  quando: '"Prove por indução que $1+2+\dots+n=\dots$ para $n\ge1$." Normalmente uma soma com uma fórmula. 1,5 a 2,5 valores.'
+  frase: 'Mostras que é verdade para o primeiro $n$ (base) e que, se for verdade para $n$, também é para $n+1$ (passo). Como dominós: cai o primeiro e cada um derruba o seguinte.'
+  cola: |-
+    **Estrutura (escreve sempre estas três palavras):**
+
+    1. **Base:** verificar $P(1)$ (ou $P(0)$).
+    2. **Hipótese de indução (HI):** supor $P(n)$ verdadeira.
+    3. **Passo:** provar $P(n+1)$ usando a HI.
+
+    Truque das somas: soma até $n+1$ = (soma até $n$) + (último termo). Na soma até $n$ trocas pela HI.
+  passos:
+    - titulo: 'Base: substitui o primeiro $n$ dos dois lados'
+      faz: 'Se diz $n\ge1$, usa $n=1$. Se diz $n=0,1,2,\dots$, usa $n=0$. Calcula o lado esquerdo e o lado direito **separados** e mostra que dão igual.'
+      porque: 'É o primeiro dominó a cair. Sem ele, o resto não serve de nada.'
+      armadilha: 'O lado esquerdo com $n=1$ é só o **primeiro termo** da soma, não a soma toda.'
+    - titulo: 'Hipótese de indução: copia a fórmula com $n$'
+      faz: 'Escreve: "HI: suponhamos que $1+2+\dots+n=\frac{n(n+1)}2$ para um certo $n\ge1$."'
+      porque: 'É o que podes usar no passo. Copiar o enunciado já vale pontos.'
+    - titulo: 'Tese: escreve a fórmula com $n+1$'
+      faz: 'Troca **todos** os $n$ por $(n+1)$, com parênteses. Ex.: "Quero provar: $1+2+\dots+(n+1)=\frac{(n+1)(n+2)}2$."'
+      porque: 'Assim sabes exatamente a que expressão tens de chegar.'
+      armadilha: 'Não te esqueças de trocar o $n$ do **último termo** também: $(2n-1)$ passa a $(2(n+1)-1)=(2n+1)$.'
+    - titulo: 'Passo: separa o último termo e usa a HI'
+      faz: 'Escreve a soma até $n+1$ como [soma até $n$] + [termo $n+1$]. Troca [soma até $n$] pela fórmula da HI. Escreve "(pela HI)" ao lado.'
+      porque: 'É aqui que o dominó $n$ derruba o $n+1$. Os professores procuram o "(pela HI)".'
+    - titulo: 'Contas até chegares à tese'
+      faz: 'Põe tudo com o mesmo denominador e/ou põe $(n+1)$ em evidência. Para quando o resultado for igual ao lado direito da tese.'
+      porque: 'Pôr em evidência o $(n+1)$ é quase sempre o caminho mais curto.'
+    - titulo: 'Conclusão'
+      faz: 'Escreve: "Pelo Princípio de Indução, a fórmula é válida para todo o $n\ge1$. $\blacksquare$"'
+      porque: 'Fecha a prova. Sem esta frase parece inacabada.'
+  exemplos:
+    - enunciado: 'Prove por indução: $2+4+6+\dots+2n=n(n+1)$, para $n\ge1$.'
+      passos:
+        - title: 'Base ($n=1$)'
+          body: 'Lado esquerdo: $2$. Lado direito: $1\cdot(1+1)=2$. Iguais. ✓'
+          why: 'Com $n=1$ a soma tem só o primeiro termo, $2\cdot1=2$.'
+        - title: 'Hipótese de indução'
+          body: 'Suponhamos $2+4+\dots+2n=n(n+1)$ para um certo $n\ge1$.'
+          why: 'Copiamos a fórmula com $n$.'
+        - title: 'Tese'
+          body: 'Queremos: $2+4+\dots+2n+2(n+1)=(n+1)(n+2)$.'
+          why: 'Trocámos todos os $n$ por $n+1$: o último termo passa a $2(n+1)$ e o lado direito a $(n+1)((n+1)+1)$.'
+        - title: 'Separar e usar a HI'
+          body: '$\underbrace{2+4+\dots+2n}_{=\,n(n+1)\text{ (pela HI)}}+2(n+1)=n(n+1)+2(n+1)$.'
+          why: 'A soma até $n$ é exatamente o que a HI nos dá.'
+        - title: 'Pôr $(n+1)$ em evidência'
+          body: '$n(n+1)+2(n+1)=(n+1)(n+2)$. É a tese. ✓'
+          why: 'Os dois termos têm o fator $(n+1)$.'
+        - title: 'Conclusão'
+          body: 'Pelo Princípio de Indução, $2+4+\dots+2n=n(n+1)$ para todo o $n\ge1$. $\blacksquare$'
+          why: 'Base + passo = vale para todos.'
+      resposta: 'Base: $2=1\cdot2$. Passo: $n(n+1)+2(n+1)=(n+1)(n+2)$. Pelo Princípio de Indução, vale para todo o $n\ge1$.'
+  checklist:
+    - 'Escrevi as palavras **Base**, **Hipótese de indução** e **Passo**?'
+    - 'Na base calculei os dois lados separados?'
+    - 'Escrevi a tese com $(n+1)$ antes de fazer contas?'
+    - 'Escrevi "(pela HI)" no sítio onde a usei?'
+    - 'Terminei com "Pelo Princípio de Indução…"?'
+  treino:
+    - q: 'Na fórmula $1+3+5+\dots+(2n-1)=n^2$, qual é o último termo da soma até $n+1$?'
+      options: ['$2n-1$', '$2n+1$', '$2n$']
+      correct: 1
+      explain: '$2(n+1)-1=2n+2-1=2n+1$.'
+    - q: 'Se o enunciado diz "para $n=0,1,2,\dots$", a base é…'
+      options: ['$n=1$', '$n=0$']
+      correct: 1
+      explain: 'A base é sempre o **primeiro** valor de $n$ do enunciado.'
+    - q: 'No passo, onde usas a hipótese de indução?'
+      options: ['Para trocar a soma até $n$ pela fórmula', 'Para calcular a base', 'Não se usa']
+      correct: 0
+      explain: 'Separas o último termo e a soma até $n$ troca-se pela fórmula da HI.'
+  exercicios: [ind-1, ind-2, ind-3, ind-4, ind-5, ind-6]
+  value: {termo: '2*i', formula: 'n*(n+1)', n0: 1}

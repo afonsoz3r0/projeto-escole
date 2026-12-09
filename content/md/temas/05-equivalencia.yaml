@@ -1,0 +1,259 @@
+# Tema 5 — Relações de equivalência e congruências (slides 34–40)
+id: equivalencia
+order: 5
+title: Relações de equivalência e congruências
+short: Equivalência
+part: Relações binárias
+slides: '34–40, ficha 2.4, 2.5, 2.12'
+minutes: 50
+
+oneLiner: 'Uma relação de equivalência é uma forma de dizer "estes são do mesmo tipo" (reflexiva + simétrica + transitiva), e isso arruma automaticamente os elementos em grupos sem sobreposição: as **classes**.'
+
+intuition:
+  analogy: |-
+    Pensa em "ter a mesma cor de camisola" numa sala:
+    - cada pessoa tem a mesma cor que ela própria (**reflexiva**);
+    - se eu tenho a mesma cor que tu, tu tens a mesma que eu (**simétrica**);
+    - se eu = tu e tu = ela, então eu = ela (**transitiva**).
+
+    Resultado: a sala divide-se em **grupos por cor**. Cada grupo é uma **classe de equivalência** e os grupos formam uma **partição** da sala.
+
+    O exemplo estrela do professor é a **congruência módulo $m$**: dois inteiros são "iguais" se deixam o **mesmo resto** na divisão por $m$. Com $m=3$ há 3 grupos: resto 0, resto 1, resto 2. É como um relógio com 3 horas.
+  diagram:
+    type: modclasses
+    m: 3
+    from: -6
+    to: 8
+  caption: 'Congruência módulo 3 em $\mathbb Z$: cada cor é uma classe ($[0]$, $[1]$, $[2]$).'
+
+formal:
+  - kind: def
+    title: Relação de equivalência (slide 34)
+    body: |-
+      Uma relação $R$ em $A$ é uma **relação de equivalência** quando é: **reflexiva**, **simétrica** e **transitiva**.
+  - kind: theorem
+    title: Algoritmo da divisão (slide 35)
+    body: |-
+      Seja $a$ um número inteiro e $m$ um inteiro positivo. Então existem dois inteiros únicos $q$ (quociente) e $r$ (resto), com $0\le r<m$, tal que
+      $$a=q\,m+r.$$
+      Em particular escreve-se $r=a \pmod m$.
+  - kind: def
+    title: Congruência módulo m (slides 35–36)
+    body: |-
+      Sejam $a,r\in\mathbb Z$ e $m\in\mathbb N$ com $m>1$. Dizemos que $a$ é **congruente com $r$ módulo $m$**, e escrevemos $a\equiv r\pmod m$, se e somente se
+      $$m\mid(a-r).$$
+      **Teorema:** $a\equiv b\pmod m$ se e só se $a\bmod m=b\bmod m$.
+
+      **Exemplo:** $R=\{(a,b): a\equiv b\pmod m\}$ é uma relação de equivalência em $\mathbb Z$.
+  - kind: def
+    title: Classes de equivalência (slides 37–40)
+    body: |-
+      Dada uma relação de equivalência $R$ em $A$, a classe de equivalência de $a\in A$ é
+      $$[a]_R=\{x\in A\mid xRa\}.$$
+      **Teorema:** são equivalentes: (i) $aRb$; (ii) $[a]_R=[b]_R$; (iii) $[a]_R\cap[b]_R\neq\emptyset$.
+
+      **Teorema:** as classes de equivalência de $R$ formam uma **partição** de $A$: $\bigcup_{a\in A}[a]_R=A$ e se $[a]_R\neq[b]_R$ então $[a]_R\cap[b]_R=\emptyset$.
+
+      Exemplo (mod 3 em $\mathbb Z$): $[0]=\{\dots,-6,-3,0,3,6,\dots\}$, $[1]=\{\dots,-5,-2,1,4,7,\dots\}$, $[2]=\{\dots,-4,-1,2,5,8,\dots\}$.
+  - kind: extra
+    title: Resto de números negativos
+    body: |-
+      O resto tem de cumprir $0\le r<m$. Por isso $-7\bmod3=2$ (porque $-7=(-3)\cdot3+2$) e **não** $-1$.
+
+example:
+  statement: |-
+    **Ficha 2.5.** Seja $A=\{1,2,3,4\}$ e $R\subseteq A\times A$ dada por
+    $$M_R=\begin{pmatrix}1&1&0&0\\1&1&0&0\\0&0&1&1\\0&0&1&1\end{pmatrix}.$$
+    Verifique se é uma relação de equivalência e, se for, indique as classes.
+  steps:
+    - title: Passar para pares
+      body: '$R=\{(1,1),(1,2),(2,1),(2,2),(3,3),(3,4),(4,3),(4,4)\}$.'
+      why: 'Com pares é mais fácil testar a transitividade. Linha = 1.º elemento, coluna = 2.º.'
+    - title: Reflexiva
+      body: 'Diagonal $m_{11}=m_{22}=m_{33}=m_{44}=1$ ✓.'
+      why: 'Reflexiva ⇔ diagonal toda a 1.'
+    - title: Simétrica
+      body: 'A matriz é igual à sua transposta ($m_{12}=m_{21}=1$, $m_{34}=m_{43}=1$, resto 0 dos dois lados) ✓.'
+      why: 'Simétrica ⇔ espelho na diagonal.'
+    - title: Transitiva
+      body: '$(1,2),(2,1)\Rightarrow(1,1)$ ✓; $(2,1),(1,2)\Rightarrow(2,2)$ ✓; $(3,4),(4,3)\Rightarrow(3,3)$ ✓; $(4,3),(3,4)\Rightarrow(4,4)$ ✓; os restantes envolvem laços ✓.'
+      why: 'Os elementos de $\{1,2\}$ nunca se ligam a $\{3,4\}$, por isso não há caminhos a "fugir" do bloco.'
+    - title: Classes
+      body: |-
+        $[1]=\{1,2\}=[2]$ e $[3]=\{3,4\}=[4]$.
+      why: 'A classe de $a$ é a linha (ou coluna) de $a$ na matriz: os $x$ com $xRa$.'
+      diagram:
+        type: partition
+        universe: A
+        parts: ['$[1]=\{1,2\}$', '$[3]=\{3,4\}$']
+  answer: 'É relação de equivalência; classes $\{1,2\}$ e $\{3,4\}$ (formam uma partição de $A$).'
+
+mistakes:
+  - wrong: 'Dizer que $-7\bmod3=-1$.'
+    right: 'O resto está **sempre** entre $0$ e $m-1$: $-7=(-3)\cdot3+2$, logo é 2.'
+  - wrong: 'Confundir equivalência (R, S, T) com ordem parcial (R, **AS**, T).'
+    right: 'Equivalência = **S**imétrica. Ordem = **A**nti**S**simétrica. Escreve as duas listas no caderno lado a lado.'
+  - wrong: 'Achar que a união de duas relações de equivalência é de equivalência.'
+    right: 'A união pode falhar a transitividade (exercício 7). A **interseção** é sempre.'
+  - wrong: 'Escrever $a\equiv b\pmod m$ quando $m\mid(a+b)$.'
+    right: 'É $m\mid(a-b)$: a **diferença** é múltipla de $m$.'
+
+notebook:
+  - 'Equivalência = reflexiva + simétrica + transitiva'
+  - '$a=qm+r$, $0\le r<m$ ; $a\equiv r\pmod m\iff m\mid(a-r)$'
+  - '$[a]_R=\{x\in A\mid xRa\}$ ; $aRb\iff[a]=[b]\iff[a]\cap[b]\neq\emptyset$'
+  - 'As classes formam uma partição de $A$ (e vice-versa).'
+
+quiz:
+  - type: input
+    q: 'Quanto é $-7 \bmod 3$?'
+    answer: ['2']
+    explain: '$-7=(-3)\cdot3+2$.'
+  - q: '$38\equiv14\pmod 6$?'
+    options: ['Sim, porque $6\mid24$', 'Não', 'Sim, porque $6\mid52$', 'Só mod 12']
+    correct: 0
+    explain: '$38-14=24=4\cdot6$.'
+  - q: 'Uma relação de equivalência é:'
+    options: ['reflexiva, antissimétrica, transitiva', 'reflexiva, simétrica, transitiva', 'simétrica e transitiva', 'reflexiva e simétrica']
+    correct: 1
+    explain: 'Slide 34.'
+  - q: 'Na congruência módulo 4 em $\mathbb Z$, a que classe pertence $-10$?'
+    options: ['$[0]$', '$[1]$', '$[2]$', '$[3]$']
+    correct: 2
+    explain: '$-10=(-3)\cdot4+2$.'
+  - type: input
+    q: 'Quantas classes de equivalência tem a congruência módulo 5 em $\mathbb Z$?'
+    answer: ['5']
+    explain: 'Restos possíveis: 0, 1, 2, 3, 4.'
+
+bank:
+  - q: 'Se $[a]_R\cap[b]_R\neq\emptyset$ então:'
+    options: ['$[a]_R=[b]_R$', '$a=b$', 'nada se pode concluir', '$[a]_R\subset[b]_R$']
+    correct: 0
+    explain: 'Teorema do slide 39: duas classes ou são iguais ou disjuntas.'
+  - type: input
+    q: 'Quanto é $23 \bmod 7$?'
+    answer: ['2']
+    explain: '$23=3\cdot7+2$.'
+  - q: '$R=\{(1,1),(2,2),(3,3),(1,2),(2,1),(2,3),(3,2)\}$ em $\{1,2,3\}$ é de equivalência?'
+    options: ['Sim', 'Não: falha a transitividade', 'Não: falha a simetria', 'Não: falha a reflexividade']
+    correct: 1
+    explain: '$(1,2),(2,3)$ mas $(1,3)\notin R$.'
+  - q: 'As classes de uma relação de equivalência em $A$:'
+    options: ['podem ser vazias', 'formam uma partição de $A$', 'sobrepõem-se', 'são sempre 2']
+    correct: 1
+    explain: 'Slide 39.'
+
+exercises:
+  - id: eq-1
+    level: 1
+    statement: 'Calcule: $17\bmod5$, $23\bmod7$, $-7\bmod3$ e $-12\bmod4$. Escreva em cada caso $a=qm+r$.'
+    hint1: 'Encontra o maior múltiplo de $m$ que é $\le a$.'
+    hint2: 'Para negativos, desce: $-7$ → o múltiplo de 3 imediatamente abaixo é $-9$.'
+    solution:
+      - '$17=3\cdot5+2$ → 2.'
+      - '$23=3\cdot7+2$ → 2.'
+      - '$-7=(-3)\cdot3+2$ → 2.'
+      - '$-12=(-3)\cdot4+0$ → 0.'
+    answer: '2, 2, 2, 0.'
+    value: [2, 2, 2, 0]
+  - id: eq-2
+    level: 1
+    statement: 'Verifique: (a) $38\equiv14\pmod6$; (b) $17\equiv5\pmod4$; (c) $25\equiv-5\pmod7$.'
+    hint1: 'Calcula a diferença $a-b$.'
+    hint2: 'Vê se é múltiplo de $m$.'
+    solution:
+      - '(a) $38-14=24=4\cdot6$ ✓ Verdadeiro.'
+      - '(b) $17-5=12=3\cdot4$ ✓ Verdadeiro.'
+      - '(c) $25-(-5)=30$, e $7\nmid30$ ✗ Falso.'
+    answer: 'V, V, F.'
+    value: [true, true, false]
+  - id: eq-3
+    level: 2
+    statement: 'Descreva as classes de equivalência da congruência módulo 4 em $\mathbb Z$ e diga a que classe pertencem $39$ e $-10$.'
+    hint1: 'Há uma classe por cada resto possível.'
+    hint2: 'Calcula $39\bmod4$ e $-10\bmod4$.'
+    solution:
+      - '$[0]=\{\dots,-8,-4,0,4,8,\dots\}$, $[1]=\{\dots,-7,-3,1,5,9,\dots\}$.'
+      - '$[2]=\{\dots,-6,-2,2,6,10,\dots\}$, $[3]=\{\dots,-5,-1,3,7,11,\dots\}$.'
+      - '$39=9\cdot4+3$ → $39\in[3]$. $-10=(-3)\cdot4+2$ → $-10\in[2]$.'
+    diagram:
+      type: modclasses
+      m: 4
+      from: -8
+      to: 11
+    answer: '4 classes $[0],[1],[2],[3]$; $39\in[3]$, $-10\in[2]$.'
+    value: [3, 2]
+  - id: eq-4
+    level: 2
+    statement: 'Em $A=\{1,2,3,4,5,6\}$ considere a partição $\{\{1,2\},\{3\},\{4,5,6\}\}$. Escreva a relação de equivalência que lhe corresponde. Quantos pares tem?'
+    hint1: '$aRb$ sse $a$ e $b$ estão no mesmo bloco.'
+    hint2: 'Um bloco com $k$ elementos dá $k^2$ pares.'
+    solution:
+      - 'Bloco $\{1,2\}$: $(1,1),(1,2),(2,1),(2,2)$.'
+      - 'Bloco $\{3\}$: $(3,3)$.'
+      - 'Bloco $\{4,5,6\}$: todos os 9 pares entre 4, 5, 6.'
+      - 'Total: $4+1+9=14$ pares.'
+    answer: '14 pares.'
+    value: 14
+  - id: eq-5
+    level: 2
+    source: Ficha 2.5
+    statement: 'Verifique se $M_R=\begin{pmatrix}1&1&0&0\\1&1&0&0\\0&0&1&1\\0&0&1&1\end{pmatrix}$ em $A=\{1,2,3,4\}$ é de equivalência e indique as classes.'
+    hint1: 'Diagonal e simetria veem-se na matriz.'
+    hint2: 'A matriz está dividida em dois "blocos".'
+    solution:
+      - 'Reflexiva: diagonal toda 1 ✓. Simétrica: $M_R=M_R^T$ ✓.'
+      - 'Transitiva: dentro de cada bloco todos se relacionam com todos ✓.'
+      - 'Classes: $\{1,2\}$ e $\{3,4\}$.'
+    answer: 'É de equivalência; classes $\{1,2\}$, $\{3,4\}$.'
+    value: [[1,2],[3,4]]
+  - id: eq-6
+    level: 2
+    statement: 'Em $A=\{1,2,3\}$, $R=\{(1,1),(2,2),(3,3),(1,2),(2,1),(2,3),(3,2)\}$. É relação de equivalência?'
+    hint1: 'Reflexiva e simétrica estão bem. Falta?'
+    hint2: 'Segue $1\to2\to3$.'
+    solution:
+      - 'Reflexiva ✓, simétrica ✓.'
+      - 'Transitiva ✗: $(1,2),(2,3)\in R$ mas $(1,3)\notin R$.'
+      - 'Logo **não** é de equivalência.'
+    answer: 'Não (falha a transitividade).'
+    value: false
+  - id: eq-7
+    level: 3
+    source: Ficha 2.4
+    statement: 'Sejam $R_1$ e $R_2$ as congruências módulo 3 e módulo 4 em $\mathbb Z$. Descreva $R_1\cup R_2$, $R_1\cap R_2$, $R_1-R_2$ e $R_1\oplus R_2$. Alguma destas é de equivalência?'
+    hint1: '$(a,b)\in R_1\cap R_2$ sse $3\mid(a-b)$ e $4\mid(a-b)$, ou seja, $12\mid(a-b)$.'
+    hint2: 'Para mostrar que $R_1\cup R_2$ não é transitiva usa $0,3,7$.'
+    solution:
+      - '$R_1\cup R_2=\{(a,b): a\equiv b\ (\mathrm{mod}\ 3)\ \text{ou}\ a\equiv b\ (\mathrm{mod}\ 4)\}$.'
+      - '$R_1\cap R_2=\{(a,b): a\equiv b\pmod{12}\}$ (3 e 4 não têm fatores comuns). É de equivalência.'
+      - '$R_1-R_2=\{(a,b): 3\mid(a-b)\wedge 4\nmid(a-b)\}$; $R_1\oplus R_2$ = congruentes mod 3 ou mod 4, mas não ambos.'
+      - '$R_1\cup R_2$ não é transitiva: $0\equiv3\pmod3$, $3\equiv7\pmod4$, mas $0-7=-7$ não é múltiplo de 3 nem de 4.'
+      - '$R_1-R_2$ e $R_1\oplus R_2$ não são reflexivas ($(a,a)$ está nas duas). Só $R_1\cap R_2$ é de equivalência.'
+    answer: 'Só $R_1\cap R_2$ (congruência mod 12) é de equivalência.'
+    value: {counter: [0, 3, 7]}
+  - id: eq-8
+    level: 3
+    source: Ficha 2.12
+    statement: 'Em $\mathbb R$ seja $aRb$ sse $a-b$ é um inteiro. (i) Verifique que $R$ é de equivalência. (ii) Descreva $[1]$. (iii) Descreva $[1/2]$.'
+    hint1: 'Reflexiva: $a-a=0$. Simétrica: se $a-b=k$, $b-a=-k$.'
+    hint2: 'Transitiva: soma as duas diferenças.'
+    solution:
+      - 'Reflexiva: $a-a=0\in\mathbb Z$ ✓.'
+      - 'Simétrica: $a-b=k\in\mathbb Z\Rightarrow b-a=-k\in\mathbb Z$ ✓.'
+      - 'Transitiva: $a-b=k_1$, $b-c=k_2\Rightarrow a-c=k_1+k_2\in\mathbb Z$ ✓.'
+      - '$[1]=\{x\in\mathbb R: x-1\in\mathbb Z\}=\mathbb Z$.'
+      - '$[1/2]=\{x: x-\tfrac12\in\mathbb Z\}=\{k+\tfrac12: k\in\mathbb Z\}=\{\dots,-\tfrac12,\tfrac12,\tfrac32,\dots\}$.'
+    answer: '$[1]=\mathbb Z$, $[1/2]=\{k+\frac12: k\in\mathbb Z\}$.'
+  - id: eq-9
+    level: 3
+    statement: 'Demonstre que a congruência módulo $m$ ($m>1$) é uma relação de equivalência em $\mathbb Z$.'
+    hint1: 'Usa a definição $a\equiv b\iff m\mid(a-b)$, isto é, $a-b=km$.'
+    hint2: 'É a mesma ideia do exercício anterior, mas com múltiplos de $m$.'
+    solution:
+      - 'Reflexiva: $a-a=0=0\cdot m$, logo $m\mid(a-a)$.'
+      - 'Simétrica: se $a-b=km$ então $b-a=(-k)m$.'
+      - 'Transitiva: se $a-b=k_1m$ e $b-c=k_2m$ então $a-c=(k_1+k_2)m$.'
+      - 'Logo é reflexiva, simétrica e transitiva. $\blacksquare$'
+    answer: 'Demonstrado.'

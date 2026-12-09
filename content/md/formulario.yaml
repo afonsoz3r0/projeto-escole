@@ -1,0 +1,182 @@
+# Formulário: cada secção tem um título, o tema a que liga (opcional) e itens em LaTeX.
+# Os itens com ★ estão no formulário oficial do exame.
+- title: Conjuntos ★
+  topic: conjuntos
+  items:
+    - label: Distributivas ★
+      tex: A\cap(B\cup C)=(A\cap B)\cup(A\cap C)
+    - tex: A\cup(B\cap C)=(A\cup B)\cap(A\cup C)
+    - label: Diferença ★
+      tex: A\setminus B=A\cap\overline{B}
+    - label: De Morgan ★
+      tex: \overline{A\cup B}=\overline{A}\cap\overline{B}\qquad \overline{A\cap B}=\overline{A}\cup\overline{B}
+    - label: Diferença simétrica ★
+      tex: A\oplus B=(A\cup B)\setminus(A\cap B)
+    - label: Identidades (slides 9)
+      tex: A\cup\emptyset=A,\ A\cap\emptyset=\emptyset,\ A\cup\overline A=U,\ A\cap\overline A=\emptyset,\ \overline{\overline A}=A
+    - label: Inclusão / igualdade
+      tex: A=B\iff(A\subseteq B)\wedge(B\subseteq A)
+
+- title: Cardinalidade ★
+  topic: cardinalidade
+  items:
+    - label: Inclusão–exclusão (2 conjuntos) ★
+      tex: "|A\\cup B|=|A|+|B|-|A\\cap B|"
+    - label: Inclusão–exclusão (3 conjuntos) ★
+      tex: "|A\\cup B\\cup C|=|A|+|B|+|C|-|A\\cap B|-|A\\cap C|-|B\\cap C|+|A\\cap B\\cap C|"
+    - label: Produto cartesiano ★
+      tex: "|A\\times B|=|A|\\times|B|"
+    - label: Conjunto das partes ★
+      tex: "|\\mathcal P(A)|=2^{|A|}"
+    - label: Partição de U
+      tex: A_i\neq\emptyset,\quad \bigcup_{i\in I}A_i=U,\quad A_i\cap A_j=\emptyset\ (i\neq j)
+
+- title: Relações binárias
+  topic: relacoes
+  items:
+    - label: Matriz da relação
+      tex: m_{ij}=1 \text{ se } (a_i,b_j)\in R,\ 0 \text{ caso contrário}
+    - label: Reflexiva
+      tex: (\forall a)\ (a,a)\in R
+    - label: Simétrica
+      tex: (\forall a)(\forall b)\ (aRb\to bRa)
+    - label: Antissimétrica
+      tex: (\forall a)(\forall b)\ ((aRb\wedge bRa)\to a=b)
+    - label: Transitiva
+      tex: (\forall a)(\forall b)(\forall c)\ ((aRb\wedge bRc)\to aRc)
+
+- title: Produto booleano e composição ★
+  topic: composicao
+  items:
+    - label: Produto booleano ★
+      tex: c_{ij}=(a_{i1}\wedge b_{1j})\vee(a_{i2}\wedge b_{2j})\vee\cdots\vee(a_{ik}\wedge b_{kj})
+    - label: Tabela ★
+      tex: 0\vee0=0,\ 0\vee1=1\vee0=1\vee1=1;\quad 1\wedge1=1,\ \text{resto}=0
+    - label: Composição (atenção à ordem!)
+      tex: M_{S\circ R}=M_R\odot M_S
+    - label: Potências
+      tex: R^1=R,\quad R^{n+1}=R^n\circ R
+    - label: Fechos
+      tex: R\cup\triangle\ \text{(reflexivo)},\quad R\cup R^{-1}\ \text{(simétrico)},\quad R^*=R\cup R^2\cup\dots\cup R^n\ \text{(transitivo)}
+
+- title: Equivalência e congruências
+  topic: equivalencia
+  items:
+    - label: Equivalência
+      tex: \text{reflexiva}+\text{simétrica}+\text{transitiva}
+    - label: Algoritmo da divisão
+      tex: a=qm+r,\quad 0\le r<m,\quad r=a \bmod m
+    - label: Congruência
+      tex: a\equiv r \pmod m \iff m\mid(a-r)
+    - label: Classe de equivalência
+      tex: "[a]_R=\\{x\\in A \\mid xRa\\}"
+
+- title: Ordens parciais
+  topic: ordens
+  items:
+    - label: Ordem parcial
+      tex: \text{reflexiva}+\text{antissimétrica}+\text{transitiva}
+    - label: Ordem total
+      tex: (\forall a)(\forall b)\ aRb \text{ ou } bRa
+    - label: Maximal / minimal
+      tex: \nexists b:\ a\prec b \qquad / \qquad \nexists b:\ b\prec a
+    - label: Máximo / mínimo
+      tex: b\preceq a\ \ \forall b\in A \qquad / \qquad a\preceq b\ \ \forall b\in A
+    - label: Majorante / minorante de B
+      tex: a\preceq u\ \ \forall a\in B \qquad / \qquad l\preceq a\ \ \forall a\in B
+
+- title: Equivalências proposicionais ★
+  topic: tautologias
+  items:
+    - label: Comutativas ★
+      tex: P\wedge Q\equiv Q\wedge P\qquad P\vee Q\equiv Q\vee P
+    - label: Associativas ★
+      tex: (P\wedge Q)\wedge R\equiv P\wedge(Q\wedge R)\qquad (P\vee Q)\vee R\equiv P\vee(Q\vee R)
+    - label: Distributivas ★
+      tex: P\wedge(Q\vee R)\equiv(P\wedge Q)\vee(P\wedge R)\qquad P\vee(Q\wedge R)\equiv(P\vee Q)\wedge(P\vee R)
+    - label: De Morgan ★
+      tex: \neg(P\wedge Q)\equiv\neg P\vee\neg Q\qquad \neg(P\vee Q)\equiv\neg P\wedge\neg Q
+    - label: Absorção ★
+      tex: P\vee(P\wedge Q)\equiv P\qquad P\wedge(P\vee Q)\equiv P
+    - label: Condicional e bicondicional ★
+      tex: P\to Q\equiv\neg P\vee Q\qquad P\leftrightarrow Q\equiv(P\to Q)\wedge(Q\to P)
+    - label: Identidade, dominação, idempotência, complemento (slide 71)
+      tex: P\wedge\mathbf V\equiv P,\ P\vee\mathbf F\equiv P,\ P\wedge\mathbf F\equiv\mathbf F,\ P\vee\mathbf V\equiv\mathbf V,\ P\wedge\neg P\equiv\mathbf F,\ P\vee\neg P\equiv\mathbf V
+    - label: Dupla negação / contraposição
+      tex: \neg(\neg P)\equiv P\qquad P\to Q\equiv\neg Q\to\neg P
+
+- title: Tabelas de verdade
+  topic: logica
+  items:
+    - label: Implicação (só é F em V→F)
+      tex: "P\\to Q:\\ \\mathbf{V}\\,\\mathbf{F}\\,\\mathbf{V}\\,\\mathbf{V}\\quad(\\text{linhas } VV, VF, FV, FF)"
+    - label: Bicondicional (V quando iguais)
+      tex: "P\\leftrightarrow Q:\\ \\mathbf{V}\\,\\mathbf{F}\\,\\mathbf{F}\\,\\mathbf{V}"
+    - label: Precedência
+      tex: \neg\ >\ \wedge\ >\ \vee\ >\ \to\ >\ \leftrightarrow
+    - label: N.º de linhas
+      tex: n \text{ variáveis} \Rightarrow 2^n \text{ linhas}
+
+- title: Regras de inferência ★
+  topic: inferencia
+  items:
+    - label: Modus Ponens ★
+      tex: P\to Q,\ P\ \vdash Q
+    - label: Modus Tollens ★
+      tex: P\to Q,\ \neg Q\ \vdash \neg P
+    - label: Silogismo Hipotético ★
+      tex: P\to Q,\ Q\to R\ \vdash P\to R
+    - label: Silogismo Disjuntivo ★
+      tex: P\vee Q,\ \neg P\ \vdash Q
+    - label: Simplificação ★
+      tex: P\wedge Q\ \vdash P
+    - label: Conjunção ★
+      tex: P,\ Q\ \vdash P\wedge Q
+    - label: Adição ★
+      tex: P\ \vdash P\vee Q
+    - label: Resolução ★
+      tex: P\vee Q,\ \neg P\vee R\ \vdash Q\vee R
+    - label: Argumentação válida
+      tex: (P_1\wedge P_2\wedge\dots\wedge P_n)\to Q\ \text{é tautologia}
+
+- title: Regras semânticas ★
+  topic: semantica
+  items:
+    - label: Negação ★
+      tex: I[\neg Q]=V \text{ sse } I[Q]=F
+    - label: Disjunção ★
+      tex: I[Q\vee S]=F \text{ sse } I[Q]=I[S]=F
+    - label: Conjunção ★
+      tex: I[Q\wedge S]=V \text{ sse } I[Q]=V \text{ e } I[S]=V
+    - label: Implicação ★
+      tex: I[Q\to S]=F \text{ sse } I[Q]=V \text{ e } I[S]=F
+    - label: Bicondicional ★
+      tex: I[Q\leftrightarrow S]=V \text{ sse } I[Q]=I[S]
+    - label: Para todo ★
+      tex: I[(\forall x)H]=V \Leftrightarrow \text{para todo o } d\in U,\ \langle x\leftarrow d\rangle I[H]=V
+    - label: Existe ★
+      tex: I[(\exists x)H]=V \Leftrightarrow \text{existe um } d\in U,\ \langle x\leftarrow d\rangle I[H]=V
+
+- title: Demonstrações e indução ★
+  topic: demonstracoes
+  items:
+    - label: Par / ímpar
+      tex: n=2k \quad / \quad n=2k+1,\ k\in\mathbb Z
+    - label: Contraposição
+      tex: P\to Q\equiv\neg Q\to\neg P
+    - label: Absurdo
+      tex: \text{supor } \neg P \Rightarrow \text{contradição} \Rightarrow P
+    - label: Racional
+      tex: x\in\mathbb Q \iff x=\tfrac ab,\ a,b\in\mathbb Z,\ b\neq0
+    - label: Indução ★
+      tex: P(1)\ \wedge\ \big(P(n)\to P(n+1)\big)\ \Rightarrow\ (\forall n\ge1)\,P(n)
+    - label: Indução (estrutura)
+      tex: '\text{Base: } P(1) \quad \text{HI: } P(n) \quad \text{Passo: } P(n)\Rightarrow P(n+1)'
+    - label: Soma 1 até n
+      tex: 1+2+\dots+n=\dfrac{n(n+1)}2
+    - label: Soma dos ímpares
+      tex: 1+3+\dots+(2n-1)=n^2
+    - label: Soma das potências de 2
+      tex: 1+2+\dots+2^n=2^{n+1}-1
+    - label: Soma dos quadrados
+      tex: 1^2+2^2+\dots+n^2=\dfrac{n(n+1)(2n+1)}6

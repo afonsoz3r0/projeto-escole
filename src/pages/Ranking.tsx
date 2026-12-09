@@ -132,8 +132,8 @@ export default function Ranking() {
               [`+${regras.exercicio}`, 'por cada exercício feito', '/'],
               [`+${regras.exemplo}`, 'por cada exemplo resolvido até ao fim', '/'],
               [`até +${regras.quiz}`, 'por mini-quiz (conta a tua melhor percentagem)', '/'],
-              [`+${regras.bloco}`, 'por cada bloco do programa de estudo', '/plano'],
-              [`até +${20 * regras.teste}`, `por teste: a tua melhor nota × ${regras.teste} (cada teste conta uma vez)`, '/testes'],
+              [`+${regras.bloco}`, 'por cada bloco do programa de estudo', '/am/plano'],
+              [`até +${20 * regras.teste}`, `por teste: a tua melhor nota × ${regras.teste} (cada teste conta uma vez)`, '/am/testes'],
             ].map(([p, t, to]) => (
               <Link key={t} to={to} className="rounded-2xl bg-sunk/60 p-4 hover:bg-accent/10 transition">
                 <div className="font-display text-2xl font-semibold text-accent">{p}</div>

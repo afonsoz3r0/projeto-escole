@@ -1,0 +1,246 @@
+# Tema 12 — Indução matemática (slides 91–95)
+id: inducao
+order: 12
+title: Indução matemática
+short: Indução
+part: Demonstrações
+slides: '91–95, ficha 5.1–5.2'
+minutes: 60
+
+oneLiner: 'A indução prova que uma propriedade $P(n)$ vale para **todos** os $n$ em dois passos: mostrar que vale para o primeiro (**base**) e que, se vale para $n$, vale para $n+1$ (**passo**), como uma fila de dominós.'
+
+intuition:
+  analogy: |-
+    Uma fila infinita de **dominós**. Para garantir que caem **todos** basta:
+    1. **Base**: empurrar o primeiro. ($P(1)$ é verdade.)
+    2. **Passo**: garantir que cada dominó, ao cair, derruba o seguinte. (Se $P(n)$ é verdade, então $P(n+1)$ é verdade.)
+
+    No passo **não** provamos que $P(n)$ é verdade! Supomos que é (**hipótese de indução**) e usamos isso para chegar a $P(n+1)$. É o "se cai este, cai o próximo".
+
+    Truque para somas: $1+2+\dots+n+(n+1)$ = (a soma até $n$) $+\,(n+1)$. Substituis a soma até $n$ pela hipótese e fazes as contas.
+  diagram:
+    type: dominoes
+  caption: 'Base derruba a 1.ª peça; o passo garante que cada peça derruba a seguinte.'
+
+formal:
+  - kind: def
+    title: Princípio da indução (slide 91)
+    body: |-
+      Para demonstrar que $P(n)$ é verdade para todos os inteiros positivos $n$, sendo $P(n)$ uma função proposicional, efectuamos as seguintes etapas:
+      1. Demonstrar que a proposição $P(1)$ é verdade.
+      2. Demonstrar que $P(n+1)$ é verdade, assumindo como hipótese que $P(n)$ é verdade.
+
+      (Se a afirmação é para $n=0,1,2,\dots$, a base é $P(0)$.)
+  - kind: theorem
+    title: Princípio da boa-ordenação (slide 93)
+    body: |-
+      O método de demonstração por indução baseia-se no princípio da boa-ordenação:
+      **Qualquer conjunto não vazio de inteiros não negativos possui um elemento mínimo.**
+  - kind: def
+    title: Indução forte (slide 94)
+    body: |-
+      1. Verifica-se que $P(1)$ é verdadeira.
+      2. Demonstra-se que $(P(1)\wedge P(2)\wedge\dots\wedge P(n))\to P(n+1)$ é verdadeira para todos os inteiros positivos $n$.
+
+      Exemplo: todo o inteiro $n>1$ pode ser escrito como produto de números primos.
+  - kind: extra
+    title: Esqueleto para escrever no exame
+    body: |-
+      **Base** ($n=1$): calcular os dois lados e ver que são iguais.
+
+      **Hipótese de indução (H.I.)**: suponhamos que $P(n)$ é verdade, isto é, [escrever a fórmula com $n$].
+
+      **Tese**: queremos provar $P(n+1)$, isto é, [escrever a fórmula com $n+1$].
+
+      **Passo**: partir do lado esquerdo de $P(n+1)$, usar a H.I. e chegar ao lado direito.
+
+      **Conclusão**: pelo princípio da indução, $P(n)$ é verdade para todo o $n\ge1$. $\blacksquare$
+
+example:
+  statement: '**Slide 91.** Usando o princípio de indução, mostre que $1+3+5+\dots+(2n-1)=n^2$, para $n=1,2,3,\dots$'
+  steps:
+    - title: Base (n = 1)
+      body: 'Lado esquerdo: só o 1.º termo, $2\cdot1-1=1$. Lado direito: $1^2=1$. Iguais ✓.'
+      why: 'Empurramos o primeiro dominó. Atenção: o lado esquerdo para $n=1$ tem **um só** termo.'
+    - title: Hipótese de indução
+      body: 'Suponhamos que, para um certo $n\ge1$, $1+3+\dots+(2n-1)=n^2$.'
+      why: 'É a parte "se cai este dominó…". Não se prova, assume-se.'
+    - title: Tese
+      body: 'Queremos provar: $1+3+\dots+(2n-1)+(2(n+1)-1)=(n+1)^2$, isto é, $\dots+(2n+1)=(n+1)^2$.'
+      why: 'Escrever a tese explicitamente diz-te onde tens de chegar. O último termo é $2(n+1)-1=2n+1$.'
+    - title: Passo
+      body: |-
+        $$\underbrace{1+3+\dots+(2n-1)}_{=\,n^2 \text{ pela H.I.}}+(2n+1)=n^2+2n+1=(n+1)^2$$
+      why: 'Separamos a soma até $n$ (que a H.I. nos dá) do último termo. Depois é só álgebra: $n^2+2n+1$ é o caso notável $(n+1)^2$.'
+    - title: Conclusão
+      body: 'Pelo princípio da indução, $1+3+\dots+(2n-1)=n^2$ para todo o $n\ge1$. $\blacksquare$'
+      why: 'Fechar a prova a citar o princípio. É parte da cotação.'
+  answer: 'Base ✓; passo $n^2+(2n+1)=(n+1)^2$ ✓.'
+
+mistakes:
+  - wrong: 'Esquecer a base.'
+    right: 'Sem base não há indução (o 1.º dominó tem de cair). Escreve-a sempre, mesmo que seja trivial.'
+  - wrong: 'No passo, assumir $P(n+1)$ e "chegar" a algo verdadeiro.'
+    right: 'Parte do lado esquerdo de $P(n+1)$ e chega ao lado direito, usando a H.I.'
+  - wrong: 'Enganar-se no último termo: escrever $2n-1+1$ em vez de $2(n+1)-1$.'
+    right: 'Substitui $n$ por $(n+1)$ **com parênteses** na fórmula do termo geral.'
+  - wrong: 'Usar a base $n=1$ quando o enunciado diz $n=0,1,2,\dots$'
+    right: 'A base é o primeiro valor do enunciado (nas fichas 5.1 e 5.2 é $n=0$).'
+
+notebook:
+  - 'Base: $P(1)$ (ou $P(0)$)'
+  - 'H.I.: supor $P(n)$ · Tese: $P(n+1)$'
+  - 'Passo: soma até $n+1$ = (soma até $n$) + último termo → usar H.I.'
+  - 'Indução forte: supor $P(1),\dots,P(n)$ para provar $P(n+1)$'
+  - '$\sum_{i=1}^n(2i-1)=n^2$, $\sum_{i=0}^n2^i=2^{n+1}-1$, $\sum_{i=1}^n i^2=\frac{n(n+1)(2n+1)}6$'
+
+quiz:
+  - q: 'Na indução, a "hipótese de indução" é:'
+    options: ['provar $P(1)$', 'supor $P(n)$ verdadeira', 'supor $P(n+1)$ verdadeira', 'testar vários casos']
+    correct: 1
+    explain: 'Slide 91, etapa 2.'
+  - q: 'Em $1+3+\dots+(2n-1)=n^2$, o termo que se acrescenta ao passar de $n$ para $n+1$ é:'
+    options: ['$2n-1$', '$2n$', '$2n+1$', '$n+1$']
+    correct: 2
+    explain: '$2(n+1)-1=2n+1$.'
+  - q: 'O princípio em que a indução se baseia é:'
+    options: ['princípio da boa-ordenação', 'De Morgan', 'princípio das gavetas', 'algoritmo da divisão']
+    correct: 0
+    explain: 'Slide 93.'
+  - type: input
+    q: 'Quanto é $1+2+2^2+2^3+2^4$? (usa a fórmula da ficha 5.1)'
+    answer: ['31']
+    explain: '$2^{5}-1=31$.'
+  - q: 'Na indução forte, no passo assume-se:'
+    options: ['só $P(n)$', '$P(1)\wedge\dots\wedge P(n)$', '$P(n+1)$', 'nada']
+    correct: 1
+    explain: 'Slide 94.'
+
+bank:
+  - type: input
+    q: 'Quanto é $1^2+2^2+\dots+10^2$?'
+    answer: ['385']
+    explain: '$\frac{10\cdot11\cdot21}{6}=385$.'
+  - q: 'Para provar $n<2^n$ para $n\ge1$, o passo usa:'
+    options: ['$n+1<2^n+1\le2^n+2^n=2^{n+1}$', '$n+1=2^{n+1}$', '$2^n<n$', 'nada']
+    correct: 0
+    explain: 'H.I. e $1\le2^n$.'
+  - q: 'Se só provarmos o passo (sem a base):'
+    options: ['a prova está completa', 'a prova não é válida', 'basta para $n$ grande', 'é indução forte']
+    correct: 1
+    explain: 'Sem base, nenhum dominó começa a cair.'
+  - type: input
+    q: 'Quantos subconjuntos tem um conjunto com 6 elementos? (slide 92)'
+    answer: ['64']
+    explain: '$2^6$.'
+
+exercises:
+  - id: ind-1
+    level: 1
+    statement: 'Verifique a base e escreva a hipótese de indução e a tese para: $1+2+\dots+n=\frac{n(n+1)}{2}$, $n\ge1$.'
+    hint1: 'Base: $n=1$.'
+    hint2: 'A tese é a fórmula com $n+1$ no lugar de $n$.'
+    solution:
+      - 'Base: $1=\frac{1\cdot2}{2}=1$ ✓.'
+      - 'H.I.: $1+2+\dots+n=\frac{n(n+1)}{2}$.'
+      - 'Tese: $1+2+\dots+n+(n+1)=\frac{(n+1)(n+2)}{2}$.'
+    answer: 'Ver passos.'
+  - id: ind-2
+    level: 2
+    statement: 'Prove por indução: $1+2+\dots+n=\frac{n(n+1)}{2}$, $n\ge1$.'
+    hint1: 'Escreve a soma até $n+1$ como (soma até $n$) $+(n+1)$.'
+    hint2: 'Põe $(n+1)$ em evidência: $\frac{n(n+1)}2+(n+1)=(n+1)\left(\frac n2+1\right)$.'
+    solution:
+      - 'Base: $n=1$: $1=1$ ✓.'
+      - 'H.I.: $1+\dots+n=\frac{n(n+1)}2$.'
+      - 'Passo: $1+\dots+n+(n+1)=\frac{n(n+1)}2+(n+1)=\frac{n(n+1)+2(n+1)}2=\frac{(n+1)(n+2)}2$ ✓.'
+      - 'Pelo princípio da indução, vale para todo o $n\ge1$. $\blacksquare$'
+    answer: 'Demonstrado.'
+    value: {sum: 'k', closed: 'n*(n+1)/2', start: 1}
+  - id: ind-3
+    level: 2
+    source: Slide 91
+    statement: 'Prove por indução: $1+3+5+\dots+(2n-1)=n^2$, $n\ge1$.'
+    hint1: 'O termo novo é $2n+1$.'
+    hint2: '$n^2+2n+1=(n+1)^2$.'
+    solution:
+      - 'Base: $1=1^2$ ✓.'
+      - 'H.I.: $1+3+\dots+(2n-1)=n^2$.'
+      - 'Passo: $1+\dots+(2n-1)+(2n+1)=n^2+2n+1=(n+1)^2$ ✓. $\blacksquare$'
+    answer: 'Demonstrado.'
+    value: {sum: '2*k-1', closed: 'n**2', start: 1}
+  - id: ind-4
+    level: 2
+    source: Ficha 5.1
+    statement: 'Prove: $1+2+2^2+2^3+\dots+2^n=2^{n+1}-1$, $n=0,1,2,\dots$'
+    hint1: 'A base é $n=0$.'
+    hint2: 'No passo, $2^{n+1}-1+2^{n+1}=2\cdot2^{n+1}-1$.'
+    solution:
+      - 'Base $n=0$: lado esquerdo $2^0=1$; lado direito $2^1-1=1$ ✓.'
+      - 'H.I.: $1+2+\dots+2^n=2^{n+1}-1$.'
+      - 'Passo: $1+\dots+2^n+2^{n+1}=(2^{n+1}-1)+2^{n+1}=2\cdot2^{n+1}-1=2^{n+2}-1$ ✓.'
+      - 'Pelo princípio da indução, vale para todo o $n\ge0$. $\blacksquare$'
+    answer: 'Demonstrado.'
+    value: {sum: '2**k', closed: '2**(n+1)-1', start: 0}
+  - id: ind-5
+    level: 3
+    source: Ficha 5.2
+    statement: 'Prove: $1^2+2^2+3^2+\dots+n^2=\frac{n(n+1)(2n+1)}{6}$, $n=0,1,2,\dots$'
+    hint1: 'Base $n=0$: soma vazia $=0$.'
+    hint2: 'No passo põe $(n+1)$ em evidência e verifica que $n(2n+1)+6(n+1)=2n^2+7n+6=(n+2)(2n+3)$.'
+    solution:
+      - 'Base $n=0$: $0=\frac{0\cdot1\cdot1}6=0$ ✓ (para $n=1$: $1=\frac{1\cdot2\cdot3}6$ ✓).'
+      - 'H.I.: $1^2+\dots+n^2=\frac{n(n+1)(2n+1)}6$.'
+      - 'Passo: $\frac{n(n+1)(2n+1)}6+(n+1)^2=\frac{(n+1)\,[n(2n+1)+6(n+1)]}6=\frac{(n+1)(2n^2+7n+6)}6$.'
+      - '$2n^2+7n+6=(n+2)(2n+3)$, logo $=\frac{(n+1)(n+2)(2(n+1)+1)}6$ ✓, que é a tese. $\blacksquare$'
+    answer: 'Demonstrado.'
+    value: {sum: 'k**2', closed: 'n*(n+1)*(2*n+1)/6', start: 0}
+  - id: ind-6
+    level: 3
+    source: Slide 91
+    statement: 'Prove por indução: $n<2^n$ para $n=1,2,3,\dots$'
+    hint1: 'Base: $1<2$.'
+    hint2: 'Passo: $n+1<2^n+1\le2^n+2^n$.'
+    solution:
+      - 'Base: $1<2^1=2$ ✓.'
+      - 'H.I.: $n<2^n$.'
+      - 'Passo: $n+1<2^n+1\le2^n+2^n=2^{n+1}$ (usámos a H.I. e $1\le2^n$).'
+      - 'Logo $n+1<2^{n+1}$. Pelo princípio da indução, vale para todo o $n\ge1$. $\blacksquare$'
+    answer: 'Demonstrado.'
+    value: {ineq: 'n < 2**n', start: 1}
+  - id: ind-7
+    level: 3
+    source: Slide 92
+    statement: 'Usando o princípio de indução, mostre que se $S$ é um conjunto finito com $n$ elementos, então $S$ tem $2^n$ subconjuntos.'
+    hint1: 'Base: $n=0$ (ou $n=1$). O conjunto vazio tem 1 subconjunto.'
+    hint2: 'Passo: $S=T\cup\{a\}$ com $|T|=n$. Cada subconjunto de $T$ dá dois de $S$: com $a$ e sem $a$.'
+    solution:
+      - 'Base $n=0$: $S=\emptyset$ tem só o subconjunto $\emptyset$, e $2^0=1$ ✓.'
+      - 'H.I.: todo o conjunto com $n$ elementos tem $2^n$ subconjuntos.'
+      - 'Seja $|S|=n+1$. Escolhe $a\in S$ e $T=S\setminus\{a\}$, $|T|=n$.'
+      - 'Cada subconjunto $X$ de $S$ ou não contém $a$ ($X\subseteq T$) ou contém ($X=Y\cup\{a\}$, $Y\subseteq T$). Pela H.I. há $2^n$ de cada tipo.'
+      - 'Total: $2^n+2^n=2^{n+1}$ ✓. $\blacksquare$'
+    answer: 'Demonstrado (é a fórmula $|\mathcal P(A)|=2^{|A|}$ do tema 2).'
+  - id: ind-8
+    level: 3
+    statement: 'Prove por indução que $3\mid(n^3-n)$ para todo o $n\ge1$.'
+    hint1: 'Base: $1-1=0$ e $3\mid0$.'
+    hint2: '$(n+1)^3-(n+1)=(n^3-n)+3n^2+3n$.'
+    solution:
+      - 'Base: $1^3-1=0=3\cdot0$ ✓.'
+      - 'H.I.: $n^3-n=3m$ para algum inteiro $m$.'
+      - 'Passo: $(n+1)^3-(n+1)=n^3+3n^2+3n+1-n-1=(n^3-n)+3(n^2+n)=3m+3(n^2+n)=3(m+n^2+n)$ ✓. $\blacksquare$'
+    answer: 'Demonstrado.'
+    value: {div: '(n+1)**3-(n+1) - (n**3-n) - 3*(n**2+n)'}
+  - id: ind-9
+    level: 3
+    source: Slide 94
+    statement: 'Use indução forte para provar que todo o inteiro $n>1$ pode ser escrito como produto de números primos.'
+    hint1: 'Base: $n=2$ é primo.'
+    hint2: 'Passo: $n+1$ ou é primo, ou é $a\cdot b$ com $2\le a,b\le n$; aplica a H.I. (forte) a $a$ e $b$.'
+    solution:
+      - 'Base: $2$ é primo, logo é um produto (de um só primo) ✓.'
+      - 'H.I. forte: todos os inteiros $2,3,\dots,n$ se escrevem como produto de primos.'
+      - 'Passo: se $n+1$ é primo, está feito. Senão $n+1=ab$ com $2\le a,b\le n$.'
+      - 'Pela H.I., $a$ e $b$ são produtos de primos, logo $ab=n+1$ também é. $\blacksquare$'
+    answer: 'Demonstrado (precisa de indução **forte** porque $a$ e $b$ não são necessariamente $n$).'

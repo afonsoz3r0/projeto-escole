@@ -20,7 +20,7 @@ export default function Formulario() {
           <section key={s.title} className="print-card card p-5 sm:p-6 mb-5 break-inside-avoid">
             <div className="flex items-baseline justify-between gap-3">
               <h2 className="font-display text-[1.25rem] font-semibold text-accent"><Inline text={s.title} /></h2>
-              {s.topic && <Link to={`/tema/${s.topic}`} className="no-print text-xs text-ink-3 hover:text-accent">ver tema →</Link>}
+              {s.topic && <Link to={`/am/tema/${s.topic}`} className="no-print text-xs text-ink-3 hover:text-accent">ver tema →</Link>}
             </div>
             <div className="mt-3">
               {s.items.map((it, i) => (

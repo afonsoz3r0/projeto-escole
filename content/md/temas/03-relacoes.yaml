@@ -1,0 +1,282 @@
+# Tema 3 — Relações binárias e propriedades (slides 20–27)
+id: relacoes
+order: 3
+title: Relações binárias e propriedades
+short: Relações
+part: Relações binárias
+slides: '20–27, ficha 2.1–2.3'
+minutes: 55
+
+oneLiner: 'Uma relação é só uma lista de pares $(a,b)$ que dizem "o $a$ está ligado ao $b$", e as propriedades (reflexiva, simétrica, antissimétrica, transitiva) são testes que fazemos a essa lista.'
+
+intuition:
+  analogy: |-
+    Pensa no Instagram: a relação "$a$ segue $b$" é uma lista de pares (quem, quem). Cada par é uma **seta** $a\to b$.
+
+    - **Reflexiva**: toda a gente se segue a si própria (em cada pessoa há um "laço").
+    - **Simétrica**: se $a$ segue $b$, então $b$ segue $a$ de volta (todas as setas têm "regresso").
+    - **Antissimétrica**: nunca há seguidores mútuos entre pessoas **diferentes** (nunca há ida e volta entre dois pontos distintos).
+    - **Transitiva**: se $a$ segue $b$ e $b$ segue $c$, então $a$ também segue $c$ (todo o "caminho em 2 passos" tem atalho direto).
+
+    Desenha sempre o **diagrama de setas**: as propriedades veem-se a olho.
+  diagram:
+    type: digraph
+    nodes: ['1', '2', '3']
+    edges: [['1','1'], ['1','2'], ['2','3'], ['3','3']]
+  caption: 'Slide 23: $R=\{(1,1),(1,2),(2,3),(3,3)\}$ em $A=\{1,2,3\}$. Falta o laço em 2, logo não é reflexiva.'
+
+formal:
+  - kind: def
+    title: Relação binária de A em B (slide 20)
+    body: |-
+      Uma **relação binária** $R$ de $A$ em $B$ é qualquer subconjunto do produto cartesiano $A\times B$:
+      $$R\subseteq A\times B.$$
+      Quando $(a,b)\in R$ escrevemos também $aRb$ e dizemos que "$a$ está relacionado com $b$".
+      Quando $A=B$ dizemos que $R$ é uma relação **em** $A$: $R\subseteq A\times A$.
+  - kind: def
+    title: Formas de representar (slides 22–23)
+    body: |-
+      Por pares ordenados; por uma **matriz**; por um **diagrama de setas**; por uma propriedade.
+
+      Sejam $A=\{a_1,\dots,a_n\}$, $B=\{b_1,\dots,b_m\}$. A matriz de $R$ é $M_R=(m_{ij})$ com
+      $$m_{ij}=\begin{cases}1, & \text{se } (a_i,b_j)\in R\\ 0, & \text{caso contrário}\end{cases}$$
+    diagram:
+      type: matrix
+      name: M_R
+      rows: ['1','2','3']
+      cols: ['1','2','3']
+      data: [[1,1,0],[0,0,1],[0,0,1]]
+      caption: 'Linha = 1.º elemento do par, coluna = 2.º elemento.'
+  - kind: def
+    title: As quatro propriedades (slides 24–27)
+    body: |-
+      Seja $R$ uma relação em $A$.
+      - **Reflexiva**: $(\forall a)\ aRa$, ou seja, $(\forall a)\ (a,a)\in R$.
+      - **Simétrica**: $(\forall a)(\forall b)\ (aRb\to bRa)$.
+      - **Antissimétrica**: $(\forall a)(\forall b)\ ((aRb\wedge bRa)\to a=b)$.
+      - **Transitiva**: $(\forall a)(\forall b)(\forall c)\ ((aRb\wedge bRc)\to aRc)$.
+  - kind: note
+    title: Observações dos slides
+    body: |-
+      - Uma relação pode ser simétrica sem ser reflexiva.
+      - Uma relação $R$ não pode ser simultaneamente simétrica e antissimétrica se contém algum par $(a,b)$ com $a\neq b$.
+      - Atenção: **antissimétrica não é o contrário de simétrica**. Uma relação pode não ser nenhuma das duas, ou ser as duas (ex.: só laços).
+  - kind: extra
+    title: Como testar na matriz (truque)
+    body: |-
+      - Reflexiva ⇔ a diagonal é toda 1.
+      - Simétrica ⇔ a matriz é igual à sua transposta ($m_{ij}=m_{ji}$).
+      - Antissimétrica ⇔ fora da diagonal, nunca há 1 em $(i,j)$ **e** em $(j,i)$.
+      - Transitiva ⇔ $M_R\odot M_R\le M_R$ (ver tema 4).
+
+example:
+  statement: |-
+    **Ficha 2.2 (i).** Em $A=\{1,2,3,4\}$ considere $R=\{(2,2),(2,3),(2,4),(3,2),(3,3),(3,4)\}$. Determine se $R$ é reflexiva, simétrica, antissimétrica e transitiva.
+  diagram:
+    type: digraph
+    nodes: ['1','2','3','4']
+    edges: [['2','2'],['2','3'],['2','4'],['3','2'],['3','3'],['3','4']]
+  steps:
+    - title: Reflexiva?
+      body: 'Precisamos de $(1,1),(2,2),(3,3),(4,4)$. Falta $(1,1)$ (e $(4,4)$). **Não é reflexiva.**'
+      why: '"Para todo o $a$" falha com um único contraexemplo. Basta mostrar um.'
+    - title: Simétrica?
+      body: '$(2,4)\in R$ mas $(4,2)\notin R$. **Não é simétrica.**'
+      why: 'Para cada seta procuramos a seta de volta. A primeira que falhar é o contraexemplo.'
+    - title: Antissimétrica?
+      body: '$(2,3)\in R$ e $(3,2)\in R$, mas $2\neq3$. **Não é antissimétrica.**'
+      why: 'Antissimétrica proíbe ida-e-volta entre elementos diferentes, e aqui há entre 2 e 3.'
+    - title: Transitiva? (o mais trabalhoso)
+      body: |-
+        Para cada par de setas encadeadas $aRb$, $bRc$ verificamos se existe $aRc$:
+        - $(2,3),(3,2)\Rightarrow(2,2)$ ✓; $(2,3),(3,3)\Rightarrow(2,3)$ ✓; $(2,3),(3,4)\Rightarrow(2,4)$ ✓
+        - $(3,2),(2,2)\Rightarrow(3,2)$ ✓; $(3,2),(2,3)\Rightarrow(3,3)$ ✓; $(3,2),(2,4)\Rightarrow(3,4)$ ✓
+        - os casos com $(2,2)$ ou $(3,3)$ no início dão sempre o próprio par ✓; nada sai de 4.
+
+        **É transitiva.**
+      why: 'Para provar que **é** transitiva temos de verificar **todos** os encadeamentos (não basta um exemplo). Organiza por "o 2.º do 1.º par = o 1.º do 2.º par".'
+  answer: 'Não reflexiva, não simétrica, não antissimétrica, **transitiva**.'
+
+mistakes:
+  - wrong: 'Dizer que é reflexiva porque "tem alguns laços".'
+    right: 'Tem de ter $(a,a)$ para **todos** os $a\in A$, incluindo elementos que não aparecem em mais nenhum par.'
+  - wrong: 'Pensar que "não simétrica" implica "antissimétrica".'
+    right: 'São testes independentes. $\{(1,2),(2,1),(1,3)\}$ não é nenhuma das duas.'
+  - wrong: 'Na transitividade, esquecer os casos em que $a=c$, ex.: $(2,3),(3,2)$ exige $(2,2)$.'
+    right: 'Encadeia **todos** os pares, mesmo os que voltam ao início.'
+  - wrong: 'Trocar linhas e colunas na matriz.'
+    right: 'Linha $i$ = 1.º elemento, coluna $j$ = 2.º elemento: $(a_i,b_j)$.'
+  - wrong: 'Achar que uma relação vazia não é transitiva.'
+    right: 'Se não há pares encadeados, a condição nunca falha: $\emptyset$ é transitiva, simétrica e antissimétrica (mas não reflexiva se $A\neq\emptyset$).'
+
+notebook:
+  - '$R\subseteq A\times B$; $aRb\iff(a,b)\in R$'
+  - '$m_{ij}=1$ sse $(a_i,b_j)\in R$ (linha = 1.º, coluna = 2.º)'
+  - 'R: todos os laços · S: toda a seta tem volta · AS: nenhuma ida-e-volta entre diferentes · T: todo o caminho de 2 setas tem atalho'
+  - 'Para dizer **NÃO**: dá um contraexemplo concreto. Para dizer **SIM**: verifica todos os casos.'
+
+quiz:
+  - q: 'Em $A=\{1,2,3\}$, $R=\{(1,1),(2,2),(3,3),(1,2)\}$ é:'
+    options:
+      - 'reflexiva e simétrica'
+      - 'reflexiva e antissimétrica'
+      - 'só simétrica'
+      - 'nenhuma das propriedades'
+    correct: 1
+    explain: 'Tem todos os laços (reflexiva) e $(1,2)$ não tem volta, por isso não há ida-e-volta (antissimétrica).'
+  - q: 'Uma relação é simétrica quando:'
+    options:
+      - '$(\forall a)\ aRa$'
+      - '$(\forall a)(\forall b)\ (aRb\to bRa)$'
+      - '$(\forall a)(\forall b)\ ((aRb\wedge bRa)\to a=b)$'
+      - '$(\forall a)(\forall b)\ (aRb \vee bRa)$'
+    correct: 1
+    explain: 'Definição do slide 25.'
+  - q: 'Na matriz de uma relação reflexiva:'
+    options: ['a 1.ª linha é toda 1', 'a diagonal é toda 1', 'a matriz é simétrica', 'não há zeros']
+    correct: 1
+    explain: 'Os elementos $m_{ii}$ correspondem aos pares $(a_i,a_i)$.'
+  - q: '$R=\{(1,2),(2,3)\}$ em $\{1,2,3\}$ é transitiva?'
+    options: ['Sim', 'Não, falta $(1,3)$', 'Não, falta $(2,1)$', 'Não, falta $(1,1)$']
+    correct: 1
+    explain: '$1R2$ e $2R3$ obrigam a $1R3$.'
+  - type: input
+    q: 'Quantas relações binárias existem num conjunto com 2 elementos? (Dica: são subconjuntos de $A\times A$.)'
+    answer: ['16']
+    explain: '$|A\times A|=4$, logo há $2^4=16$ subconjuntos.'
+
+bank:
+  - q: 'A relação "$\le$" em $\mathbb R$ é:'
+    options: ['reflexiva, antissimétrica e transitiva', 'simétrica', 'só transitiva', 'reflexiva e simétrica']
+    correct: 0
+    explain: '$a\le a$; $a\le b\wedge b\le a\Rightarrow a=b$; $a\le b\le c\Rightarrow a\le c$.'
+  - q: '"Ter a mesma idade que", na população humana, é:'
+    options: ['só reflexiva', 'reflexiva, simétrica e transitiva', 'antissimétrica', 'não transitiva']
+    correct: 1
+    explain: 'É até uma relação de equivalência (tema 5).'
+  - q: '$R=\{(1,1),(2,2)\}$ em $A=\{1,2,3\}$:'
+    options: ['é reflexiva', 'não é reflexiva', 'não é simétrica', 'não é transitiva']
+    correct: 1
+    explain: 'Falta $(3,3)$.'
+  - q: 'Pode uma relação ser simétrica e antissimétrica ao mesmo tempo?'
+    options: ['Nunca', 'Sim, se só tiver pares $(a,a)$', 'Sim, sempre', 'Só se for vazia']
+    correct: 1
+    explain: 'Sem pares $(a,b)$ com $a\neq b$, ambas as condições se verificam (slide 26).'
+
+exercises:
+  - id: rel-1
+    level: 1
+    source: Ficha 2.1
+    statement: 'Enumere os pares da relação $R$ de $A=\{0,1,2,3,4\}$ em $B=\{0,1,2,3\}$ onde $(a,b)\in R$ sse: (i) $a+b=4$; (ii) $a>b$.'
+    hint1: 'Percorre $a=0,1,2,3,4$ e, para cada um, os $b$ de $B$ que servem.'
+    hint2: 'Atenção: $b$ só pode ir até 3.'
+    solution:
+      - '(i) $a=0\Rightarrow b=4\notin B$ ✗; $a=1\Rightarrow b=3$; $a=2\Rightarrow b=2$; $a=3\Rightarrow b=1$; $a=4\Rightarrow b=0$.'
+      - 'Logo $R=\{(1,3),(2,2),(3,1),(4,0)\}$.'
+      - '(ii) $a=1$: $(1,0)$; $a=2$: $(2,0),(2,1)$; $a=3$: $(3,0),(3,1),(3,2)$; $a=4$: $(4,0),(4,1),(4,2),(4,3)$.'
+    answer: '(i) $\{(1,3),(2,2),(3,1),(4,0)\}$; (ii) 10 pares: $\{(1,0),(2,0),(2,1),(3,0),(3,1),(3,2),(4,0),(4,1),(4,2),(4,3)\}$.'
+    value: {i: [[1,3],[2,2],[3,1],[4,0]], ii: [[1,0],[2,0],[2,1],[3,0],[3,1],[3,2],[4,0],[4,1],[4,2],[4,3]]}
+  - id: rel-2
+    level: 1
+    statement: 'Escreva a matriz $M_R$ da relação $R=\{(1,2),(2,3),(3,1)\}$ em $A=\{1,2,3\}$ e desenhe o diagrama de setas.'
+    hint1: 'Matriz $3\times3$ com 1 nas posições (linha, coluna) = (1,2), (2,3), (3,1).'
+    hint2: 'As setas formam um ciclo.'
+    solution:
+      - '$M_R=\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix}$.'
+      - 'Diagrama: $1\to2\to3\to1$ (um triângulo de setas).'
+    diagram:
+      type: digraph
+      nodes: ['1','2','3']
+      edges: [['1','2'],['2','3'],['3','1']]
+    answer: '$M_R=\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix}$.'
+    value: [[0,1,0],[0,0,1],[1,0,0]]
+  - id: rel-3
+    level: 2
+    source: Ficha 2.2 (ii)
+    statement: 'Em $\{1,2,3,4\}$: $R=\{(1,1),(1,2),(2,1),(2,2),(3,3),(4,4)\}$. Reflexiva? Simétrica? Antissimétrica? Transitiva?'
+    hint1: 'Verifica os 4 laços primeiro.'
+    hint2: 'Há ida-e-volta entre 1 e 2.'
+    solution:
+      - 'Reflexiva: tem $(1,1),(2,2),(3,3),(4,4)$ ✓.'
+      - 'Simétrica: a única seta entre diferentes é $(1,2)$ e tem a volta $(2,1)$ ✓.'
+      - 'Antissimétrica: $(1,2),(2,1)$ com $1\neq2$ ✗.'
+      - 'Transitiva: $(1,2),(2,1)\Rightarrow(1,1)$ ✓; $(2,1),(1,2)\Rightarrow(2,2)$ ✓; os restantes envolvem laços ✓.'
+    answer: 'Reflexiva, simétrica e transitiva; não antissimétrica.'
+    value: [true, true, false, true]
+  - id: rel-4
+    level: 2
+    source: Ficha 2.2 (iii)
+    statement: 'Em $\{1,2,3,4\}$: $R=\{(2,4),(4,2)\}$. Classifique.'
+    hint1: 'Não há laços nenhuns.'
+    hint2: 'Para a transitividade: $(2,4),(4,2)$ obriga a quê?'
+    solution:
+      - 'Não reflexiva (não tem laços).'
+      - 'Simétrica: $(2,4)$ e $(4,2)$ ✓.'
+      - 'Não antissimétrica: ida-e-volta entre 2 e 4.'
+      - 'Não transitiva: $(2,4),(4,2)$ exigiria $(2,2)$, que não existe.'
+    answer: 'Só simétrica.'
+    value: [false, true, false, false]
+  - id: rel-5
+    level: 2
+    source: Ficha 2.2 (iv)
+    statement: 'Em $\{1,2,3,4\}$: $R=\{(1,2),(2,3),(3,4)\}$. Classifique.'
+    hint1: 'Desenha: é uma "escada" $1\to2\to3\to4$.'
+    hint2: 'Há caminhos de 2 setas sem atalho?'
+    solution:
+      - 'Não reflexiva; não simétrica ($(1,2)$ sem volta).'
+      - 'Antissimétrica: nunca há ida-e-volta ✓.'
+      - 'Não transitiva: $(1,2),(2,3)$ exigiria $(1,3)$.'
+    answer: 'Só antissimétrica.'
+    value: [false, false, true, false]
+  - id: rel-6
+    level: 2
+    source: Ficha 2.2 (v) e (vi)
+    statement: 'Em $\{1,2,3,4\}$ classifique: (v) $\{(1,1),(2,2),(3,3),(4,4)\}$; (vi) $\{(1,3),(1,4),(2,3),(2,4),(3,1),(3,4)\}$.'
+    hint1: '(v) é a "diagonal" (a igualdade).'
+    hint2: 'Em (vi) procura $(1,3)$ e $(3,1)$.'
+    solution:
+      - '(v) Reflexiva ✓, simétrica ✓ (só laços), antissimétrica ✓ (só laços), transitiva ✓. Tem **as quatro**.'
+      - '(vi) Não reflexiva. Não simétrica: $(1,4)$ sem $(4,1)$.'
+      - '(vi) Não antissimétrica: $(1,3),(3,1)$. Não transitiva: $(1,3),(3,1)$ exigiria $(1,1)$.'
+    answer: '(v) todas as quatro; (vi) nenhuma.'
+    value: {v: [true, true, true, true], vi: [false, false, false, false]}
+  - id: rel-7
+    level: 3
+    source: Ficha 2.2 (i)
+    statement: 'Em $\{1,2,3,4\}$: $R=\{(2,2),(2,3),(2,4),(3,2),(3,3),(3,4)\}$. Classifique, justificando.'
+    hint1: 'Reflexiva, simétrica e antissimétrica resolvem-se com um contraexemplo cada.'
+    hint2: 'Para a transitividade tens de verificar todos os encadeamentos.'
+    solution:
+      - 'Não reflexiva: $(1,1)\notin R$.'
+      - 'Não simétrica: $(2,4)\in R$, $(4,2)\notin R$.'
+      - 'Não antissimétrica: $(2,3),(3,2)\in R$ com $2\neq3$.'
+      - 'Transitiva: todos os encadeamentos (ver exemplo resolvido) têm o atalho em $R$.'
+    answer: 'Só transitiva.'
+    value: [false, false, false, true]
+  - id: rel-8
+    level: 3
+    source: Ficha 2.3
+    statement: |-
+      Seja $R$ a relação no conjunto das páginas Web. Determine se é reflexiva, simétrica, antissimétrica e/ou transitiva, sendo $(a,b)\in R$ sse:
+      (i) todos os que visitaram a página $a$ também visitaram a página $b$;
+      (ii) não foram encontrados links comuns na página $a$ e na página $b$;
+      (iii) existe pelo menos um link em comum na página $a$ e na página $b$.
+    hint1: '(i) é como "$V(a)\subseteq V(b)$", onde $V(x)$ = visitantes de $x$.'
+    hint2: 'Em (ii) e (iii) pensa numa página sem nenhum link.'
+    solution:
+      - '(i) $V(a)\subseteq V(a)$: **reflexiva**. $\subseteq$ é **transitiva**. Não é simétrica em geral. Não é antissimétrica: duas páginas diferentes podem ter exatamente os mesmos visitantes.'
+      - '(ii) **Simétrica** ("não ter links comuns" não depende da ordem). Não reflexiva: uma página com links tem links em comum consigo mesma. Não antissimétrica, não transitiva ($a$ e $b$ sem comuns, $b$ e $c$ sem comuns, mas $a$ e $c$ podem ter).'
+      - '(iii) **Simétrica**. Não reflexiva (uma página sem links falha). Não antissimétrica. Não transitiva: $a,b$ partilham o link $x$; $b,c$ partilham $y$; $a,c$ podem não partilhar nada.'
+    answer: '(i) reflexiva e transitiva; (ii) simétrica; (iii) simétrica.'
+  - id: rel-9
+    level: 3
+    statement: 'Em $A=\{1,2,3,4,6\}$, seja $aRb$ sse $a$ divide $b$ ($a\mid b$). Escreva $M_R$ e classifique $R$.'
+    hint1: '$a\mid b$ quando $b=ka$ para algum inteiro $k$. Todo o número divide-se a si próprio.'
+    hint2: 'Se $a\mid b$ e $b\mid a$ com positivos, então $a=b$.'
+    solution:
+      - 'Pares: $1$ divide todos; $2\mid2,4,6$; $3\mid3,6$; $4\mid4$; $6\mid6$.'
+      - '$M_R=\begin{pmatrix}1&1&1&1&1\\0&1&0&1&1\\0&0&1&0&1\\0&0&0&1&0\\0&0&0&0&1\end{pmatrix}$ (ordem $1,2,3,4,6$).'
+      - 'Reflexiva ✓ (diagonal toda 1). Não simétrica: $1\mid2$ mas $2\nmid1$.'
+      - 'Antissimétrica ✓ e transitiva ✓ ($a\mid b$, $b\mid c\Rightarrow c=k_2k_1a$).'
+    answer: 'Reflexiva, antissimétrica e transitiva (é uma ordem parcial, tema 6).'
+    value: [true, false, true, true]

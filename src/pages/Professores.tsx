@@ -76,7 +76,7 @@ export default function Professores() {
             </div>
             <div className="mt-2 text-right text-[13px] text-ink-3">
               Mais exercícios destes: {[...new Set(e.itens.map((r) => r.topic))].map((t, i) => (
-                <span key={t.id}>{i > 0 && ' · '}<Link to={`/tema/${t.id}`} className="text-accent hover:underline">{t.short}</Link></span>
+                <span key={t.id}>{i > 0 && ' · '}<Link to={`/am/tema/${t.id}`} className="text-accent hover:underline">{t.short}</Link></span>
               ))}
             </div>
           </section>

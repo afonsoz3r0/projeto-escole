@@ -1,0 +1,359 @@
+# Tema 6 — Ordens parciais e diagramas de Hasse (slides 41–55)
+id: ordens
+order: 6
+title: Ordens parciais e diagramas de Hasse
+short: Ordens e Hasse
+part: Relações binárias
+slides: '41–55, ficha 2.7–2.11'
+minutes: 65
+
+oneLiner: 'Uma ordem parcial é uma forma de dizer "este vem antes daquele" (reflexiva + **antissimétrica** + transitiva), onde alguns pares podem simplesmente **não ser comparáveis**; o diagrama de Hasse é o desenho limpo dessa ordem.'
+
+intuition:
+  analogy: |-
+    Pensa nas cadeiras do curso e nas **precedências**: "Programação I vem antes de Programação II". Há cadeiras que não têm nada a ver uma com a outra (não são **comparáveis**), e por isso a ordem é só **parcial**.
+
+    Outro exemplo dos slides: "$a$ divide $b$" em $\{1,2,3,6,12\}$. O 2 e o 3 não se dividem um ao outro, logo não são comparáveis.
+
+    O **diagrama de Hasse** é o desenho "arrumado": o que é maior fica **em cima**, tiram-se os laços, tiram-se as setas que se deduzem por transitividade e tiram-se as pontas das setas. Fica só o "esqueleto".
+  diagram:
+    type: hasse
+    nodes:
+      - {id: '1', x: 50, y: 0}
+      - {id: '2', x: 22, y: 38}
+      - {id: '3', x: 78, y: 38}
+      - {id: '6', x: 50, y: 70}
+      - {id: '12', x: 50, y: 100}
+    edges: [['1','2'],['1','3'],['2','6'],['3','6'],['6','12']]
+  caption: 'Slide 48: Hasse de $(\{1,2,3,6,12\},\mid)$. Cada linha sobe do menor para o maior.'
+
+formal:
+  - kind: def
+    title: Ordem parcial (slides 41–42)
+    body: |-
+      Uma relação $R$ em $A$ é uma **ordem parcial** quando é **reflexiva**, **antissimétrica** e **transitiva**.
+
+      Escreve-se $a\preceq b$ para $(a,b)\in R$, e $a\prec b$ indica $a\preceq b$ e $a\neq b$. $(A,\preceq)$ diz-se um **conjunto parcialmente ordenado**.
+
+      Exemplo: $\subseteq$ é uma ordem parcial em $\mathcal P(A)$.
+  - kind: def
+    title: Comparáveis e ordem total (slide 43)
+    body: |-
+      $a$ e $b$ são **comparáveis** sse $a\preceq b$ ou $b\preceq a$. Caso contrário são **não-comparáveis**.
+
+      Uma ordem parcial é uma **ordem total** quando quaisquer dois elementos são comparáveis: $(\forall a)(\forall b)\ aRb \text{ ou } bRa$. Exemplo: $\le$ em $\mathbb R$.
+  - kind: def
+    title: Construção do diagrama de Hasse (slide 47)
+    body: |-
+      1. Desenha o digrafo da relação com os vértices colocados de forma a que **todas as setas apontem para cima**.
+      2. Elimina os **lacetes** (reflexividade).
+      3. Elimina toda a seta cuja existência decorre da **transitividade**.
+      4. Elimina as **orientações** (as pontas das setas).
+  - kind: def
+    title: Elementos notáveis (slides 49–50, 55)
+    body: |-
+      Seja $(A,\preceq)$ parcialmente ordenado.
+      - $a$ é **maximal** se não existir $b\in A$ com $a\prec b$ (nada acima dele).
+      - $a$ é **minimal** se não existir $b\in A$ com $b\prec a$ (nada abaixo dele).
+      - $a$ é **máximo** se $b\preceq a$ **para todo** $b\in A$.
+      - $a$ é **mínimo** se $a\preceq b$ **para todo** $b\in A$.
+
+      Para $B\subseteq A$: $u$ é **majorante** de $B$ se $a\preceq u$ para todo $a\in B$; $l$ é **minorante** se $l\preceq a$ para todo $a\in B$.
+
+      **Teorema:** um conjunto finito parcialmente ordenado tem pelo menos um elemento minimal.
+  - kind: extra
+    title: Supremo e ínfimo (sai em todas as frequências)
+    body: |-
+      Seja $B\subseteq A$.
+      - O **supremo** de $B$ é o **menor dos majorantes** de $B$ (se existir).
+      - O **ínfimo** de $B$ é o **maior dos minorantes** de $B$ (se existir).
+
+      Receita: 1) lista os majorantes (elementos acima de **todos** os de $B$); 2) desses, o supremo é o que está abaixo de todos os outros. Se não houver majorantes, ou se houver dois "empatados" sem nenhum abaixo do outro, **não existe** supremo.
+
+      Atalhos: em $(\mathcal P(X),\subseteq)$ o candidato a supremo é a **união** e a ínfimo é a **interseção** (só serve se esse conjunto estiver em $A$!). Com "divide", o candidato a supremo é o **m.m.c.** e a ínfimo o **m.d.c.**
+  - kind: def
+    title: Ordenação topológica (slides 52–54)
+    body: |-
+      Uma ordem total $R$ é **compatível** com $\preceq$ se $aRb$ sempre que $a\preceq b$.
+
+      **Algoritmo:** $k:=1$; **enquanto** $A\neq\emptyset$: $a_k:=$ um elemento minimal de $A$; $A:=A-\{a_k\}$; $k:=k+1$. **Devolve** $a_1,a_2,\dots,a_n$.
+
+      Exemplo do slide 54 (tarefas de um projeto): $A\prec C\prec B\prec E\prec F\prec D\prec G$.
+  - kind: note
+    title: Maximal vs máximo
+    body: |-
+      **Máximo** é "acima de **todos**"; **maximal** é "ninguém acima dele". Se houver máximo, é o único maximal. Mas pode haver vários maximais e nenhum máximo (ex.: 4 e 6 em $(\{1,2,3,4,6\},\mid)$).
+
+example:
+  statement: |-
+    Considere $A=\{1,2,3,4,6,12\}$ com a relação $a\preceq b\iff a\mid b$ ($a$ divide $b$). Desenhe o diagrama de Hasse e indique minimais, maximais, mínimo e máximo. Dê uma ordenação topológica.
+  steps:
+    - title: Listar quem divide quem
+      body: |-
+        $1\mid$ todos; $2\mid2,4,6,12$; $3\mid3,6,12$; $4\mid4,12$; $6\mid6,12$; $12\mid12$.
+      why: 'É a relação completa. Já sabemos (tema 3) que "divide" é reflexiva, antissimétrica e transitiva, logo é uma ordem parcial.'
+    - title: Pôr por níveis
+      body: 'Nível 0: 1. Nível 1: 2, 3 (só o 1 os divide). Nível 2: 4, 6. Nível 3: 12.'
+      why: 'Passo 1 do slide 47: todas as setas para cima. Quem é dividido por mais números fica mais acima.'
+    - title: Tirar laços e setas "transitivas"
+      body: |-
+        Ficam só as ligações **diretas** (sem intermédio): $1-2$, $1-3$, $2-4$, $2-6$, $3-6$, $4-12$, $6-12$.
+        Por exemplo, $1-6$ sai porque já há $1-2-6$; $2-12$ sai porque já há $2-4-12$.
+      why: 'Passos 2 e 3: uma linha só é necessária se não houver um caminho mais comprido a fazer o mesmo.'
+      diagram:
+        type: hasse
+        nodes:
+          - {id: '1', x: 50, y: 0}
+          - {id: '2', x: 28, y: 33}
+          - {id: '3', x: 72, y: 33}
+          - {id: '4', x: 10, y: 66}
+          - {id: '6', x: 50, y: 66}
+          - {id: '12', x: 30, y: 100}
+        edges: [['1','2'],['1','3'],['2','4'],['2','6'],['3','6'],['4','12'],['6','12']]
+    - title: Elementos notáveis
+      body: 'Minimal: só o 1. Maximal: só o 12. Mínimo = 1 (divide todos). Máximo = 12 (todos o dividem).'
+      why: 'No Hasse: minimais = sem nada por baixo; maximais = sem nada por cima. Se houver um só e "tocar" em todos, é mínimo/máximo.'
+    - title: Ordenação topológica
+      body: 'Retirar sempre um minimal: $1$, depois $2$ (ou 3), depois $3$, $4$, $6$, $12$. Ordem: $1\prec2\prec3\prec4\prec6\prec12$.'
+      why: 'Algoritmo do slide 52. Quando há vários minimais, qualquer escolha dá uma resposta válida.'
+  answer: 'Hasse acima; minimal/mínimo = 1; maximal/máximo = 12; ordenação topológica, por exemplo $1,2,3,4,6,12$.'
+
+mistakes:
+  - wrong: 'Desenhar no Hasse a ligação $1-6$ quando já existe $1-2-6$.'
+    right: 'Só ligações diretas. Pergunta: "há algum elemento entre os dois?". Se há, não se liga.'
+  - wrong: 'Dizer que há máximo só porque há um elemento no topo do desenho.'
+    right: 'O máximo tem de estar acima de **todos**. Se há dois "topos" (ex.: 4 e 6), não há máximo.'
+  - wrong: 'Confundir ordem parcial com equivalência.'
+    right: 'Ordem: R + **AS** + T. Equivalência: R + **S** + T.'
+  - wrong: 'Na ordenação topológica, escolher um elemento que ainda tem alguém por baixo.'
+    right: 'Em cada passo só podes retirar um **minimal** do que resta.'
+
+notebook:
+  - 'Ordem parcial = Reflexiva + Antissimétrica + Transitiva'
+  - 'Total = parcial + todos comparáveis'
+  - 'Hasse: setas para cima → tirar laços → tirar transitivas → tirar pontas'
+  - 'Maximal: nada acima · Máximo: acima de todos (análogo para minimal/mínimo)'
+  - 'Topológica: retirar repetidamente um minimal'
+
+quiz:
+  - q: 'Uma ordem parcial é:'
+    options: ['reflexiva, simétrica, transitiva', 'reflexiva, antissimétrica, transitiva', 'antissimétrica e transitiva', 'total']
+    correct: 1
+    explain: 'Slide 41.'
+  - q: 'Em $(\mathcal P(\{0,1,2\}),\subseteq)$, que par é **não-comparável**?'
+    options: ['$\emptyset$ e $\{0\}$', '$\{0\}$ e $\{0,1\}$', '$\{0\}$ e $\{1\}$', '$\{1\}$ e $\{0,1,2\}$']
+    correct: 2
+    explain: 'Nenhum dos dois está contido no outro.'
+  - q: 'Em $(\{2,3,4,6\},\mid)$ os elementos maximais são:'
+    options: ['só 6', '4 e 6', '2 e 3', 'não há']
+    correct: 1
+    explain: '4 e 6 não dividem nenhum outro elemento do conjunto. Por isso não há máximo.'
+  - q: 'Num diagrama de Hasse, porque se removem as setas transitivas?'
+    options: ['Porque são falsas', 'Porque se deduzem das outras', 'Porque a relação não é transitiva', 'Para ter ordem total']
+    correct: 1
+    explain: 'Passo 3 do slide 47.'
+  - q: 'O algoritmo de ordenação topológica escolhe em cada passo:'
+    options: ['um maximal', 'um minimal', 'o máximo', 'um elemento qualquer']
+    correct: 1
+    explain: 'Slide 52.'
+
+bank:
+  - q: '$\le$ em $\{0,2,5,10,11,15\}$ tem como diagrama de Hasse:'
+    options: ['uma linha vertical (cadeia)', 'um losango', 'pontos soltos', 'uma estrela']
+    correct: 0
+    explain: 'Ordem total, logo uma cadeia $0-2-5-10-11-15$.'
+  - q: 'Se um conjunto parcialmente ordenado tem máximo, então:'
+    options: ['tem vários maximais', 'o máximo é o único maximal', 'não tem minimais', 'é total']
+    correct: 1
+    explain: 'Nada pode estar acima de outro maximal sem estar abaixo do máximo.'
+  - q: 'Em $(\{1,2,3,6,12\},\mid)$, os majorantes de $B=\{2,3\}$ são:'
+    options: ['$6$ e $12$', 'só $12$', '$1$', '$2$ e $3$']
+    correct: 0
+    explain: 'Números divisíveis por 2 e por 3 no conjunto.'
+  - q: 'A relação $\{(0,0),(1,1),(2,2),(3,3),(1,2)\}$ em $\{0,1,2,3\}$ é uma ordem parcial?'
+    options: ['Sim', 'Não, falta reflexividade', 'Não, não é antissimétrica', 'Não, não é transitiva']
+    correct: 0
+    explain: 'Reflexiva, antissimétrica e transitiva (ficha 2.7, n.º 3).'
+
+exercises:
+  - id: ord-1
+    level: 1
+    source: Ficha 2.7
+    statement: |-
+      Quais destas relações em $\{0,1,2,3\}$ são ordens parciais? Indique as propriedades em falta nas outras.
+      1. $\{(0,0),(1,1),(2,2),(3,3)\}$
+      2. $\{(0,0),(1,1),(2,0),(2,2),(2,3),(3,2),(3,3)\}$
+      3. $\{(0,0),(1,1),(1,2),(2,2),(3,3)\}$
+      4. $\{(0,0),(1,1),(1,2),(1,3),(2,2),(2,3),(3,3)\}$
+      5. $\{(0,0),(0,1),(0,2),(1,0),(1,1),(1,2),(2,0),(2,2),(3,3)\}$
+    hint1: 'Todas são reflexivas (confirma). Procura ida-e-volta (antissimetria) e caminhos sem atalho.'
+    hint2: 'Em 2 olha para $(2,3),(3,2)$; em 5 para $(0,1),(1,0)$ e para $(2,0),(0,1)$.'
+    solution:
+      - '1: só laços, é ordem parcial ✓.'
+      - '2: $(2,3),(3,2)$, não antissimétrica; $(3,2),(2,0)$ mas $(3,0)\notin R$, não transitiva.'
+      - '3: ordem parcial ✓ (único par não trivial $(1,2)$).'
+      - '4: ordem parcial ✓ ($1\preceq2\preceq3$ e $(1,3)$ está lá).'
+      - '5: $(0,1),(1,0)$, não antissimétrica; $(2,0),(0,1)$ mas $(2,1)\notin R$, não transitiva.'
+    answer: 'São ordens parciais: 1, 3, 4. Em 2 e 5 falham a antissimetria e a transitividade.'
+    value: [true, false, true, true, false]
+  - id: ord-2
+    level: 1
+    source: Ficha 2.8
+    statement: 'Considere $\mathcal P(\{0,1,2\})$ com a relação $\subseteq$. Identifique dois elementos não comparáveis.'
+    hint1: 'Procura dois subconjuntos em que nenhum está dentro do outro.'
+    hint2: 'Dois conjuntos com um elemento cada, diferentes.'
+    solution:
+      - '$\{0\}\not\subseteq\{1\}$ e $\{1\}\not\subseteq\{0\}$.'
+      - 'Logo $\{0\}$ e $\{1\}$ são não comparáveis (outro exemplo: $\{0,1\}$ e $\{2\}$).'
+    answer: 'Por exemplo $\{0\}$ e $\{1\}$.'
+    value: [[0], [1]]
+  - id: ord-3
+    level: 1
+    source: Ficha 2.9
+    statement: 'Desenhe o diagrama de Hasse para a relação "menor ou igual a" no conjunto $\{0,2,5,10,11,15\}$.'
+    hint1: '$\le$ é uma ordem total: todos são comparáveis.'
+    hint2: 'Só se liga cada número ao seguinte.'
+    solution:
+      - 'Ordenar: $0<2<5<10<11<15$.'
+      - 'Ligações diretas: $0-2$, $2-5$, $5-10$, $10-11$, $11-15$ (as outras são transitivas).'
+      - 'O diagrama é uma linha vertical (uma **cadeia**).'
+    diagram:
+      type: hasse
+      nodes:
+        - {id: '0', x: 50, y: 0}
+        - {id: '2', x: 50, y: 20}
+        - {id: '5', x: 50, y: 40}
+        - {id: '10', x: 50, y: 60}
+        - {id: '11', x: 50, y: 80}
+        - {id: '15', x: 50, y: 100}
+      edges: [['0','2'],['2','5'],['5','10'],['10','11'],['11','15']]
+    answer: 'Cadeia $0-2-5-10-11-15$.'
+  - id: ord-4
+    level: 2
+    source: Slide 45
+    statement: '(i) Mostre que $\mathcal P(\{a,b,c\})$ é parcialmente ordenado por $\subseteq$. (ii) Mostre que não é totalmente ordenado. (iii) Determine um subconjunto $B$ de $\mathcal P(\{a,b,c\})$ totalmente ordenado por $\subseteq$.'
+    hint1: '(i) Verifica as 3 propriedades para $X\subseteq Y$.'
+    hint2: '(iii) Uma "escada" de conjuntos cada um dentro do seguinte.'
+    solution:
+      - '(i) Reflexiva: $X\subseteq X$. Antissimétrica: $X\subseteq Y\wedge Y\subseteq X\Rightarrow X=Y$. Transitiva: $X\subseteq Y\subseteq Z\Rightarrow X\subseteq Z$.'
+      - '(ii) $\{a\}$ e $\{b\}$ não são comparáveis, logo não é total.'
+      - '(iii) $B=\{\emptyset,\{a\},\{a,b\},\{a,b,c\}\}$: cada um está contido no seguinte, todos são comparáveis.'
+    diagram:
+      type: hasse
+      nodes:
+        - {id: '∅', x: 50, y: 0}
+        - {id: '{a}', x: 15, y: 33}
+        - {id: '{b}', x: 50, y: 33}
+        - {id: '{c}', x: 85, y: 33}
+        - {id: '{a,b}', x: 15, y: 66}
+        - {id: '{a,c}', x: 50, y: 66}
+        - {id: '{b,c}', x: 85, y: 66}
+        - {id: '{a,b,c}', x: 50, y: 100}
+      edges: [['∅','{a}'],['∅','{b}'],['∅','{c}'],['{a}','{a,b}'],['{a}','{a,c}'],['{b}','{a,b}'],['{b}','{b,c}'],['{c}','{a,c}'],['{c}','{b,c}'],['{a,b}','{a,b,c}'],['{a,c}','{a,b,c}'],['{b,c}','{a,b,c}']]
+    answer: 'Por exemplo $B=\{\emptyset,\{a\},\{a,b\},\{a,b,c\}\}$.'
+  - id: ord-5
+    level: 2
+    statement: 'Em $A=\{2,4,5,10,12,20,25\}$ com $a\preceq b\iff a\mid b$: desenhe o Hasse e indique minimais, maximais, mínimo e máximo.'
+    hint1: 'Quem divide quem? $2\mid4,10,12,20$; $4\mid12,20$; $5\mid10,20,25$; $10\mid20$.'
+    hint2: 'Os minimais não são divididos por ninguém (além de si); os maximais não dividem ninguém.'
+    solution:
+      - 'Ligações diretas: $2-4$, $2-10$, $4-12$, $4-20$, $5-10$, $5-25$, $10-20$.'
+      - 'Minimais: 2 e 5. Maximais: 12, 20 e 25.'
+      - 'Não há mínimo (2 não divide 5) nem máximo (12 não é divisível por 25).'
+    diagram:
+      type: hasse
+      nodes:
+        - {id: '2', x: 25, y: 0}
+        - {id: '5', x: 75, y: 0}
+        - {id: '4', x: 10, y: 50}
+        - {id: '10', x: 50, y: 50}
+        - {id: '25', x: 90, y: 50}
+        - {id: '12', x: 5, y: 100}
+        - {id: '20', x: 45, y: 100}
+      edges: [['2','4'],['2','10'],['4','12'],['4','20'],['5','10'],['5','25'],['10','20']]
+    answer: 'Minimais 2, 5; maximais 12, 20, 25; sem mínimo nem máximo.'
+    value: {minimal: [2, 5], maximal: [12, 20, 25]}
+  - id: ord-6
+    level: 2
+    source: Ficha 2.11
+    statement: 'Verifique se a relação dada por $M_R=\begin{pmatrix}1&1&1&0\\0&1&1&0\\0&0&1&1\\1&1&0&1\end{pmatrix}$ em $\{1,2,3,4\}$ é uma ordem parcial.'
+    hint1: 'Reflexiva: diagonal. Antissimétrica: nunca $m_{ij}=m_{ji}=1$ com $i\neq j$.'
+    hint2: 'Transitiva: experimenta $1\to3\to4$.'
+    solution:
+      - 'Reflexiva ✓ (diagonal toda 1).'
+      - 'Antissimétrica ✓: pares fora da diagonal $(1,2),(1,3),(2,3),(3,4),(4,1),(4,2)$, e nenhum tem o simétrico.'
+      - 'Transitiva ✗: $(1,3)\in R$ e $(3,4)\in R$, mas $(1,4)\notin R$ ($m_{14}=0$).'
+      - 'Logo **não** é ordem parcial.'
+    answer: 'Não é (falha a transitividade).'
+    value: false
+  - id: ord-7
+    level: 3
+    source: Ficha 2.10
+    statement: 'Considere o diagrama de Hasse abaixo. Implemente o algoritmo de ordenação topológica.'
+    diagram:
+      type: hasse
+      nodes:
+        - {id: '0', x: 50, y: 0}
+        - {id: 'a', x: 20, y: 35}
+        - {id: 'b', x: 80, y: 35}
+        - {id: 'c', x: 20, y: 70}
+        - {id: 'd', x: 80, y: 70}
+        - {id: '1', x: 50, y: 100}
+      edges: [['0','a'],['0','b'],['a','c'],['a','d'],['b','d'],['c','1'],['d','1']]
+    hint1: 'Em cada passo, risca um elemento que não tenha nada por baixo no que resta.'
+    hint2: 'Começa sempre pelo 0. Depois tens escolha entre $a$ e $b$.'
+    solution:
+      - 'Passo 1: único minimal é 0 → $a_1=0$.'
+      - 'Passo 2: minimais de $\{a,b,c,d,1\}$: $a$ e $b$. Escolho $a_2=a$.'
+      - 'Passo 3: minimais de $\{b,c,d,1\}$: $b$ e $c$. Escolho $a_3=b$.'
+      - 'Passo 4: minimais de $\{c,d,1\}$: $c$ e $d$. Escolho $a_4=c$; passo 5: $a_5=d$; passo 6: $a_6=1$.'
+    answer: '$0\prec a\prec b\prec c\prec d\prec 1$ (há outras respostas válidas, ex.: $0,b,a,d,c,1$).'
+    value: ['0', 'a', 'b', 'c', 'd', '1']
+  - id: ord-8
+    level: 3
+    statement: 'Em $(\{1,2,3,6,12\},\mid)$ e $B=\{2,3\}$: indique os majorantes e os minorantes de $B$. E para $B=\{6,12\}$?'
+    hint1: 'Majorante de $B$ = elemento de $A$ que é "maior" (divisível) que **todos** os de $B$.'
+    hint2: 'Pode pertencer ou não a $B$.'
+    solution:
+      - '$B=\{2,3\}$: majorantes = múltiplos de 2 e de 3 em $A$: $6$, $12$. Minorantes = divisores de 2 e de 3: $1$.'
+      - '$B=\{6,12\}$: majorantes: $12$. Minorantes: divisores de 6 (e de 12): $1,2,3,6$.'
+    answer: '$\{2,3\}$: maj. $\{6,12\}$, min. $\{1\}$. $\{6,12\}$: maj. $\{12\}$, min. $\{1,2,3,6\}$.'
+    value: {B1: {maj: [6, 12], min: [1]}, B2: {maj: [12], min: [1, 2, 3, 6]}}
+  - id: ord-9
+    level: 3
+    statement: 'Um projeto tem as tarefas $A,B,C,D,E,F$. $A$ e $B$ não dependem de nada; $C$ precisa de $A$; $D$ precisa de $A$ e $B$; $E$ precisa de $C$ e $D$; $F$ precisa de $E$. Dê uma ordem de execução (ordenação topológica).'
+    hint1: 'Desenha o Hasse: quem precisa de quem fica por cima.'
+    hint2: 'Os minimais iniciais são $A$ e $B$.'
+    solution:
+      - 'Minimais: $A,B$. Escolho $A$.'
+      - 'Restam $B,C,D,E,F$: minimais $B$ e $C$. Escolho $B$.'
+      - 'Restam $C,D,E,F$: minimais $C,D$. Escolho $C$, depois $D$.'
+      - 'Depois $E$ e finalmente $F$.'
+    answer: '$A\prec B\prec C\prec D\prec E\prec F$ (outras válidas, ex.: $B,A,D,C,E,F$).'
+    value: [A, B, C, D, E, F]
+  - id: ord-10
+    level: 3
+    source: Freq. 2022/23 2
+    statement: 'Considere o conjunto parcialmente ordenado $(A,\preceq)$, $A=\{a,b,c,d,e,f,g,h,i\}$, representado no diagrama de Hasse. (1) Indique, se existirem, máximo, mínimo, maximais e minimais. (2) Indique os majorantes e minorantes de $\{a,c,d,g\}$ e os respetivos supremo e ínfimo. (3) Escreva uma ordenação topológica.'
+    diagram:
+      type: hasse
+      nodes:
+        - {id: a, x: 45, y: 0}
+        - {id: b, x: 82, y: 0}
+        - {id: c, x: 58, y: 33}
+        - {id: d, x: 88, y: 33}
+        - {id: e, x: 5, y: 66}
+        - {id: f, x: 32, y: 66}
+        - {id: g, x: 68, y: 66}
+        - {id: i, x: 98, y: 66}
+        - {id: h, x: 55, y: 100}
+      edges: [[a, e], [a, c], [b, c], [b, d], [c, f], [c, g], [d, g], [d, i], [f, h], [g, h], [i, h]]
+    hint1: 'Maximais = sem nada por cima; minimais = sem nada por baixo. O $e$ está "isolado" à esquerda.'
+    hint2: 'Majorante de $\{a,c,d,g\}$ tem de estar acima do $g$ (porque $g$ já está acima de $c$, $a$ e $d$).'
+    solution:
+      - '(1) Maximais: $e$ e $h$. Minimais: $a$ e $b$. Não há máximo ($e\not\preceq h$) nem mínimo ($a$ e $b$ não são comparáveis).'
+      - '(2) Majorantes: elementos acima de $a$, $c$, $d$ e $g$: $\{g,h\}$. Supremo = o menor deles = $g$.'
+      - '(2) Minorantes: abaixo de $a$ **e** de $d$. Abaixo de $a$ só está o $a$, e $a\not\preceq d$. Logo não há minorantes e **não existe ínfimo**.'
+      - '(3) Tirando sempre um minimal: $a, b, c, d, e, f, g, i, h$.'
+    answer: 'Maximais $e,h$; minimais $a,b$; sem máximo nem mínimo; majorantes $\{g,h\}$, supremo $g$; sem minorantes nem ínfimo; ordenação $a,b,c,d,e,f,g,i,h$.'
+    value: {maximais: [e, h], minimais: [a, b], majorantes: [g, h], supremo: g, minorantes: [], topo: [a, b, c, d, e, f, g, i, h]}

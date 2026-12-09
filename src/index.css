@@ -41,6 +41,13 @@
   color-scheme: dark;
 }
 
+/* Cor de cada disciplina: o App põe a classe disc-<id> no <html>. AM usa as cores de cima. */
+:root.disc-md { --accent: #5b4bdb; }
+.dark.disc-md { --accent: #8b7cff; --accent-ink: #0e0e12; }
+:root.disc-alga { --accent: #1f6fd1; }
+.dark.disc-alga { --accent: #6cb2ff; --accent-ink: #06101f; }
+
+
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);

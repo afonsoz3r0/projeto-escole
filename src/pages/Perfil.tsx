@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { chapters, fmt1, provaById, topics } from '../lib/content'
+import { topics as mdTopics } from '../md/lib/content'
+import { mastery as mdMastery } from '../md/lib/progress'
 import { changePassword, dataPT, deleteAccount, logout, mastery, resetProgress, useAccount, type Attempt } from '../lib/account'
 import { ILock, ILogout, IUser } from '../components/Icons'
 import { Bar, Eyebrow, Page, Ring } from '../components/Ui'
@@ -57,13 +59,13 @@ export default function Perfil() {
         <h2 className="font-display text-2xl font-semibold">Por tema</h2>
         {chapters.map((c) => (
           <div key={c.n} className="mt-4 card p-5">
-            <div className="text-xs font-semibold uppercase tracking-wider text-ink-3 mb-3">{c.short}</div>
+            <div className="text-xs font-semibold uppercase tracking-wider text-ink-3 mb-3">Análise Matemática · {c.short}</div>
             <div className="space-y-3">
               {topics.filter((t) => t.chapter === c.n).map((t) => {
                 const m = mastery(t, progress.topics[t.id])
                 const ex = Object.values(progress.topics[t.id]?.exercises ?? {}).filter(Boolean).length
                 return (
-                  <Link key={t.id} to={`/tema/${t.id}`} className="grid grid-cols-[1fr_auto] sm:grid-cols-[13rem_1fr_6rem] items-center gap-x-4 gap-y-1 group">
+                  <Link key={t.id} to={`/am/tema/${t.id}`} className="grid grid-cols-[1fr_auto] sm:grid-cols-[13rem_1fr_6rem] items-center gap-x-4 gap-y-1 group">
                     <span className="text-[14.5px] group-hover:text-accent truncate">{t.section} {t.short}</span>
                     <span className="text-xs text-ink-3 tabular-nums text-right sm:order-3">{ex}/{t.exercises.length} ex. · {m}%</span>
                     <span className="col-span-2 sm:col-span-1 sm:order-2"><Bar value={m} /></span>
@@ -73,14 +75,30 @@ export default function Perfil() {
             </div>
           </div>
         ))}
+        <div className="mt-4 card p-5">
+          <div className="text-xs font-semibold uppercase tracking-wider text-ink-3 mb-3">Matemática Discreta</div>
+          <div className="space-y-3">
+            {mdTopics.map((t) => {
+              const m = mdMastery(t, progress.topics[t.id])
+              const ex = Object.values(progress.topics[t.id]?.exercises ?? {}).filter(Boolean).length
+              return (
+                <Link key={t.id} to={`/md/tema/${t.id}`} className="grid grid-cols-[1fr_auto] sm:grid-cols-[13rem_1fr_6rem] items-center gap-x-4 gap-y-1 group">
+                  <span className="text-[14.5px] group-hover:text-accent truncate">{t.order}. {t.short}</span>
+                  <span className="text-xs text-ink-3 tabular-nums text-right sm:order-3">{ex}/{t.exercises.length} ex. · {m}%</span>
+                  <span className="col-span-2 sm:col-span-1 sm:order-2"><Bar value={m} /></span>
+                </Link>
+              )
+            })}
+          </div>
+        </div>
       </section>
 
       <section className="mt-10">
         <h2 className="font-display text-2xl font-semibold">Histórico de testes</h2>
-        {attempts.length === 0 ? <p className="text-ink-3 mt-2">Ainda não fizeste nenhum teste. <Link to="/testes" className="text-accent">Começa aqui.</Link></p> : (
+        {attempts.length === 0 ? <p className="text-ink-3 mt-2">Ainda não fizeste nenhum teste. <Link to="/am/testes" className="text-accent">Começa aqui.</Link></p> : (
           <div className="card mt-3 divide-y divide-line">
             {attempts.map((a) => (
-              <Link key={a.id} to={`/testes/${a.provaId}`} className="flex items-center gap-3 p-4 hover:bg-sunk/50">
+              <Link key={a.id} to={`/am/testes/${a.provaId}`} className="flex items-center gap-3 p-4 hover:bg-sunk/50">
                 <Ring value={5 * a.nota} size={40} label={fmt1(a.nota)} />
                 <div className="flex-1 min-w-0">
                   <div className="font-medium truncate">{provaById(a.provaId)?.titulo ?? a.provaId}</div>
@@ -98,7 +116,7 @@ export default function Perfil() {
       <section className="mt-12 card p-5 sm:p-6 border-bad/30">
         <h2 className="font-semibold">Zona de perigo</h2>
         <div className="mt-3 flex flex-wrap gap-3">
-          <button className="btn btn-ghost" onClick={() => { if (confirm('Apagar o progresso dos temas e do programa? (As notas dos testes ficam.)')) resetProgress() }}>Recomeçar o progresso</button>
+          <button className="btn btn-ghost" onClick={() => { if (confirm('Apagar o progresso de TODAS as disciplinas (temas, programa e cartões)? As notas dos testes ficam.')) resetProgress() }}>Recomeçar o progresso</button>
           <button className="btn btn-ghost !text-bad hover:!border-bad" onClick={() => setConfirmDel(!confirmDel)}>Apagar a conta</button>
         </div>
         {confirmDel && (

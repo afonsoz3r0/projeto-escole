@@ -2,7 +2,8 @@
 import { spawn } from 'node:child_process'
 
 const procs = [
-  spawn(process.execPath, ['server/index.mjs'], { stdio: 'inherit' }),
+  // a API fica sempre na 5181, mesmo que o ambiente traga outro PORT (é o Vite que usa a 5180)
+  spawn(process.execPath, ['server/index.mjs'], { stdio: 'inherit', env: { ...process.env, PORT: '5181' } }),
   spawn(process.execPath, ['node_modules/vite/bin/vite.js', '--host'], { stdio: 'inherit' }),
 ]
 const stop = () => { for (const p of procs) p.kill(); process.exit() }

@@ -9,8 +9,8 @@
     "server": "node server/index.mjs",
     "build": "tsc -b && vite build",
     "start": "NODE_ENV=production node server/index.mjs",
-    "check": "tsx scripts/check-content.ts",
-    "verify": "python3 scripts/verify.py",
+    "check": "tsx scripts/check-content.ts && tsx scripts/check-md.ts",
+    "verify": "python3 scripts/verify.py && python3 scripts/verify-md.py",
     "admin": "node server/admin.mjs",
     "deploy": "bash scripts/deploy.sh"
   },

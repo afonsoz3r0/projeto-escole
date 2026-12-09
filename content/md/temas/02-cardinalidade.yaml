@@ -1,0 +1,260 @@
+# Tema 2 — Cardinalidade e partições (slides 13–15, 38)
+id: cardinalidade
+order: 2
+title: Cardinalidade e partições
+short: Cardinalidade
+part: Conjuntos
+slides: '13–15, 38'
+minutes: 40
+
+oneLiner: 'A cardinalidade $|A|$ é simplesmente **quantos elementos** tem o conjunto, e a inclusão–exclusão é a forma de contar uma união sem contar ninguém duas vezes.'
+
+intuition:
+  analogy: |-
+    Numa turma perguntas "quem gosta de futebol?" (20 mãos no ar) e "quem gosta de basquetebol?" (15 mãos). Quantos gostam de pelo menos um? **Não** são 35: quem gosta dos dois levantou a mão **duas vezes**. Por isso subtrais esses uma vez:
+    $$|A\cup B|=|A|+|B|-|A\cap B|$$
+
+    Com três conjuntos, a zona do meio é somada 3 vezes, subtraída 3 vezes... e fica a zero, por isso volta a somar-se uma vez. É o "soma, subtrai, soma".
+
+    Uma **partição** é cortar um bolo em fatias: nenhuma fatia vazia, as fatias não se sobrepõem, e juntas dão o bolo todo.
+  diagram:
+    type: venn2
+    shade: [ab]
+    labels: [A, B]
+  caption: 'A zona do meio, $A\cap B$, é contada em $|A|$ **e** em $|B|$. Por isso tira-se uma vez.'
+
+formal:
+  - kind: def
+    title: Cardinalidade (slide 13)
+    body: |-
+      Seja $A$ um subconjunto de um conjunto universo $U$. Se existem exatamente $n$ elementos distintos em $A$ e $n\in\mathbb N$, dizemos que $A$ é um **conjunto finito** e tem cardinalidade $n$.
+
+      Notação: $|A|=n$ ou $\mathrm{card}(A)=n$. Exemplos: $|\{1,2,3\}|=3$, $|\emptyset|=0$.
+  - kind: theorem
+    title: Identidades (slide 14, estão no formulário)
+    body: |-
+      Sejam $A$, $B$, $C$ conjuntos finitos.
+      1. $|A\cup B|=|A|+|B|-|A\cap B|$
+      2. $|A\cup B\cup C|=|A|+|B|+|C|-|A\cap B|-|A\cap C|-|B\cap C|+|A\cap B\cap C|$
+      3. $|\mathcal P(A)|=2^{|A|}$
+      4. $|A\times B|=|A|\times|B|$
+  - kind: def
+    title: Partição de um conjunto U (slides 15 e 38)
+    body: |-
+      Uma família $\mathcal P=\{A_i\}_{i\in I}$ é uma partição de $U$ se:
+      $$A_i\neq\emptyset,\qquad \bigcup_{i\in I}A_i=U,\qquad A_i\cap A_j=\emptyset \text{ sempre que } i\neq j.$$
+      Escreve-se $U=A_1\,\dot\cup\,A_2\,\dot\cup\,A_3$ (união disjunta).
+    diagram:
+      type: partition
+      parts: ['$A_1$', '$A_2$', '$A_3$']
+  - kind: note
+    title: Porque é que $|\mathcal P(A)|=2^{|A|}$?
+    body: |-
+      Para formar um subconjunto, cada elemento de $A$ tem **2 escolhas**: entra ou não entra. Com $n$ elementos: $2\cdot2\cdots2=2^n$ escolhas.
+
+example:
+  statement: |-
+    **Ficha 1.5.** Numa turma de 45 estudantes, 28 estudam Biologia, 20 estudam Química e 10 estudam ambas. Determine quantos estudantes estudam: (a) pelo menos uma das duas; (b) apenas Biologia; (c) apenas Química; (d) nenhuma das duas.
+  steps:
+    - title: Dar nomes
+      body: |-
+        $B$ = estudam Biologia, $Q$ = estudam Química, $U$ = turma.
+        $$|U|=45,\quad |B|=28,\quad |Q|=20,\quad |B\cap Q|=10$$
+      why: Traduzir o texto para conjuntos é metade do exercício. "Ambas" = interseção.
+    - title: Começar SEMPRE pelo meio
+      body: |-
+        Põe o 10 na zona do meio do diagrama de Venn.
+      why: A zona do meio é a única que conheces diretamente. As outras calculam-se a partir dela.
+      diagram:
+        type: table
+        head: ['Zona', 'Cálculo', 'Valor']
+        rows:
+          - ['só $B$', '$28-10$', '18']
+          - ['$B\cap Q$', 'dado', '10']
+          - ['só $Q$', '$20-10$', '10']
+          - ['fora', '$45-38$', '7']
+    - title: (a) Pelo menos uma
+      body: |-
+        $$|B\cup Q|=|B|+|Q|-|B\cap Q|=28+20-10=38$$
+      why: '"Pelo menos uma" = união. Usamos a fórmula do formulário para não contar os 10 duas vezes.'
+    - title: (b) e (c) Apenas uma
+      body: |-
+        $$|B\setminus Q|=|B|-|B\cap Q|=28-10=18 \qquad |Q\setminus B|=20-10=10$$
+      why: '"Apenas Biologia" = está em $B$ mas não em $Q$: tiramos a $B$ os que estão no meio.'
+    - title: (d) Nenhuma
+      body: |-
+        $$|\overline{B\cup Q}|=|U|-|B\cup Q|=45-38=7$$
+      why: '"Nenhuma" = fora dos dois círculos = complementar da união.'
+    - title: Verificação
+      body: '$18+10+10+7=45$ ✓'
+      why: As 4 zonas do diagrama juntas têm de dar a turma toda. É um teste rápido que apanha muitos erros.
+  answer: '(a) 38; (b) 18; (c) 10; (d) 7.'
+
+mistakes:
+  - wrong: 'Somar $|A|+|B|$ para obter $|A\cup B|$.'
+    right: 'Só é verdade se $A\cap B=\emptyset$. Em geral subtrai-se $|A\cap B|$.'
+  - wrong: 'Confundir "apenas $A$" com "$A$".'
+    right: '"Apenas $A$" é $|A|-|A\cap B|$ (a lua sem o meio).'
+  - wrong: 'Na fórmula com 3 conjuntos, esquecer de voltar a somar $|A\cap B\cap C|$.'
+    right: 'Lembra-te do padrão: **+ singulares − pares + triplo**.'
+  - wrong: 'Aceitar como partição uma família com um conjunto vazio, ou com conjuntos que se tocam.'
+    right: 'Verifica as **3** condições: nenhuma parte vazia, juntas dão tudo, não se sobrepõem.'
+
+notebook:
+  - '$|A\cup B|=|A|+|B|-|A\cap B|$'
+  - '$|A\cup B\cup C|$ = + singulares − pares + triplo'
+  - '$|\mathcal P(A)|=2^{|A|}$, $|A\times B|=|A|\cdot|B|$'
+  - 'Problemas com Venn: **começar pelo meio** e verificar que as zonas somam o total.'
+  - 'Partição: $A_i\neq\emptyset$, $\bigcup A_i=U$, $A_i\cap A_j=\emptyset$.'
+
+quiz:
+  - type: input
+    q: 'Se $|A|=5$, quantos elementos tem $\mathcal P(A)$?'
+    answer: ['32']
+    explain: '$2^5=32$.'
+  - type: input
+    q: '$|A|=12$, $|B|=9$ e $|A\cap B|=4$. Quanto é $|A\cup B|$?'
+    answer: ['17']
+    explain: '$12+9-4=17$.'
+  - q: 'Qual destas famílias é uma partição de $\{1,2,3,4\}$?'
+    options:
+      - '$\{\{1,2\},\{2,3,4\}\}$'
+      - '$\{\{1\},\{2,3\},\{4\}\}$'
+      - '$\{\{1,2\},\{3\},\emptyset,\{4\}\}$'
+      - '$\{\{1\},\{2\},\{3\}\}$'
+    correct: 1
+    explain: 'A 1.ª sobrepõe-se (2), a 3.ª tem $\emptyset$, a 4.ª não cobre o 4.'
+  - type: input
+    q: '$|A|=3$ e $|B|=4$. Quanto é $|A\times B|$?'
+    answer: ['12']
+    explain: '$3\times4=12$.'
+  - q: 'Em $|A\cup B\cup C|$, o termo $|A\cap B\cap C|$ aparece com sinal:'
+    options: ['$+$', '$-$', 'não aparece', 'depende']
+    correct: 0
+    explain: '+ singulares − pares + triplo.'
+
+bank:
+  - type: input
+    q: 'Numa turma de 30, 18 gostam de café, 12 de chá e 5 de ambos. Quantos não gostam de nenhum?'
+    answer: ['5']
+    explain: '$|C\cup T|=18+12-5=25$, logo $30-25=5$.'
+  - type: input
+    q: '$|A\cup B|=20$, $|A|=12$, $|B|=13$. Quanto é $|A\cap B|$?'
+    answer: ['5']
+    explain: '$12+13-20=5$.'
+  - q: 'As classes "começa por 1", "começa por 00", "começa por 01" das palavras de 8 bits formam:'
+    options: ['uma partição', 'não cobrem tudo', 'sobrepõem-se', 'têm uma parte vazia']
+    correct: 0
+    explain: 'Todo o byte começa por 1, por 00 ou por 01, e só por uma delas.'
+  - type: input
+    q: 'Quantos subconjuntos com exatamente 2 elementos tem $\{a,b,c,d\}$?'
+    answer: ['6']
+    explain: 'ab, ac, ad, bc, bd, cd.'
+
+exercises:
+  - id: card-1
+    level: 1
+    statement: 'Calcule: (a) $|\{1,2,2,3,3,3\}|$; (b) $|\{\emptyset,\{\emptyset\}\}|$; (c) $|\mathcal P(\{1,2,3,4\})|$; (d) $|\{a,b\}\times\{1,2,3\}|$.'
+    hint1: 'Num conjunto, repetições não contam.'
+    hint2: '$\emptyset$ e $\{\emptyset\}$ são objetos diferentes.'
+    solution:
+      - '(a) $\{1,2,2,3,3,3\}=\{1,2,3\}$, logo cardinalidade 3.'
+      - '(b) Os elementos são $\emptyset$ e $\{\emptyset\}$: são 2 coisas diferentes, cardinalidade 2.'
+      - '(c) $2^4=16$.'
+      - '(d) $2\times3=6$.'
+    answer: '3, 2, 16, 6.'
+    value: [3, 2, 16, 6]
+  - id: card-2
+    level: 1
+    statement: '$|A|=15$, $|B|=10$ e $|A\cup B|=21$. Calcule $|A\cap B|$, $|A\setminus B|$ e $|B\setminus A|$.'
+    hint1: 'Isola $|A\cap B|$ na fórmula da inclusão–exclusão.'
+    hint2: '$|A\setminus B|=|A|-|A\cap B|$.'
+    solution:
+      - '$21=15+10-|A\cap B|\Rightarrow |A\cap B|=4$.'
+      - '$|A\setminus B|=15-4=11$.'
+      - '$|B\setminus A|=10-4=6$. Verificação: $11+4+6=21$ ✓'
+    answer: '$|A\cap B|=4$, $|A\setminus B|=11$, $|B\setminus A|=6$.'
+    value: [4, 11, 6]
+  - id: card-3
+    level: 2
+    source: Ficha 1.5
+    statement: 'Numa turma de 45 estudantes, 28 estudam Biologia, 20 Química e 10 ambas. Quantos estudam pelo menos uma? Apenas Biologia? Apenas Química? Nenhuma?'
+    hint1: 'Desenha o Venn e põe primeiro o 10 no meio.'
+    hint2: '"Nenhuma" = total menos a união.'
+    solution:
+      - 'Pelo menos uma: $28+20-10=38$.'
+      - 'Apenas Biologia: $28-10=18$. Apenas Química: $20-10=10$.'
+      - 'Nenhuma: $45-38=7$.'
+    answer: '38, 18, 10, 7.'
+    value: [38, 18, 10, 7]
+  - id: card-4
+    level: 2
+    statement: 'Quantos inteiros entre 1 e 100 (inclusive) são divisíveis por 2 ou por 3?'
+    hint1: '$A$ = múltiplos de 2, $B$ = múltiplos de 3. Quantos há de cada? Usa $\lfloor 100/k\rfloor$.'
+    hint2: '$A\cap B$ são os múltiplos de 6.'
+    solution:
+      - '$|A|=\lfloor100/2\rfloor=50$, $|B|=\lfloor100/3\rfloor=33$.'
+      - '$|A\cap B|$ = múltiplos de 6 $=\lfloor100/6\rfloor=16$.'
+      - '$|A\cup B|=50+33-16=67$.'
+    answer: '67'
+    value: 67
+  - id: card-5
+    level: 3
+    statement: 'Quantos inteiros entre 1 e 100 são divisíveis por 2, 3 ou 5?'
+    hint1: 'Fórmula com 3 conjuntos: precisas de 7 números.'
+    hint2: 'Pares: múltiplos de 6, 10, 15. Triplo: múltiplos de 30.'
+    solution:
+      - '$|A_2|=50$, $|A_3|=33$, $|A_5|=20$.'
+      - '$|A_2\cap A_3|=16$, $|A_2\cap A_5|=10$, $|A_3\cap A_5|=6$.'
+      - '$|A_2\cap A_3\cap A_5|=\lfloor100/30\rfloor=3$.'
+      - '$|A_2\cup A_3\cup A_5|=50+33+20-16-10-6+3=74$.'
+    answer: '74'
+    value: 74
+  - id: card-6
+    level: 3
+    statement: 'Num inquérito a 100 alunos: 45 usam Instagram (I), 40 TikTok (T), 30 WhatsApp (W); 15 usam I e T, 10 I e W, 12 T e W, e 5 usam os três. Quantos não usam nenhuma das três? Quantos usam apenas TikTok?'
+    hint1: '$|I\cup T\cup W|$ pela fórmula de 3 conjuntos.'
+    hint2: '"Apenas $T$" = $|T|-|T\cap I|-|T\cap W|+|I\cap T\cap W|$ (o meio foi tirado duas vezes).'
+    solution:
+      - '$|I\cup T\cup W|=45+40+30-15-10-12+5=83$.'
+      - 'Nenhuma: $100-83=17$.'
+      - 'Só $T$: $40-15-12+5=18$. (Ou pelo Venn: $T\cap I$ sem o meio $=10$, $T\cap W$ sem o meio $=7$, meio $=5$, logo $40-10-7-5=18$.)'
+    answer: 'Nenhuma: 17. Apenas TikTok: 18.'
+    value: [17, 18]
+  - id: card-7
+    level: 2
+    source: Ficha 1.8
+    statement: 'Considere $A=\{1,2,\dots,9\}$. Defina três partições diferentes de $A$.'
+    hint1: 'Qualquer forma de "cortar" $A$ em pedaços não vazios e sem repetição serve.'
+    hint2: 'Ideias: pares/ímpares, resto da divisão por 3, "pequenos/grandes".'
+    solution:
+      - '$\mathcal P_1=\{\{2,4,6,8\},\{1,3,5,7,9\}\}$ (pares e ímpares).'
+      - '$\mathcal P_2=\{\{3,6,9\},\{1,4,7\},\{2,5,8\}\}$ (resto da divisão por 3: 0, 1, 2).'
+      - '$\mathcal P_3=\{\{1\},\{2,3\},\{4,5,6,7,8,9\}\}$.'
+      - 'Em todas: partes não vazias, disjuntas e a união dá $A$.'
+    answer: 'Por exemplo $\mathcal P_1$, $\mathcal P_2$, $\mathcal P_3$ dos passos.'
+    value: [[[2,4,6,8],[1,3,5,7,9]], [[3,6,9],[1,4,7],[2,5,8]], [[1],[2,3],[4,5,6,7,8,9]]]
+  - id: card-8
+    level: 3
+    source: Ficha 2.6
+    statement: |-
+      Indique se é partição do conjunto das palavras binárias de 8 bits:
+      (a) as que começam por 1, as que começam por 00 e as que começam por 01;
+      (b) as que contêm 00, as que contêm 01, as que contêm 10 e as que contêm 11.
+    hint1: 'Em (a), olha para os 2 primeiros bits: que hipóteses há?'
+    hint2: 'Em (b), procura uma palavra que esteja em duas classes ao mesmo tempo.'
+    solution:
+      - '(a) Se o 1.º bit é 1 → 1.ª classe. Se é 0, o 2.º é 0 ou 1 → 2.ª ou 3.ª classe. Cada palavra cai em **exatamente uma**, e nenhuma é vazia: **é partição**.'
+      - '(b) $00000001$ contém $00$ e $01$: está em duas classes, não são disjuntas. **Não é partição**.'
+    answer: '(a) Sim; (b) Não.'
+    value: [true, false]
+  - id: card-9
+    level: 2
+    statement: 'Sejam $A=\{1,2,3\}$ e $B=\{a,b\}$. Calcule $|\mathcal P(A\times B)|$.'
+    hint1: 'Primeiro $|A\times B|$.'
+    hint2: 'Depois $2^{(\cdot)}$.'
+    solution:
+      - '$|A\times B|=3\cdot2=6$.'
+      - '$|\mathcal P(A\times B)|=2^6=64$.'
+    answer: '64'
+    value: 64

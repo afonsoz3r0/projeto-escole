@@ -8,7 +8,7 @@ import { parseDocument } from 'yaml'
 import { MACROS } from '../src/lib/macros.ts'
 import { checkExpr } from '../src/lib/expr.ts'
 
-const root = join(import.meta.dirname, '..', 'content')
+const root = join(import.meta.dirname, '..', 'content', 'am')
 let errors = 0, formulas = 0, warnings = 0
 const err = (where: string, msg: string) => { errors++; console.error(`✗ ${where}: ${msg}`) }
 const warn = (where: string, msg: string) => { warnings++; console.warn(`! ${where}: ${msg}`) }

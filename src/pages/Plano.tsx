@@ -41,9 +41,9 @@ export default function Plano() {
                 {s.temas.length > 0 && (
                   <div className="mt-3 flex flex-wrap gap-2">
                     {s.temas.map((id) => { const t = topicById(id); if (!t) return null; const m = mastery(t, progress.topics[id]); return (
-                      <Link key={id} to={`/tema/${id}`} className="chip border border-line !py-1.5 !px-3 hover:border-accent hover:text-accent"><Ring value={m} size={16} /> {t.short}</Link>
+                      <Link key={id} to={`/am/tema/${id}`} className="chip border border-line !py-1.5 !px-3 hover:border-accent hover:text-accent"><Ring value={m} size={16} /> {t.short}</Link>
                     ) })}
-                    {s.prova && provaById(s.prova) && <Link to={`/testes/${s.prova}`} className="chip border border-accent-2/50 text-accent-2 !py-1.5 !px-3 hover:bg-accent-2/10"><ITimer className="w-3.5 h-3.5" /> {provaById(s.prova)!.titulo}</Link>}
+                    {s.prova && provaById(s.prova) && <Link to={`/am/testes/${s.prova}`} className="chip border border-accent-2/50 text-accent-2 !py-1.5 !px-3 hover:bg-accent-2/10"><ITimer className="w-3.5 h-3.5" /> {provaById(s.prova)!.titulo}</Link>}
                   </div>
                 )}
                 <ul className="mt-4 space-y-1.5 text-[15px] text-ink-2">

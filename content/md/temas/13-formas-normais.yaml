@@ -1,0 +1,302 @@
+# Tema 13 — Formas normais, árvores semânticas e conectivos completos
+# Não está nos slides da Parte I, mas sai em TODAS as 1.as frequências (2022/23, 2023/24, 2024/25).
+id: formas-normais
+order: 13
+title: Formas normais, árvores semânticas e conectivos completos
+short: FNC, FND e árvores
+part: Lógica
+slides: 'Frequências 2022–2025 (bibliografia [2])'
+minutes: 60
+
+oneLiner: 'Três ferramentas que saem sempre na frequência: a **árvore semântica** (testar as letras uma a uma até saber o valor da fórmula), as **formas normais** (reescrever a fórmula como "E de OUs" ou "OU de Es") e os **conectivos completos** (mostrar que um conjunto de conectivos chega para escrever tudo).'
+
+intuition:
+  analogy: |-
+    **Árvore semântica** = um jogo de "adivinha": em vez de fazer a tabela de verdade toda, perguntas "e se $x$ for V? e se for F?", uma letra de cada vez. Assim que o valor da fórmula já não depende das letras que faltam, **paras esse ramo** e escreves V ou F na folha.
+
+    **Formas normais** = arrumar a fórmula num formato padrão:
+    - **FND** (forma normal **disjuntiva**) = um **OU** de **E**s: uma lista de "cenários" em que a fórmula é verdadeira. Ex.: $(p\wedge q)\vee(\neg p\wedge\neg q)$.
+    - **FNC** (forma normal **conjuntiva**) = um **E** de **OU**s: uma lista de "condições" que têm todas de ser cumpridas. Ex.: $(p\vee q)\wedge(\neg q\vee r)$.
+
+    **Conectivos completos** = peças de Lego: um conjunto é **completo** se com essas peças consegues construir **qualquer** fórmula. Para provar, basta mostrar que constróis as peças de um conjunto que já sabes que é completo (ex.: $\{\neg,\vee\}$).
+  diagram:
+    type: semtree
+    vars: [y, z, x]
+    expr: '(~y & (z -> x)) & ((y & ~x) | ~z)'
+    label: 'H_4'
+  caption: 'Árvore semântica de $H_4=H_1\wedge H_2$ da frequência de 2024/25. Cada ramo fixa uma letra; o ramo pára quando o valor já está decidido.'
+
+formal:
+  - kind: def
+    title: Literal, FND e FNC
+    body: |-
+      Um **literal** é uma letra ou a sua negação: $p$, $\neg p$.
+
+      - **Forma normal disjuntiva (FND)**: disjunção ($\vee$) de conjunções ($\wedge$) de literais. Ex.: $(p\wedge\neg q)\vee r\vee(\neg p\wedge q\wedge r)$.
+      - **Forma normal conjuntiva (FNC)**: conjunção ($\wedge$) de disjunções ($\vee$) de literais. Ex.: $(p\vee\neg q)\wedge r\wedge(\neg p\vee q\vee r)$.
+
+      Toda a fórmula tem uma FND e uma FNC equivalentes.
+  - kind: def
+    title: Como obter (método algébrico)
+    body: |-
+      1. Tirar $\leftrightarrow$: $A\leftrightarrow B\equiv(A\to B)\wedge(B\to A)$.
+      2. Tirar $\to$: $A\to B\equiv\neg A\vee B$.
+      3. Levar o $\neg$ até às letras (De Morgan e dupla negação).
+      4. Distribuir:
+         - para **FNC**: $A\vee(B\wedge C)\equiv(A\vee B)\wedge(A\vee C)$;
+         - para **FND**: $A\wedge(B\vee C)\equiv(A\wedge B)\vee(A\wedge C)$.
+  - kind: def
+    title: Como obter (pela tabela de verdade)
+    body: |-
+      - **FND**: para cada linha onde a fórmula é **V**, escreve a conjunção dos literais dessa linha ($p$ se V, $\neg p$ se F) e junta tudo com $\vee$.
+      - **FNC**: para cada linha onde a fórmula é **F**, escreve a disjunção dos literais **trocados** ($\neg p$ se $p$ é V, $p$ se F) e junta tudo com $\wedge$.
+
+      Ex.: $p\to q$ só é F em $p=$V, $q=$F, logo FNC $=\neg p\vee q$.
+  - kind: def
+    title: Árvore semântica
+    body: |-
+      Escolhe uma ordem para as letras. A partir da raiz, cada nó abre dois ramos: $I[x]=V$ e $I[x]=F$.
+      Em cada nó substituis o que já sabes e simplificas. Quando o valor de $H$ **já está decidido** (não depende das letras que faltam), o ramo **fecha** com uma folha V ou F.
+
+      **Classificação** da fórmula:
+      - todas as folhas V → **tautologia** (válida);
+      - todas as folhas F → **contradição** (insatisfazível);
+      - há folhas V e F → **satisfazível** (contingência): é V em pelo menos uma interpretação.
+  - kind: def
+    title: Subfórmulas
+    body: |-
+      As subfórmulas de $H$ são: o próprio $H$, as letras, e todos os "pedaços" que aparecem ao desmontar $H$ pelo seu conectivo principal, sucessivamente.
+
+      Ex.: $H=p\to((\neg q\wedge p)\to r)$ tem as subfórmulas $p,\ q,\ r,\ \neg q,\ \neg q\wedge p,\ (\neg q\wedge p)\to r,\ H$.
+
+      Um pedaço que **não respeita os parênteses** (ex.: $a\to b$ dentro de $a\to(b\to c)$) **não** é subfórmula.
+  - kind: def
+    title: Conjunto completo de conectivos
+    body: |-
+      Um conjunto de conectivos é **completo** se qualquer fórmula é equivalente a uma escrita só com esses conectivos.
+
+      Sabe-se que $\{\neg,\vee\}$ é completo (slide 74). Para mostrar que outro conjunto $C$ é completo, **escreve $\neg$ e $\vee$ usando só os conectivos de $C$**.
+
+      - $\{\neg,\wedge\}$: $p\vee q\equiv\neg(\neg p\wedge\neg q)$.
+      - $\{\text{nand}\}$, com $p\ \text{nand}\ q\equiv\neg(p\wedge q)$: $\neg p\equiv p\ \text{nand}\ p$ e $p\vee q\equiv(p\ \text{nand}\ p)\ \text{nand}\ (q\ \text{nand}\ q)$.
+      - $\{\text{nor}\}$, com $p\ \text{nor}\ q\equiv\neg(p\vee q)$: $\neg p\equiv p\ \text{nor}\ p$ e $p\vee q\equiv(p\ \text{nor}\ q)\ \text{nor}\ (p\ \text{nor}\ q)$.
+  - kind: note
+    title: Interpretação parcial (pergunta que sai sempre)
+    body: |-
+      "Seja $I$ tal que $I[z\wedge y]=V$. O que pode concluir sobre $I[H]$?"
+      1. Tira os valores que a pista te dá: $z\wedge y$ V obriga a $I[z]=I[y]=V$.
+      2. Substitui em $H$ e simplifica.
+      3. Se o resultado não depende das letras que faltam, **concluis** V ou F. Se depende, a resposta é "nada se pode concluir" (mostra os dois casos).
+
+example:
+  statement: |-
+    **Frequência 2024/25, 4c.** Com $H_1=\neg y\wedge(z\to x)$ e $H_2=(y\wedge\neg x)\vee\neg z$, construa a árvore semântica de $H_4=H_1\wedge H_2$ e classifique-a quanto à sua natureza.
+  steps:
+    - title: Escolher a ordem das letras
+      body: 'Começa pela letra que "decide" mais coisas. Aqui $y$: se $y=$V, $\neg y$ é F e $H_1$ morre logo.'
+      why: 'Uma boa ordem faz a árvore mais pequena. Qualquer ordem dá a resposta certa, só muda o tamanho.'
+    - title: Ramo y = V
+      body: '$H_1=\mathbf F\wedge(\dots)=\mathbf F$, logo $H_4=\mathbf F$. **Folha F.**'
+      why: 'Uma conjunção com um F é F, não precisamos de saber $z$ nem $x$.'
+    - title: Ramo y = F, depois z
+      body: |-
+        Com $y=$F: $H_1=z\to x$ e $H_2=(\mathbf F\wedge\neg x)\vee\neg z=\neg z$. Logo $H_4=(z\to x)\wedge\neg z$.
+        - $z=$V: $\neg z=$F, $H_4=$F. **Folha F.**
+        - $z=$F: $z\to x=$V e $\neg z=$V, $H_4=$V. **Folha V** (sem precisar de $x$).
+      why: 'Em cada nó substituímos e simplificamos. No ramo $z=$F o valor já não depende de $x$, por isso fecha.'
+      diagram:
+        type: semtree
+        vars: [y, z, x]
+        expr: '(~y & (z -> x)) & ((y & ~x) | ~z)'
+        label: 'H_4'
+    - title: Classificar
+      body: 'Há folhas V e folhas F: $H_4$ é **satisfazível** (contingência), não é tautologia nem contradição. É V exatamente quando $y=$F e $z=$F.'
+      why: 'Todas V = tautologia; todas F = contradição; mistura = satisfazível.'
+  answer: '$H_4$ é satisfazível (contingente): $H_4\equiv\neg y\wedge\neg z$.'
+
+mistakes:
+  - wrong: 'Confundir FNC com FND.'
+    right: 'FN**C** = **C**onjunção por fora ("E de OUs"). FN**D** = **D**isjunção por fora ("OU de Es").'
+  - wrong: 'Continuar a abrir ramos depois de o valor já estar decidido.'
+    right: 'Não está errado, mas perdes tempo. Pára assim que $H$ for V ou F de certeza.'
+  - wrong: 'Para mostrar que $\{\text{nand}\}$ é completo, escrever só o $\neg$.'
+    right: 'Tens de escrever **todos** os conectivos de um conjunto completo conhecido: $\neg$ **e** $\vee$.'
+  - wrong: 'Na FNC pela tabela, usar as linhas V.'
+    right: 'FND usa as linhas **V**; FNC usa as linhas **F** (com os literais trocados).'
+  - wrong: 'Dizer que $a\to b$ é subfórmula de $a\to(b\to c)$.'
+    right: 'Os parênteses mandam: as subfórmulas são $a$, $b\to c$, $b$, $c$ e a fórmula toda.'
+
+notebook:
+  - 'FND = OU de Es (linhas V) · FNC = E de OUs (linhas F, literais trocados)'
+  - 'Algébrico: tirar $\leftrightarrow$ → tirar $\to$ → $\neg$ para dentro → distribuir'
+  - 'Árvore: ramo $x=$V / $x=$F, fechar quando decidido; todas V = tautologia, todas F = contradição, mistura = satisfazível'
+  - 'Completo: escrever $\neg$ e $\vee$ só com os novos conectivos'
+  - '$\neg p\equiv p\ \text{nand}\ p$; $p\vee q\equiv(p\ \text{nand}\ p)\ \text{nand}\ (q\ \text{nand}\ q)$'
+
+quiz:
+  - q: 'Qual destas fórmulas está na forma normal **conjuntiva**?'
+    options: ['$(p\wedge q)\vee r$', '$(p\vee q)\wedge(\neg p\vee r)$', '$\neg(p\vee q)$', '$p\to q$']
+    correct: 1
+    explain: 'É um E de OUs de literais.'
+  - q: 'Numa árvore semântica todas as folhas são F. A fórmula é:'
+    options: ['tautologia', 'contradição', 'satisfazível', 'não se sabe']
+    correct: 1
+    explain: 'É F em todas as interpretações.'
+  - q: 'Com $p\ \text{nand}\ q\equiv\neg(p\wedge q)$, quanto é $p\ \text{nand}\ p$?'
+    options: ['$p$', '$\neg p$', '$\mathbf V$', '$\mathbf F$']
+    correct: 1
+    explain: '$\neg(p\wedge p)\equiv\neg p$.'
+  - q: 'Para provar que um conjunto de conectivos $C$ é completo, basta…'
+    options: ['mostrar que $C$ tem 2 conectivos', 'escrever $\neg$ e $\vee$ só com conectivos de $C$', 'fazer a tabela de $C$', 'usar De Morgan']
+    correct: 1
+    explain: 'Porque $\{\neg,\vee\}$ já é completo.'
+  - q: 'Sabendo $I[z\wedge y]=V$, quanto vale $I[(x\wedge\neg y)\leftrightarrow(z\vee\neg x)]$?'
+    options: ['V', 'F', 'depende de $x$']
+    correct: 1
+    explain: '$x\wedge\neg y=$F (porque $\neg y=$F) e $z\vee\neg x=$V (porque $z=$V). F↔V = F.'
+
+bank:
+  - q: 'A FNC de $p\to q$ é:'
+    options: ['$\neg p\vee q$', '$p\wedge\neg q$', '$(p\wedge q)\vee\neg p$', '$\neg p\wedge q$']
+    correct: 0
+    explain: 'Já é uma única cláusula (um OU de literais).'
+  - q: 'Qual **não** é subfórmula de $a\to(b\to c)$?'
+    options: ['$b\to c$', '$a$', '$a\to b$', '$c$']
+    correct: 2
+    explain: 'Os parênteses agrupam $b\to c$; $a\to b$ não aparece.'
+  - q: 'Uma árvore semântica tem folhas V e F. A fórmula é:'
+    options: ['tautologia', 'contradição', 'satisfazível (contingente)']
+    correct: 2
+    explain: 'É V nalgumas interpretações e F noutras.'
+  - q: 'Com $\{\neg,\wedge\}$, $p\vee q$ escreve-se:'
+    options: ['$\neg(p\wedge q)$', '$\neg(\neg p\wedge\neg q)$', '$\neg p\wedge\neg q$', '$p\wedge q$']
+    correct: 1
+    explain: 'De Morgan.'
+
+exercises:
+  - id: fn-1
+    level: 1
+    source: Freq. 2024/25 4b
+    statement: 'Escreva $H_1=\neg y\wedge(z\to x)$ na forma normal conjuntiva.'
+    hint1: 'Tira a implicação.'
+    hint2: '$z\to x\equiv\neg z\vee x$; depois vê se já é um E de OUs.'
+    solution:
+      - '$H_1\equiv\neg y\wedge(\neg z\vee x)$ (condicional).'
+      - 'É uma conjunção de duas cláusulas: $\neg y$ e $(\neg z\vee x)$. Já está em FNC.'
+    answer: '$H_1\equiv\neg y\wedge(x\vee\neg z)$'
+    value: ['~y & (z -> x)', '~y & (x | ~z)']
+  - id: fn-2
+    level: 1
+    source: Freq. 2023/24 5b
+    statement: 'Represente $H_2=\neg p\vee(r\wedge\neg q)$ na forma normal disjuntiva. E na conjuntiva?'
+    hint1: 'Um OU de Es: olha bem para a fórmula.'
+    hint2: 'Para a FNC distribui o $\vee$ sobre o $\wedge$.'
+    solution:
+      - 'FND: $\neg p\vee(r\wedge\neg q)$ já é um OU de duas conjunções ($\neg p$ e $r\wedge\neg q$).'
+      - 'FNC: $\neg p\vee(r\wedge\neg q)\equiv(\neg p\vee r)\wedge(\neg p\vee\neg q)$ (distributiva).'
+    answer: 'FND: $\neg p\vee(r\wedge\neg q)$; FNC: $(\neg p\vee r)\wedge(\neg p\vee\neg q)$.'
+    value: ['~p | (r & ~q)', '(~p | r) & (~p | ~q)']
+  - id: fn-3
+    level: 2
+    statement: 'Usando a tabela de verdade, escreva $p\leftrightarrow q$ na FND e na FNC.'
+    hint1: '$p\leftrightarrow q$ é V nas linhas VV e FF.'
+    hint2: 'Para a FNC usa as linhas F (VF e FV) e troca os literais.'
+    solution:
+      - 'Linhas V: $p=$V,$q=$V → $p\wedge q$; $p=$F,$q=$F → $\neg p\wedge\neg q$. FND: $(p\wedge q)\vee(\neg p\wedge\neg q)$.'
+      - 'Linhas F: $p=$V,$q=$F → $\neg p\vee q$; $p=$F,$q=$V → $p\vee\neg q$. FNC: $(\neg p\vee q)\wedge(p\vee\neg q)$.'
+    answer: 'FND $(p\wedge q)\vee(\neg p\wedge\neg q)$; FNC $(\neg p\vee q)\wedge(p\vee\neg q)$.'
+    value: [['p <-> q', '(p & q) | (~p & ~q)'], ['p <-> q', '(~p | q) & (p | ~q)']]
+  - id: fn-4
+    level: 2
+    statement: 'Escreva $(p\to q)\to r$ na forma normal conjuntiva.'
+    hint1: 'Tira as duas implicações, de fora para dentro.'
+    hint2: 'Chegas a $(p\wedge\neg q)\vee r$; distribui o $\vee r$.'
+    solution:
+      - '$(p\to q)\to r\equiv\neg(p\to q)\vee r\equiv\neg(\neg p\vee q)\vee r$.'
+      - '$\equiv(p\wedge\neg q)\vee r$ (De Morgan + dupla negação). Isto já é uma FND.'
+      - '$\equiv(p\vee r)\wedge(\neg q\vee r)$ (distributiva). FNC.'
+    answer: '$(p\vee r)\wedge(\neg q\vee r)$'
+    value: ['(p -> q) -> r', '(p | r) & (~q | r)']
+  - id: fn-5
+    level: 2
+    source: Freq. 2022/23 1.3
+    statement: 'Construa a árvore semântica de $H_1=(a\to(b\to c))\leftrightarrow((a\wedge b)\to c)$ e classifique-a.'
+    hint1: 'Começa por $a$. Com $a=$F, os dois lados ficam V.'
+    hint2: 'Com $a=$V, os dois lados ficam iguais a $b\to c$.'
+    solution:
+      - 'Ramo $a=$F: $a\to(\dots)=$V e $a\wedge b=$F logo $(a\wedge b)\to c=$V. V↔V = **V** (folha).'
+      - 'Ramo $a=$V: lado esquerdo $=b\to c$; lado direito $=b\to c$. Ramo $b=$F: os dois V → **V**. Ramo $b=$V: os dois valem $c$, logo $c\leftrightarrow c$ = **V**.'
+      - 'Todas as folhas são V: $H_1$ é uma **tautologia**.'
+    solutionDiagram:
+      type: semtree
+      vars: [a, b, c]
+      expr: '(a -> (b -> c)) <-> ((a & b) -> c)'
+      label: 'H_1'
+    answer: 'Tautologia.'
+    value: {expr: '(a -> (b -> c)) <-> ((a & b) -> c)', class: T}
+  - id: fn-6
+    level: 2
+    source: Freq. 2023/24 5c
+    statement: 'Com $H_1=(p\to q)\wedge\neg r$ e $H_2=\neg p\vee(r\wedge\neg q)$, construa a árvore semântica de $H_4=H_1\wedge H_2$ e classifique-a.'
+    hint1: 'Começa por $r$: se $r=$V, $\neg r$ é F e $H_1$ morre.'
+    hint2: 'Com $r=$F, $H_2$ fica $\neg p$.'
+    solution:
+      - '$r=$V: $H_1=$F → **F**.'
+      - '$r=$F: $H_1=p\to q$, $H_2=\neg p$. Ramo $p=$V: $H_2=$F → **F**. Ramo $p=$F: $H_1=$V, $H_2=$V → **V**.'
+      - 'Folhas V e F: **satisfazível** (contingente). $H_4\equiv\neg p\wedge\neg r$.'
+    solutionDiagram:
+      type: semtree
+      vars: [r, p, q]
+      expr: '((p -> q) & ~r) & (~p | (r & ~q))'
+      label: 'H_4'
+    answer: 'Satisfazível; $H_4\equiv\neg p\wedge\neg r$.'
+    value: {expr: '((p -> q) & ~r) & (~p | (r & ~q))', class: K, equiv: '~p & ~r'}
+  - id: fn-7
+    level: 1
+    source: Exame 2022/23 5.1
+    statement: 'Escreva todas as subfórmulas de $H_3=p\to((\neg q\wedge p)\to r)$.'
+    hint1: 'Desmonta pelo conectivo principal, que é o primeiro $\to$.'
+    hint2: 'Não te esqueças das letras e do próprio $H_3$.'
+    solution:
+      - 'Conectivo principal: $p\to(\dots)$. Partes: $p$ e $(\neg q\wedge p)\to r$.'
+      - '$(\neg q\wedge p)\to r$ parte-se em $\neg q\wedge p$ e $r$.'
+      - '$\neg q\wedge p$ parte-se em $\neg q$ e $p$; $\neg q$ em $q$.'
+    answer: '$p,\ q,\ r,\ \neg q,\ \neg q\wedge p,\ (\neg q\wedge p)\to r,\ H_3$ (7 subfórmulas).'
+    value: 7
+  - id: fn-8
+    level: 2
+    statement: 'Sabendo que $\{\neg,\vee\}$ é completo, mostre que $\{\neg,\wedge\}$ é completo.'
+    hint1: 'O $\neg$ já está no conjunto. Falta o $\vee$.'
+    hint2: 'De Morgan com dupla negação.'
+    solution:
+      - '$\neg$ pertence a $\{\neg,\wedge\}$.'
+      - '$p\vee q\equiv\neg\neg(p\vee q)\equiv\neg(\neg p\wedge\neg q)$ (dupla negação + De Morgan).'
+      - 'Como $\neg$ e $\vee$ se escrevem com $\{\neg,\wedge\}$ e $\{\neg,\vee\}$ é completo, $\{\neg,\wedge\}$ é completo. $\blacksquare$'
+    answer: '$p\vee q\equiv\neg(\neg p\wedge\neg q)$.'
+    value: ['p | q', '~(~p & ~q)']
+  - id: fn-9
+    level: 3
+    source: Freq. 2024/25 5
+    statement: 'Considere o conectivo nand: $(p\ \text{nand}\ q)\equiv\neg(p\wedge q)$. Sabendo que $\{\neg,\vee\}$ é completo, mostre que $\{\text{nand}\}$ é completo.'
+    hint1: 'Escreve $\neg p$ com um só nand: experimenta $p\ \text{nand}\ p$.'
+    hint2: '$p\vee q\equiv\neg(\neg p\wedge\neg q)=(\neg p)\ \text{nand}\ (\neg q)$.'
+    solution:
+      - '$p\ \text{nand}\ p\equiv\neg(p\wedge p)\equiv\neg p$ (idempotência).'
+      - '$p\vee q\equiv\neg(\neg p\wedge\neg q)$ (De Morgan) $\equiv(\neg p)\ \text{nand}\ (\neg q)$.'
+      - 'Substituindo o $\neg$: $p\vee q\equiv(p\ \text{nand}\ p)\ \text{nand}\ (q\ \text{nand}\ q)$.'
+      - '$\neg$ e $\vee$ escrevem-se só com nand e $\{\neg,\vee\}$ é completo, logo $\{\text{nand}\}$ é completo. $\blacksquare$'
+    answer: '$\neg p\equiv p\ \text{nand}\ p$; $p\vee q\equiv(p\ \text{nand}\ p)\ \text{nand}\ (q\ \text{nand}\ q)$.'
+    value: [['~p', '~(p & p)'], ['p | q', '~(~(p & p) & ~(q & q))']]
+  - id: fn-10
+    level: 3
+    source: Freq. 2023/24 5a
+    statement: 'Escreva $H_3=(p\vee\neg q)\leftrightarrow(q\wedge\neg r)$ usando só os conectivos de $\{\neg,\vee\}$.'
+    hint1: '$A\leftrightarrow B\equiv(\neg A\vee B)\wedge(\neg B\vee A)$, e depois $X\wedge Y\equiv\neg(\neg X\vee\neg Y)$.'
+    hint2: 'Começa por escrever $B=q\wedge\neg r\equiv\neg(\neg q\vee r)$.'
+    solution:
+      - 'Seja $A=p\vee\neg q$ e $B=q\wedge\neg r\equiv\neg(\neg q\vee r)$.'
+      - '$\neg A\vee B\equiv\neg(p\vee\neg q)\vee\neg(\neg q\vee r)$ e $\neg B\vee A\equiv(\neg q\vee r)\vee(p\vee\neg q)$.'
+      - '$H_3\equiv(\neg A\vee B)\wedge(\neg B\vee A)\equiv\neg\big(\neg(\neg A\vee B)\vee\neg(\neg B\vee A)\big)$.'
+      - '$H_3\equiv\neg\Big(\neg\big(\neg(p\vee\neg q)\vee\neg(\neg q\vee r)\big)\vee\neg\big((\neg q\vee r)\vee(p\vee\neg q)\big)\Big)$.'
+    answer: '$\neg\Big(\neg\big(\neg(p\vee\neg q)\vee\neg(\neg q\vee r)\big)\vee\neg\big((\neg q\vee r)\vee(p\vee\neg q)\big)\Big)$'
+    value: ['(p | ~q) <-> (q & ~r)', '~(~(~(p | ~q) | ~(~q | r)) | ~((~q | r) | (p | ~q)))']

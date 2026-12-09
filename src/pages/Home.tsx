@@ -34,8 +34,8 @@ export default function Home() {
             <h1 className="font-display text-[2.3rem] sm:text-[3.2rem] leading-[1.02] font-semibold tracking-tight mt-3">Vamos preparar<br />o <span className="text-[#ffcfa8]">Teste A</span>.</h1>
             <p className="mt-4 max-w-lg text-[16.5px] opacity-90">Capítulo 1 (funções de uma variável) e capítulo 5 (cálculo diferencial em ℝⁿ). Segue o programa de estudo, um bloco de cada vez.</p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link to={proxima ? '/plano' : '/testes'} className="btn bg-white text-[#0b5e54] hover:bg-white/90">{proxima ? <>Continuar o programa <IArrowR className="w-4 h-4" /></> : <>Fazer uma simulação <IArrowR className="w-4 h-4" /></>}</Link>
-              {ultimo && <Link to={`/tema/${ultimo.id}`} className="btn border border-white/40 text-white hover:bg-white/10">Voltar a: {ultimo.short}</Link>}
+              <Link to={proxima ? '/am/plano' : '/am/testes'} className="btn bg-white text-[#0b5e54] hover:bg-white/90">{proxima ? <>Continuar o programa <IArrowR className="w-4 h-4" /></> : <>Fazer uma simulação <IArrowR className="w-4 h-4" /></>}</Link>
+              {ultimo && <Link to={`/am/tema/${ultimo.id}`} className="btn border border-white/40 text-white hover:bg-white/10">Voltar a: {ultimo.short}</Link>}
             </div>
           </div>
         </div>
@@ -63,7 +63,7 @@ export default function Home() {
       {/* próximo passo */}
       {proxima && (
         <section className="mt-8">
-          <Link to="/plano" className="card p-5 sm:p-6 flex flex-wrap items-center gap-4 hover:border-accent transition">
+          <Link to="/am/plano" className="card p-5 sm:p-6 flex flex-wrap items-center gap-4 hover:border-accent transition">
             <span className="w-12 h-12 rounded-2xl bg-accent/12 text-accent flex items-center justify-center"><IRoute className="w-6 h-6" /></span>
             <div className="flex-1 min-w-[220px]">
               <div className="text-xs font-semibold uppercase tracking-wider text-accent">Próximo bloco do programa · {proxima.tempo}</div>
@@ -85,7 +85,7 @@ export default function Home() {
             {topics.filter((t) => t.chapter === c.n).map((t) => {
               const m = mastery(t, progress.topics[t.id])
               return (
-                <Link key={t.id} to={`/tema/${t.id}`} className="card p-5 hover:border-accent transition flex flex-col group">
+                <Link key={t.id} to={`/am/tema/${t.id}`} className="card p-5 hover:border-accent transition flex flex-col group">
                   <div className="flex items-start gap-3">
                     <span className="font-mono text-xs text-ink-3 pt-1">{t.section}</span>
                     <div className="flex-1 font-display text-[1.2rem] font-semibold leading-tight group-hover:text-accent">{t.short}</div>
@@ -106,8 +106,8 @@ export default function Home() {
       {/* atalhos + últimas notas */}
       <section className="mt-12 grid lg:grid-cols-[1fr_1.2fr] gap-5">
         <div className="grid gap-4">
-          <Link to="/testes" className="card p-5 flex items-center gap-4 hover:border-accent transition"><ITimer className="w-7 h-7 text-accent" /><div><div className="font-semibold">Testes e simulações</div><div className="text-sm text-ink-3">{provas.provas.length} testes com resolução e cronómetro</div></div></Link>
-          <Link to="/formulario" className="card p-5 flex items-center gap-4 hover:border-accent transition"><ISheet className="w-7 h-7 text-accent" /><div><div className="font-semibold">Formulário</div><div className="text-sm text-ink-3">Derivadas, trigonometria e as fórmulas dos capítulos 1 e 5</div></div></Link>
+          <Link to="/am/testes" className="card p-5 flex items-center gap-4 hover:border-accent transition"><ITimer className="w-7 h-7 text-accent" /><div><div className="font-semibold">Testes e simulações</div><div className="text-sm text-ink-3">{provas.provas.length} testes com resolução e cronómetro</div></div></Link>
+          <Link to="/am/formulario" className="card p-5 flex items-center gap-4 hover:border-accent transition"><ISheet className="w-7 h-7 text-accent" /><div><div className="font-semibold">Formulário</div><div className="text-sm text-ink-3">Derivadas, trigonometria e as fórmulas dos capítulos 1 e 5</div></div></Link>
         </div>
         <div className="card p-5 sm:p-6">
           <div className="flex items-center justify-between"><div className="font-semibold">Últimos testes</div><Link to="/perfil" className="text-sm text-accent">Ver tudo</Link></div>

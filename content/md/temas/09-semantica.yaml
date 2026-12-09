@@ -1,0 +1,208 @@
+# Tema 9 — Semântica: interpretações e quantificadores (formulário oficial)
+id: semantica
+order: 9
+title: Interpretações e quantificadores
+short: Semântica e quantificadores
+part: Lógica
+slides: 'Formulário (regras semânticas)'
+minutes: 40
+
+oneLiner: 'Uma interpretação $I$ é simplesmente uma escolha de V/F para cada letra (e de um universo $U$ para os quantificadores); as regras semânticas dizem como calcular o valor da fórmula inteira a partir dessa escolha.'
+
+intuition:
+  analogy: |-
+    Uma **interpretação** é como uma **linha da tabela de verdade**: "neste mundo, $P$ é V e $Q$ é F". $I[H]$ é o valor da fórmula $H$ nesse mundo.
+
+    Com **quantificadores** o "mundo" tem também um universo $U$ de objetos:
+    - $(\forall x)H$ é V se $H$ for V **para todos** os objetos $d$ de $U$. Basta **um** objeto que falhe (um contraexemplo) para ser F.
+    - $(\exists x)H$ é V se **existir pelo menos um** $d$ que torne $H$ verdadeira. Para ser F, **todos** têm de falhar.
+
+    A notação $\langle x\leftarrow d\rangle I$ quer dizer "a mesma interpretação $I$, mas agora com $x$ a valer $d$". É como "substituir $x$ por $d$ e ver o que dá".
+  diagram:
+    type: boxes
+    items:
+      - {label: '$(\forall x)H$ é V', body: 'todos os $d\in U$ tornam $H$ V'}
+      - {label: '$(\forall x)H$ é F', body: 'existe um $d$ que torna $H$ F (contraexemplo)'}
+      - {label: '$(\exists x)H$ é V', body: 'existe um $d$ que torna $H$ V (exemplo)'}
+      - {label: '$(\exists x)H$ é F', body: 'todos os $d$ tornam $H$ F'}
+  caption: 'As 4 regras com quantificadores do formulário, em linguagem de gente.'
+
+formal:
+  - kind: note
+    title: Nota sobre este tema
+    body: |-
+      Estas regras estão no **formulário oficial** do exame, mas não aparecem nos slides da Parte I. Explicamos o essencial para conseguires usá-las; confirma com o professor em que parte da matéria entram.
+  - kind: def
+    title: Regras semânticas sem quantificadores (formulário)
+    body: |-
+      - $I[\neg Q]=V$ sse $I[Q]=F$
+      - $I[Q\vee S]=V$ sse ($I[Q]=V$ ou $I[S]=V$); $I[Q\vee S]=F$ sse $I[Q]=I[S]=F$
+      - $I[Q\wedge S]=V$ sse ($I[Q]=V$ e $I[S]=V$); $I[Q\wedge S]=F$ sse ($I[Q]=F$ ou $I[S]=F$)
+      - $I[Q\to S]=V$ sse ($I[Q]=F$ ou $I[S]=V$); $I[Q\to S]=F$ sse ($I[Q]=V$ e $I[S]=F$)
+      - $I[Q\leftrightarrow S]=V$ sse $I[Q]=I[S]$; $I[Q\leftrightarrow S]=F$ sse $I[Q]\neq I[S]$
+  - kind: def
+    title: Regras semânticas com quantificadores (formulário)
+    body: |-
+      $$I[(\forall x)H]=V\iff\text{para todo o } d\in U,\ \langle x\leftarrow d\rangle I[H]=V$$
+      $$I[(\forall x)H]=F\iff\text{existe um } d\in U,\ \langle x\leftarrow d\rangle I[H]=F$$
+      $$I[(\exists x)H]=V\iff\text{existe um } d\in U,\ \langle x\leftarrow d\rangle I[H]=V$$
+      $$I[(\exists x)H]=F\iff\text{para todo o } d\in U,\ \langle x\leftarrow d\rangle I[H]=F$$
+  - kind: extra
+    title: Negar quantificadores
+    body: |-
+      Das regras acima saem as "leis de De Morgan" dos quantificadores:
+      $$\neg(\forall x)H\equiv(\exists x)\neg H\qquad\neg(\exists x)H\equiv(\forall x)\neg H$$
+      "Não é verdade que todos passaram" = "existe alguém que não passou".
+
+example:
+  statement: |-
+    Seja $U=\{1,2,3,4\}$ e $p(x)$: "$x$ é par", $q(x)$: "$x<5$". Calcule $I[(\forall x)q(x)]$, $I[(\forall x)p(x)]$, $I[(\exists x)(p(x)\wedge x>3)]$ e $I[(\exists x)(x>4)]$.
+  steps:
+    - title: '(∀x) q(x)'
+      body: '$1<5$, $2<5$, $3<5$, $4<5$: todos V. Logo $I[(\forall x)q(x)]=V$.'
+      why: 'Regra do $\forall$: para ser V temos de verificar **todos** os $d\in U$. Como $U$ é finito, testamos um a um.'
+    - title: '(∀x) p(x)'
+      body: 'Com $d=1$: $1$ não é par, $\langle x\leftarrow1\rangle I[p(x)]=F$. Logo $I[(\forall x)p(x)]=F$.'
+      why: 'Para o $\forall$ ser F basta **um** contraexemplo.'
+    - title: '(∃x)(p(x) ∧ x>3)'
+      body: 'Com $d=4$: $4$ é par e $4>3$, V. Logo $I[\dots]=V$.'
+      why: 'Para o $\exists$ ser V basta **um** exemplo.'
+    - title: '(∃x)(x>4)'
+      body: '$1,2,3,4$: nenhum é $>4$. Logo $I[(\exists x)(x>4)]=F$.'
+      why: 'Para o $\exists$ ser F temos de ver que **todos** falham.'
+  answer: 'V, F, V, F.'
+
+mistakes:
+  - wrong: 'Provar um $\forall$ com um exemplo.'
+    right: 'Um exemplo só prova $\exists$. Para $\forall$ ser V verificas todos; um contraexemplo prova que é F.'
+  - wrong: 'Negar $(\forall x)H$ como $(\forall x)\neg H$.'
+    right: 'A negação troca o quantificador: $(\exists x)\neg H$.'
+  - wrong: 'Esquecer o universo $U$: "$(\exists x)(x^2=2)$" é V em $\mathbb R$ mas F em $\mathbb Z$.'
+    right: 'Escreve sempre qual é o $U$ antes de avaliar.'
+
+notebook:
+  - '$I[\cdot]$ = valor da fórmula numa interpretação (uma linha da tabela)'
+  - '$\forall$: V se todos; F se existe contraexemplo'
+  - '$\exists$: V se existe exemplo; F se todos falham'
+  - '$\neg\forall x\,H\equiv\exists x\,\neg H$; $\neg\exists x\,H\equiv\forall x\,\neg H$'
+
+quiz:
+  - q: 'Se $I[Q]=V$ e $I[S]=F$, então $I[Q\to S]=$'
+    options: ['V', 'F']
+    correct: 1
+    explain: 'Único caso F da implicação.'
+  - q: '$U=\{1,2,3\}$. $I[(\forall x)(x>0)]$ é:'
+    options: ['V', 'F']
+    correct: 0
+    explain: '1, 2 e 3 são todos positivos.'
+  - q: '$U=\{1,2,3\}$. $I[(\exists x)(x>3)]$ é:'
+    options: ['V', 'F']
+    correct: 1
+    explain: 'Nenhum elemento é maior do que 3.'
+  - q: 'A negação de "Todos os alunos estudam" é:'
+    options: ['Nenhum aluno estuda', 'Existe um aluno que não estuda', 'Todos os alunos não estudam', 'Existe um aluno que estuda']
+    correct: 1
+    explain: '$\neg\forall\equiv\exists\neg$.'
+
+bank:
+  - q: '$I[Q\leftrightarrow S]=F$ sse:'
+    options: ['$I[Q]=I[S]$', '$I[Q]\neq I[S]$', '$I[Q]=F$', 'ambos F']
+    correct: 1
+    explain: 'Formulário.'
+  - q: 'Para mostrar que $I[(\forall x)H]=F$ basta:'
+    options: ['um $d$ com $H$ falsa', 'todos os $d$ com $H$ falsa', 'um $d$ com $H$ verdadeira', 'nada']
+    correct: 0
+    explain: 'Um contraexemplo.'
+  - q: '$U=\mathbb Z$. $(\exists x)(x^2=2)$ é:'
+    options: ['V', 'F']
+    correct: 1
+    explain: '$\sqrt2\notin\mathbb Z$.'
+
+exercises:
+  - id: sem-1
+    level: 1
+    statement: 'Sendo $I[P]=V$, $I[Q]=F$, $I[R]=F$, calcule $I[P\vee Q]$, $I[P\wedge R]$, $I[Q\to R]$ e $I[P\leftrightarrow R]$.'
+    hint1: 'Aplica as regras do formulário uma a uma.'
+    hint2: '$Q\to R$ com $Q$ falso…'
+    solution:
+      - '$I[P\vee Q]=V$ (porque $I[P]=V$).'
+      - '$I[P\wedge R]=F$ (porque $I[R]=F$).'
+      - '$I[Q\to R]=V$ (porque $I[Q]=F$).'
+      - '$I[P\leftrightarrow R]=F$ (porque $I[P]\neq I[R]$).'
+    answer: 'V, F, V, F.'
+    value: [true, false, true, false]
+  - id: sem-2
+    level: 1
+    statement: 'Com $I[P]=F$, $I[Q]=V$, calcule $I[\neg(P\vee\neg Q)\to(P\wedge Q)]$.'
+    hint1: 'Calcula primeiro $\neg Q$, depois $P\vee\neg Q$.'
+    hint2: 'Depois o antecedente e o consequente.'
+    solution:
+      - '$I[\neg Q]=F$, $I[P\vee\neg Q]=F$, $I[\neg(P\vee\neg Q)]=V$.'
+      - '$I[P\wedge Q]=F$.'
+      - 'V→F: $I[\dots]=F$.'
+    answer: 'F'
+    value: false
+  - id: sem-3
+    level: 2
+    statement: '$U=\{1,2,3,4,5\}$. Avalie: (a) $(\forall x)(x\le5)$; (b) $(\exists x)(x^2=9)$; (c) $(\forall x)(x \text{ é ímpar})$; (d) $(\exists x)(x>5)$.'
+    hint1: 'Universo finito: testa os elementos.'
+    hint2: '$\forall$ cai com um contraexemplo; $\exists$ fica V com um exemplo.'
+    solution:
+      - '(a) Todos $\le5$: **V**.'
+      - '(b) $x=3$: **V**.'
+      - '(c) $x=2$ é par: **F**.'
+      - '(d) Nenhum: **F**.'
+    answer: 'V, V, F, F.'
+    value: [true, true, false, false]
+  - id: sem-4
+    level: 2
+    statement: 'Negue (em símbolos e em português): (a) $(\forall x)(x \text{ estuda})$; (b) $(\exists x)(x \text{ chumbou})$; (c) $(\forall x)(p(x)\to q(x))$.'
+    hint1: 'Troca o quantificador e põe $\neg$ lá dentro.'
+    hint2: 'Em (c): $\neg(p\to q)\equiv p\wedge\neg q$.'
+    solution:
+      - '(a) $(\exists x)\neg(x\text{ estuda})$: "Há alguém que não estuda".'
+      - '(b) $(\forall x)\neg(x\text{ chumbou})$: "Ninguém chumbou".'
+      - '(c) $(\exists x)(p(x)\wedge\neg q(x))$.'
+    answer: 'Ver passos.'
+  - id: sem-5
+    level: 2
+    statement: '$U=\{1,2,3\}$. Escreva $(\forall x)p(x)$ e $(\exists x)p(x)$ sem quantificadores.'
+    hint1: 'Num universo finito $\forall$ é uma conjunção.'
+    hint2: 'E $\exists$ é uma disjunção.'
+    solution:
+      - '$(\forall x)p(x)\equiv p(1)\wedge p(2)\wedge p(3)$.'
+      - '$(\exists x)p(x)\equiv p(1)\vee p(2)\vee p(3)$.'
+    answer: '$p(1)\wedge p(2)\wedge p(3)$ e $p(1)\vee p(2)\vee p(3)$.'
+  - id: sem-6
+    level: 3
+    statement: '$U=\{1,2,3\}$. Avalie $(\forall x)(\exists y)(x+y=4)$ e $(\exists y)(\forall x)(x+y=4)$.'
+    hint1: 'No 1.º, para cada $x$ podes escolher um $y$ diferente.'
+    hint2: 'No 2.º tens de escolher **um só** $y$ que sirva para todos os $x$.'
+    solution:
+      - '1.º: $x=1\to y=3$; $x=2\to y=2$; $x=3\to y=1$. Todos têm um $y$: **V**.'
+      - '2.º: um $y$ fixo com $1+y=4$ e $2+y=4$? Impossível: **F**.'
+      - 'A ordem dos quantificadores importa!'
+    answer: 'V e F.'
+    value: [true, false]
+  - id: sem-7
+    level: 3
+    statement: '$U=\mathbb N$. Avalie e justifique: (a) $(\forall x)(\exists y)(y>x)$; (b) $(\exists x)(\forall y)(x\le y)$; (c) $(\forall x)(x^2\ge x)$.'
+    hint1: '(a) Dado $x$, experimenta $y=x+1$.'
+    hint2: '(b) Lembra-te que $0\in\mathbb N$ nos slides.'
+    solution:
+      - '(a) Para cada $x$, $y=x+1>x$: **V**.'
+      - '(b) $x=0$ satisfaz $0\le y$ para todo $y\in\mathbb N$: **V**.'
+      - '(c) Para $x\in\mathbb N$: $x=0$ dá $0\ge0$, $x=1$ dá $1\ge1$, $x\ge2$ dá $x^2\ge2x>x$: **V**.'
+    answer: 'V, V, V.'
+    value: [true, true, true]
+  - id: sem-8
+    level: 2
+    statement: 'Mostre que não existe nenhuma interpretação $I$ com $I[(P\to Q)\wedge P\wedge\neg Q]=V$.'
+    hint1: 'Para uma conjunção ser V, cada parte tem de ser V.'
+    hint2: 'Então $I[P]=V$ e $I[Q]=F$. E $P\to Q$?'
+    solution:
+      - 'Precisaríamos de $I[P]=V$, $I[\neg Q]=V$ (logo $I[Q]=F$) e $I[P\to Q]=V$.'
+      - 'Mas com $I[P]=V$ e $I[Q]=F$, $I[P\to Q]=F$. Contradição.'
+      - 'Logo a fórmula é uma **contradição** (é F em todas as interpretações).'
+    answer: 'É uma contradição.'
+    value: false

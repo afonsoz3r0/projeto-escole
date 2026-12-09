@@ -1,0 +1,255 @@
+# Tema 4 — Composição, potências e fechos (slides 28–33)
+id: composicao
+order: 4
+title: Composição, potências e fechos
+short: Composição e fechos
+part: Relações binárias
+slides: '28–33'
+minutes: 60
+
+oneLiner: 'Compor relações é "andar duas setas seguidas" (primeiro $R$, depois $S$), e um fecho é acrescentar o **mínimo** de pares para a relação ganhar uma propriedade.'
+
+intuition:
+  analogy: |-
+    Imagina voos: $R$ = voos de Portugal para hubs ($A\to B$) e $S$ = voos dos hubs para destinos finais ($B\to C$). A composição $S\circ R$ diz **de onde para onde consegues ir com uma escala**: $(a,c)\in S\circ R$ se existe um hub $b$ com $a\to b$ (por $R$) e $b\to c$ (por $S$).
+
+    Atenção à ordem da escrita: $S\circ R$ lê-se "$S$ **depois** de $R$" (como nas funções $g\circ f$).
+
+    Os **fechos** são "remendos":
+    - **reflexivo**: põe os laços que faltam;
+    - **simétrico**: põe as setas de volta que faltam;
+    - **transitivo**: põe todos os atalhos, até deixar de haver caminhos sem atalho.
+  diagram:
+    type: flow
+    nodes: ['$a\in A$', '$R$: $a\to b$', '$b\in B$', '$S$: $b\to c$', '$c\in C$']
+  caption: '$(a,c)\in S\circ R \iff \exists b:\ (a,b)\in R \wedge (b,c)\in S$'
+
+formal:
+  - kind: def
+    title: Composição de relações (slide 28)
+    body: |-
+      Seja $R$ uma relação de $A$ em $B$ e $S$ uma relação de $B$ em $C$. A relação $S\circ R$ é constituída pelos pares $(a,c)$, com $a\in A$, $c\in C$, para os quais **existe** $b\in B$ tal que $(a,b)\in R$ e $(b,c)\in S$.
+  - kind: def
+    title: Produto booleano de matrizes (slide 29, formulário)
+    body: |-
+      Seja $\mathbf A=(a_{ij})$ uma matriz $m\times k$ e $\mathbf B=(b_{ij})$ uma matriz $k\times n$, com entradas em $\{0,1\}$. O produto booleano $\mathbf A\odot\mathbf B$ é a matriz $m\times n$ com
+      $$c_{ij}=(a_{i1}\wedge b_{1j})\vee(a_{i2}\wedge b_{2j})\vee\cdots\vee(a_{ik}\wedge b_{kj})$$
+      onde $0\vee0=0$, $1\vee0=0\vee1=1\vee1=1$ e $1\wedge1=1$, $0\wedge0=0\wedge1=1\wedge0=0$.
+
+      **Composição por matrizes:**
+      $$M_{S\circ R}=M_R\odot M_S$$
+  - kind: theorem
+    title: Potências (slide 30)
+    body: |-
+      Seja $R$ uma relação em $A$. A potência $R^n$ define-se recursivamente:
+      $$R^1=R,\qquad R^{n+1}=R^n\circ R.$$
+      **Teorema:** $R$ é transitiva se e só se $R^n\subseteq R$ para $n=1,2,3,\dots$
+  - kind: def
+    title: Fechos (slides 31–32)
+    body: |-
+      - **Fecho reflexivo**: $R\cup\triangle=R\cup\{(a,a): a\in A\}$.
+      - **Fecho simétrico**: $R\cup R^{-1}=R\cup\{(b,a): (a,b)\in R\}$.
+      - **Fecho transitivo**: $R^*=\bigcup_{n=1}^{\infty}R^n$.
+
+      **Teorema:** se $A$ tem $n$ elementos, $R^*=R\cup R^2\cup R^3\cup\dots\cup R^n$.
+  - kind: extra
+    title: Truque para o produto booleano
+    body: |-
+      A linha $i$ de $M_R\odot M_S$ é o "OU" (sobreposição) das **linhas de $M_S$** escolhidas pelos 1's da linha $i$ de $M_R$. Ex.: se a linha de $M_R$ é $(1,0,0,1)$, juntas as linhas 1 e 4 de $M_S$.
+
+example:
+  statement: |-
+    **Slide 28.** $R$ de $A=\{1,2,3\}$ em $B=\{1,2,3,4\}$: $R=\{(1,1),(1,4),(2,3),(3,1),(3,4)\}$, e $S$ de $B$ em $C=\{0,1,2\}$: $S=\{(1,0),(2,0),(3,1),(3,2),(4,1)\}$. Defina $S\circ R$.
+  steps:
+    - title: Desenhar R
+      body: 'Coloca $A$ à esquerda e $B$ à direita e desenha as setas de $R$.'
+      why: 'Na composição vamos "continuar" cada seta de $R$ com uma seta de $S$. Ver as setas ajuda muito.'
+      diagram:
+        type: bipartite
+        left: ['1','2','3']
+        right: ['1','2','3','4']
+        leftLabel: A
+        rightLabel: B
+        edges: [['1','1'],['1','4'],['2','3'],['3','1'],['3','4']]
+    - title: Seguir a partir de 1
+      body: '$1\xrightarrow{R}1\xrightarrow{S}0$ e $1\xrightarrow{R}4\xrightarrow{S}1$. Logo $(1,0),(1,1)\in S\circ R$.'
+      why: 'Para cada $a$, vemos onde $R$ o leva, e depois para onde $S$ leva esse ponto.'
+    - title: Seguir a partir de 2 e de 3
+      body: |-
+        $2\xrightarrow{R}3\xrightarrow{S}1$ e $3\xrightarrow{S}2$: dá $(2,1),(2,2)$.
+
+        $3\xrightarrow{R}1\xrightarrow{S}0$ e $3\xrightarrow{R}4\xrightarrow{S}1$: dá $(3,0),(3,1)$.
+      why: 'O mesmo procedimento. Um ponto intermédio pode dar várias saídas (o 3 de $B$ leva a 1 e a 2).'
+    - title: Confirmar com matrizes
+      body: |-
+        $$M_R=\begin{pmatrix}1&0&0&1\\0&0&1&0\\1&0&0&1\end{pmatrix},\quad M_S=\begin{pmatrix}1&0&0\\1&0&0\\0&1&1\\0&1&0\end{pmatrix}$$
+        $$M_{S\circ R}=M_R\odot M_S=\begin{pmatrix}1&1&0\\0&1&1\\1&1&0\end{pmatrix}$$
+      why: 'Linha 1 de $M_R$ = (1,0,0,1): junta as linhas 1 e 4 de $M_S$: $(1,0,0)\vee(0,1,0)=(1,1,0)$. Atenção: $M_R$ vem **primeiro** no produto.'
+  answer: '$S\circ R=\{(1,0),(1,1),(2,1),(2,2),(3,0),(3,1)\}$.'
+
+mistakes:
+  - wrong: 'Calcular $M_S\odot M_R$ para obter $S\circ R$.'
+    right: 'É ao contrário: $M_{S\circ R}=M_R\odot M_S$ (primeiro $R$, depois $S$).'
+  - wrong: 'No produto booleano somar e escrever 2.'
+    right: 'É um "OU": $1\vee1=1$. As entradas são só 0 ou 1.'
+  - wrong: 'No fecho transitivo, parar em $R^2$.'
+    right: 'Continua até $R^n$ ($n=|A|$) ou até deixar de aparecer pares novos.'
+  - wrong: 'Achar que $S\circ R=R\circ S$.'
+    right: 'A composição **não é comutativa** (ver exercício 8).'
+  - wrong: 'No fecho simétrico, esquecer que os laços já são "a sua própria volta".'
+    right: 'Só se acrescentam $(b,a)$ para os pares $(a,b)$ com $a\neq b$ que não têm volta.'
+
+notebook:
+  - '$(a,c)\in S\circ R\iff\exists b: aRb\wedge bSc$ (primeiro $R$!)'
+  - '$M_{S\circ R}=M_R\odot M_S$; $c_{ij}=\bigvee_k(a_{ik}\wedge b_{kj})$'
+  - '$R^1=R$, $R^{n+1}=R^n\circ R$; $R$ transitiva $\iff R^n\subseteq R$'
+  - 'Fechos: reflexivo $R\cup\triangle$, simétrico $R\cup R^{-1}$, transitivo $R^*=R\cup R^2\cup\dots\cup R^n$'
+
+quiz:
+  - q: '$M_{S\circ R}$ é igual a:'
+    options: ['$M_S\odot M_R$', '$M_R\odot M_S$', '$M_R\vee M_S$', '$M_R\wedge M_S$']
+    correct: 1
+    explain: 'Slide 29.'
+  - q: 'Quanto é $(1\wedge0)\vee(1\wedge1)$?'
+    options: ['0', '1', '2', 'indefinido']
+    correct: 1
+    explain: '$0\vee1=1$.'
+  - q: 'O fecho reflexivo de $R=\{(1,2)\}$ em $\{1,2\}$ é:'
+    options: ['$\{(1,2),(2,1)\}$', '$\{(1,1),(1,2),(2,2)\}$', '$\{(1,1),(2,2)\}$', '$\{(1,2)\}$']
+    correct: 1
+    explain: '$R\cup\triangle$.'
+  - q: '$R=\{(1,2),(2,3)\}$. Quanto é $R^2=R\circ R$?'
+    options: ['$\{(1,3)\}$', '$\{(2,1),(3,2)\}$', '$\{(1,2),(2,3),(1,3)\}$', '$\emptyset$']
+    correct: 0
+    explain: 'Só há um caminho de 2 setas: $1\to2\to3$.'
+  - q: 'Num conjunto com 4 elementos, $R^*$ obtém-se com:'
+    options: ['$R\cup R^2$', '$R\cup R^2\cup R^3\cup R^4$', '$R^4$', '$R\cup R^{-1}$']
+    correct: 1
+    explain: 'Teorema do slide 32 com $n=4$.'
+
+bank:
+  - q: 'O fecho simétrico de $\{(1,2),(2,2)\}$ é:'
+    options: ['$\{(1,2),(2,1),(2,2)\}$', '$\{(1,2),(2,1)\}$', '$\{(1,1),(1,2),(2,2)\}$', '$\{(2,1),(2,2)\}$']
+    correct: 0
+    explain: 'Acrescenta-se só $(2,1)$.'
+  - q: 'Uma relação $R$ é transitiva sse:'
+    options: ['$R^2=R$ sempre', '$R^n\subseteq R$ para todo o $n$', '$R\subseteq R^2$', '$R^{-1}=R$']
+    correct: 1
+    explain: 'Teorema do slide 30.'
+  - q: 'Se $M_R$ é $2\times3$ e $M_S$ é $3\times4$, $M_R\odot M_S$ é:'
+    options: ['$2\times4$', '$3\times3$', '$4\times2$', 'impossível']
+    correct: 0
+    explain: '$(m\times k)\odot(k\times n)=m\times n$.'
+  - type: input
+    q: 'Na matriz $\begin{pmatrix}1&0\\1&1\end{pmatrix}\odot\begin{pmatrix}0&1\\1&0\end{pmatrix}$, qual é a entrada (1,1)?'
+    answer: ['0']
+    explain: '$(1\wedge0)\vee(0\wedge1)=0$.'
+
+exercises:
+  - id: comp-1
+    level: 1
+    statement: '$R$ de $\{1,2,3\}$ em $\{a,b\}$: $R=\{(1,a),(2,b),(3,a)\}$; $S$ de $\{a,b\}$ em $\{x,y\}$: $S=\{(a,x),(b,x),(b,y)\}$. Determine $S\circ R$.'
+    hint1: 'Para cada número segue a seta de $R$ e depois as setas de $S$.'
+    hint2: '$2\to b$, e $b$ vai para $x$ e $y$.'
+    solution:
+      - '$1\to a\to x$: $(1,x)$.'
+      - '$2\to b\to x$ e $b\to y$: $(2,x),(2,y)$.'
+      - '$3\to a\to x$: $(3,x)$.'
+    answer: '$S\circ R=\{(1,x),(2,x),(2,y),(3,x)\}$.'
+    value: [['1','x'],['2','x'],['2','y'],['3','x']]
+  - id: comp-2
+    level: 1
+    statement: 'Calcule o produto booleano $\begin{pmatrix}1&0\\1&1\end{pmatrix}\odot\begin{pmatrix}0&1\\1&0\end{pmatrix}$.'
+    hint1: '$c_{ij}=(a_{i1}\wedge b_{1j})\vee(a_{i2}\wedge b_{2j})$.'
+    hint2: 'Linha 2 da 1.ª matriz é (1,1): junta as duas linhas da 2.ª.'
+    solution:
+      - '$c_{11}=(1\wedge0)\vee(0\wedge1)=0$, $c_{12}=(1\wedge1)\vee(0\wedge0)=1$.'
+      - '$c_{21}=(1\wedge0)\vee(1\wedge1)=1$, $c_{22}=(1\wedge1)\vee(1\wedge0)=1$.'
+    answer: '$\begin{pmatrix}0&1\\1&1\end{pmatrix}$'
+    value: [[0,1],[1,1]]
+  - id: comp-3
+    level: 2
+    source: Slide 28 (por matrizes)
+    statement: 'Com $R$ e $S$ do slide 28 (ver exemplo resolvido), calcule $M_{S\circ R}$ usando apenas o produto booleano.'
+    hint1: 'Escreve $M_R$ ($3\times4$) e $M_S$ ($4\times3$). Ordem das colunas de $M_S$: $0,1,2$.'
+    hint2: 'Linha $i$ do resultado = OU das linhas de $M_S$ indicadas pelos 1 da linha $i$ de $M_R$.'
+    solution:
+      - '**Os dados.** $R=\{(1,1),(1,4),(2,3),(3,1),(3,4)\}$ vai de $A=\{1,2,3\}$ para $B=\{1,2,3,4\}$. $S=\{(1,0),(2,0),(3,1),(3,2),(4,1)\}$ vai de $B$ para $C=\{0,1,2\}$. $S\circ R$ = **primeiro $R$, depois $S$**, por isso $M_{S\circ R}=M_R\odot M_S$ ($M_R$ à esquerda).'
+      - '**Matriz de $R$.** Linhas = elementos de $A$ ($1,2,3$), colunas = elementos de $B$ ($1,2,3,4$). Põe 1 onde há par: $(1,1)$ e $(1,4)$ → linha 1 $=(1,0,0,1)$; $(2,3)$ → linha 2 $=(0,0,1,0)$; $(3,1)$ e $(3,4)$ → linha 3 $=(1,0,0,1)$. $$M_R=\begin{pmatrix}1&0&0&1\\0&0&1&0\\1&0&0&1\end{pmatrix}$$'
+      - '**Matriz de $S$.** Linhas = elementos de $B$ ($1,2,3,4$), colunas = elementos de $C$ ($0,1,2$). $(1,0)$ → linha 1 $=(1,0,0)$; $(2,0)$ → linha 2 $=(1,0,0)$; $(3,1),(3,2)$ → linha 3 $=(0,1,1)$; $(4,1)$ → linha 4 $=(0,1,0)$. $$M_S=\begin{pmatrix}1&0&0\\1&0&0\\0&1&1\\0&1&0\end{pmatrix}$$'
+      - '**O truque "OU das linhas".** Para fazer a linha $i$ do resultado: olha para a linha $i$ de $M_R$; cada 1 que lá está, na coluna $k$, manda-te **copiar a linha $k$ de $M_S$**. Depois juntas as linhas copiadas com OU (basta um 1 numa coluna para dar 1).'
+      - '**Linha 1.** Linha 1 de $M_R$ $=(1,0,0,1)$: há 1 nas colunas 1 e 4. Copia as linhas 1 e 4 de $M_S$: $(1,0,0)$ e $(0,1,0)$. OU coluna a coluna: $(1\vee0,\ 0\vee1,\ 0\vee0)=(1,1,0)$. Em palavras: o 1 vai para o 1 e para o 4 (por $R$); o 1 vai para o 0 e o 4 vai para o 1 (por $S$).'
+      - '**Linha 2.** Linha 2 de $M_R$ $=(0,0,1,0)$: só há 1 na coluna 3. Copia só a linha 3 de $M_S$: $(0,1,1)$. Não há nada para juntar.'
+      - '**Linha 3.** Linha 3 de $M_R$ $=(1,0,0,1)$: igual à linha 1, por isso copia outra vez as linhas 1 e 4 de $M_S$: $(1,0,0)\vee(0,1,0)=(1,1,0)$.'
+      - '**Ler o resultado.** Linhas = $1,2,3$ (de $A$), colunas = $0,1,2$ (de $C$). Cada 1 é um par: $S\circ R=\{(1,0),(1,1),(2,1),(2,2),(3,0),(3,1)\}$, igual ao exemplo resolvido com setas.'
+    answer: '$M_{S\circ R}=\begin{pmatrix}1&1&0\\0&1&1\\1&1&0\end{pmatrix}$'
+    value: [[1,1,0],[0,1,1],[1,1,0]]
+  - id: comp-4
+    level: 2
+    statement: 'Em $A=\{1,2,3\}$, $R=\{(1,2),(2,3),(3,3)\}$. Calcule $R^2$ e use o teorema do slide 30 para decidir se $R$ é transitiva.'
+    hint1: '$R^2=R\circ R$: caminhos de exatamente 2 setas.'
+    hint2: 'Se algum par de $R^2$ não estiver em $R$, não é transitiva.'
+    solution:
+      - '$1\to2\to3$: $(1,3)$. $2\to3\to3$: $(2,3)$. $3\to3\to3$: $(3,3)$.'
+      - '$R^2=\{(1,3),(2,3),(3,3)\}$.'
+      - '$(1,3)\in R^2$ mas $(1,3)\notin R$, logo $R^2\not\subseteq R$: **não é transitiva**.'
+    answer: '$R^2=\{(1,3),(2,3),(3,3)\}$; não transitiva.'
+    value: [[1,3],[2,3],[3,3]]
+  - id: comp-5
+    level: 2
+    source: Slide 31
+    statement: 'Em $A=\{1,2,3\}$, $M_R=\begin{pmatrix}1&0&1\\0&0&1\\0&1&0\end{pmatrix}$. Justifique que $R$ não é simétrica nem reflexiva e indique matricialmente $R_1$ = fecho reflexivo e $R_2$ = fecho simétrico.'
+    hint1: 'Reflexiva: diagonal. Simétrica: compara $m_{13}$ com $m_{31}$.'
+    hint2: 'Fecho reflexivo: põe 1 na diagonal. Fecho simétrico: $M_R\vee M_R^T$.'
+    solution:
+      - 'Não reflexiva: $m_{22}=0$, ou seja, $(2,2)\notin R$.'
+      - 'Não simétrica: $m_{13}=1$ mas $m_{31}=0$, ou seja, $(1,3)\in R$ e $(3,1)\notin R$.'
+      - '$M_{R_1}=\begin{pmatrix}1&0&1\\0&1&1\\0&1&1\end{pmatrix}$.'
+      - '$M_{R_2}=\begin{pmatrix}1&0&1\\0&0&1\\1&1&0\end{pmatrix}$ (acrescenta-se $(3,1)$; $(2,3)$ e $(3,2)$ já existem).'
+    answer: '$M_{R_1}=\begin{pmatrix}1&0&1\\0&1&1\\0&1&1\end{pmatrix}$, $M_{R_2}=\begin{pmatrix}1&0&1\\0&0&1\\1&1&0\end{pmatrix}$.'
+    value: {refl: [[1,0,1],[0,1,1],[0,1,1]], sym: [[1,0,1],[0,0,1],[1,1,0]]}
+  - id: comp-6
+    level: 3
+    statement: 'Para a mesma relação do exercício anterior, calcule o fecho transitivo $R^*=R\cup R^2\cup R^3$.'
+    hint1: '$R=\{(1,1),(1,3),(2,3),(3,2)\}$.'
+    hint2: 'Há um ciclo $2\to3\to2$, por isso aparecem $(2,2)$ e $(3,3)$.'
+    solution:
+      - '$R^2$: $1\to1\to1$, $1\to1\to3$, $1\to3\to2$, $2\to3\to2$, $3\to2\to3$: $\{(1,1),(1,3),(1,2),(2,2),(3,3)\}$.'
+      - '$R^3=R^2\circ R$: $\{(1,1),(1,2),(1,3),(2,3),(3,2)\}$ (nada de novo além de $R\cup R^2$).'
+      - '$R^*=\{(1,1),(1,2),(1,3),(2,2),(2,3),(3,2),(3,3)\}$.'
+    answer: '$M_{R^*}=\begin{pmatrix}1&1&1\\0&1&1\\0&1&1\end{pmatrix}$'
+    value: [[1,1],[1,2],[1,3],[2,2],[2,3],[3,2],[3,3]]
+  - id: comp-7
+    level: 3
+    source: Slide 33
+    statement: 'Em $A=\{1,2,3,4,5\}$, $R=\{(1,3),(2,4),(3,1),(3,5),(4,3),(5,1),(5,2),(5,4)\}$. Determine $R^2$ e $R^*$ (indique quantos pares tem $R^3$, $R^4$, $R^5$ e $R^6$).'
+    hint1: 'Faz uma tabela "de onde se vai" para cada elemento: $1\to\{3\}$, $2\to\{4\}$, $3\to\{1,5\}$, $4\to\{3\}$, $5\to\{1,2,4\}$.'
+    hint2: '$R^{n+1}$: para cada $(a,b)\in R^n$, acrescenta $(a,c)$ para cada $c$ com $bRc$.'
+    solution:
+      - '$R^2$: $1\to3\to\{1,5\}$; $2\to4\to\{3\}$; $3\to1\to\{3\}$ e $3\to5\to\{1,2,4\}$; $4\to3\to\{1,5\}$; $5\to\{1,2,4\}\to\{3\},\{4\},\{3\}$.'
+      - '$R^2=\{(1,1),(1,5),(2,3),(3,1),(3,2),(3,3),(3,4),(4,1),(4,5),(5,3),(5,4)\}$ (11 pares).'
+      - 'Repetindo: $|R^3|=17$, $|R^4|=22$, $|R^5|=24$, $|R^6|=25$.'
+      - 'Pelo teorema ($|A|=5$): $R^*=R\cup R^2\cup\dots\cup R^5=A\times A$, todos os 25 pares (o grafo é "fortemente ligado": de qualquer ponto chega-se a qualquer ponto).'
+    answer: '$R^*=A\times A$ (25 pares).'
+    value: {R2: [[1,1],[1,5],[2,3],[3,1],[3,2],[3,3],[3,4],[4,1],[4,5],[5,3],[5,4]], sizes: [11,17,22,24,25], star: 25}
+  - id: comp-8
+    level: 2
+    statement: 'Em $\{1,2,3\}$, sejam $R=\{(1,2)\}$ e $S=\{(2,3)\}$. Calcule $S\circ R$ e $R\circ S$. O que conclui?'
+    hint1: '$S\circ R$: primeiro $R$, depois $S$.'
+    hint2: '$R\circ S$: primeiro $S$ ($2\to3$), depois $R$ (que sai de 3?).'
+    solution:
+      - '$S\circ R$: $1\xrightarrow{R}2\xrightarrow{S}3$, logo $\{(1,3)\}$.'
+      - '$R\circ S$: $2\xrightarrow{S}3$, mas $R$ não tem setas a sair de 3. Logo $\emptyset$.'
+      - 'Conclusão: $S\circ R\neq R\circ S$, a composição não é comutativa.'
+    answer: '$S\circ R=\{(1,3)\}$, $R\circ S=\emptyset$.'
+    value: {SoR: [[1,3]], RoS: []}
+  - id: comp-9
+    level: 1
+    statement: 'Em $\{1,2,3\}$, $R=\{(1,2),(2,3),(3,3)\}$. Escreva $R^{-1}$ e o fecho simétrico $R\cup R^{-1}$.'
+    hint1: '$R^{-1}$ inverte cada par.'
+    hint2: '$(3,3)$ invertido é ele próprio.'
+    solution:
+      - '$R^{-1}=\{(2,1),(3,2),(3,3)\}$.'
+      - '$R\cup R^{-1}=\{(1,2),(2,1),(2,3),(3,2),(3,3)\}$.'
+    answer: '$R\cup R^{-1}=\{(1,2),(2,1),(2,3),(3,2),(3,3)\}$.'
+    value: [[1,2],[2,1],[2,3],[3,2],[3,3]]

@@ -1,0 +1,274 @@
+# Tema 10 — Regras de inferência (slides 78–85)
+id: inferencia
+order: 10
+title: Regras de inferência e argumentação
+short: Inferência
+part: Lógica
+slides: '78–85, ficha 4.1–4.4'
+minutes: 55
+
+oneLiner: 'Uma argumentação é **válida** quando, se as premissas forem todas verdadeiras, a conclusão é obrigatoriamente verdadeira; as regras de inferência são os "movimentos permitidos" para lá chegar.'
+
+intuition:
+  analogy: |-
+    As regras de inferência são como as **jogadas legais no xadrez**: cada linha da prova tem de vir de uma premissa ou de uma jogada permitida aplicada a linhas anteriores.
+
+    As duas mais importantes, com um alarme de incêndio:
+    - **Modus Ponens**: "Se há fumo, o alarme toca. Há fumo. ⇒ O alarme toca."
+    - **Modus Tollens**: "Se há fumo, o alarme toca. O alarme **não** tocou. ⇒ Não há fumo."
+
+    E as **falácias** (armadilhas):
+    - "Se há fumo o alarme toca. O alarme tocou ⇒ há fumo." **Errado!** Pode ter sido o botão (afirmação do consequente).
+    - "Se há fumo o alarme toca. Não há fumo ⇒ o alarme não toca." **Errado!** (negação do antecedente).
+  diagram:
+    type: table
+    head: ['Regra', 'Premissas', 'Conclusão']
+    rows:
+      - ['Modus Ponens', '$P\to Q$, $P$', '$Q$']
+      - ['Modus Tollens', '$P\to Q$, $\neg Q$', '$\neg P$']
+      - ['Silogismo Hipotético', '$P\to Q$, $Q\to R$', '$P\to R$']
+      - ['Silogismo Disjuntivo', '$P\vee Q$, $\neg P$', '$Q$']
+      - ['Simplificação', '$P\wedge Q$', '$P$']
+      - ['Conjunção', '$P$, $Q$', '$P\wedge Q$']
+      - ['Adição', '$P$', '$P\vee Q$']
+      - ['Resolução', '$P\vee Q$, $\neg P\vee R$', '$Q\vee R$']
+  caption: 'Tabela do slide 83 (também no formulário oficial).'
+
+formal:
+  - kind: def
+    title: Argumentação válida (slide 78)
+    body: |-
+      Na lógica proposicional, uma argumentação é constituída por premissas $P_1,P_2,\dots,P_n$ e uma conclusão $Q$.
+
+      Uma argumentação é **válida** sempre que
+      $$(P_1\wedge P_2\wedge\dots\wedge P_n)\to Q$$
+      é uma **tautologia**. Também se escreve $P_1,P_2,\dots,P_n\vdash Q$ (slide 83).
+
+      Exemplo: $((P\to Q)\wedge P)\to Q$, ou seja, $P\to Q$, $P$, $\therefore Q$.
+  - kind: def
+    title: Falácias (slides 81–82)
+    body: |-
+      Há argumentações **não válidas** que se apresentam como regras de inferência, mas são baseadas em contingências e não em tautologias: são **falácias**.
+      - **Afirmação do consequente**: $((P\to Q)\wedge Q)\to P$ não é tautologia (é falsa quando $P$ é F e $Q$ é V).
+      - **Negação do antecedente**: $((P\to Q)\wedge\neg P)\to\neg Q$ não é tautologia.
+      - Falso dilema: apresentar apenas duas opções quando existem outras.
+  - kind: extra
+    title: Como escrever uma prova (formato para o exame)
+    body: |-
+      Numera as linhas. Em cada uma escreve a fórmula e, à direita, de onde vem:
+      1. $P\to Q$ (premissa)
+      2. $P$ (premissa)
+      3. $Q$ (MP 1, 2)
+
+      Para mostrar que algo é **falácia**: dá valores a $P$, $Q$, … que tornem as premissas V e a conclusão F.
+
+example:
+  statement: '**Ficha 4.3 (ii).** Mostre que a argumentação é válida: $\neg P\wedge Q,\ R\to P,\ \neg R\to S,\ S\to T\ \vdash T$.'
+  steps:
+    - title: Escrever as premissas
+      body: |-
+        1. $\neg P\wedge Q$ (premissa)
+        2. $R\to P$ (premissa)
+        3. $\neg R\to S$ (premissa)
+        4. $S\to T$ (premissa)
+      why: 'Começar sempre por listar e numerar as premissas.'
+    - title: Tirar o ¬P
+      body: '5. $\neg P$ (Simplificação, 1)'
+      why: 'Temos uma conjunção. A Simplificação deixa-nos ficar com uma parte.'
+    - title: Modus Tollens
+      body: '6. $\neg R$ (Modus Tollens, 2 e 5)'
+      why: 'Temos $R\to P$ e $\neg P$: é exatamente o padrão $P\to Q$, $\neg Q$ $\vdash\neg P$.'
+    - title: Modus Ponens
+      body: '7. $S$ (Modus Ponens, 3 e 6)'
+      why: 'Temos $\neg R\to S$ e $\neg R$.'
+    - title: Modus Ponens outra vez
+      body: '8. $T$ (Modus Ponens, 4 e 7) $\blacksquare$'
+      why: 'Chegámos à conclusão pedida usando só regras válidas, logo a argumentação é válida.'
+  answer: 'Válida: Simplificação → MT → MP → MP.'
+
+mistakes:
+  - wrong: 'De $P\to Q$ e $Q$ concluir $P$.'
+    right: 'É a falácia da **afirmação do consequente**. Só MP: de $P\to Q$ e $P$ conclui-se $Q$.'
+  - wrong: 'De $P\to Q$ e $\neg P$ concluir $\neg Q$.'
+    right: 'Falácia da **negação do antecedente**. O certo é MT: de $\neg Q$ conclui-se $\neg P$.'
+  - wrong: 'Usar Simplificação numa disjunção: de $P\vee Q$ concluir $P$.'
+    right: 'Simplificação só funciona com $\wedge$. Com $\vee$ precisas de $\neg$ de um lado (silogismo disjuntivo).'
+  - wrong: 'Não dizer que regra e que linhas se usaram.'
+    right: 'Formato: "n.º. fórmula (Regra, linhas)".'
+
+notebook:
+  - 'Válida ⇔ $(P_1\wedge\dots\wedge P_n)\to Q$ tautologia'
+  - 'MP: $P\to Q, P\vdash Q$ · MT: $P\to Q,\neg Q\vdash\neg P$'
+  - 'SH: $P\to Q,Q\to R\vdash P\to R$ · SD: $P\vee Q,\neg P\vdash Q$'
+  - 'Resolução: $P\vee Q,\neg P\vee R\vdash Q\vee R$'
+  - 'Falácias: afirmar o consequente, negar o antecedente → mostrar com $P=$F, $Q=$V'
+
+quiz:
+  - q: '"Se chover, a piscina encerra. Está a chover. Então, a piscina encerra." Que regra é?'
+    options: ['Modus Tollens', 'Modus Ponens', 'Adição', 'Silogismo hipotético']
+    correct: 1
+    explain: 'Ficha 4.1 (iii).'
+  - q: '"Se hoje nevar, a universidade encerra. A universidade não está fechada. Então, não nevou." Que regra é?'
+    options: ['Modus Ponens', 'Modus Tollens', 'Silogismo disjuntivo', 'Resolução']
+    correct: 1
+    explain: 'Ficha 4.1 (iv).'
+  - q: '$P\to Q,\ \neg P\vdash\neg Q$ é:'
+    options: ['válida (MT)', 'uma falácia', 'válida (MP)', 'Resolução']
+    correct: 1
+    explain: 'Negação do antecedente (ficha 4.2).'
+  - q: 'De $P\vee Q$ e $\neg P\vee R$ conclui-se:'
+    options: ['$Q\wedge R$', '$Q\vee R$', '$P\vee R$', '$\neg Q$']
+    correct: 1
+    explain: 'Resolução.'
+  - q: '"A Alice é estudante de engenharia. Então a Alice é estudante de engenharia ou de enfermagem."'
+    options: ['Simplificação', 'Adição', 'Conjunção', 'Modus Ponens']
+    correct: 1
+    explain: 'Ficha 4.1 (i): $P\vdash P\vee Q$.'
+
+bank:
+  - q: '"O João é estudante de engenharia e de desporto. Então o João é estudante de desporto."'
+    options: ['Simplificação', 'Adição', 'Conjunção', 'Resolução']
+    correct: 0
+    explain: 'Ficha 4.1 (ii).'
+  - q: 'Uma argumentação $P_1,\dots,P_n\vdash Q$ é válida quando:'
+    options: ['as premissas são verdadeiras', '$(P_1\wedge\dots\wedge P_n)\to Q$ é tautologia', 'a conclusão é verdadeira', '$Q\to P_1$']
+    correct: 1
+    explain: 'Slide 78.'
+  - q: 'De $P\to Q$ e $Q\to R$ conclui-se:'
+    options: ['$R\to P$', '$P\to R$', '$P\wedge R$', '$Q$']
+    correct: 1
+    explain: 'Silogismo hipotético.'
+  - q: '"Se 7 < 4, então 7 não é primo. 7 não é menor que 4. ∴ 7 é primo." É:'
+    options: ['válida (MT)', 'não válida (negação do antecedente)', 'válida (MP)', 'válida (SD)']
+    correct: 1
+    explain: 'Ficha 4.4: a conclusão até é verdadeira, mas o argumento é inválido.'
+
+exercises:
+  - id: inf-1
+    level: 1
+    source: Ficha 4.1
+    statement: |-
+      Indique a regra de inferência utilizada:
+      (i) A Alice é estudante de engenharia. Então, a Alice é estudante de engenharia ou de enfermagem.
+      (ii) O João é estudante de engenharia e de desporto. Então, o João é estudante de desporto.
+      (iii) Se chover, a piscina encerrará. Está a chover. Então, a piscina encerra.
+      (iv) Se hoje nevar, a universidade encerrará. A universidade hoje não está fechada. Então, hoje não nevou.
+    hint1: 'Traduz cada frase para $P$, $Q$ e símbolos.'
+    hint2: 'Compara com a tabela do slide 83.'
+    solution:
+      - '(i) $P\vdash P\vee Q$: **Adição**.'
+      - '(ii) $P\wedge Q\vdash Q$: **Simplificação**.'
+      - '(iii) $P\to Q,\ P\vdash Q$: **Modus Ponens**.'
+      - '(iv) $P\to Q,\ \neg Q\vdash\neg P$: **Modus Tollens**.'
+    answer: 'Adição, Simplificação, Modus Ponens, Modus Tollens.'
+  - id: inf-2
+    level: 1
+    source: Ficha 4.2
+    statement: 'Mostre que a argumentação $P\to Q,\ \neg P\vdash\neg Q$ é uma falácia.'
+    hint1: 'Procura valores que tornem as premissas V e a conclusão F.'
+    hint2: 'Experimenta $P=$F e $Q=$V.'
+    solution:
+      - 'Com $P=$F e $Q=$V: $P\to Q$ = F→V = V ✓; $\neg P$ = V ✓.'
+      - 'Mas $\neg Q$ = F. Premissas verdadeiras e conclusão falsa.'
+      - 'Logo $((P\to Q)\wedge\neg P)\to\neg Q$ não é tautologia: é a falácia da negação do antecedente.'
+    solutionDiagram:
+      type: truthtable
+      vars: [P, Q]
+      cols:
+        - {label: '((P\to Q)\wedge\neg P)\to\neg Q', expr: '((P -> Q) & ~P) -> ~Q'}
+    answer: 'Falácia (falha na linha $P=$F, $Q=$V).'
+    value: false
+  - id: inf-3
+    level: 2
+    source: Ficha 4.3 (i)
+    statement: 'Mostre que é válida: $P\to\neg Q,\ R\to Q,\ R\ \vdash\neg P$.'
+    hint1: 'Usa $R$ para obter $Q$.'
+    hint2: 'Depois $P\to\neg Q$ com $Q$: Modus Tollens (porque $Q\equiv\neg\neg Q$).'
+    solution:
+      - '1. $P\to\neg Q$ (prem.) 2. $R\to Q$ (prem.) 3. $R$ (prem.)'
+      - '4. $Q$ (MP 2, 3)'
+      - '5. $\neg\neg Q$ (dupla negação, 4)'
+      - '6. $\neg P$ (MT 1, 5) $\blacksquare$'
+    answer: 'Válida.'
+    value: true
+  - id: inf-4
+    level: 2
+    source: Ficha 4.3 (ii)
+    statement: 'Mostre que é válida: $\neg P\wedge Q,\ R\to P,\ \neg R\to S,\ S\to T\ \vdash T$.'
+    hint1: 'Simplificação para obter $\neg P$.'
+    hint2: 'Depois MT, MP, MP.'
+    solution:
+      - '5. $\neg P$ (Simp. 1)'
+      - '6. $\neg R$ (MT 2, 5)'
+      - '7. $S$ (MP 3, 6)'
+      - '8. $T$ (MP 4, 7) $\blacksquare$'
+    answer: 'Válida.'
+    value: true
+  - id: inf-5
+    level: 3
+    source: Ficha 4.3 (iii)
+    statement: 'Mostre que é válida: $P\to Q,\ \neg P\to R,\ R\to S\ \vdash\neg Q\to S$.'
+    hint1: 'Queres uma implicação: tenta encadear com silogismo hipotético.'
+    hint2: '$\neg Q\to\neg P$ é a contrarrecíproca de $P\to Q$.'
+    solution:
+      - '4. $\neg Q\to\neg P$ (contrarrecíproca de 1: $P\to Q\equiv\neg Q\to\neg P$)'
+      - '5. $\neg Q\to R$ (SH 4, 2)'
+      - '6. $\neg Q\to S$ (SH 5, 3) $\blacksquare$'
+    answer: 'Válida.'
+    value: true
+  - id: inf-6
+    level: 3
+    source: Ficha 4.4
+    statement: |-
+      Determine a validade da argumentação:
+      "Se 7 é menor do que 4, então 7 não é primo. 7 não é menor do que 4. ∴ 7 é um número primo."
+    hint1: '$P$: "7 < 4"; $Q$: "7 não é primo". Escreve a forma.'
+    hint2: 'Compara com as falácias.'
+    solution:
+      - 'Forma: $P\to Q,\ \neg P\vdash\neg Q$.'
+      - 'É a falácia da negação do antecedente: **não é válida**.'
+      - 'Atenção: a conclusão ("7 é primo") até é verdadeira, mas não decorre das premissas. Validade é sobre a **forma**.'
+    answer: 'Não válida.'
+    value: false
+  - id: inf-7
+    level: 3
+    source: Slide 81
+    statement: 'Mostre que as premissas $(P\wedge Q)\vee R$ e $R\to S$ implicam a conclusão $P\vee S$. (Sugestão: argumentação de resolução.)'
+    hint1: 'Escreve $R\to S$ como $\neg R\vee S$.'
+    hint2: 'Distribui $(P\wedge Q)\vee R\equiv(P\vee R)\wedge(Q\vee R)$ e simplifica.'
+    solution:
+      - '1. $(P\wedge Q)\vee R$ (prem.)  2. $R\to S$ (prem.)'
+      - '3. $(P\vee R)\wedge(Q\vee R)$ (distributiva, 1)'
+      - '4. $P\vee R$ (Simplificação, 3)'
+      - '5. $\neg R\vee S$ (condicional, 2)'
+      - '6. $P\vee S$ (Resolução 4, 5: $R\vee P$ e $\neg R\vee S$) $\blacksquare$'
+    answer: 'Válida.'
+    value: true
+  - id: inf-8
+    level: 2
+    statement: 'Mostre que $P\vee Q,\ \neg Q,\ P\to R\ \vdash R$.'
+    hint1: 'Qual das premissas "elimina" um lado do $\vee$?'
+    hint2: 'Silogismo disjuntivo e depois MP.'
+    solution:
+      - '4. $P$ (SD 1, 3: de $P\vee Q$ e $\neg Q$)'
+      - '5. $R$ (MP 3, 4) $\blacksquare$'
+    answer: 'Válida.'
+    value: true
+  - id: inf-9
+    level: 2
+    statement: 'Mostre que $((P\to Q)\wedge Q)\to P$ não é tautologia (falácia da afirmação do consequente).'
+    hint1: 'Procura a linha onde as premissas são V e $P$ é F.'
+    hint2: 'Slide 82: "$P$ é falso e $Q$ é verdade".'
+    solution:
+      - 'Com $P=$F, $Q=$V: $P\to Q=$V, $Q=$V, logo antecedente V.'
+      - 'Conclusão $P=$F. V→F = F.'
+      - 'Não é tautologia.'
+    solutionDiagram:
+      type: truthtable
+      vars: [P, Q]
+      cols:
+        - {label: '(P\to Q)\wedge Q', expr: '(P -> Q) & Q'}
+        - {label: '((P\to Q)\wedge Q)\to P', expr: '((P -> Q) & Q) -> P'}
+      highlight: 1
+    answer: 'Falha na linha $P=$F, $Q=$V.'
+    value: false

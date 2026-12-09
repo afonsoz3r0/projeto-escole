@@ -1,0 +1,327 @@
+# Tema 1 — Conjuntos (slides 4–18)
+# Texto: **negrito**, *itálico*, $matemática$, $$matemática em destaque$$, listas com "- ".
+id: conjuntos
+order: 1
+title: Conjuntos e operações
+short: Conjuntos
+part: Conjuntos
+slides: "4–18"
+minutes: 50
+
+oneLiner: Um conjunto é um "saco" de coisas sem ordem e sem repetições, e as operações ($\cup$, $\cap$, $\setminus$, $\overline{A}$, $\oplus$) são formas de juntar, cruzar ou tirar sacos.
+
+intuition:
+  analogy: |-
+    Pensa em duas playlists: $A$ = músicas da tua playlist, $B$ = músicas da playlist de um amigo.
+
+    - **União** $A\cup B$: juntar as duas playlists (sem repetir músicas).
+    - **Interseção** $A\cap B$: as músicas que estão nas **duas**.
+    - **Diferença** $A\setminus B$: as tuas músicas que o teu amigo **não** tem.
+    - **Complementar** $\overline{A}$: todas as músicas do mundo (o universo $U$) que **não** estão na tua playlist.
+    - **Diferença simétrica** $A\oplus B$: as músicas que estão **só numa** das playlists (nas duas não conta).
+
+    Num conjunto **não interessa a ordem** nem **repetições**: $\{1,2,2,3\}=\{3,1,2\}$.
+
+    A ferramenta para "ver" isto é o **diagrama de Venn**: um retângulo é o universo $U$ e cada conjunto é um círculo. Abaixo está pintada a zona de $A\oplus B$, exatamente o que o slide 12 te pede para desenhar.
+  diagram:
+    type: venn2
+    shade: [a, b]
+  caption: "$A\\oplus B = (A\\cup B)\\setminus(A\\cap B)$: as duas \"luas\", sem o meio."
+
+formal:
+  - kind: def
+    title: Conjunto e notação
+    body: |-
+      Um **conjunto** é uma coleção (não-ordenada) de objectos, designados por elementos do conjunto.
+
+      - $x\in A$: o elemento $x$ pertence ao conjunto $A$; $x\notin A$: não pertence.
+      - **Por extensão**: $A=\{1,3,5\}$ (listar tudo).
+      - **Por compreensão**: $A=\{x\in\mathbb N : x \text{ é ímpar} \wedge x<6\}$ (dar a regra).
+
+      $$\mathbb N=\{0,1,2,3,\dots\} \qquad \mathbb Z=\{\dots,-2,-1,0,1,2,\dots\}$$
+  - kind: def
+    title: Inclusão e igualdade
+    body: |-
+      $$A\subseteq B \iff (\forall x)(x\in A\to x\in B)$$
+      $$A\subset B \iff (A\subseteq B)\wedge(A\neq B)$$
+      $$A=B \iff (A\subseteq B)\wedge(B\subseteq A)$$
+
+      **Teorema:** para qualquer conjunto $A$: $\emptyset\subseteq A$ e $A\subseteq A$.
+  - kind: def
+    title: Conjunto das partes e produto cartesiano
+    body: |-
+      $\mathcal P(A)$ = conjunto de **todos os subconjuntos** $B$ de $A$ (isto é, $B\subseteq A$).
+
+      $$A_1\times A_2\times\dots\times A_n=\{(a_1,a_2,\dots,a_n): a_i\in A_i,\ i=1,\dots,n\}$$
+
+      Nota: $A^2=A\times A$ e $A^n=A\times\dots\times A$ ($n$ factores).
+  - kind: def
+    title: União, interseção, diferença, complementar
+    body: |-
+      Sejam $A,B\subseteq U$.
+
+      - União: $A\cup B=\{x\in U: x\in A\vee x\in B\}$
+      - Interseção: $A\cap B=\{x\in U: x\in A\wedge x\in B\}$
+      - Diferença: $A\setminus B=A-B=\{x\in U: x\in A\wedge x\notin B\}$
+      - Complementar: $\overline{A}=U\setminus A$
+      - Diferença simétrica: $A\oplus B=(A\cup B)\setminus(A\cap B)$
+
+      $$A\setminus B=A\cap\overline{B}$$
+  - kind: theorem
+    title: Propriedades (slides 9–11)
+    body: |-
+      $$A\cup\emptyset=A,\quad A\cap\emptyset=\emptyset,\quad A\cup U=U,\quad A\cap U=A$$
+      $$A\cup A=A,\quad A\cap A=A,\quad A\cup\overline{A}=U,\quad A\cap\overline{A}=\emptyset,\quad \overline{\overline{A}}=A$$
+
+      **Comutatividade** $A\cup B=B\cup A$, $A\cap B=B\cap A$.
+      **Associatividade** $(A\cup B)\cup C=A\cup(B\cup C)$ e o mesmo para $\cap$.
+
+      **Distributividade**
+      $$A\cap(B\cup C)=(A\cap B)\cup(A\cap C) \qquad A\cup(B\cap C)=(A\cup B)\cap(A\cup C)$$
+
+      **Leis de De Morgan**
+      $$\overline{A\cup B}=\overline{A}\cap\overline{B}\qquad \overline{A\cap B}=\overline{A}\cup\overline{B}$$
+  - kind: note
+    title: Atenção (slide 8)
+    body: |-
+      No slide 8 aparece "$A,b\subseteq U$": é uma gralha, quer dizer $A,B\subseteq U$.
+
+example:
+  statement: |-
+    Seja $U=\{1,2,3,4,5,6,7,8\}$, $A=\{1,2,3,4\}$ e $B=\{3,4,5,6\}$.
+    Determina $A\cup B$, $A\cap B$, $A\setminus B$, $A\oplus B$ e $\overline{A\cup B}$, e confirma $\overline{A\cup B}=\overline{A}\cap\overline{B}$ (De Morgan).
+  steps:
+    - title: União
+      body: |-
+        Junta tudo o que aparece em $A$ **ou** em $B$, sem repetir:
+        $$A\cup B=\{1,2,3,4,5,6\}$$
+      why: "\"ou\" em matemática é inclusivo: basta estar num dos dois. Os elementos 3 e 4 aparecem nos dois mas escrevem-se uma só vez."
+    - title: Interseção
+      body: |-
+        Fica só o que está **nos dois** ao mesmo tempo:
+        $$A\cap B=\{3,4\}$$
+      why: Percorre $A$ elemento a elemento e pergunta "também está em $B$?". Só 3 e 4 respondem sim.
+    - title: Diferença
+      body: |-
+        Tira a $A$ tudo o que também está em $B$:
+        $$A\setminus B=\{1,2,3,4\}\setminus\{3,4,5,6\}=\{1,2\}$$
+      why: $A\setminus B$ = "está em $A$ e **não** está em $B$". Os elementos de $B$ que não estão em $A$ (5, 6) nem entram na conta.
+    - title: Diferença simétrica
+      body: |-
+        $$A\oplus B=(A\cup B)\setminus(A\cap B)=\{1,2,3,4,5,6\}\setminus\{3,4\}=\{1,2,5,6\}$$
+      why: "Usamos a definição do slide 12 diretamente: os que estão na união, menos os que estão nos dois."
+      diagram:
+        type: venn2
+        shade: [a, b]
+        caption: "Zona pintada = $\\{1,2\\}\\cup\\{5,6\\}$"
+    - title: Complementar da união
+      body: |-
+        $$\overline{A\cup B}=U\setminus(A\cup B)=\{1,\dots,8\}\setminus\{1,\dots,6\}=\{7,8\}$$
+      why: O complementar depende **sempre** do universo $U$. Sem $U$ não se pode calcular!
+    - title: Confirmar De Morgan
+      body: |-
+        $\overline{A}=\{5,6,7,8\}$ e $\overline{B}=\{1,2,7,8\}$, logo
+        $$\overline{A}\cap\overline{B}=\{7,8\}=\overline{A\cup B}\ \checkmark$$
+      why: De Morgan diz "o complementar troca $\cup$ por $\cap$ e complementa cada um". Bate certo com o cálculo direto.
+  answer: |-
+    $A\cup B=\{1,2,3,4,5,6\}$, $A\cap B=\{3,4\}$, $A\setminus B=\{1,2\}$, $A\oplus B=\{1,2,5,6\}$, $\overline{A\cup B}=\overline A\cap\overline B=\{7,8\}$.
+
+mistakes:
+  - wrong: Confundir $\in$ com $\subseteq$, por exemplo escrever $\{1\}\in\{1,2,3\}$.
+    right: "$\\in$ liga um **elemento** a um conjunto ($1\\in\\{1,2,3\\}$). $\\subseteq$ liga **conjunto a conjunto** ($\\{1\\}\\subseteq\\{1,2,3\\}$). Pergunta-te: o que está à esquerda é um elemento ou um conjunto?"
+  - wrong: Esquecer o $\emptyset$ e o próprio $A$ quando se escreve $\mathcal P(A)$.
+    right: "$\\mathcal P(A)$ tem **sempre** $\\emptyset$ e $A$. Confirma no fim que contaste $2^{|A|}$ subconjuntos."
+  - wrong: Calcular $\overline{A}$ sem olhar para o universo $U$.
+    right: "Antes de complementar, escreve $U$ no papel. $\\overline{A}=U\\setminus A$."
+  - wrong: Achar que $A\setminus B=B\setminus A$, ou que $A\times B=B\times A$.
+    right: "A diferença e o produto cartesiano **não são comutativos**: $(1,x)\\neq(x,1)$ porque os pares são ordenados."
+  - wrong: Em De Morgan, complementar só um dos lados ou não trocar o símbolo.
+    right: "Regra: \"parte a barra e troca o símbolo\": $\\overline{A\\cup B}=\\overline A\\cap\\overline B$."
+
+notebook:
+  - "$x\\in A$ (elemento) vs. $B\\subseteq A$ (subconjunto). $\\emptyset\\subseteq A$ sempre."
+  - "$A\\setminus B=A\\cap\\overline B$ ; $\\overline A=U\\setminus A$"
+  - "$A\\oplus B=(A\\cup B)\\setminus(A\\cap B)$ = \"só num dos dois\""
+  - "De Morgan: $\\overline{A\\cup B}=\\overline A\\cap\\overline B$, $\\overline{A\\cap B}=\\overline A\\cup\\overline B$"
+  - "Distributivas: $A\\cap(B\\cup C)=(A\\cap B)\\cup(A\\cap C)$ e trocando $\\cap\\leftrightarrow\\cup$"
+  - "$\\mathcal P(A)$ = todos os subconjuntos (inclui $\\emptyset$ e $A$)."
+
+quiz:
+  - q: Seja $A=\{1,2,3\}$. Qual destas afirmações é **verdadeira**?
+    options: ["$\\{1\\}\\in A$", "$1\\subseteq A$", "$\\{1\\}\\subseteq A$", "$\\emptyset\\in A$"]
+    correct: 2
+    explain: "$\\{1\\}$ é um conjunto, e todos os seus elementos estão em $A$, logo $\\{1\\}\\subseteq A$. $1$ é elemento, não conjunto."
+  - q: Com $A=\{1,2,3,4\}$ e $B=\{3,4,5\}$, quanto é $A\oplus B$?
+    options: ["$\\{3,4\\}$", "$\\{1,2,5\\}$", "$\\{1,2\\}$", "$\\{1,2,3,4,5\\}$"]
+    correct: 1
+    explain: 'Fica o que está só num dos dois: $1,2$ (só em $A$) e $5$ (só em $B$).'
+  - q: "Pelas leis de De Morgan, $\\overline{A\\cap B}$ é igual a:"
+    options: ["$\\overline A\\cap\\overline B$", "$\\overline A\\cup\\overline B$", "$A\\cup B$", "$\\overline{A}\\cap B$"]
+    correct: 1
+    explain: Parte-se a barra e troca-se $\cap$ por $\cup$.
+  - q: "$A\\setminus B$ é o mesmo que:"
+    options: ["$A\\cap\\overline B$", "$\\overline A\\cap B$", "$A\\cup\\overline B$", "$B\\setminus A$"]
+    correct: 0
+    explain: Estar em $A$ e não estar em $B$ = estar em $A$ e em $\overline B$ (slide 8).
+  - type: input
+    q: Com $A=\{1,2\}$ e $B=\{x,y,z\}$, quantos pares tem $A\times B$?
+    answer: ["6"]
+    explain: Cada um dos 2 elementos de $A$ forma par com cada um dos 3 de $B$, $2\times3=6$.
+
+bank:
+  - q: Qual destes conjuntos é igual a $\{1,2,3\}$?
+    options: ["$\\{1,2,3,\\{3\\}\\}$", "$\\{3,2,1,1\\}$", "$\\{(1,2),3\\}$", "$\\{\\{1,2,3\\}\\}$"]
+    correct: 1
+    explain: A ordem e as repetições não contam num conjunto.
+  - q: "Se $A\\cup B=A$, então podemos concluir que:"
+    options: ["$A\\subseteq B$", "$B\\subseteq A$", "$A=\\emptyset$", "$A\\cap B=\\emptyset$"]
+    correct: 1
+    explain: Juntar $B$ não acrescentou nada a $A$, logo tudo o que está em $B$ já estava em $A$.
+  - q: "$A\\cap(B\\cup C)$ é igual a:"
+    options: ["$(A\\cap B)\\cup C$", "$(A\\cap B)\\cup(A\\cap C)$", "$(A\\cup B)\\cap(A\\cup C)$", "$A\\cup(B\\cap C)$"]
+    correct: 1
+    explain: Distributividade da interseção em relação à união.
+  - q: "Com $U=\\{1,\\dots,6\\}$ e $A=\\{2,4,6\\}$, $\\overline{A}$ é:"
+    options: ["$\\{1,3,5\\}$", "$\\emptyset$", "$\\{2,4,6\\}$", "Não dá para saber"]
+    correct: 0
+    explain: $\overline A=U\setminus A$.
+
+exercises:
+  - id: conj-1
+    level: 1
+    source: Ficha 1.1
+    statement: |-
+      Considere os subconjuntos de $U=\mathbb N$: $A=\{1,2,3,4,5\}$ e $B=\{3,4,5,6,7\}$. Determine:
+      $A\cup B$; $A\cap B$; $\overline A\cup\overline B$; $B-A$; $A\oplus B$; $A-B$.
+    hint1: Escreve os dois conjuntos um por baixo do outro e risca o que é comum.
+    hint2: "Para $\\overline A\\cup\\overline B$ usa De Morgan: é $\\overline{A\\cap B}$. Assim só precisas de $A\\cap B$."
+    solution:
+      - "$A\\cup B=\\{1,2,3,4,5,6,7\\}$ (tudo o que aparece em pelo menos um)."
+      - "$A\\cap B=\\{3,4,5\\}$ (o que está nos dois)."
+      - "$\\overline A\\cup\\overline B=\\overline{A\\cap B}=\\mathbb N\\setminus\\{3,4,5\\}=\\{0,1,2,6,7,8,\\dots\\}$. Atenção: o universo é $\\mathbb N$, que inclui o $0$!"
+      - "$B-A=\\{6,7\\}$ e $A-B=\\{1,2\\}$."
+      - "$A\\oplus B=(A\\cup B)\\setminus(A\\cap B)=\\{1,2,6,7\\}$, que é exatamente $(A-B)\\cup(B-A)$."
+    answer: "$A\\cup B=\\{1,\\dots,7\\}$, $A\\cap B=\\{3,4,5\\}$, $\\overline A\\cup\\overline B=\\mathbb N\\setminus\\{3,4,5\\}$, $B-A=\\{6,7\\}$, $A\\oplus B=\\{1,2,6,7\\}$, $A-B=\\{1,2\\}$."
+    value: {union: [1,2,3,4,5,6,7], inter: [3,4,5], BminusA: [6,7], xor: [1,2,6,7], AminusB: [1,2]}
+  - id: conj-2
+    level: 1
+    source: Ficha 1.3
+    statement: |-
+      Verifique cada afirmação e corrija as erradas ($A$ é um conjunto qualquer):
+      (1) $\emptyset\subseteq A$; (2) $A\in A$; (3) $\{1\}\subseteq\{1,2,3\}$; (4) $\{1\}\in\{1,2,3\}$; (5) $\{1,2\}\subseteq\{1,2,3\}$.
+    hint1: Para cada uma, pergunta se o que está à esquerda é um elemento ou um conjunto.
+    hint2: "Os elementos de $\\{1,2,3\\}$ são os números $1,2,3$, e não o conjunto $\\{1\\}$."
+    solution:
+      - "(1) **Verdadeira**: teorema do slide 6, o vazio é subconjunto de qualquer conjunto."
+      - "(2) **Falsa** (em geral): o correto é $A\\subseteq A$."
+      - "(3) **Verdadeira**: o único elemento de $\\{1\\}$, que é 1, está em $\\{1,2,3\\}$."
+      - "(4) **Falsa**: $\\{1\\}$ não é um dos elementos. Correto: $1\\in\\{1,2,3\\}$ ou $\\{1\\}\\subseteq\\{1,2,3\\}$."
+      - "(5) **Verdadeira**: 1 e 2 estão ambos em $\\{1,2,3\\}$."
+    answer: V, F, V, F, V.
+    value: [true, false, true, false, true]
+  - id: conj-3
+    level: 1
+    source: Ficha 1.2
+    statement: Determine $\mathcal P(A)$ para $A=\{x,y,z\}$. Qual é a cardinalidade de $\mathcal P(A)$?
+    hint1: 'Organiza por tamanho: subconjuntos com 0, 1, 2 e 3 elementos.'
+    hint2: Deves chegar a $2^3$ subconjuntos.
+    solution:
+      - "Com 0 elementos: $\\emptyset$."
+      - "Com 1 elemento: $\\{x\\},\\{y\\},\\{z\\}$."
+      - "Com 2 elementos: $\\{x,y\\},\\{x,z\\},\\{y,z\\}$."
+      - "Com 3 elementos: $\\{x,y,z\\}$."
+      - "Total $1+3+3+1=8=2^3$, logo $|\\mathcal P(A)|=8$."
+    answer: "$\\mathcal P(A)=\\{\\emptyset,\\{x\\},\\{y\\},\\{z\\},\\{x,y\\},\\{x,z\\},\\{y,z\\},\\{x,y,z\\}\\}$, $|\\mathcal P(A)|=8$."
+    value: 8
+  - id: conj-4
+    level: 1
+    statement: Sejam $A=\{1,2\}$ e $B=\{a,b,c\}$. Escreva $A\times B$ e $B\times A$. São iguais?
+    hint1: Um par $(a,b)\in A\times B$ tem a 1.ª coordenada de $A$ e a 2.ª de $B$.
+    hint2: "Lembra-te: $(1,a)\\neq(a,1)$."
+    solution:
+      - "$A\\times B=\\{(1,a),(1,b),(1,c),(2,a),(2,b),(2,c)\\}$: 6 pares."
+      - "$B\\times A=\\{(a,1),(a,2),(b,1),(b,2),(c,1),(c,2)\\}$: também 6 pares."
+      - "Não são iguais: os pares são **ordenados**, por exemplo $(1,a)\\in A\\times B$ mas $(1,a)\\notin B\\times A$."
+    answer: "$|A\\times B|=|B\\times A|=6$, mas $A\\times B\\neq B\\times A$."
+    value: 6
+  - id: conj-5
+    level: 2
+    source: Ficha 1.4
+    statement: |-
+      Seja $A$ o conjunto de estudantes que gostam de filmes de ação e $B$ o dos que gostam de comédia. Descreva em palavras: $A\cup B$, $A\cap B$, $A-B$, $B-A$.
+    hint1: 'Traduz cada símbolo: $\cup$ = "ou", $\cap$ = "e", $-$ = "mas não".'
+    hint2: O "ou" é inclusivo (pode gostar das duas coisas).
+    solution:
+      - "$A\\cup B$: estudantes que gostam de ação **ou** de comédia (ou de ambos)."
+      - "$A\\cap B$: estudantes que gostam de ação **e** de comédia."
+      - "$A-B$: estudantes que gostam de ação **mas não** de comédia."
+      - "$B-A$: estudantes que gostam de comédia **mas não** de ação."
+    answer: Ver passos.
+  - id: conj-6
+    level: 2
+    source: Ficha 1.7
+    statement: |-
+      Seja $A=\{1,2,\dots,9\}$, $B=\{2,4,6,8\}$, $C=\{1,3,5,7,9\}$, $D=\{3,4,5\}$, $E=\{3,5\}$.
+      Quais destes conjuntos podem ser $X$ em cada condição?
+      (i) $X\cap B=\emptyset$; (ii) $X\subseteq D$ e $X\not\subseteq B$; (iii) $X\subseteq A$ e $X\not\subseteq C$.
+    hint1: Testa os 5 conjuntos um a um em cada condição. Faz uma tabela.
+    hint2: "$X\\not\\subseteq C$ quer dizer: existe pelo menos um elemento de $X$ que não está em $C$."
+    solution:
+      - "(i) Não pode ter números pares. $A$ tem 2, $B$ tem 2, $D$ tem 4. Ficam $C$ e $E$."
+      - "(ii) $X\\subseteq D$: só $D$ e $E$ (os outros têm elementos fora de $\\{3,4,5\\}$). Ambos têm o 3, que não está em $B$, logo $D,E\\not\\subseteq B$. Ficam $D$ e $E$."
+      - "(iii) Todos são $\\subseteq A$. $X\\not\\subseteq C$ = tem algum par: $A$ (tem 2), $B$, $D$ (tem 4). $C\\subseteq C$ e $E\\subseteq C$ falham. Ficam $A$, $B$ e $D$."
+    answer: (i) $C,E$; (ii) $D,E$; (iii) $A,B,D$.
+    value: {i: [C, E], ii: [D, E], iii: [A, B, D]}
+  - id: conj-7
+    level: 2
+    statement: |-
+      Sombreie num diagrama de Venn de três conjuntos a região $(A\cup B)\cap\overline{C}$. Depois, com $U=\{1,\dots,10\}$, $A=\{1,2,3,4\}$, $B=\{3,4,5,6\}$, $C=\{2,4,6,8\}$, calcule-a.
+    hint1: Primeiro pinta $A\cup B$, depois apaga tudo o que está dentro de $C$.
+    hint2: "$(A\\cup B)\\cap\\overline C=(A\\cup B)\\setminus C$."
+    solution:
+      - "No diagrama: as zonas de $A$ e $B$ que **não** tocam o círculo $C$."
+      - "$A\\cup B=\\{1,2,3,4,5,6\\}$."
+      - "Tirar os elementos de $C=\\{2,4,6,8\\}$: fica $\\{1,3,5\\}$."
+    diagram:
+      type: venn3
+      shade: [a, b, ab]
+    answer: "$(A\\cup B)\\cap\\overline C=\\{1,3,5\\}$."
+    value: [1, 3, 5]
+  - id: conj-8
+    level: 2
+    source: Ficha 1.11
+    statement: |-
+      Defina por compreensão: (i) os inteiros positivos pares inferiores a 1000; (ii) os inteiros positivos múltiplos de 5; (iii) os reais não racionais, inferiores a 3 e superiores a 0.
+    hint1: 'Formato $\{x\in\text{(universo)} : \text{condição}\}$.'
+    hint2: "\"Par\" = existe $k$ com $x=2k$. \"Não racional\" = $x\\notin\\mathbb Q$."
+    solution:
+      - "(i) $\\{x\\in\\mathbb N: x>0 \\wedge x<1000 \\wedge (\\exists k\\in\\mathbb N)(x=2k)\\}$."
+      - "(ii) $\\{x\\in\\mathbb N: x>0\\wedge(\\exists k\\in\\mathbb N)(x=5k)\\}$."
+      - "(iii) $\\{x\\in\\mathbb R: x\\notin\\mathbb Q\\wedge 0<x<3\\}$ ou $\\{x\\in\\mathbb R\\setminus\\mathbb Q: 0<x<3\\}$."
+    answer: Ver passos.
+  - id: conj-9
+    level: 3
+    source: Ficha 1.10
+    statement: Com base nas propriedades, mostre que $(A\cup B)\setminus(A\cap B)=(A\setminus B)\cup(B\setminus A)$.
+    hint1: 'Começa por escrever a diferença como interseção com o complementar: $X\setminus Y=X\cap\overline Y$.'
+    hint2: Depois De Morgan em $\overline{A\cap B}$ e distributividade.
+    solution:
+      - "$(A\\cup B)\\setminus(A\\cap B)=(A\\cup B)\\cap\\overline{A\\cap B}$ (pois $X\\setminus Y=X\\cap\\overline Y$)."
+      - "$=(A\\cup B)\\cap(\\overline A\\cup\\overline B)$ (De Morgan)."
+      - "$=\\big(A\\cap(\\overline A\\cup\\overline B)\\big)\\cup\\big(B\\cap(\\overline A\\cup\\overline B)\\big)$ (distributividade)."
+      - "$=\\big((A\\cap\\overline A)\\cup(A\\cap\\overline B)\\big)\\cup\\big((B\\cap\\overline A)\\cup(B\\cap\\overline B)\\big)$ (distributividade outra vez)."
+      - "$=(\\emptyset\\cup(A\\cap\\overline B))\\cup((B\\cap\\overline A)\\cup\\emptyset)$ porque $A\\cap\\overline A=\\emptyset$."
+      - "$=(A\\cap\\overline B)\\cup(B\\cap\\overline A)=(A\\setminus B)\\cup(B\\setminus A)$. $\\blacksquare$"
+    answer: Igualdade demonstrada.
+  - id: conj-10
+    level: 3
+    source: Ficha 1.6
+    statement: "O que se pode afirmar sobre $A$ e $B$ sabendo que: (i) $A\\cup B=A$; (ii) $A\\cap B=A$; (iii) $A-B=A$; (iv) $A-B=B-A$?"
+    hint1: Desenha um Venn para cada caso e pergunta "que zona tem de estar vazia?".
+    hint2: Em (iv), $A-B$ e $B-A$ nunca têm elementos em comum.
+    solution:
+      - "(i) Juntar $B$ não muda $A$: $B\\subseteq A$."
+      - "(ii) Cortar com $B$ não muda $A$: $A\\subseteq B$."
+      - "(iii) Tirar $B$ não muda $A$: não há nada em comum, $A\\cap B=\\emptyset$."
+      - "(iv) $A-B$ e $B-A$ são disjuntos; se são iguais, ambos são $\\emptyset$. Então $A\\subseteq B$ e $B\\subseteq A$, ou seja, $A=B$."
+    answer: (i) $B\subseteq A$; (ii) $A\subseteq B$; (iii) $A\cap B=\emptyset$; (iv) $A=B$.

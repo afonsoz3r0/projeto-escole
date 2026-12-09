@@ -27,7 +27,7 @@ function TopicInner({ id }: { id: string }) {
   const prog = useProgress()
   const [level, setLevel] = useState<0 | 1 | 2 | 3>(0)
   useEffect(() => { if (!t) return; if (!prog.topics[t.id]?.visited) updateTopic(t.id, (p) => ({ ...p, visited: true })); else setUltimo(t.id) }, [t, prog.topics])
-  if (!t) return <Page><p>Tema não encontrado. <Link className="text-accent" to="/">Voltar ao início</Link></p></Page>
+  if (!t) return <Page><p>Tema não encontrado. <Link className="text-accent" to="/am">Voltar ao início</Link></p></Page>
 
   const p = prog.topics[t.id] ?? {}
   const m = mastery(t, p)
@@ -166,8 +166,8 @@ function TopicInner({ id }: { id: string }) {
 
       {/* navegação */}
       <div className="no-print mt-14 grid sm:grid-cols-2 gap-3">
-        {prev ? <Link to={`/tema/${prev.id}`} className="card p-4 hover:border-accent transition"><div className="text-xs text-ink-3 flex items-center gap-1"><IArrowL className="w-3.5 h-3.5" /> Anterior</div><div className="font-semibold mt-1">{prev.short}</div></Link> : <span />}
-        {next && <Link to={`/tema/${next.id}`} className="card p-4 hover:border-accent transition sm:text-right"><div className="text-xs text-ink-3 flex items-center gap-1 sm:justify-end">Seguinte <IArrowR className="w-3.5 h-3.5" /></div><div className="font-semibold mt-1">{next.short}</div></Link>}
+        {prev ? <Link to={`/am/tema/${prev.id}`} className="card p-4 hover:border-accent transition"><div className="text-xs text-ink-3 flex items-center gap-1"><IArrowL className="w-3.5 h-3.5" /> Anterior</div><div className="font-semibold mt-1">{prev.short}</div></Link> : <span />}
+        {next && <Link to={`/am/tema/${next.id}`} className="card p-4 hover:border-accent transition sm:text-right"><div className="text-xs text-ink-3 flex items-center gap-1 sm:justify-end">Seguinte <IArrowR className="w-3.5 h-3.5" /></div><div className="font-semibold mt-1">{next.short}</div></Link>}
       </div>
     </Page>
   )

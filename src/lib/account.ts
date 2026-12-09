@@ -11,7 +11,18 @@ export interface TopicProgress {
   quizBest?: number // 0..1
   exercises?: Record<string, boolean>
 }
-export interface Progress { topics: Record<string, TopicProgress>; plano: Record<string, boolean>; ultimo?: string; /** cartões da zona Decorar que a pessoa já sabe */ decorar?: Record<string, boolean> }
+/** Progresso de Matemática Discreta que não é de temas (modo exame, cartões, frequências). */
+export interface MdProgress { exames?: unknown[]; cartoes?: Record<string, number>; freq?: Record<string, unknown[]> }
+export interface Progress {
+  /** temas de TODAS as disciplinas (os ids não se repetem entre disciplinas) */
+  topics: Record<string, TopicProgress>
+  plano: Record<string, boolean>
+  /** último tema de AM aberto */
+  ultimo?: string
+  /** cartões da zona Decorar (AM) que a pessoa já sabe */
+  decorar?: Record<string, boolean>
+  md?: MdProgress
+}
 export interface Attempt { id: number; provaId: string; nota: number; notas: Record<string, number>; duracao: number | null; data: string }
 
 interface State {
@@ -115,6 +126,11 @@ if (typeof window !== 'undefined') {
 export function updateTopic(id: string, fn: (p: TopicProgress) => TopicProgress) {
   const progress = { ...state.progress, ultimo: id, topics: { ...state.progress.topics, [id]: fn({ ...(state.progress.topics[id] ?? {}) }) } }
   set({ progress })
+  schedule()
+}
+/** Muda qualquer parte do progresso (usado pelas outras disciplinas). */
+export function patchProgress(fn: (p: Progress) => Progress) {
+  set({ progress: fn(state.progress) })
   schedule()
 }
 /** Lembra o último tema aberto (para o botão "Voltar a…" da página inicial). */

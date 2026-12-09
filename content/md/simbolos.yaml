@@ -1,0 +1,468 @@
+# Dicionário de símbolos e palavras.
+# tex: o símbolo em LaTeX · nome: como se lê em voz alta · significado: em linguagem normal
+# exemplo: um exemplo curto · temas: onde aparece · re: expressão regular que o deteta no texto dos temas
+# (as entradas sem "tex" são palavras/termos)
+
+- grupo: Conjuntos
+  itens:
+    - tex: '\{\ \}'
+      nome: chavetas
+      significado: 'Servem para escrever um conjunto: o que está lá dentro são os elementos.'
+      exemplo: '$\{1,2,3\}$ é o conjunto formado por 1, 2 e 3.'
+      re: '\\\{'
+    - tex: '\in'
+      nome: pertence a
+      significado: 'O elemento está **dentro** do conjunto. Liga um **elemento** a um conjunto.'
+      exemplo: '$2\in\{1,2,3\}$ lê-se "2 pertence a {1,2,3}".'
+      re: '\\in(?![a-zA-Z])'
+    - tex: '\notin'
+      nome: não pertence a
+      significado: 'O elemento **não** está no conjunto.'
+      exemplo: '$5\notin\{1,2,3\}$.'
+      re: '\\notin'
+    - tex: '\subseteq'
+      nome: está contido em / é subconjunto de
+      significado: 'Tudo o que está no conjunto da esquerda também está no da direita. Liga um **conjunto** a outro conjunto.'
+      exemplo: '$\{1,2\}\subseteq\{1,2,3\}$.'
+      re: '\\subseteq'
+    - tex: '\subset'
+      nome: está estritamente contido em
+      significado: 'Está contido **e** é diferente (falta-lhe pelo menos um elemento do outro).'
+      exemplo: '$\{1\}\subset\{1,2\}$, mas $\{1,2\}\not\subset\{1,2\}$.'
+      re: '\\subset(?!eq)'
+    - tex: '\not\subseteq'
+      nome: não está contido em
+      significado: 'Há pelo menos um elemento do conjunto da esquerda que **não** está no da direita.'
+      exemplo: '$\{1,5\}\not\subseteq\{1,2,3\}$ por causa do 5.'
+      re: '\\not\\subseteq'
+    - tex: '\emptyset'
+      nome: conjunto vazio
+      significado: 'O conjunto sem nenhum elemento, $\{\}$. É subconjunto de todos os conjuntos.'
+      exemplo: '$|\emptyset|=0$.'
+      re: '\\emptyset'
+    - tex: '\{x\in A : \dots\}'
+      nome: 'o conjunto dos x de A tais que…'
+      significado: 'Definir um conjunto "por compreensão": em vez de listar, dás uma regra. Os dois pontos lêem-se "tais que".'
+      exemplo: '$\{x\in\mathbb N: x<3\}=\{0,1,2\}$.'
+      re: '\\{x\\in'
+    - tex: 'U'
+      nome: universo
+      significado: 'O conjunto "de tudo" com que estamos a trabalhar. É preciso para calcular complementares.'
+      exemplo: 'Se $U=\{1,\dots,8\}$, o complementar de $\{1,2\}$ é $\{3,\dots,8\}$.'
+      re: 'universo'
+    - tex: '\cup'
+      nome: união
+      significado: 'Juntar dois conjuntos: fica tudo o que está num **ou** no outro (sem repetir).'
+      exemplo: '$\{1,2\}\cup\{2,3\}=\{1,2,3\}$.'
+      re: '\\cup'
+    - tex: '\cap'
+      nome: interseção
+      significado: 'Só o que está nos **dois** conjuntos ao mesmo tempo.'
+      exemplo: '$\{1,2\}\cap\{2,3\}=\{2\}$.'
+      re: '\\cap'
+    - tex: 'A\setminus B\ \text{ou}\ A-B'
+      nome: A menos B (diferença)
+      significado: 'O que está em $A$ **mas não** está em $B$.'
+      exemplo: '$\{1,2,3\}\setminus\{2\}=\{1,3\}$.'
+      re: '\\setminus|[A-Z] ?- ?[A-Z]'
+    - tex: '\overline{A}'
+      nome: complementar de A ("A barra")
+      significado: 'Tudo o que está no universo $U$ e **não** está em $A$.'
+      exemplo: '$U=\{1,2,3\}$, $\overline{\{1\}}=\{2,3\}$.'
+      re: '\\overline'
+    - tex: 'A\oplus B'
+      nome: diferença simétrica
+      significado: 'O que está **só num** dos dois conjuntos (o que está nos dois não conta). Em lógica o mesmo símbolo é o "ou exclusivo".'
+      exemplo: '$\{1,2\}\oplus\{2,3\}=\{1,3\}$.'
+      re: '\\oplus'
+    - tex: '\mathcal P(A)'
+      nome: conjunto das partes de A
+      significado: 'O conjunto de **todos os subconjuntos** de $A$ (inclui $\emptyset$ e o próprio $A$).'
+      exemplo: '$\mathcal P(\{a,b\})=\{\emptyset,\{a\},\{b\},\{a,b\}\}$.'
+      re: '\\mathcal P'
+    - tex: '(a,b)'
+      nome: par ordenado
+      significado: 'Dois elementos **por ordem**: $(1,2)\neq(2,1)$. Ao contrário dos conjuntos, aqui a ordem importa.'
+      exemplo: '$(1,a)$ tem 1 em primeiro e $a$ em segundo.'
+      re: '\(\d,\s?\d\)|\(a,\s?b\)'
+    - tex: 'A\times B'
+      nome: produto cartesiano ("A vezes B")
+      significado: 'O conjunto de **todos os pares** $(a,b)$ com o 1.º de $A$ e o 2.º de $B$.'
+      exemplo: '$\{1,2\}\times\{x\}=\{(1,x),(2,x)\}$.'
+      re: '\\times'
+    - tex: 'A^2,\ A^n'
+      nome: A ao quadrado (como conjunto)
+      significado: '$A^2=A\times A$: pares de elementos de $A$. Não é "multiplicar números".'
+      exemplo: '$\{0,1\}^2=\{(0,0),(0,1),(1,0),(1,1)\}$.'
+      re: 'A\^2|A\^n'
+    - tex: '|A|'
+      nome: cardinal de A
+      significado: '**Quantos elementos** tem o conjunto. Também se escreve $\mathrm{card}(A)$.'
+      exemplo: '$|\{a,b,c\}|=3$.'
+      re: '\|[A-Z]'
+    - tex: '\dot\cup'
+      nome: união disjunta
+      significado: 'Uma união em que as partes não têm elementos em comum.'
+      exemplo: '$U=A_1\,\dot\cup\,A_2$.'
+      re: '\\dot\\cup'
+    - tex: '\bigcup_{i\in I}A_i'
+      nome: união de todos os A_i
+      significado: 'Juntar muitos conjuntos de uma vez: $A_1\cup A_2\cup\dots$'
+      exemplo: '$\bigcup_{i=1}^3A_i=A_1\cup A_2\cup A_3$.'
+      re: '\\bigcup'
+    - tex: '\{A_i\}_{i\in I}'
+      nome: família de conjuntos
+      significado: 'Uma coleção de conjuntos com nomes $A_1, A_2, \dots$ ($i$ é só um número de etiqueta).'
+      exemplo: '$\{A_1,A_2,A_3\}$.'
+      re: '_\{i\\in I\}'
+
+- grupo: Números
+  itens:
+    - tex: '\mathbb N'
+      nome: naturais
+      significado: '$\{0,1,2,3,\dots\}$. Atenção: nos slides do professor **o 0 conta**.'
+      exemplo: '$0\in\mathbb N$.'
+      re: '\\mathbb ?\{?N|\\N'
+    - tex: '\mathbb Z'
+      nome: inteiros
+      significado: '$\{\dots,-2,-1,0,1,2,\dots\}$: os naturais e os negativos.'
+      exemplo: '$-7\in\mathbb Z$.'
+      re: '\\mathbb ?\{?Z'
+    - tex: '\mathbb Q'
+      nome: racionais
+      significado: 'Números que se escrevem como fração $\frac ab$ de inteiros ($b\neq0$).'
+      exemplo: '$\frac12\in\mathbb Q$, $\sqrt2\notin\mathbb Q$.'
+      re: '\\mathbb ?\{?Q'
+    - tex: '\mathbb R'
+      nome: reais
+      significado: 'Todos os números da reta (incluindo $\sqrt2$, $\pi$…).'
+      exemplo: '$\sqrt2\in\mathbb R$.'
+      re: '\\mathbb ?\{?R'
+    - tex: 'm\mid n'
+      nome: m divide n
+      significado: '$n$ é um múltiplo de $m$ (a divisão $n/m$ dá certa, sem resto). **Não é** uma divisão, é uma afirmação V/F.'
+      exemplo: '$3\mid12$ é verdade; $5\mid12$ é falso.'
+      re: '\\mid'
+    - tex: '\nmid'
+      nome: não divide
+      significado: 'A divisão deixa resto.'
+      exemplo: '$5\nmid12$.'
+      re: '\\nmid'
+    - tex: 'a\equiv b\pmod m'
+      nome: a é congruente com b módulo m
+      significado: '$a$ e $b$ deixam o **mesmo resto** na divisão por $m$ (ou seja, $m$ divide $a-b$).'
+      exemplo: '$17\equiv2\pmod5$ porque ambos deixam resto 2.'
+      re: '\\pmod|\\bmod|\(mod'
+    - tex: 'a\bmod m'
+      nome: a módulo m (resto)
+      significado: 'O **resto** da divisão de $a$ por $m$. Está sempre entre $0$ e $m-1$.'
+      exemplo: '$17\bmod5=2$; $-7\bmod3=2$.'
+      re: '\\bmod'
+    - tex: '\lfloor x\rfloor'
+      nome: parte inteira de x
+      significado: 'Arredondar **para baixo**.'
+      exemplo: '$\lfloor100/3\rfloor=33$.'
+      re: '\\lfloor'
+    - tex: '\neq'
+      nome: diferente de
+      significado: 'Não é igual.'
+      exemplo: '$2\neq3$.'
+      re: '\\neq'
+    - tex: '\le,\ \ge'
+      nome: menor ou igual / maior ou igual
+      significado: '$a\le b$: $a$ é menor que $b$ ou igual a $b$.'
+      exemplo: '$3\le3$ é verdade.'
+      re: '\\le(?![a-z])|\\ge(?![a-z])'
+    - tex: '\dots'
+      nome: e assim por diante
+      significado: 'Continua com o mesmo padrão.'
+      exemplo: '$1,2,\dots,9$ = $1,2,3,4,5,6,7,8,9$.'
+      re: '\\dots|\\ldots|\\cdots'
+
+- grupo: Relações
+  itens:
+    - tex: 'aRb'
+      nome: a está relacionado com b
+      significado: 'O par $(a,b)$ está na relação $R$. É o mesmo que escrever $(a,b)\in R$.'
+      exemplo: 'Se $R$ é "menor que", $1R2$ quer dizer $1<2$.'
+      re: '[a-z]R[a-z]'
+    - tex: 'M_R'
+      nome: matriz da relação R
+      significado: 'Uma tabela de 0 e 1: na linha $i$, coluna $j$ está **1** se $(a_i,b_j)\in R$.'
+      exemplo: 'Linha = 1.º elemento do par; coluna = 2.º.'
+      re: 'M_'
+    - tex: 'm_{ij}'
+      nome: entrada (i, j) da matriz
+      significado: 'O número que está na linha $i$ e coluna $j$.'
+      exemplo: '$m_{12}$ = linha 1, coluna 2.'
+      re: 'm_\{ij\}|m_\{\d'
+    - tex: 'R^{-1}'
+      nome: relação inversa
+      significado: 'Inverter todos os pares: $(a,b)$ passa a $(b,a)$.'
+      exemplo: '$\{(1,2)\}^{-1}=\{(2,1)\}$.'
+      re: '\^\{-1\}'
+    - tex: 'S\circ R'
+      nome: S composta com R ("S depois de R")
+      significado: 'Primeiro aplica-se $R$, **depois** $S$: $(a,c)$ entra se existe $b$ com $aRb$ e $bSc$.'
+      exemplo: '$1\xrightarrow{R}2\xrightarrow{S}3$ dá $(1,3)\in S\circ R$.'
+      re: '\\circ'
+    - tex: '\odot'
+      nome: produto booleano
+      significado: 'Multiplicar matrizes de 0 e 1, mas com "e" ($\wedge$) em vez de vezes e "ou" ($\vee$) em vez de mais. Nunca dá 2.'
+      exemplo: '$M_{S\circ R}=M_R\odot M_S$.'
+      re: '\\odot'
+    - tex: 'R^n'
+      nome: R à potência n
+      significado: 'Compor $R$ consigo mesma $n$ vezes = caminhos de exatamente $n$ setas.'
+      exemplo: '$R^2=R\circ R$.'
+      re: 'R\^[n2-9\{]'
+    - tex: 'R^*'
+      nome: fecho transitivo de R
+      significado: 'Juntar $R, R^2, R^3,\dots$: todos os caminhos de qualquer comprimento.'
+      exemplo: '$R^*=R\cup R^2\cup\dots\cup R^n$.'
+      re: 'R\^\*'
+    - tex: '\triangle'
+      nome: diagonal
+      significado: 'Todos os laços: $\{(a,a): a\in A\}$.'
+      exemplo: 'Fecho reflexivo = $R\cup\triangle$.'
+      re: '\\triangle'
+    - tex: '[a]_R'
+      nome: classe de equivalência de a
+      significado: 'O "grupo" de todos os elementos relacionados com $a$.'
+      exemplo: 'Mod 3: $[1]=\{\dots,-2,1,4,7,\dots\}$.'
+      re: '\]_R|\$\[[0-9]'
+    - tex: 'a\preceq b'
+      nome: a precede b (ou é igual)
+      significado: 'Numa ordem parcial, "$a$ vem antes de $b$ ou é o próprio $b$". É o "$\le$" generalizado.'
+      exemplo: 'Com "divide": $2\preceq6$.'
+      re: '\\preceq'
+    - tex: 'a\prec b'
+      nome: a precede estritamente b
+      significado: '$a\preceq b$ e $a\neq b$ (o "$<$" generalizado).'
+      exemplo: '$2\prec6$ mas não $6\prec6$.'
+      re: '\\prec(?!eq)'
+
+- grupo: Lógica
+  itens:
+    - tex: 'P,\ Q,\ R'
+      nome: proposições
+      significado: 'Letras que representam frases que são verdadeiras ou falsas.'
+      exemplo: '$P$: "está a chover".'
+      re: '\\neg P|P\\wedge|P\\vee|P\\to'
+    - tex: '\mathbf V,\ \mathbf F'
+      nome: verdadeiro, falso
+      significado: 'Os dois valores possíveis de uma proposição.'
+      exemplo: '$1+1=2$ é V.'
+      re: '\\mathbf ?\{?V|\\mathbf ?\{?F'
+    - tex: '\neg P'
+      nome: não P (negação)
+      significado: 'Troca o valor: se $P$ é V, $\neg P$ é F, e ao contrário. Também se escreve $\sim P$.'
+      exemplo: '$P$: "chove" → $\neg P$: "não chove".'
+      re: '\\neg|\\sim'
+    - tex: 'P\wedge Q'
+      nome: P e Q (conjunção)
+      significado: 'Só é V se os **dois** forem V. Lembra-te: $\wedge$ parece um "A" de "Ambos".'
+      exemplo: 'V $\wedge$ F = F.'
+      re: '\\wedge|\\land'
+    - tex: 'P\vee Q'
+      nome: P ou Q (disjunção)
+      significado: 'É V se **pelo menos um** for V (pode ser os dois). $\vee$ parece um "v" de "vel" (ou, em latim).'
+      exemplo: 'V $\vee$ F = V.'
+      re: '\\vee|\\lor'
+    - tex: 'P\to Q'
+      nome: se P então Q (implicação)
+      significado: 'Uma promessa: só é **F** quando $P$ é V e $Q$ é F. Se $P$ é F, é sempre V.'
+      exemplo: '"Se chover, levo guarda-chuva."'
+      re: '\\to(?![a-z])|\\rightarrow'
+    - tex: 'P\leftrightarrow Q'
+      nome: P se e só se Q (bicondicional)
+      significado: 'É V quando $P$ e $Q$ têm o **mesmo** valor.'
+      exemplo: 'V $\leftrightarrow$ V = V; V $\leftrightarrow$ F = F.'
+      re: '\\leftrightarrow'
+    - tex: 'P\oplus Q'
+      nome: ou P ou Q (ou exclusivo, XOR)
+      significado: 'É V quando **exatamente um** é V.'
+      exemplo: 'V $\oplus$ V = F.'
+      re: '\\oplus'
+    - tex: 'A\equiv B'
+      nome: A é equivalente a B
+      significado: 'Em lógica: as duas fórmulas dão **sempre** o mesmo valor. (Em números, o mesmo símbolo quer dizer "congruente módulo m".)'
+      exemplo: '$P\to Q\equiv\neg P\vee Q$.'
+      re: '\\equiv'
+    - tex: 'P_1,\dots,P_n\vdash Q'
+      nome: de P1, …, Pn conclui-se Q
+      significado: 'Das premissas (à esquerda) deduz-se a conclusão (à direita).'
+      exemplo: '$P\to Q,\ P\vdash Q$ (Modus Ponens).'
+      re: '\\vdash'
+    - tex: '\therefore'
+      nome: portanto
+      significado: 'Anuncia a conclusão de uma argumentação.'
+      exemplo: '$\therefore Q$ = "portanto, Q".'
+      re: '\\therefore'
+    - tex: 'I[H]'
+      nome: valor de H na interpretação I
+      significado: 'Uma interpretação $I$ é uma escolha de V/F para cada letra; $I[H]$ é o valor que a fórmula $H$ dá com essa escolha.'
+      exemplo: 'Se $I[P]=V$ e $I[Q]=F$, então $I[P\wedge Q]=F$.'
+      re: 'I\['
+    - tex: '\langle x\leftarrow d\rangle I'
+      nome: I com x a valer d
+      significado: 'A mesma interpretação, mas a substituir $x$ pelo objeto $d$.'
+      exemplo: 'Testar a fórmula para $x=3$.'
+      re: '\\langle'
+
+    - tex: 'p\ \text{nand}\ q'
+      nome: p nand q ("não e")
+      significado: 'Abreviatura de $\neg(p\wedge q)$: só é F quando os dois são V.'
+      exemplo: '$p\ \text{nand}\ p\equiv\neg p$.'
+      re: '\\text\{nand\}'
+    - tex: 'p\ \text{nor}\ q'
+      nome: p nor q ("não ou")
+      significado: 'Abreviatura de $\neg(p\vee q)$: só é V quando os dois são F.'
+      exemplo: '$p\ \text{nor}\ p\equiv\neg p$.'
+      re: '\\text\{nor\}'
+    - tex: '\text{FNC},\ \text{FND}'
+      nome: forma normal conjuntiva / disjuntiva
+      significado: 'FNC = "E de OUs" de literais; FND = "OU de Es" de literais.'
+      exemplo: 'FNC: $(p\vee q)\wedge\neg r$. FND: $(p\wedge q)\vee\neg r$.'
+      re: 'FNC|FND|normal conjuntiva|normal disjuntiva'
+
+- grupo: Quantificadores e provas
+  itens:
+    - tex: '\forall x'
+      nome: para todo o x
+      significado: 'A afirmação tem de ser verdade para **todos** os valores. Basta um contraexemplo para ser falsa.'
+      exemplo: '$(\forall x\in\mathbb N)\ x\ge0$.'
+      re: '\\forall'
+    - tex: '\exists x'
+      nome: existe um x
+      significado: 'Há **pelo menos um** valor que serve. Basta um exemplo para ser verdadeira.'
+      exemplo: '$(\exists x\in\mathbb N)\ x>5$.'
+      re: '\\exists'
+    - tex: '\nexists'
+      nome: não existe
+      significado: 'Nenhum valor serve.'
+      exemplo: '$\nexists x\in\mathbb N:\ x<0$.'
+      re: '\\nexists'
+    - tex: '\Rightarrow'
+      nome: implica / logo
+      significado: 'Num raciocínio: "daqui segue-se que".'
+      exemplo: '$n=2k\Rightarrow n^2=4k^2$.'
+      re: '\\Rightarrow|\\implies'
+    - tex: '\iff\ \ \Leftrightarrow'
+      nome: se e só se
+      significado: 'As duas afirmações dizem o mesmo (cada uma implica a outra). Usa-se nas definições.'
+      exemplo: '$A=B\iff A\subseteq B\wedge B\subseteq A$.'
+      re: '\\iff|\\Leftrightarrow'
+    - tex: 'n=2k,\ n=2k+1'
+      nome: n é par / n é ímpar
+      significado: 'A forma de **escrever** que um número é par ou ímpar numa prova ($k$ é um inteiro qualquer).'
+      exemplo: '$6=2\cdot3$ (par), $7=2\cdot3+1$ (ímpar).'
+      re: '2k\+1|=2k'
+    - tex: 'P(n)'
+      nome: P de n
+      significado: 'Uma afirmação que depende de um número $n$ (na indução).'
+      exemplo: '$P(n)$: "$1+\dots+n=\frac{n(n+1)}2$".'
+      re: 'P\(n'
+    - tex: '\sum_{i=1}^n'
+      nome: somatório
+      significado: 'Soma de muitos termos: $\sum_{i=1}^n i=1+2+\dots+n$.'
+      exemplo: '$\sum_{i=1}^3 i^2=1+4+9$.'
+      re: '\\sum'
+    - tex: '\blacksquare'
+      nome: fim da prova
+      significado: 'Quadradinho que diz "está demonstrado" (c.q.d.).'
+      exemplo: '… logo $n^2$ é ímpar. $\blacksquare$'
+      re: '\\blacksquare'
+
+- grupo: Palavras
+  itens:
+    - nome: elemento
+      significado: 'Uma "coisa" que está dentro de um conjunto.'
+      exemplo: '3 é elemento de $\{1,2,3\}$.'
+    - nome: cardinalidade
+      significado: 'O número de elementos de um conjunto, $|A|$.'
+      exemplo: '$|\{a,b\}|=2$.'
+    - nome: partição
+      significado: 'Cortar um conjunto em "fatias": nenhuma vazia, sem se sobreporem, e que juntas dão tudo.'
+      exemplo: '$\{\{1,3\},\{2\}\}$ é partição de $\{1,2,3\}$.'
+    - nome: disjuntos
+      significado: 'Conjuntos sem nenhum elemento em comum ($A\cap B=\emptyset$).'
+      exemplo: '$\{1\}$ e $\{2\}$.'
+    - nome: relação binária
+      significado: 'Uma lista de pares $(a,b)$ que dizem quem está ligado a quem.'
+      exemplo: '"menor que" em $\{1,2\}$: $\{(1,2)\}$.'
+    - nome: laço
+      significado: 'Um par $(a,a)$: no diagrama de setas é uma seta de um ponto para ele próprio.'
+      exemplo: '$(2,2)$.'
+    - nome: reflexiva
+      significado: 'Todos os elementos estão relacionados consigo próprios (tem todos os laços).'
+      exemplo: '$\le$: $a\le a$.'
+    - nome: simétrica
+      significado: 'Se $a$ está ligado a $b$, então $b$ está ligado a $a$ (toda a seta tem volta).'
+      exemplo: '"ser irmão de".'
+    - nome: antissimétrica
+      significado: 'Nunca há ida-e-volta entre dois elementos **diferentes**.'
+      exemplo: '$\le$: se $a\le b$ e $b\le a$, então $a=b$.'
+    - nome: transitiva
+      significado: 'Se $a\to b$ e $b\to c$, então $a\to c$ (todo o caminho de 2 setas tem atalho).'
+      exemplo: '$<$: $1<2$ e $2<3$ dão $1<3$.'
+    - nome: fecho
+      significado: 'Acrescentar o **mínimo** de pares para a relação ganhar uma propriedade.'
+      exemplo: 'Fecho reflexivo = pôr os laços que faltam.'
+    - nome: maximal / minimal
+      significado: 'Maximal: não há nada **acima** dele. Minimal: não há nada **abaixo**.'
+      exemplo: 'No Hasse: os pontos do topo / da base.'
+    - nome: máximo / mínimo
+      significado: 'Máximo: está acima de **todos**. Mínimo: está abaixo de **todos**. Pode não existir.'
+      exemplo: 'Em $(\{1,2,3\},\mid)$ o mínimo é 1 e não há máximo.'
+    - nome: majorante / minorante
+      significado: 'Elemento que está acima (abaixo) de **todos** os de um subconjunto $B$.'
+      exemplo: 'Em divisibilidade, 6 é majorante de $\{2,3\}$.'
+    - nome: proposição
+      significado: 'Frase que é verdadeira ou falsa (não as duas).'
+      exemplo: '"2 é par" sim; "fecha a porta" não.'
+    - nome: tabela de verdade
+      significado: 'Tabela que mostra o valor da fórmula para **todas** as combinações de V/F.'
+      exemplo: '2 letras → 4 linhas; 3 letras → 8 linhas.'
+    - nome: tautologia / contradição / contingência
+      significado: 'Sempre V / sempre F / às vezes V e às vezes F.'
+      exemplo: '$P\vee\neg P$ é tautologia.'
+    - nome: premissa / conclusão
+      significado: 'Premissas são o que é dado; a conclusão é o que se quer deduzir.'
+      exemplo: 'Premissas: $P\to Q$, $P$. Conclusão: $Q$.'
+    - nome: argumentação válida
+      significado: 'Se as premissas forem todas V, a conclusão é obrigatoriamente V.'
+      exemplo: 'Modus Ponens é válido.'
+    - nome: falácia
+      significado: 'Um raciocínio que **parece** válido mas não é.'
+      exemplo: 'De $P\to Q$ e $Q$ concluir $P$.'
+    - nome: contraexemplo
+      significado: 'Um caso concreto que mostra que uma afirmação "para todos" é falsa.'
+      exemplo: '"Todos os primos são ímpares": contraexemplo 2.'
+    - nome: recíproca / contrarrecíproca
+      significado: 'De $P\to Q$: a recíproca é $Q\to P$ (não é equivalente); a contrarrecíproca é $\neg Q\to\neg P$ (é equivalente).'
+      exemplo: '"Se chove, molho-me" ≡ "se não me molho, não chove".'
+    - nome: hipótese / tese
+      significado: 'Hipótese: o que se assume. Tese: o que se quer provar.'
+      exemplo: 'Em "se $n$ é ímpar então $n^2$ é ímpar": hipótese "$n$ ímpar", tese "$n^2$ ímpar".'
+    - nome: H.I. (hipótese de indução)
+      significado: 'Na indução: supor que a fórmula é verdade para $n$ para provar para $n+1$.'
+      exemplo: 'Ver tema 12.'
+    - nome: supremo / ínfimo
+      significado: 'Supremo: o menor dos majorantes. Ínfimo: o maior dos minorantes. Podem não existir.'
+      exemplo: 'Em $(\{1,2,3,6\},\mid)$, o supremo de $\{2,3\}$ é 6.'
+    - nome: árvore semântica
+      significado: 'Árvore em que cada ramo fixa o valor de uma letra; as folhas dizem o valor da fórmula.'
+      exemplo: 'Ver tema 13.'
+    - nome: satisfazível
+      significado: 'Uma fórmula que é V em pelo menos uma interpretação.'
+      exemplo: '$p\wedge q$ é satisfazível ($p=q=$V).'
+    - nome: subfórmula
+      significado: 'Um "pedaço" da fórmula que respeita os parênteses (inclui as letras e a própria fórmula).'
+      exemplo: '$b\to c$ é subfórmula de $a\to(b\to c)$; $a\to b$ não é.'
+    - nome: conjunto completo de conectivos
+      significado: 'Conjunto de conectivos com que se consegue escrever qualquer fórmula.'
+      exemplo: '$\{\neg,\vee\}$, $\{\neg,\wedge\}$, $\{\text{nand}\}$.'
+    - nome: interpretação
+      significado: 'Uma escolha de valores V/F para as letras (e de um universo para $\forall$, $\exists$).'
+      exemplo: '$I[P]=V$, $I[Q]=F$.'

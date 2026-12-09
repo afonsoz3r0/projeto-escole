@@ -1,0 +1,775 @@
+# Zona Frequência: provas anteriores resolvidas + simulação nova.
+# Fontes: materia/frequencias/ (1.os testes de 2022/23, 2023/24 e 2024/25).
+# As resoluções foram feitas por nós (não são as oficiais) e as contas foram verificadas em scripts/verify.py.
+
+exame:
+  titulo: '1.ª Frequência de Matemática Discreta I'
+  data: '2026-11-18'
+  duracao: '1h00 a 1h15 (+15 min de tolerância)'
+  regras:
+    - 'Sem calculadora nem dispositivos eletrónicos.'
+    - 'Podes consultar o **formulário** (o mesmo que tens na página Formulário).'
+    - 'Tens de **justificar** todas as respostas: um V/F sem justificação vale pouco.'
+    - 'Matéria: conjuntos, cardinalidade, relações, ordens/Hasse, lógica, **demonstrações e indução**. Contagem, Boole e aritmética ficam para o 2.º teste (janeiro).'
+
+analise:
+  - tipo: 'Lógica'
+    media: 7.6
+    saiu: '3 em 3'
+    detalhe: 'Interpretação $I[H]$ com uma pista, **árvore semântica** e classificação, **FNC/FND**, prova com **regras de inferência** ($H_3, z\vdash\neg y$) e **conectivos completos** ($\{\neg,\vee\}$, nand).'
+    temas: [formas-normais, inferencia, tautologias, semantica]
+    receita: 'É a pergunta que vale mais. Treina a prova com regras de inferência até a fazeres de olhos fechados (a árvore semântica e a FNC não saem nesta frequência).'
+  - tipo: 'Relações'
+    media: 6.6
+    saiu: '3 em 3'
+    detalhe: 'Uma relação em $\mathbb Z$ dada por uma condição ($ab\le0$, $a+b<0$, $|a+b|>2$): **classificar** (R, S, AS, T); a mesma condição num conjunto pequeno: **fechos**; e uma **composição com matrizes** com inversa, potência e interseção.'
+    temas: [relacoes, composicao, equivalencia]
+    receita: 'Para classificar em $\mathbb Z$: um contraexemplo com números pequenos (0, 1, −1) para cada "não". Na composição, escreve as matrizes por ordem e lembra-te: $M_{S\circ R}=M_R\odot M_S$.'
+  - tipo: 'Ordens e Hasse'
+    media: 3.25
+    saiu: '3 em 3'
+    detalhe: 'Desenhar o **Hasse** (de conjuntos com $\subseteq$ ou números com "divide") e indicar máximo, mínimo, maximais, minimais, **supremo**, **ínfimo**, majorantes, minorantes e uma ordenação topológica.'
+    temas: [ordens]
+    receita: 'Organiza por níveis (tamanho do conjunto ou "quantos divisores"). Supremo = menor dos majorantes; ínfimo = maior dos minorantes.'
+  - tipo: 'Demonstrações e indução'
+    media: 0
+    saiu: '0 em 3 (novo este ano)'
+    detalhe: 'Não saiu nas três frequências antigas, mas **este ano entra**. Espera uma prova curta (directa, contraposição ou absurdo) e/ou uma **indução da fórmula de uma soma**.'
+    temas: [demonstracoes, inducao]
+    receita: 'Escreve sempre a estrutura: na contraposição "$\neg Q\to\neg P$"; na indução **Base**, **HI** e **Passo**. A estrutura sozinha já vale pontos.'
+  - tipo: 'Cardinalidade'
+    media: 1.33
+    saiu: '3 em 3'
+    detalhe: 'Contas com $card(A\cup B)$, $card(A\setminus B)$, $card(A\times B)$, $card(\mathcal P(X))=2^{card(X)}$.'
+    temas: [cardinalidade]
+    receita: 'Faz um Venn com as zonas: só $A$, meio, só $B$. Depois aplica as fórmulas do formulário.'
+  - tipo: 'Conjuntos'
+    media: 1.25
+    saiu: '3 em 3'
+    detalhe: 'Provar uma igualdade "recorrendo às definições" ou mostrar que é falsa com um contraexemplo (muitas vezes com $\oplus$).'
+    temas: [conjuntos]
+    receita: 'Se for verdadeira: cadeia de equivalências com $x\in\dots$. Se desconfiares que é falsa: experimenta conjuntos pequenos ($\{1\}$, $\emptyset$).'
+
+provas:
+  # ======================================================================
+  - id: t1-2425
+    titulo: '1.ª Frequência 2024/25'
+    data: '13/11/2024'
+    duracao: '1h00'
+    oficial: true
+    questoes:
+      - n: '1'
+        contexto: 'Sejam os conjuntos $X$, $Y$ e $Z$. Indique, justificando, o valor lógico das seguintes afirmações:'
+        alineas:
+          - n: 'a'
+            cot: 1.0
+            tema: conjuntos
+            enunciado: '$X\oplus(Y\cup Z)=(X\oplus Y)\cup(X\oplus Z)$'
+            dica: 'Experimenta $X=Y=\{1\}$ e $Z=\emptyset$.'
+            resolucao:
+              - 'Desconfiamos que é falsa: procuramos um contraexemplo com conjuntos pequenos.'
+              - 'Seja $X=\{1\}$, $Y=\{1\}$, $Z=\emptyset$. Lado esquerdo: $X\oplus(Y\cup Z)=\{1\}\oplus\{1\}=\emptyset$.'
+              - 'Lado direito: $(X\oplus Y)\cup(X\oplus Z)=\emptyset\cup(\{1\}\oplus\emptyset)=\emptyset\cup\{1\}=\{1\}$.'
+              - 'Como $\emptyset\neq\{1\}$, a igualdade não é válida em geral.'
+            resposta: '**Falsa** (contraexemplo $X=Y=\{1\}$, $Z=\emptyset$).'
+            value: {X: [1], Y: [1], Z: []}
+          - n: 'b'
+            cot: 1.5
+            tema: cardinalidade
+            enunciado: 'Se $card(X)=card(Y)=4$ e $card(X\setminus Y)=1$, então $card(\mathcal P(X)\times(X\cup Y))=90$.'
+            dica: 'Calcula primeiro $card(X\cap Y)$ e depois $card(X\cup Y)$.'
+            resolucao:
+              - '$card(X\cap Y)=card(X)-card(X\setminus Y)=4-1=3$.'
+              - '$card(X\cup Y)=card(X)+card(Y)-card(X\cap Y)=4+4-3=5$.'
+              - '$card(\mathcal P(X))=2^{card(X)}=2^4=16$.'
+              - '$card(\mathcal P(X)\times(X\cup Y))=16\times5=80\neq90$.'
+            resposta: '**Falsa**: dá 80.'
+            value: 80
+      - n: '2'
+        contexto: 'Considere a relação $S=\{(a,b)\in\mathbb Z^2: a\cdot b\le0\}$, e as relações $T$ e $S_1$ definidas em $A=\{-3,-1,0,2\}$, onde $T=\{(-3,-3),(-3,-1),(-3,0),(-1,-1),(0,2)\}$ e $S_1$ é dada pela expressão da relação $S$.'
+        alineas:
+          - n: 'a'
+            cot: 2.0
+            tema: relacoes
+            enunciado: 'Classifique $S$ quanto à reflexividade, simetria, antissimetria e transitividade.'
+            dica: 'Para cada "não", procura um contraexemplo com $0$, $1$ e $-1$.'
+            resolucao:
+              - '**Não é reflexiva**: $(1,1)\notin S$ porque $1\cdot1=1>0$.'
+              - '**É simétrica**: se $ab\le0$ então $ba=ab\le0$, logo $(b,a)\in S$.'
+              - '**Não é antissimétrica**: $(1,-1)\in S$ e $(-1,1)\in S$ (produto $-1\le0$), mas $1\neq-1$.'
+              - '**Não é transitiva**: $(1,0)\in S$ e $(0,1)\in S$ (produto $0$), mas $(1,1)\notin S$.'
+            resposta: 'Só simétrica.'
+            value: [false, true, false, false]
+          - n: 'b'
+            cot: 1.5
+            tema: composicao
+            enunciado: 'Determine o fecho reflexivo de $S_1$.'
+            dica: 'Escreve $S_1$ em extensão: o produto é $\le0$ quando um é $0$ ou têm sinais diferentes.'
+            resolucao:
+              - 'Pares com um zero: $(-3,0),(-1,0),(0,-3),(0,-1),(0,0),(0,2),(2,0)$.'
+              - 'Pares com sinais diferentes: $(-3,2),(2,-3),(-1,2),(2,-1)$.'
+              - '$S_1$ tem 11 pares. Para o fecho reflexivo juntamos os laços que faltam: $(-3,-3),(-1,-1),(2,2)$ ($(0,0)$ já lá está).'
+            resposta: '$S_1\cup\triangle=\{(-3,-3),(-3,0),(-3,2),(-1,-1),(-1,0),(-1,2),(0,-3),(0,-1),(0,0),(0,2),(2,-3),(2,-1),(2,0),(2,2)\}$ (14 pares).'
+            value: [[-3,-3],[-3,0],[-3,2],[-1,-1],[-1,0],[-1,2],[0,-3],[0,-1],[0,0],[0,2],[2,-3],[2,-1],[2,0],[2,2]]
+          - n: 'c'
+            cot: 3.0
+            tema: composicao
+            enunciado: 'Recorrendo à representação matricial, calcule $T\cap(S_1^2\circ T^{-1})$. Indique o resultado sob a forma de um conjunto de pares ordenados.'
+            dica: '$S_1^2\circ T^{-1}$: primeiro $T^{-1}$, depois $S_1^2$, logo $M=M_{T^{-1}}\odot M_{S_1^2}$. Ordem das linhas/colunas: $-3,-1,0,2$.'
+            resolucao:
+              - '$M_{S_1}=\begin{pmatrix}0&0&1&1\\0&0&1&1\\1&1&1&1\\1&1&1&0\end{pmatrix}$ e $M_{S_1^2}=M_{S_1}\odot M_{S_1}=\begin{pmatrix}1&1&1&1\\1&1&1&1\\1&1&1&1\\1&1&1&1\end{pmatrix}$ (todas as linhas de $S_1$ chegam ao $0$, e o $0$ chega a todos).'
+              - '$T^{-1}=\{(-3,-3),(-1,-3),(0,-3),(-1,-1),(2,0)\}$, $M_{T^{-1}}=\begin{pmatrix}1&0&0&0\\1&1&0&0\\1&0&0&0\\0&0&1&0\end{pmatrix}$.'
+              - '$M_{T^{-1}}\odot M_{S_1^2}$: cada linha de $M_{T^{-1}}$ tem pelo menos um 1 e $M_{S_1^2}$ é toda 1, logo o resultado é a matriz toda 1: $S_1^2\circ T^{-1}=A\times A$.'
+              - '$T\cap(A\times A)=T$.'
+            resposta: '$T\cap(S_1^2\circ T^{-1})=T=\{(-3,-3),(-3,-1),(-3,0),(-1,-1),(0,2)\}$.'
+            value: [[-3,-3],[-3,-1],[-3,0],[-1,-1],[0,2]]
+      - n: '3'
+        contexto: 'Considere o conjunto parcialmente ordenado $(B,\subseteq)$, com $B=\{\{1\},\{a\},\{x_0\},\{1,a\},\{a,x_0\},\{2,x_0\},\{2,a,x_0\},\{a,x_0,b\},\{1,2,x_0\},\{1,a,x_0,b\},\{1,a,x_0,b,2\}\}$.'
+        alineas:
+          - n: ''
+            cot: 3.0
+            tema: ordens
+            enunciado: 'Represente o diagrama de Hasse e determine o máximo, o mínimo, os maximais, os minimais e, caso existam, o supremo de $\{\{1,a\},\{a,x_0,b\}\}$ e os minorantes de $\{\{2,a,x_0\},\{1,a,x_0,b\}\}$.'
+            dica: 'Arruma por tamanho (1, 2, 3, 4 e 5 elementos) e liga cada conjunto aos que o contêm "logo a seguir".'
+            resolucao:
+              - 'Níveis: $\{1\},\{a\},\{x_0\}$ · $\{1,a\},\{a,x_0\},\{2,x_0\}$ · $\{a,x_0,b\},\{2,a,x_0\},\{1,2,x_0\}$ · $\{1,a,x_0,b\}$ · $\{1,a,x_0,b,2\}$.'
+              - 'Máximo: $\{1,a,x_0,b,2\}$ (contém todos). É também o único maximal.'
+              - 'Minimais: $\{1\},\{a\},\{x_0\}$. Não há mínimo (são 3 minimais e nenhum está contido nos outros).'
+              - 'Supremo de $\{\{1,a\},\{a,x_0,b\}\}$: majorantes = conjuntos que contêm $\{1,a,x_0,b\}$: $\{1,a,x_0,b\}$ e $\{1,a,x_0,b,2\}$. O menor é $\{1,a,x_0,b\}$.'
+              - 'Minorantes de $\{\{2,a,x_0\},\{1,a,x_0,b\}\}$: conjuntos de $B$ contidos em ambos, isto é, em $\{a,x_0\}$: $\{a\},\{x_0\},\{a,x_0\}$.'
+            solutionDiagram:
+              type: hasse
+              nodes:
+                - {id: '{1}', x: 12, y: 0}
+                - {id: '{a}', x: 50, y: 0}
+                - {id: '{x0}', x: 88, y: 0}
+                - {id: '{1,a}', x: 12, y: 25}
+                - {id: '{a,x0}', x: 50, y: 25}
+                - {id: '{2,x0}', x: 88, y: 25}
+                - {id: '{a,x0,b}', x: 25, y: 50}
+                - {id: '{2,a,x0}', x: 60, y: 50}
+                - {id: '{1,2,x0}', x: 92, y: 50}
+                - {id: '{1,a,x0,b}', x: 25, y: 75}
+                - {id: '{1,a,x0,b,2}', x: 60, y: 100}
+              edges: [['{1}','{1,a}'],['{1}','{1,2,x0}'],['{a}','{1,a}'],['{a}','{a,x0}'],['{x0}','{a,x0}'],['{x0}','{2,x0}'],['{1,a}','{1,a,x0,b}'],['{a,x0}','{2,a,x0}'],['{a,x0}','{a,x0,b}'],['{2,x0}','{2,a,x0}'],['{2,x0}','{1,2,x0}'],['{2,a,x0}','{1,a,x0,b,2}'],['{a,x0,b}','{1,a,x0,b}'],['{1,2,x0}','{1,a,x0,b,2}'],['{1,a,x0,b}','{1,a,x0,b,2}']]
+            resposta: 'Máximo $\{1,a,x_0,b,2\}$; sem mínimo; maximal $\{1,a,x_0,b,2\}$; minimais $\{1\},\{a\},\{x_0\}$; supremo $\{1,a,x_0,b\}$; minorantes $\{a\},\{x_0\},\{a,x_0\}$.'
+      - n: '4'
+        contexto: 'Considere as fórmulas $H_1=\neg y\wedge(z\to x)$, $H_2=(y\wedge\neg x)\vee\neg z$ e $H_3=(x\wedge\neg y)\leftrightarrow(z\vee\neg x)$.'
+        alineas:
+          - n: 'a'
+            cot: 0.5
+            tema: formas-normais
+            enunciado: 'Seja $I$ uma interpretação tal que $I[z\wedge y]=V$. O que pode concluir relativamente a $I[H_3]$?'
+            dica: '$I[z\wedge y]=V$ obriga a $I[z]=I[y]=V$.'
+            resolucao:
+              - '$I[z\wedge y]=V$ sse $I[z]=V$ e $I[y]=V$.'
+              - '$I[x\wedge\neg y]=F$, porque $I[\neg y]=F$.'
+              - '$I[z\vee\neg x]=V$, porque $I[z]=V$.'
+              - '$I[H_3]=I[F\leftrightarrow V]=F$, seja qual for $I[x]$.'
+            resposta: '$I[H_3]=F$.'
+            value: {expr: '(x & ~y) <-> (z | ~x)', fix: {z: true, y: true}, result: false}
+          - n: 'b'
+            cot: 1.5
+            tema: formas-normais
+            enunciado: 'Escreva $H_1$ na forma normal conjuntiva.'
+            dica: 'Só precisas de tirar a implicação.'
+            resolucao:
+              - '$H_1=\neg y\wedge(z\to x)\equiv\neg y\wedge(\neg z\vee x)$ (condicional: $P\to Q\equiv\neg P\vee Q$).'
+              - 'É uma conjunção de cláusulas (OUs de literais): está em FNC.'
+            resposta: '$H_1\equiv\neg y\wedge(\neg z\vee x)$'
+            value: ['~y & (z -> x)', '~y & (~z | x)']
+          - n: 'c'
+            cot: 2.0
+            tema: formas-normais
+            enunciado: 'Construa a árvore semântica de $H_4=H_1\wedge H_2$ e classifique-a quanto à sua natureza.'
+            dica: 'Começa por $y$: com $y=$V, $H_1$ é logo F.'
+            resolucao:
+              - '$y=$V: $\neg y=$F, logo $H_1=$F e $H_4=$F.'
+              - '$y=$F: $H_1=z\to x$, $H_2=\neg z$. Com $z=$V, $H_2=$F, logo $H_4=$F. Com $z=$F, $H_1=$V e $H_2=$V, logo $H_4=$V.'
+              - 'Há folhas V e F: $H_4$ é **satisfazível** (contingente), e $H_4\equiv\neg y\wedge\neg z$.'
+            solutionDiagram:
+              type: semtree
+              vars: [y, z, x]
+              expr: '(~y & (z -> x)) & ((y & ~x) | ~z)'
+              label: 'H_4'
+            resposta: 'Satisfazível (não é tautologia nem contradição).'
+            value: {expr: '(~y & (z -> x)) & ((y & ~x) | ~z)', class: K}
+          - n: 'd'
+            cot: 1.0
+            tema: inferencia
+            enunciado: 'Mostre, recorrendo às regras de inferência, que $H_3, z\vdash\neg y$.'
+            dica: 'Do $z$ tira $z\vee\neg x$ (adição) e usa a metade "$\leftarrow$" do bicondicional.'
+            resolucao:
+              - '1. $(x\wedge\neg y)\leftrightarrow(z\vee\neg x)$ (premissa)  2. $z$ (premissa)'
+              - '3. $(z\vee\neg x)\to(x\wedge\neg y)$ (de 1: $P\leftrightarrow Q\equiv(P\to Q)\wedge(Q\to P)$ e Simplificação)'
+              - '4. $z\vee\neg x$ (Adição, 2)'
+              - '5. $x\wedge\neg y$ (Modus Ponens, 3 e 4)'
+              - '6. $\neg y$ (Simplificação, 5) $\blacksquare$'
+            resposta: 'Adição → MP → Simplificação.'
+            value: {premissas: ['(x & ~y) <-> (z | ~x)', 'z'], conclusao: '~y'}
+      - n: '5'
+        contexto: 'Considere o conectivo nand definido por $(p\ \text{nand}\ q)\equiv\neg(p\wedge q)$.'
+        alineas:
+          - n: ''
+            cot: 3.0
+            tema: formas-normais
+            enunciado: 'Sabendo que o conjunto $\{\neg,\vee\}$ é completo, mostre que o conjunto $\{\text{nand}\}$ é completo.'
+            dica: 'Escreve $\neg p$ e $p\vee q$ só com nand.'
+            resolucao:
+              - '$p\ \text{nand}\ p\equiv\neg(p\wedge p)\equiv\neg p$ (idempotência).'
+              - '$p\vee q\equiv\neg(\neg p\wedge\neg q)$ (De Morgan e dupla negação) $\equiv(\neg p)\ \text{nand}\ (\neg q)\equiv(p\ \text{nand}\ p)\ \text{nand}\ (q\ \text{nand}\ q)$.'
+              - 'Como $\neg$ e $\vee$ se escrevem só com nand e $\{\neg,\vee\}$ é completo, $\{\text{nand}\}$ é completo. $\blacksquare$'
+            resposta: '$\neg p\equiv p\ \text{nand}\ p$; $p\vee q\equiv(p\ \text{nand}\ p)\ \text{nand}\ (q\ \text{nand}\ q)$.'
+            value: [['~p', '~(p & p)'], ['p | q', '~(~(p & p) & ~(q & q))']]
+
+  # ======================================================================
+  - id: t1-2324
+    titulo: '1.ª Frequência 2023/24'
+    data: '15/11/2023'
+    duracao: '1h15'
+    oficial: true
+    questoes:
+      - n: '1'
+        alineas:
+          - n: ''
+            cot: 1.5
+            tema: conjuntos
+            enunciado: 'Recorrendo às definições das operações sobre conjuntos, mostre que $A\setminus(B\cap C)=(A\setminus B)\cup(A\setminus C)$.'
+            dica: 'Começa com "$x\in A\setminus(B\cap C)\iff$" e usa De Morgan da lógica.'
+            resolucao:
+              - '$x\in A\setminus(B\cap C)\iff x\in A\wedge x\notin B\cap C$ (definição de diferença)'
+              - '$\iff x\in A\wedge\neg(x\in B\wedge x\in C)$ (definição de interseção)'
+              - '$\iff x\in A\wedge(x\notin B\vee x\notin C)$ (De Morgan)'
+              - '$\iff(x\in A\wedge x\notin B)\vee(x\in A\wedge x\notin C)$ (distributiva)'
+              - '$\iff x\in A\setminus B\vee x\in A\setminus C\iff x\in(A\setminus B)\cup(A\setminus C)$. $\blacksquare$'
+            resposta: 'Igualdade demonstrada.'
+      - n: '2'
+        alineas:
+          - n: ''
+            cot: 1.25
+            tema: cardinalidade
+            enunciado: 'Sabendo que $card(B\setminus A)=4$, $card(A\cup B)=11$ e $card(A\times B)=42$, o que pode concluir quanto a $card(A\cap B)$?'
+            dica: '$A\cup B$ é formado por $A$ e por $B\setminus A$, que não se tocam.'
+            resolucao:
+              - '$A\cup B=A\ \dot\cup\ (B\setminus A)$, logo $card(A)=11-4=7$.'
+              - '$card(A\times B)=card(A)\cdot card(B)\Rightarrow42=7\cdot card(B)\Rightarrow card(B)=6$.'
+              - '$card(A\cap B)=card(B)-card(B\setminus A)=6-4=2$.'
+            resposta: '$card(A\cap B)=2$.'
+            value: 2
+      - n: '3'
+        contexto: 'Sejam $T=\{(a,b)\in\mathbb Z^2: a+b<0\}$ e as relações $Q$ e $T_1$ definidas em $A=\{-2,-1,0,2\}$, onde $Q=\{(-2,-2),(-2,-1),(-2,0),(0,2),(-1,-1),(2,2)\}$ e $T_1$ é dada pela expressão da relação $T$.'
+        alineas:
+          - n: 'a'
+            cot: 2.25
+            tema: relacoes
+            enunciado: '$T$ é uma relação de ordem? Caso não o seja, indique que propriedades não são verificadas.'
+            dica: 'Ordem = reflexiva + antissimétrica + transitiva. Testa com $1$ e $-2$.'
+            resolucao:
+              - '**Não é reflexiva**: $(1,1)\notin T$ porque $1+1=2\not<0$.'
+              - '**Não é antissimétrica**: $(-1,-2)\in T$ e $(-2,-1)\in T$ (soma $-3$), mas $-1\neq-2$.'
+              - '**Não é transitiva**: $(1,-2)\in T$ e $(-2,1)\in T$ (soma $-1$), mas $(1,1)\notin T$.'
+              - 'Logo **não é uma relação de ordem** (falham as três propriedades; é simétrica, mas isso não interessa para ordem).'
+            resposta: 'Não é ordem: falham reflexividade, antissimetria e transitividade.'
+            value: {R: false, AS: false, T: false}
+          - n: 'b'
+            cot: 2.5
+            tema: composicao
+            enunciado: 'Recorrendo à representação matricial, calcule a relação $T_1\circ(Q^2\cap T_1)$.'
+            dica: 'Primeiro $Q^2=Q\circ Q$, depois $\cap T_1$, e no fim $M=M_{Q^2\cap T_1}\odot M_{T_1}$. Ordem: $-2,-1,0,2$.'
+            resolucao:
+              - '$T_1=\{(-2,-2),(-2,-1),(-2,0),(-1,-2),(-1,-1),(-1,0),(0,-2),(0,-1)\}$, $M_{T_1}=\begin{pmatrix}1&1&1&0\\1&1&1&0\\1&1&0&0\\0&0&0&0\end{pmatrix}$.'
+              - '$M_Q=\begin{pmatrix}1&1&1&0\\0&1&0&0\\0&0&0&1\\0&0&0&1\end{pmatrix}$, $M_{Q^2}=M_Q\odot M_Q=\begin{pmatrix}1&1&1&1\\0&1&0&0\\0&0&0&1\\0&0&0&1\end{pmatrix}$.'
+              - '$M_{Q^2\cap T_1}$ (E entrada a entrada) $=\begin{pmatrix}1&1&1&0\\0&1&0&0\\0&0&0&0\\0&0&0&0\end{pmatrix}$.'
+              - '$M_{Q^2\cap T_1}\odot M_{T_1}=\begin{pmatrix}1&1&1&0\\1&1&1&0\\0&0&0&0\\0&0&0&0\end{pmatrix}$.'
+            resposta: '$T_1\circ(Q^2\cap T_1)=\{(-2,-2),(-2,-1),(-2,0),(-1,-2),(-1,-1),(-1,0)\}$.'
+            value: [[-2,-2],[-2,-1],[-2,0],[-1,-2],[-1,-1],[-1,0]]
+          - n: 'c'
+            cot: 1.5
+            tema: composicao
+            enunciado: 'Determine o fecho transitivo de $Q$. O que se pode concluir quanto à transitividade da relação? Justifique.'
+            dica: 'Procura caminhos de 2 setas sem atalho: $-2\to0\to2$.'
+            resolucao:
+              - '$Q^2=Q\cup\{(-2,2)\}$ (vem de $(-2,0),(0,2)$). $Q^3$ não acrescenta nada novo.'
+              - '$Q^*=Q\cup Q^2\cup Q^3\cup Q^4=Q\cup\{(-2,2)\}$.'
+              - 'Como $Q^*\neq Q$ (falta $(-2,2)$ em $Q$), **$Q$ não é transitiva**: $(-2,0),(0,2)\in Q$ mas $(-2,2)\notin Q$.'
+            resposta: '$Q^*=\{(-2,-2),(-2,-1),(-2,0),(-2,2),(-1,-1),(0,2),(2,2)\}$; $Q$ não é transitiva.'
+            value: [[-2,-2],[-2,-1],[-2,0],[-2,2],[-1,-1],[0,2],[2,2]]
+      - n: '4'
+        contexto: 'Considere o conjunto parcialmente ordenado $(B,\mid)$, com $B=\{2,5,8,10,24,40,72,120,144,360\}$ e $x\mid y\iff x$ divide $y$.'
+        alineas:
+          - n: 'a'
+            cot: 2.75
+            tema: ordens
+            enunciado: 'Represente o diagrama de Hasse e determine o supremo de $\{8,10\}$, caso exista, e os minorantes de $\{24,40\}$.'
+            dica: 'Supremo com "divide" = o menor múltiplo comum que esteja em $B$; minorantes = divisores comuns que estejam em $B$.'
+            resolucao:
+              - 'Ligações diretas: $2-8$, $2-10$, $5-10$, $8-24$, $8-40$, $10-40$, $24-72$, $24-120$, $40-120$, $72-144$, $72-360$, $120-360$.'
+              - 'Majorantes de $\{8,10\}$: múltiplos de $\mathrm{m.m.c.}(8,10)=40$ em $B$: $40,120,360$. Supremo $=40$.'
+              - 'Minorantes de $\{24,40\}$: divisores de $\mathrm{m.d.c.}(24,40)=8$ em $B$: $2$ e $8$.'
+            solutionDiagram:
+              type: hasse
+              nodes:
+                - {id: '2', x: 30, y: 0}
+                - {id: '5', x: 75, y: 0}
+                - {id: '8', x: 20, y: 25}
+                - {id: '10', x: 65, y: 25}
+                - {id: '24', x: 20, y: 50}
+                - {id: '40', x: 65, y: 50}
+                - {id: '72', x: 25, y: 75}
+                - {id: '120', x: 70, y: 75}
+                - {id: '144', x: 8, y: 100}
+                - {id: '360', x: 55, y: 100}
+              edges: [['2','8'],['2','10'],['5','10'],['8','24'],['8','40'],['10','40'],['24','72'],['24','120'],['40','120'],['72','144'],['72','360'],['120','360']]
+            resposta: 'Supremo de $\{8,10\}$: $40$. Minorantes de $\{24,40\}$: $2$ e $8$.'
+            value: {sup: 40, minorantes: [2, 8]}
+          - n: 'b'
+            cot: 0.5
+            tema: ordens
+            enunciado: 'Indique uma possível ordenação topológica.'
+            dica: 'Tira sempre um minimal.'
+            resolucao:
+              - 'Minimais: $2,5$. Depois $8,10$; depois $24,40$; depois $72,120$; depois $144,360$.'
+            resposta: '$2,5,8,10,24,40,72,120,144,360$'
+            value: [2, 5, 8, 10, 24, 40, 72, 120, 144, 360]
+      - n: '5'
+        contexto: 'Dadas as fórmulas $H_1=(p\to q)\wedge\neg r$, $H_2=\neg p\vee(r\wedge\neg q)$ e $H_3=(p\vee\neg q)\leftrightarrow(q\wedge\neg r)$.'
+        alineas:
+          - n: 'a'
+            cot: 2.0
+            tema: formas-normais
+            enunciado: 'Escreva $H_3$ usando os conectivos do conjunto $\{\neg,\vee\}$.'
+            dica: '$A\leftrightarrow B\equiv(\neg A\vee B)\wedge(\neg B\vee A)$ e $X\wedge Y\equiv\neg(\neg X\vee\neg Y)$.'
+            resolucao:
+              - '$q\wedge\neg r\equiv\neg(\neg q\vee r)$.'
+              - '$H_3\equiv\big(\neg(p\vee\neg q)\vee\neg(\neg q\vee r)\big)\wedge\big((\neg q\vee r)\vee(p\vee\neg q)\big)$.'
+              - 'Trocando o $\wedge$ do meio: $H_3\equiv\neg\Big(\neg\big(\neg(p\vee\neg q)\vee\neg(\neg q\vee r)\big)\vee\neg\big((\neg q\vee r)\vee(p\vee\neg q)\big)\Big)$.'
+            resposta: '$\neg\Big(\neg\big(\neg(p\vee\neg q)\vee\neg(\neg q\vee r)\big)\vee\neg\big((\neg q\vee r)\vee(p\vee\neg q)\big)\Big)$'
+            value: ['(p | ~q) <-> (q & ~r)', '~(~(~(p | ~q) | ~(~q | r)) | ~((~q | r) | (p | ~q)))']
+          - n: 'b'
+            cot: 2.0
+            tema: formas-normais
+            enunciado: 'Represente $H_2$ na forma normal disjuntiva.'
+            dica: 'Olha bem: já é um OU de Es?'
+            resolucao:
+              - '$H_2=\neg p\vee(r\wedge\neg q)$ é uma disjunção de duas conjunções de literais ($\neg p$ e $r\wedge\neg q$).'
+              - 'Já está em FND. (Pela tabela daria $(\neg p\wedge q\wedge r)\vee\dots$, mais comprido mas equivalente.)'
+            resposta: '$H_2=\neg p\vee(r\wedge\neg q)$'
+          - n: 'c'
+            cot: 2.25
+            tema: formas-normais
+            enunciado: 'Construa a árvore semântica de $H_4=H_1\wedge H_2$ e classifique-a quanto à sua natureza.'
+            dica: 'Começa por $r$.'
+            resolucao:
+              - '$r=$V: $\neg r=$F, $H_1=$F, logo $H_4=$F.'
+              - '$r=$F: $H_1=p\to q$ e $H_2=\neg p$. Com $p=$V: $H_2=$F. Com $p=$F: $H_1=$V, $H_2=$V, $H_4=$V.'
+              - 'Folhas V e F: **satisfazível**. $H_4\equiv\neg p\wedge\neg r$.'
+            solutionDiagram:
+              type: semtree
+              vars: [r, p, q]
+              expr: '((p -> q) & ~r) & (~p | (r & ~q))'
+              label: 'H_4'
+            resposta: 'Satisfazível (contingente).'
+            value: {expr: '((p -> q) & ~r) & (~p | (r & ~q))', class: K}
+          - n: 'd'
+            cot: 1.5
+            tema: inferencia
+            enunciado: 'Mostre que $p, H_3\vdash p\wedge\neg r$.'
+            dica: 'De $p$ tira $p\vee\neg q$ (adição) e usa o bicondicional.'
+            resolucao:
+              - '1. $p$ (prem.)  2. $(p\vee\neg q)\leftrightarrow(q\wedge\neg r)$ (prem.)'
+              - '3. $(p\vee\neg q)\to(q\wedge\neg r)$ (de 2, bicondicional e Simplificação)'
+              - '4. $p\vee\neg q$ (Adição, 1)  5. $q\wedge\neg r$ (MP 3, 4)'
+              - '6. $\neg r$ (Simplificação, 5)  7. $p\wedge\neg r$ (Conjunção 1, 6) $\blacksquare$'
+            resposta: 'Adição → MP → Simplificação → Conjunção.'
+            value: {premissas: ['p', '(p | ~q) <-> (q & ~r)'], conclusao: 'p & ~r'}
+
+  # ======================================================================
+  - id: t1-2223
+    titulo: '1.º Teste 2022/23'
+    data: '16/11/2022'
+    duracao: '1h15'
+    oficial: true
+    somaCot: 19.5
+    aviso: 'No enunciado original a pergunta 1 diz "7 valores", mas as alíneas somam 6,5. Usamos as cotações das alíneas e convertemos a nota para 20.'
+    questoes:
+      - n: '1'
+        contexto: 'Considere as fórmulas $H_1=(a\to(b\to c))\leftrightarrow((a\wedge b)\to c)$, $H_2=(\neg a\wedge b)\vee(a\vee b)$ e $H_3=a\to((\neg b\wedge a)\leftrightarrow c)$.'
+        alineas:
+          - n: '1.1'
+            cot: 0.75
+            tema: formas-normais
+            enunciado: 'Indique, justificando, o valor lógico de $I[p\to q]$, sabendo que $p$: "$(c\leftrightarrow(\neg b\wedge a))$ é equivalente a $(c\leftrightarrow\neg b\wedge a)$" e $q$: "$a\to b$ é uma subfórmula bem formada de $H_1$".'
+            dica: 'Precedência: $\wedge$ liga antes de $\leftrightarrow$. E lista as subfórmulas de $H_1$.'
+            resolucao:
+              - 'Pela precedência ($\wedge$ antes de $\leftrightarrow$), $c\leftrightarrow\neg b\wedge a$ lê-se $c\leftrightarrow(\neg b\wedge a)$: é a mesma fórmula. $p$ é **V**.'
+              - 'Subfórmulas de $H_1$: $a,b,c,\ b\to c,\ a\to(b\to c),\ a\wedge b,\ (a\wedge b)\to c,\ H_1$. $a\to b$ não está lá: $q$ é **F**.'
+              - '$I[p\to q]=I[V\to F]=F$.'
+            resposta: '$I[p\to q]=F$.'
+            value: false
+          - n: '1.2'
+            cot: 0.75
+            tema: formas-normais
+            enunciado: 'Seja $I$ uma interpretação tal que $I[c]=V$ e $I[b]=F$. O que pode concluir relativamente a $I[H_3]$?'
+            dica: 'Com $b=$F, $\neg b\wedge a$ fica igual a $a$.'
+            resolucao:
+              - '$I[\neg b]=V$, logo $I[\neg b\wedge a]=I[a]$.'
+              - '$I[(\neg b\wedge a)\leftrightarrow c]=I[a\leftrightarrow V]=I[a]$.'
+              - '$I[H_3]=I[a\to a]=V$, seja qual for $I[a]$.'
+            resposta: '$I[H_3]=V$.'
+            value: {expr: 'a -> ((~b & a) <-> c)', fix: {c: true, b: false}, result: true}
+          - n: '1.3'
+            cot: 2.0
+            tema: formas-normais
+            enunciado: 'Construa a árvore semântica da fórmula $H_1$ e classifique-a.'
+            dica: 'Começa por $a$: com $a=$F os dois lados dão V.'
+            resolucao:
+              - '$a=$F: $a\to(\dots)=$V e $(a\wedge b)\to c=$V, logo V↔V = V.'
+              - '$a=$V: os dois lados ficam $b\to c$. Com $b=$F: V↔V = V. Com $b=$V: $c\leftrightarrow c$ = V.'
+              - 'Todas as folhas V: $H_1$ é uma **tautologia**.'
+            solutionDiagram:
+              type: semtree
+              vars: [a, b, c]
+              expr: '(a -> (b -> c)) <-> ((a & b) -> c)'
+              label: 'H_1'
+            resposta: 'Tautologia (válida).'
+            value: {expr: '(a -> (b -> c)) <-> ((a & b) -> c)', class: T}
+          - n: '1.4'
+            cot: 2.0
+            tema: tautologias
+            enunciado: 'Mostre, recorrendo às propriedades dos conectivos, que $H_2\equiv(\neg a\to b)$.'
+            dica: 'Reagrupa para teres $b\vee(\neg a\wedge b)$ e usa a absorção.'
+            resolucao:
+              - '$H_2=(\neg a\wedge b)\vee(a\vee b)\equiv a\vee\big(b\vee(b\wedge\neg a)\big)$ (comutativa e associativa).'
+              - '$\equiv a\vee b$ (absorção: $b\vee(b\wedge\neg a)\equiv b$).'
+              - '$\equiv\neg(\neg a)\vee b$ (dupla negação) $\equiv\neg a\to b$ (condicional). $\blacksquare$'
+            resposta: '$H_2\equiv a\vee b\equiv\neg a\to b$.'
+            value: ['(~a & b) | (a | b)', '~a -> b']
+          - n: '1.5'
+            cot: 1.0
+            tema: inferencia
+            enunciado: 'Mostre, recorrendo às regras de inferência, que $(a\wedge c), H_3\vdash\neg b$.'
+            dica: 'Separa $a$ e $c$ com Simplificação e usa MP duas vezes.'
+            resolucao:
+              - '1. $a\wedge c$ (prem.)  2. $a\to((\neg b\wedge a)\leftrightarrow c)$ (prem.)'
+              - '3. $a$ (Simp. 1)  4. $c$ (Simp. 1)  5. $(\neg b\wedge a)\leftrightarrow c$ (MP 2, 3)'
+              - '6. $c\to(\neg b\wedge a)$ (de 5, bicondicional e Simp.)  7. $\neg b\wedge a$ (MP 6, 4)'
+              - '8. $\neg b$ (Simp. 7) $\blacksquare$'
+            resposta: 'Simp. → MP → MP → Simp.'
+            value: {premissas: ['a & c', 'a -> ((~b & a) <-> c)'], conclusao: '~b'}
+      - n: '2'
+        contexto: 'Considere $A=\{a,b,c,d,e,f,g,h,i\}$ e o conjunto parcialmente ordenado $(A,\preceq)$ representado no diagrama de Hasse.'
+        diagram:
+          type: hasse
+          nodes:
+            - {id: a, x: 45, y: 0}
+            - {id: b, x: 82, y: 0}
+            - {id: c, x: 58, y: 33}
+            - {id: d, x: 88, y: 33}
+            - {id: e, x: 5, y: 66}
+            - {id: f, x: 32, y: 66}
+            - {id: g, x: 68, y: 66}
+            - {id: i, x: 98, y: 66}
+            - {id: h, x: 55, y: 100}
+          edges: [[a, e], [a, c], [b, c], [b, d], [c, f], [c, g], [d, g], [d, i], [f, h], [g, h], [i, h]]
+        alineas:
+          - n: '2.1'
+            cot: 1.5
+            tema: ordens
+            enunciado: 'Indique, se existirem, máximo, mínimo, maximal(is) e minimal(is) de $(A,\preceq)$.'
+            dica: 'Repara no $e$: só está ligado ao $a$.'
+            resolucao:
+              - 'Maximais (nada acima): $e$ e $h$. Minimais (nada abaixo): $a$ e $b$.'
+              - 'Não há máximo (há dois maximais, $e$ e $h$, não comparáveis) nem mínimo (dois minimais).'
+            resposta: 'Maximais $e,h$; minimais $a,b$; sem máximo nem mínimo.'
+            value: {maximais: [e, h], minimais: [a, b]}
+          - n: '2.2'
+            cot: 1.5
+            tema: ordens
+            enunciado: 'Indique o conjunto de majorantes e de minorantes de $\{a,c,d,g\}$ e os respetivos supremo e ínfimo.'
+            dica: 'Majorantes têm de estar acima do $g$. Minorantes teriam de estar abaixo do $a$ **e** do $d$.'
+            resolucao:
+              - 'Majorantes: $\{g,h\}$. Supremo: $g$ (o menor deles).'
+              - 'Minorantes: abaixo de $a$ só está o próprio $a$, e $a\not\preceq d$. Logo **não há minorantes** e não existe ínfimo.'
+            resposta: 'Majorantes $\{g,h\}$, supremo $g$; minorantes $\emptyset$, sem ínfimo.'
+            value: {majorantes: [g, h], supremo: g, minorantes: []}
+          - n: '2.3'
+            cot: 0.5
+            tema: ordens
+            enunciado: 'Escreva uma ordenação topológica de $(A,\preceq)$.'
+            dica: 'Retira sempre um minimal.'
+            resolucao:
+              - '$a$ (minimal), $b$, depois $c$, $d$, $e$, $f$, $g$, $i$ e por fim $h$.'
+            resposta: '$a,b,c,d,e,f,g,i,h$'
+            value: [a, b, c, d, e, f, g, i, h]
+      - n: '3'
+        contexto: 'Considere os conjuntos $A$ e $B$. Mostre que:'
+        alineas:
+          - n: '3.1'
+            cot: 1.25
+            tema: conjuntos
+            enunciado: '$(A\oplus B)\setminus A=\overline A\cap B$.'
+            dica: '$A\oplus B=(A\setminus B)\cup(B\setminus A)$. Ao tirar $A$, o que sobra?'
+            resolucao:
+              - '$(A\oplus B)\setminus A=\big((A\setminus B)\cup(B\setminus A)\big)\setminus A$.'
+              - '$A\setminus B\subseteq A$, logo desaparece toda ao tirar $A$; $B\setminus A$ não tem nada de $A$, logo fica toda.'
+              - '$=B\setminus A=B\cap\overline A=\overline A\cap B$. $\blacksquare$'
+            resposta: 'Demonstrado.'
+          - n: '3.2'
+            cot: 1.25
+            tema: cardinalidade
+            enunciado: 'Se $card(2^{A\cup B})=32$ e $card(A\setminus B)=3$, então $card(B^3)=8$.'
+            dica: '$2^{A\cup B}$ é o conjunto das partes de $A\cup B$.'
+            resolucao:
+              - '$card(2^{A\cup B})=2^{card(A\cup B)}=32\Rightarrow card(A\cup B)=5$.'
+              - '$A\cup B=(A\setminus B)\ \dot\cup\ B$, logo $card(B)=5-3=2$.'
+              - '$card(B^3)=card(B\times B\times B)=2^3=8$. ✓'
+            resposta: 'Verdadeiro: $card(B)=2$ e $card(B^3)=8$.'
+            value: 8
+      - n: '4'
+        contexto: 'Considere as relações $R$ e $S$ definidas em $A=\{-4,-2,0,2,4\}$ tais que $R=\{(a,b)\in A^2: |a+b|>2\}$ e $S=\{(-4,-4),(-4,0),(-4,4),(-2,-2),(0,-4),(0,0),(0,4),(2,2),(4,-4),(4,0),(4,4)\}$.'
+        alineas:
+          - n: '4.1'
+            cot: 2.0
+            tema: equivalencia
+            enunciado: 'Mostre que $R$ não é uma relação de equivalência, indicando a(s) propriedade(s) não verificada(s).'
+            dica: 'Testa o par $(0,0)$.'
+            resolucao:
+              - '**Não é reflexiva**: $(0,0)\notin R$ porque $|0+0|=0\not>2$.'
+              - '**É simétrica**: $|a+b|=|b+a|$.'
+              - '**Não é transitiva**: $(0,4)\in R$ e $(4,0)\in R$ (soma 4), mas $(0,0)\notin R$.'
+              - 'Falham a reflexividade e a transitividade, logo não é de equivalência.'
+            resposta: 'Falham reflexividade e transitividade.'
+            value: {R: false, S: true, T: false}
+          - n: '4.2'
+            cot: 0.75
+            tema: composicao
+            enunciado: 'Escreva, em extensão, o fecho reflexivo de $R$.'
+            dica: 'Vê quais laços já estão em $R$.'
+            resolucao:
+              - '$R=\{(-4,-4),(-4,-2),(-4,0),(-2,-4),(-2,-2),(0,-4),(0,4),(2,2),(2,4),(4,0),(4,2),(4,4)\}$.'
+              - 'Laços em falta: só $(0,0)$.'
+            resposta: '$R\cup\triangle=R\cup\{(0,0)\}$ (13 pares).'
+            value: [[-4,-4],[-4,-2],[-4,0],[-2,-4],[-2,-2],[0,-4],[0,0],[0,4],[2,2],[2,4],[4,0],[4,2],[4,4]]
+          - n: '4.3'
+            cot: 2.5
+            tema: composicao
+            enunciado: 'Determine a matriz da relação $S^2\circ(S\cup R^{-1})$ e indique o número de pares ordenados que lhe pertencem.'
+            dica: '$R$ é simétrica, logo $R^{-1}=R$. $S$ é de equivalência, logo $S^2=S$. Ordem: $-4,-2,0,2,4$.'
+            resolucao:
+              - '$M_{S\cup R^{-1}}=\begin{pmatrix}1&1&1&0&1\\1&1&0&0&0\\1&0&1&0&1\\0&0&0&1&1\\1&0&1&1&1\end{pmatrix}$, $M_{S^2}=M_S=\begin{pmatrix}1&0&1&0&1\\0&1&0&0&0\\1&0&1&0&1\\0&0&0&1&0\\1&0&1&0&1\end{pmatrix}$.'
+              - '$M=M_{S\cup R^{-1}}\odot M_{S^2}=\begin{pmatrix}1&1&1&0&1\\1&1&1&0&1\\1&0&1&0&1\\1&0&1&1&1\\1&0&1&1&1\end{pmatrix}$.'
+              - 'Contando os 1: $4+4+3+4+4=19$.'
+            resposta: '19 pares ordenados.'
+            value: 19
+          - n: '4.4'
+            cot: 1.0
+            tema: equivalencia
+            enunciado: 'Indique as classes de equivalência da relação de equivalência $S$ e escreva em extensão $A/S$.'
+            dica: 'Vê com quem cada elemento está relacionado.'
+            resolucao:
+              - '$[-4]=[0]=[4]=\{-4,0,4\}$, $[-2]=\{-2\}$, $[2]=\{2\}$.'
+            resposta: '$A/S=\{\{-4,0,4\},\{-2\},\{2\}\}$.'
+            value: [[-4,0,4],[-2],[2]]
+      - n: '5'
+        alineas:
+          - n: ''
+            cot: 0.75
+            tema: relacoes
+            enunciado: 'Considere $R=\{(x,y)\in\mathbb Z^2: y\mid x\}$. Mostre que $R$ é antissimétrica.'
+            dica: 'Atenção aos números negativos!'
+            resolucao:
+              - '**Cuidado**: em $\mathbb Z$ a afirmação é falsa. $2\mid-2$ e $-2\mid2$, logo $(-2,2)\in R$ e $(2,-2)\in R$, com $2\neq-2$.'
+              - 'O enunciado deve querer $\mathbb N$ (ou inteiros positivos). Aí: se $y\mid x$ e $x\mid y$ então $x=k_1y$ e $y=k_2x$, logo $x=k_1k_2x$, $k_1k_2=1$, e como são naturais $k_1=k_2=1$, ou seja $x=y$. $\blacksquare$'
+              - 'No exame, se te aparecer assim, escreve as duas coisas: o contraexemplo em $\mathbb Z$ e a prova para positivos.'
+            resposta: 'Em $\mathbb N$ é antissimétrica; em $\mathbb Z$ não (contraexemplo $2$ e $-2$).'
+
+  # ======================================================================
+  - id: sim-2026
+    titulo: 'Simulação 2026 (nova)'
+    data: 'para treinar'
+    duracao: '1h00'
+    oficial: false
+    somaCot: 23.5
+    aviso: 'A pergunta 6 (demonstrações e indução) é extra, porque essa matéria entra este ano.'
+    questoes:
+      - n: '1'
+        contexto: 'Sejam $A$, $B$ e $C$ conjuntos. Indique, justificando, o valor lógico das afirmações:'
+        alineas:
+          - n: 'a'
+            cot: 1.25
+            tema: conjuntos
+            enunciado: '$A\setminus(B\cup C)=(A\setminus B)\cap(A\setminus C)$.'
+            dica: 'Usa as definições: $x\notin B\cup C\iff x\notin B\wedge x\notin C$.'
+            resolucao:
+              - '$x\in A\setminus(B\cup C)\iff x\in A\wedge\neg(x\in B\vee x\in C)$'
+              - '$\iff x\in A\wedge x\notin B\wedge x\notin C$ (De Morgan)'
+              - '$\iff(x\in A\wedge x\notin B)\wedge(x\in A\wedge x\notin C)$ (idempotência: $x\in A\equiv x\in A\wedge x\in A$)'
+              - '$\iff x\in(A\setminus B)\cap(A\setminus C)$. **Verdadeira.** $\blacksquare$'
+            resposta: 'Verdadeira.'
+          - n: 'b'
+            cot: 1.25
+            tema: cardinalidade
+            enunciado: 'Se $card(A)=5$, $card(B)=3$ e $card(A\cap B)=2$, então $card(\mathcal P(A\cup B)\times(A\setminus B))=192$.'
+            dica: 'Calcula $card(A\cup B)$ e $card(A\setminus B)$.'
+            resolucao:
+              - '$card(A\cup B)=5+3-2=6$, logo $card(\mathcal P(A\cup B))=2^6=64$.'
+              - '$card(A\setminus B)=5-2=3$.'
+              - '$64\times3=192$. **Verdadeira.**'
+            resposta: 'Verdadeira (192).'
+            value: 192
+      - n: '2'
+        contexto: 'Considere a relação $R=\{(a,b)\in\mathbb Z^2: |a-b|\le1\}$, e as relações $T$ e $R_1$ definidas em $A=\{-1,0,1,3\}$, onde $T=\{(-1,0),(0,1),(1,3),(3,3)\}$ e $R_1$ é dada pela expressão de $R$.'
+        alineas:
+          - n: 'a'
+            cot: 2.0
+            tema: relacoes
+            enunciado: 'Classifique $R$ quanto à reflexividade, simetria, antissimetria e transitividade.'
+            dica: 'Usa $0$, $1$ e $2$ para os contraexemplos.'
+            resolucao:
+              - '**Reflexiva**: $|a-a|=0\le1$.'
+              - '**Simétrica**: $|a-b|=|b-a|$.'
+              - '**Não é antissimétrica**: $(0,1),(1,0)\in R$ e $0\neq1$.'
+              - '**Não é transitiva**: $(0,1),(1,2)\in R$ mas $|0-2|=2>1$, logo $(0,2)\notin R$.'
+            resposta: 'Reflexiva e simétrica; não antissimétrica nem transitiva.'
+            value: [true, true, false, false]
+          - n: 'b'
+            cot: 1.5
+            tema: composicao
+            enunciado: 'Determine o fecho transitivo de $T$. O que conclui sobre a transitividade de $T$?'
+            dica: 'Segue os caminhos: $-1\to0\to1\to3$.'
+            resolucao:
+              - '$T^2$: $(-1,1)$, $(0,3)$, $(1,3)$, $(3,3)$. $T^3$ acrescenta $(-1,3)$.'
+              - '$T^*=T\cup\{(-1,1),(-1,3),(0,3)\}$ (7 pares).'
+              - '$T^*\neq T$, logo $T$ **não é transitiva** (ex.: $(-1,0),(0,1)\in T$ mas $(-1,1)\notin T$).'
+            resposta: '$T^*=\{(-1,0),(-1,1),(-1,3),(0,1),(0,3),(1,3),(3,3)\}$; $T$ não é transitiva.'
+            value: [[-1,0],[-1,1],[-1,3],[0,1],[0,3],[1,3],[3,3]]
+          - n: 'c'
+            cot: 2.5
+            tema: composicao
+            enunciado: 'Recorrendo à representação matricial, calcule $T\cap(R_1^2\circ T^{-1})$.'
+            dica: '$M=M_{T^{-1}}\odot M_{R_1^2}$. Ordem: $-1,0,1,3$.'
+            resolucao:
+              - '$R_1=\{(-1,-1),(-1,0),(0,-1),(0,0),(0,1),(1,0),(1,1),(3,3)\}$, $M_{R_1}=\begin{pmatrix}1&1&0&0\\1&1&1&0\\0&1&1&0\\0&0&0&1\end{pmatrix}$.'
+              - '$M_{R_1^2}=\begin{pmatrix}1&1&1&0\\1&1&1&0\\1&1&1&0\\0&0&0&1\end{pmatrix}$ e $M_{T^{-1}}=\begin{pmatrix}0&0&0&0\\1&0&0&0\\0&1&0&0\\0&0&1&1\end{pmatrix}$.'
+              - '$M_{T^{-1}}\odot M_{R_1^2}=\begin{pmatrix}0&0&0&0\\1&1&1&0\\1&1&1&0\\1&1&1&1\end{pmatrix}$.'
+              - 'Interseção com $M_T=\begin{pmatrix}0&1&0&0\\0&0&1&0\\0&0&0&1\\0&0&0&1\end{pmatrix}$: ficam as posições $(0,1)$ e $(3,3)$.'
+            resposta: '$T\cap(R_1^2\circ T^{-1})=\{(0,1),(3,3)\}$.'
+            value: [[0,1],[3,3]]
+      - n: '3'
+        contexto: 'Considere $(B,\subseteq)$ com $B=\{\{1\},\{2\},\{1,2\},\{1,3\},\{2,4\},\{1,2,3\},\{1,2,4\},\{1,2,3,4\}\}$.'
+        alineas:
+          - n: ''
+            cot: 3.5
+            tema: ordens
+            enunciado: 'Represente o diagrama de Hasse; indique máximo, mínimo, maximais e minimais; determine, caso existam, o supremo de $\{\{1,3\},\{2,4\}\}$ e o ínfimo de $\{\{1,2,3\},\{1,2,4\}\}$; dê uma ordenação topológica.'
+            dica: 'Ínfimo em conjuntos: o candidato é a interseção $\{1,2\}$. Está em $B$?'
+            resolucao:
+              - 'Ligações: $\{1\}-\{1,2\}$, $\{1\}-\{1,3\}$, $\{2\}-\{1,2\}$, $\{2\}-\{2,4\}$, $\{1,2\}-\{1,2,3\}$, $\{1,2\}-\{1,2,4\}$, $\{1,3\}-\{1,2,3\}$, $\{2,4\}-\{1,2,4\}$, $\{1,2,3\}-\{1,2,3,4\}$, $\{1,2,4\}-\{1,2,3,4\}$.'
+              - 'Máximo (e único maximal): $\{1,2,3,4\}$. Minimais: $\{1\},\{2\}$; sem mínimo.'
+              - 'Supremo de $\{\{1,3\},\{2,4\}\}$: o único majorante é $\{1,2,3,4\}$, que é o supremo.'
+              - 'Minorantes de $\{\{1,2,3\},\{1,2,4\}\}$: $\{1\},\{2\},\{1,2\}$. O maior é $\{1,2\}$: é o ínfimo.'
+              - 'Ordenação topológica: $\{1\},\{2\},\{1,2\},\{1,3\},\{2,4\},\{1,2,3\},\{1,2,4\},\{1,2,3,4\}$.'
+            solutionDiagram:
+              type: hasse
+              nodes:
+                - {id: '{1}', x: 28, y: 0}
+                - {id: '{2}', x: 72, y: 0}
+                - {id: '{1,3}', x: 5, y: 33}
+                - {id: '{1,2}', x: 50, y: 33}
+                - {id: '{2,4}', x: 95, y: 33}
+                - {id: '{1,2,3}', x: 28, y: 66}
+                - {id: '{1,2,4}', x: 72, y: 66}
+                - {id: '{1,2,3,4}', x: 50, y: 100}
+              edges: [['{1}','{1,2}'],['{1}','{1,3}'],['{2}','{1,2}'],['{2}','{2,4}'],['{1,2}','{1,2,3}'],['{1,2}','{1,2,4}'],['{1,3}','{1,2,3}'],['{2,4}','{1,2,4}'],['{1,2,3}','{1,2,3,4}'],['{1,2,4}','{1,2,3,4}']]
+            resposta: 'Máximo $\{1,2,3,4\}$; sem mínimo; minimais $\{1\},\{2\}$; supremo $\{1,2,3,4\}$; ínfimo $\{1,2\}$.'
+      - n: '4'
+        contexto: 'Considere as fórmulas $H_1=(p\to q)\wedge r$, $H_2=\neg q\vee(p\wedge\neg r)$ e $H_3=(p\wedge q)\leftrightarrow(\neg r\vee q)$.'
+        alineas:
+          - n: 'a'
+            cot: 0.75
+            tema: formas-normais
+            enunciado: 'Seja $I$ tal que $I[\neg q\wedge r]=V$. O que pode concluir sobre $I[H_3]$?'
+            dica: 'Tira os valores de $q$ e $r$.'
+            resolucao:
+              - '$I[\neg q\wedge r]=V\Rightarrow I[q]=F$ e $I[r]=V$.'
+              - '$I[p\wedge q]=F$ (porque $q$ é F) e $I[\neg r\vee q]=I[F\vee F]=F$.'
+              - '$I[H_3]=I[F\leftrightarrow F]=V$.'
+            resposta: '$I[H_3]=V$.'
+            value: {expr: '(p & q) <-> (~r | q)', fix: {q: false, r: true}, result: true}
+          - n: 'b'
+            cot: 1.25
+            tema: formas-normais
+            enunciado: 'Escreva $H_1$ e $H_2$ na forma normal conjuntiva.'
+            dica: 'Em $H_2$, distribui o $\vee$.'
+            resolucao:
+              - '$H_1\equiv(\neg p\vee q)\wedge r$.'
+              - '$H_2=\neg q\vee(p\wedge\neg r)\equiv(\neg q\vee p)\wedge(\neg q\vee\neg r)$ (distributiva).'
+            resposta: '$H_1\equiv(\neg p\vee q)\wedge r$; $H_2\equiv(\neg q\vee p)\wedge(\neg q\vee\neg r)$.'
+            value: [['(p -> q) & r', '(~p | q) & r'], ['~q | (p & ~r)', '(~q | p) & (~q | ~r)']]
+          - n: 'c'
+            cot: 2.0
+            tema: formas-normais
+            enunciado: 'Construa a árvore semântica de $H_4=H_1\wedge H_2$ e classifique-a.'
+            dica: 'Começa por $r$ e depois $q$.'
+            resolucao:
+              - '$r=$F: $H_1=$F, logo $H_4=$F.'
+              - '$r=$V: $H_1=p\to q$, $H_2=\neg q$. Com $q=$V: $H_2=$F. Com $q=$F: $H_4=\neg p$: $p=$V dá F, $p=$F dá V.'
+              - 'Folhas V e F: **satisfazível**; $H_4\equiv\neg p\wedge\neg q\wedge r$.'
+            solutionDiagram:
+              type: semtree
+              vars: [r, q, p]
+              expr: '((p -> q) & r) & (~q | (p & ~r))'
+              label: 'H_4'
+            resposta: 'Satisfazível.'
+            value: {expr: '((p -> q) & r) & (~q | (p & ~r))', class: K}
+          - n: 'd'
+            cot: 1.5
+            tema: inferencia
+            enunciado: 'Mostre, recorrendo às regras de inferência, que $H_3,\neg r\vdash p$.'
+            dica: 'Do $\neg r$ tira $\neg r\vee q$ (adição).'
+            resolucao:
+              - '1. $(p\wedge q)\leftrightarrow(\neg r\vee q)$ (prem.)  2. $\neg r$ (prem.)'
+              - '3. $(\neg r\vee q)\to(p\wedge q)$ (de 1)  4. $\neg r\vee q$ (Adição, 2)'
+              - '5. $p\wedge q$ (MP 3, 4)  6. $p$ (Simplificação, 5) $\blacksquare$'
+            resposta: 'Adição → MP → Simplificação.'
+            value: {premissas: ['(p & q) <-> (~r | q)', '~r'], conclusao: 'p'}
+      - n: '5'
+        contexto: 'Considere o conectivo nor definido por $(p\ \text{nor}\ q)\equiv\neg(p\vee q)$.'
+        alineas:
+          - n: ''
+            cot: 2.5
+            tema: formas-normais
+            enunciado: 'Sabendo que $\{\neg,\vee\}$ é completo, mostre que $\{\text{nor}\}$ é completo.'
+            dica: '$p\ \text{nor}\ p$ = ? E $\neg(p\ \text{nor}\ q)$ = ?'
+            resolucao:
+              - '$p\ \text{nor}\ p\equiv\neg(p\vee p)\equiv\neg p$.'
+              - '$p\vee q\equiv\neg\neg(p\vee q)\equiv\neg(p\ \text{nor}\ q)\equiv(p\ \text{nor}\ q)\ \text{nor}\ (p\ \text{nor}\ q)$.'
+              - '$\neg$ e $\vee$ escrevem-se só com nor, e $\{\neg,\vee\}$ é completo, logo $\{\text{nor}\}$ é completo. $\blacksquare$'
+            resposta: '$\neg p\equiv p\ \text{nor}\ p$; $p\vee q\equiv(p\ \text{nor}\ q)\ \text{nor}\ (p\ \text{nor}\ q)$.'
+            value: [['~p', '~(p | p)'], ['p | q', '~(~(p | q) | ~(p | q))']]
+      - n: '6'
+        contexto: 'Demonstrações.'
+        alineas:
+          - n: 'a'
+            cot: 1.5
+            tema: demonstracoes
+            enunciado: 'Prove por contraposição: se $5n+3$ é par, então $n$ é ímpar.'
+            dica: 'Contrapositivo: se $n$ é par, então $5n+3$ é ímpar. Escreve $n=2k$.'
+            resolucao:
+              - 'Contrapositivo ($\neg Q\to\neg P$): "se $n$ é par, então $5n+3$ é ímpar".'
+              - 'Suponhamos $n$ par: $n=2k$, $k\in\mathbb Z$. Então $5n+3=10k+3=2(5k+1)+1$, que é ímpar.'
+              - 'Provámos $\neg Q\to\neg P$, equivalente a $P\to Q$. $\blacksquare$'
+            resposta: '$5(2k)+3=2(5k+1)+1$ é ímpar; pela contraposição, a afirmação é verdadeira.'
+            value: {expr: '5*(2*k)+3', forma: '2*(5*k+1)+1'}
+          - n: 'b'
+            cot: 2.0
+            tema: inducao
+            enunciado: 'Prove por indução: $1+4+7+\dots+(3n-2)=\frac{n(3n-1)}{2}$, para $n\ge1$.'
+            dica: 'O termo $n+1$ é $3(n+1)-2=3n+1$.'
+            resolucao:
+              - '**Base** ($n=1$): lado esquerdo $1$; lado direito $\frac{1\cdot2}{2}=1$. ✓'
+              - '**HI:** $1+4+\dots+(3n-2)=\frac{n(3n-1)}2$. **Tese:** $1+4+\dots+(3n+1)=\frac{(n+1)(3n+2)}2$.'
+              - '**Passo:** $\frac{n(3n-1)}2+(3n+1)$ (pela HI) $=\frac{3n^2-n+6n+2}2=\frac{3n^2+5n+2}2=\frac{(n+1)(3n+2)}2$. ✓'
+              - 'Pelo Princípio de Indução, vale para todo o $n\ge1$. $\blacksquare$'
+            resposta: 'Base $1=1$; passo $\frac{n(3n-1)}2+3n+1=\frac{(n+1)(3n+2)}2$.'
+            value: {termo: '3*i-2', formula: 'n*(3*n-1)/2'}
