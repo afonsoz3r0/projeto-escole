@@ -2,6 +2,7 @@ import { useEffect, useState, type ComponentType } from 'react'
 import { Navigate, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import { chapters, contentErrors as amErrors, topics as amTopics } from './lib/content'
 import { contentErrors as mdErrors, topics as mdTopics } from './md/lib/content'
+import { ALGA, chapters as algaChapters, contentErrors as algaErrors, topics as algaTopics } from './alga/content'
 import { boot, mastery, useAccount } from './lib/account'
 import { DISCIPLINAS, discFromPath, type Disciplina } from './lib/disciplinas'
 import { IStar, ITarget, IChart, IHome, IMenu, IMoon, IRoute, ISearch, ISheet, ISun, ITimer, IX, ICloud, IAlert, ILock, IBrain, IBook, IBulb, ICalc } from './components/Icons'
@@ -159,6 +160,19 @@ function Sidebar({ disc, onNavigate, openSearch }: { disc?: Disciplina; onNaviga
             </nav>
           </>
         )}
+        {disc?.id === 'alga' && algaChapters.filter((c) => c.pronto).map((c) => (
+          <div key={c.n}>
+            <div className={groupTitle}>{c.short}</div>
+            <nav className="space-y-0.5">
+              {algaTopics.filter((t) => t.chapter === c.n).map((t) => (
+                <NavLink key={t.id} to={`/alga/tema/${t.id}`} onClick={onNavigate} className={topicCls}>
+                  <Ring value={mastery(t, progress.topics[t.id])} size={20} label={t.section} />
+                  <span className="truncate">{t.short}</span>
+                </NavLink>
+              ))}
+            </nav>
+          </div>
+        ))}
         <div className={groupTitle}>Geral</div>
         <nav className="space-y-0.5">
           {global.map((n) => (
@@ -197,7 +211,7 @@ export default function App() {
   const { ready, user } = useAccount()
   const loc = useLocation()
   const disc = discFromPath(loc.pathname)
-  const contentErrors = [...amErrors, ...mdErrors.map((e) => `md/${e}`)]
+  const contentErrors = [...amErrors, ...mdErrors.map((e) => `md/${e}`), ...algaErrors]
   const temPesquisa = disc?.id === 'am' || disc?.id === 'md'
 
   useEffect(() => { boot() }, [])
@@ -290,6 +304,7 @@ export default function App() {
 
           {/* Álgebra Linear e Geometria Analítica */}
           <Route path="/alga" element={<Alga />} />
+          <Route path="/alga/tema/:id" element={<TopicPage fonte={ALGA} />} />
 
           {/* endereços antigos, de quando o site era só de AM */}
           <Route path="/tema/:id" element={<Antigo to="/am/tema/:id" />} />

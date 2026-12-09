@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { topics as amTopics } from '../lib/content'
 import { topics as mdTopics } from '../md/lib/content'
+import { topics as algaTopics } from '../alga/content'
 import { mastery, useAccount, type TopicProgress } from '../lib/account'
 import { mastery as mdMastery } from '../md/lib/progress'
 import { DISCIPLINAS, type DiscId } from '../lib/disciplinas'
@@ -16,7 +17,7 @@ function resumo(id: DiscId, p: Record<string, TopicProgress>) {
   const lista: { id: string; exercises: unknown[]; m: number }[] =
     id === 'am' ? amTopics.map((t) => ({ id: t.id, exercises: t.exercises, m: mastery(t, p[t.id]) }))
       : id === 'md' ? mdTopics.map((t) => ({ id: t.id, exercises: t.exercises, m: mdMastery(t, p[t.id]) }))
-        : []
+        : algaTopics.map((t) => ({ id: t.id, exercises: t.exercises, m: mastery(t, p[t.id]) }))
   const media = lista.length ? Math.round(lista.reduce((s, t) => s + t.m, 0) / lista.length) : 0
   const feitos = lista.reduce((s, t) => s + Object.values(p[t.id]?.exercises ?? {}).filter(Boolean).length, 0)
   const total = lista.reduce((s, t) => s + t.exercises.length, 0)

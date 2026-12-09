@@ -1,14 +1,16 @@
 // Verifica todo o conteúdo: YAML válido, campos obrigatórios, fórmulas KaTeX sem erros,
 // expressões dos gráficos válidas e referências entre ficheiros (temas, testes, programa).
-// Uso: npm run check
-import { readFileSync, readdirSync } from 'node:fs'
+// Uso: npm run check   (ou: tsx scripts/check-content.ts alga)
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import katex from 'katex'
 import { parseDocument } from 'yaml'
 import { MACROS } from '../src/lib/macros.ts'
 import { checkExpr } from '../src/lib/expr.ts'
 
-const root = join(import.meta.dirname, '..', 'content', 'am')
+const disc = process.argv[2] ?? 'am'
+const root = join(import.meta.dirname, '..', 'content', disc)
+console.log(`— ${disc.toUpperCase()} —`)
 let errors = 0, formulas = 0, warnings = 0
 const err = (where: string, msg: string) => { errors++; console.error(`✗ ${where}: ${msg}`) }
 const warn = (where: string, msg: string) => { warnings++; console.warn(`! ${where}: ${msg}`) }
@@ -46,6 +48,7 @@ function walk(v: unknown, where: string) {
 }
 
 function load(file: string): any {
+  if (!existsSync(file)) return null
   const doc = parseDocument(readFileSync(file, 'utf8'))
   if (doc.errors.length) { doc.errors.forEach((e) => err(file.split('/').pop()!, `YAML inválido: ${e.message.split('\n')[0]}`)); return null }
   return doc.toJS()
@@ -61,7 +64,8 @@ for (const f of readdirSync(join(root, 'temas')).filter((f) => f.endsWith('.yaml
   if (orders.has(t.order)) err(f, `order repetido ${t.order}`)
   orders.add(t.order)
   for (const k of ['id', 'order', 'chapter', 'section', 'title', 'short', 'minutes', 'oneLiner', 'intuition', 'theory', 'example', 'mistakes', 'quiz', 'exercises']) if (t[k] === undefined) err(f, `falta o campo ${k}`)
-  if (![1, 5].includes(t.chapter)) err(f, 'chapter tem de ser 1 ou 5')
+  if (disc === 'am' ? ![1, 5].includes(t.chapter) : !(t.chapter >= 1 && t.chapter <= 5)) err(f, disc === 'am' ? 'chapter tem de ser 1 ou 5' : 'chapter tem de ser de 1 a 5')
+  if (disc !== 'am' && !String(t.id).startsWith(`${disc}-`)) err(f, `o id do tema tem de começar por "${disc}-" (para não repetir ids de outras disciplinas)`)
   if (t.quiz?.length < 3 || t.quiz?.length > 6) err(f, `mini-quiz deve ter 3 a 6 perguntas (tem ${t.quiz?.length})`)
   if (t.exercises?.length < 5) warn(f, `só tem ${t.exercises?.length} exercícios`)
   for (const q of t.quiz ?? []) if (q.type !== 'input' && (q.correct < 0 || q.correct >= q.options?.length)) err(f, `pergunta com 'correct' inválido: ${q.q}`)

@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { chapters, topicById, topics } from '../lib/content'
+import { chapters, topics } from '../lib/content'
 import { mastery, setUltimo, updateTopic, useProgress } from '../lib/account'
-import type { Block } from '../lib/types'
+import type { Block, Topic } from '../lib/types'
 import { Diagram } from '../components/Diagram'
 import { Inline, Rich } from '../components/Rich'
 import { ExerciseCard, MiniQuiz, StepReveal } from '../components/Learn'
@@ -17,17 +17,33 @@ const KIND: Record<Block['kind'], { label: string; tone: string }> = {
   example: { label: 'Exemplo rápido', tone: 'var(--good)' },
 }
 
-export default function TopicPage() {
+/** De onde vêm os temas: AM por omissão; ALGA usa a mesma página com os seus temas. */
+export interface Fonte {
+  topics: Topic[]
+  chapters: { n: number; short: string }[]
+  /** endereço base da disciplina, ex.: '/am' */
+  base: string
+  /** guardar como "último tema aberto" (só AM) */
+  lembrar: boolean
+}
+const AM: Fonte = { topics, chapters, base: '/am', lembrar: true }
+
+export default function TopicPage({ fonte = AM }: { fonte?: Fonte }) {
   const { id = '' } = useParams()
-  return <TopicInner key={id} id={id} />
+  return <TopicInner key={id} id={id} fonte={fonte} />
 }
 
-function TopicInner({ id }: { id: string }) {
-  const t = topicById(id)
+function TopicInner({ id, fonte }: { id: string; fonte: Fonte }) {
+  const { topics, chapters, base, lembrar } = fonte
+  const t = topics.find((x) => x.id === id)
   const prog = useProgress()
   const [level, setLevel] = useState<0 | 1 | 2 | 3>(0)
-  useEffect(() => { if (!t) return; if (!prog.topics[t.id]?.visited) updateTopic(t.id, (p) => ({ ...p, visited: true })); else setUltimo(t.id) }, [t, prog.topics])
-  if (!t) return <Page><p>Tema não encontrado. <Link className="text-accent" to="/am">Voltar ao início</Link></p></Page>
+  useEffect(() => {
+    if (!t) return
+    if (!prog.topics[t.id]?.visited) updateTopic(t.id, (p) => ({ ...p, visited: true }), lembrar)
+    else if (lembrar) setUltimo(t.id)
+  }, [t, prog.topics, lembrar])
+  if (!t) return <Page><p>Tema não encontrado. <Link className="text-accent" to={base}>Voltar ao início</Link></p></Page>
 
   const p = prog.topics[t.id] ?? {}
   const m = mastery(t, p)
@@ -121,7 +137,7 @@ function TopicInner({ id }: { id: string }) {
           <Rich text={t.example.statement} className="!text-ink" />
           {t.example.diagram && <Diagram d={t.example.diagram} />}
         </div>
-        <StepReveal steps={t.example.steps} answer={t.example.answer} finalDiagram={t.example.finalDiagram} onDone={() => updateTopic(t.id, (x) => ({ ...x, exampleDone: true }))} />
+        <StepReveal steps={t.example.steps} answer={t.example.answer} finalDiagram={t.example.finalDiagram} onDone={() => updateTopic(t.id, (x) => ({ ...x, exampleDone: true }), lembrar)} />
       </section>
 
       {/* 5. erros */}
@@ -140,7 +156,7 @@ function TopicInner({ id }: { id: string }) {
       {/* 6. quiz */}
       <section className="mt-12">
         <SectionTitle id="s-quiz" n={t.method ? 6 : 5} title="Mini-quiz (2 minutos)" sub={p.quizBest !== undefined ? `Melhor resultado: ${Math.round(100 * p.quizBest)}%` : 'Verifica se percebeste antes dos exercícios.'} />
-        <MiniQuiz questions={t.quiz} onScore={(s) => updateTopic(t.id, (x) => ({ ...x, quizBest: Math.max(x.quizBest ?? 0, s) }))} />
+        <MiniQuiz questions={t.quiz} onScore={(s) => updateTopic(t.id, (x) => ({ ...x, quizBest: Math.max(x.quizBest ?? 0, s) }), lembrar)} />
       </section>
 
       {/* 7. exercícios */}
@@ -156,7 +172,7 @@ function TopicInner({ id }: { id: string }) {
         <div className="space-y-4">
           {exs.map((e) => (
             <ExerciseCard key={e.id} ex={e} index={t.exercises.indexOf(e)} done={!!p.exercises?.[e.id]}
-              onToggle={() => updateTopic(t.id, (x) => ({ ...x, exercises: { ...x.exercises, [e.id]: !x.exercises?.[e.id] } }))} />
+              onToggle={() => updateTopic(t.id, (x) => ({ ...x, exercises: { ...x.exercises, [e.id]: !x.exercises?.[e.id] } }), lembrar)} />
           ))}
         </div>
         {doneN === t.exercises.length && t.exercises.length > 0 && (
@@ -166,8 +182,8 @@ function TopicInner({ id }: { id: string }) {
 
       {/* navegação */}
       <div className="no-print mt-14 grid sm:grid-cols-2 gap-3">
-        {prev ? <Link to={`/am/tema/${prev.id}`} className="card p-4 hover:border-accent transition"><div className="text-xs text-ink-3 flex items-center gap-1"><IArrowL className="w-3.5 h-3.5" /> Anterior</div><div className="font-semibold mt-1">{prev.short}</div></Link> : <span />}
-        {next && <Link to={`/am/tema/${next.id}`} className="card p-4 hover:border-accent transition sm:text-right"><div className="text-xs text-ink-3 flex items-center gap-1 sm:justify-end">Seguinte <IArrowR className="w-3.5 h-3.5" /></div><div className="font-semibold mt-1">{next.short}</div></Link>}
+        {prev ? <Link to={`${base}/tema/${prev.id}`} className="card p-4 hover:border-accent transition"><div className="text-xs text-ink-3 flex items-center gap-1"><IArrowL className="w-3.5 h-3.5" /> Anterior</div><div className="font-semibold mt-1">{prev.short}</div></Link> : <span />}
+        {next && <Link to={`${base}/tema/${next.id}`} className="card p-4 hover:border-accent transition sm:text-right"><div className="text-xs text-ink-3 flex items-center gap-1 sm:justify-end">Seguinte <IArrowR className="w-3.5 h-3.5" /></div><div className="font-semibold mt-1">{next.short}</div></Link>}
       </div>
     </Page>
   )

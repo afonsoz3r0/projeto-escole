@@ -58,7 +58,8 @@ export interface MethodStep { titulo: string; faz: string; porque?: string; arma
 export interface Topic {
   id: string
   order: number
-  chapter: 1 | 5
+  /** capítulo (AM: 1 ou 5; ALGA: 1 a 5) */
+  chapter: number
   section: string
   title: string
   short: string

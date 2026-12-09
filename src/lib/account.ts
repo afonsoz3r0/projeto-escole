@@ -123,8 +123,9 @@ if (typeof window !== 'undefined') {
   })
 }
 
-export function updateTopic(id: string, fn: (p: TopicProgress) => TopicProgress) {
-  const progress = { ...state.progress, ultimo: id, topics: { ...state.progress.topics, [id]: fn({ ...(state.progress.topics[id] ?? {}) }) } }
+/** lembrar = guardar como "último tema de AM aberto" (só AM usa isto). */
+export function updateTopic(id: string, fn: (p: TopicProgress) => TopicProgress, lembrar = true) {
+  const progress = { ...state.progress, ...(lembrar ? { ultimo: id } : {}), topics: { ...state.progress.topics, [id]: fn({ ...(state.progress.topics[id] ?? {}) }) } }
   set({ progress })
   schedule()
 }

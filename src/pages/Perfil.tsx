@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { chapters, fmt1, provaById, topics } from '../lib/content'
 import { topics as mdTopics } from '../md/lib/content'
+import { topics as algaTopics } from '../alga/content'
 import { mastery as mdMastery } from '../md/lib/progress'
 import { changePassword, dataPT, deleteAccount, logout, mastery, resetProgress, useAccount, type Attempt } from '../lib/account'
 import { ILock, ILogout, IUser } from '../components/Icons'
@@ -75,6 +76,24 @@ export default function Perfil() {
             </div>
           </div>
         ))}
+        {algaTopics.length > 0 && (
+          <div className="mt-4 card p-5">
+            <div className="text-xs font-semibold uppercase tracking-wider text-ink-3 mb-3">Álgebra Linear e Geometria Analítica</div>
+            <div className="space-y-3">
+              {algaTopics.map((t) => {
+                const m = mastery(t, progress.topics[t.id])
+                const ex = Object.values(progress.topics[t.id]?.exercises ?? {}).filter(Boolean).length
+                return (
+                  <Link key={t.id} to={`/alga/tema/${t.id}`} className="grid grid-cols-[1fr_auto] sm:grid-cols-[13rem_1fr_6rem] items-center gap-x-4 gap-y-1 group">
+                    <span className="text-[14.5px] group-hover:text-accent truncate">{t.section} {t.short}</span>
+                    <span className="text-xs text-ink-3 tabular-nums text-right sm:order-3">{ex}/{t.exercises.length} ex. · {m}%</span>
+                    <span className="col-span-2 sm:col-span-1 sm:order-2"><Bar value={m} /></span>
+                  </Link>
+                )
+              })}
+            </div>
+          </div>
+        )}
         <div className="mt-4 card p-5">
           <div className="text-xs font-semibold uppercase tracking-wider text-ink-3 mb-3">Matemática Discreta</div>
           <div className="space-y-3">
