@@ -187,3 +187,128 @@ exercises:
       - 'Elemento $(1,1)$ de $HH^T$: $\frac1{25}+\frac{24}{25}=1$. Elemento $(1,2)$: $\frac{2\sqrt6}{25}-\frac{2\sqrt6}{25}=0$. Do mesmo modo $(2,1)=0$ e $(2,2)=1$.'
       - '$HH^T=I$, logo $H$ é ortogonal e $H^{-1}=H^T$.'
     answer: 'É ortogonal; $H^{-1}=H^T=\begin{bmatrix}\frac15&\frac{2\sqrt6}5\\-\frac{2\sqrt6}5&\frac15\end{bmatrix}$'
+  - id: f2-5
+    level: 2
+    source: 'Ficha 2, Ex. 5 (Sebenta 1.3.57)'
+    statement: 'Sejam $A=\begin{bmatrix}-2&3&-1\\1&-3&1\\-1&2&-1\end{bmatrix}$ e $B=I_3$. Calcule $A^{-1}$ e, a partir dela, $(A^{-1})^{-1}$, $(A^T)^{-1}$, $(A^{-1})^T$, $(AB)^{-1}$, $A^{-1}B^{-1}$, $B^{-1}A^{-1}$ e $B^{-1}$.'
+    hint1: 'Gauss-Jordan em $[A|I]$ uma só vez.'
+    hint2: '$(A^T)^{-1}=(A^{-1})^T$ e, com $B=I$, tudo o que envolve $B$ é simples.'
+    solution:
+      - '$A^{-1}=\begin{bmatrix}-1&-1&0\\0&-1&-1\\1&-1&-3\end{bmatrix}$ (confirma: $AA^{-1}=I$).'
+      - '$(A^{-1})^{-1}=A$. $(A^T)^{-1}=(A^{-1})^T=\begin{bmatrix}-1&0&1\\-1&-1&-1\\0&-1&-3\end{bmatrix}$ (iguais).'
+      - '$B^{-1}=I$, logo $(AB)^{-1}=A^{-1}B^{-1}=B^{-1}A^{-1}=A^{-1}$ (todas iguais, porque $B=I$; em geral só $(AB)^{-1}=B^{-1}A^{-1}$).'
+    answer: '$A^{-1}=\begin{bmatrix}-1&-1&0\\0&-1&-1\\1&-1&-3\end{bmatrix}$'
+  - id: f2-6
+    level: 2
+    source: 'Ficha 2, Ex. 6'
+    statement: 'Sejam $A=\begin{bmatrix}1&2&0\\1&4&2\\2&4&5+\alpha\end{bmatrix}$ e $B$ triangular superior de ordem 3 com $b_{ij}=i+j$ se $i\leq j$. a) Para que $\alpha$ é $A$ invertível? b) Com $\alpha=-4$, calcule $A^{-1}$. c) Escreva $B$, $r(B)$; é invertível? d) Com $\alpha=-4$, determine $X$ tal que $(BX)^{-1}=r(A)^{-1}A\,B^{-1}$.'
+    hint1: 'a) $L_2-L_1$, $L_3-2L_1$ dá $\begin{bmatrix}1&2&0\\0&2&2\\0&0&5+\alpha\end{bmatrix}$.'
+    hint2: 'd) $(BX)^{-1}=X^{-1}B^{-1}$: corta $B^{-1}$ à direita.'
+    solution:
+      - 'a) Invertível $\iff5+\alpha\neq0\iff\alpha\neq-5$.'
+      - 'b) $A^{-1}=\begin{bmatrix}-2&-1&2\\\frac32&\frac12&-1\\-2&0&1\end{bmatrix}$.'
+      - 'c) $B=\begin{bmatrix}2&3&4\\0&4&5\\0&0&6\end{bmatrix}$: triangular sem zeros na diagonal, $r(B)=3$, invertível.'
+      - 'd) $r(A)=3$: $X^{-1}B^{-1}=\frac13AB^{-1}\Rightarrow X^{-1}=\frac13A\Rightarrow X=3A^{-1}=\begin{bmatrix}-6&-3&6\\\frac92&\frac32&-3\\-6&0&3\end{bmatrix}$.'
+    answer: 'a) $\alpha\neq-5$; d) $X=3A^{-1}$.'
+  - id: f2-7
+    level: 2
+    source: 'Ficha 2, Ex. 7'
+    statement: 'Seja $B=\begin{bmatrix}1&2&0\\1&\alpha+3&2\\2&4&\beta\end{bmatrix}$. a) Para que $\alpha,\beta$ é invertível? b) Com $\alpha=0,\beta=1$, calcule $B^{-1}$. c) Nesse caso, $B$ é ortogonal?'
+    hint1: '$L_2-L_1$, $L_3-2L_1$: $\begin{bmatrix}1&2&0\\0&\alpha+1&2\\0&0&\beta\end{bmatrix}$.'
+    hint2: 'c) Basta um elemento de $BB^T$ diferente do da identidade.'
+    solution:
+      - 'a) Invertível $\iff\alpha\neq-1$ e $\beta\neq0$.'
+      - 'b) $B^{-1}=\begin{bmatrix}-5&-2&4\\3&1&-2\\-2&0&1\end{bmatrix}$.'
+      - 'c) $(BB^T)_{11}=1+4+0=5\neq1$: não é ortogonal.'
+    answer: 'a) $\alpha\neq-1\wedge\beta\neq0$; b) $B^{-1}=\begin{bmatrix}-5&-2&4\\3&1&-2\\-2&0&1\end{bmatrix}$; c) não.'
+  - id: f2-8
+    level: 2
+    source: 'Ficha 2, Ex. 8'
+    statement: 'Quais são invertíveis? Calcule as inversas. $A=\begin{bmatrix}3&1&0\\1&2&1\\2&-1&-1\end{bmatrix}$, $B=\begin{bmatrix}1&-1&0\\2&1&2\\0&1&-1\end{bmatrix}$, $C=\begin{bmatrix}1&-1&1&2\\2&-2&1&1\\1&-1&0&1\\-2&0&2&-2\end{bmatrix}$.'
+    hint1: 'Em $A$: $L_1=L_2+L_3$?'
+    hint2: 'Em $C$ as duas primeiras colunas parecem simétricas, mas a última linha estraga a proporcionalidade: tens de condensar.'
+    solution:
+      - '$A$: $L_2+L_3=(3,1,0)=L_1$, logo $r(A)=2$: **não** invertível.'
+      - '$B^{-1}=\frac15\begin{bmatrix}3&1&2\\-2&1&2\\-2&1&-3\end{bmatrix}$.'
+      - '$C^{-1}=\begin{bmatrix}0&1&-2&-\frac12\\\frac12&\frac12&-\frac52&-\frac12\\\frac12&\frac12&-\frac32&0\\\frac12&-\frac12&\frac12&0\end{bmatrix}$ ($r(C)=4$).'
+    answer: '$A$ não; $B$ e $C$ sim.'
+  - id: f2-9
+    level: 2
+    source: 'Ficha 2, Ex. 9 (Sebenta 1.3.66)'
+    statement: 'Sejam $A=\begin{bmatrix}-1&1\\-2&1\end{bmatrix}$, $B=\begin{bmatrix}1&-1\\0&1\end{bmatrix}$, $C=\begin{bmatrix}1&-1\\1&2\\0&1\end{bmatrix}$ e $D$ ($2\times3$) com $d_{i1}=2$, $d_{i3}=0$, $d_{i2}=1$ se $i$ par e $-1$ se $i$ ímpar. Resolva $XA+2B=(DC)^T$ e determine $X$.'
+    hint1: '$X$ está à esquerda de $A$: multiplica por $A^{-1}$ **à direita**.'
+    hint2: '$D=\begin{bmatrix}2&-1&0\\2&1&0\end{bmatrix}$, $A^{-1}=\begin{bmatrix}1&-1\\2&-1\end{bmatrix}$.'
+    solution:
+      - '$X=\left[(DC)^T-2B\right]A^{-1}$.'
+      - '$DC=\begin{bmatrix}1&-4\\3&0\end{bmatrix}$, $(DC)^T-2B=\begin{bmatrix}1&3\\-4&0\end{bmatrix}-\begin{bmatrix}2&-2\\0&2\end{bmatrix}=\begin{bmatrix}-1&5\\-4&-2\end{bmatrix}$.'
+      - '$X=\begin{bmatrix}-1&5\\-4&-2\end{bmatrix}\begin{bmatrix}1&-1\\2&-1\end{bmatrix}=\begin{bmatrix}9&-4\\-8&6\end{bmatrix}$.'
+    answer: '$X=\begin{bmatrix}9&-4\\-8&6\end{bmatrix}$'
+  - id: f2-10
+    level: 3
+    source: 'Ficha 2, Ex. 10 (Sebenta 1.3.61)'
+    statement: 'Seja $A=\begin{bmatrix}2&0&1&k\\0&k+2&0&k+1\\1&0&2&k\\0&1&0&2\end{bmatrix}$. a) Para que $k$ é invertível? b) Com $k=0$ e $B=[b_{ij}]_{4\times4}$ ($b_{ij}=1$ se $i+j$ par, $0$ se ímpar), mostre que $AXA-B=AX$ equivale a $AX(A-I_4)=B$, calcule $r(A-I_4)$ e conclua se há uma única $X$.'
+    hint1: 'a) $|A|=3(k+3)$ (Laplace ou condensação).'
+    hint2: 'b) $AXA-AX=AX(A-I)$.'
+    solution:
+      - 'a) $|A|=3(k+3)$: invertível $\iff k\neq-3$.'
+      - 'b) $AXA-AX=B\iff AX(A-I_4)=B$.'
+      - 'Com $k=0$: $A-I_4=\begin{bmatrix}1&0&1&0\\0&1&0&1\\1&0&1&0\\0&1&0&1\end{bmatrix}$, $r=2<4$: não é invertível, por isso não se pode isolar $X$; **não há uma única** $X$.'
+    answer: 'a) $k\neq-3$; b) $r(A-I_4)=2$, não há solução única.'
+  - id: f2-11
+    level: 3
+    source: 'Ficha 2, Ex. 11'
+    statement: 'Seja $A=\begin{bmatrix}1&0&1&1\\0&2&a&0\\4&2&1&1\\1&0&1&b\end{bmatrix}$. a) $b$ para $\operatorname{tr}(A)=0$. b) $a,b$ para $A$ invertível. c) Seja $B$ a submatriz sem a 1.ª linha e 1.ª coluna, com $a=b=0$. i) Resolva $B+\frac12XB=I_3$. ii) Calcule $C=2B^{-1}B^T$.'
+    hint1: 'b) $L_4-L_1$ dá $(0,0,0,b-1)$.'
+    hint2: 'c) $B=\begin{bmatrix}2&0&0\\2&1&1\\0&1&0\end{bmatrix}$; $\frac12XB=I-B\Rightarrow X=2(I-B)B^{-1}$.'
+    solution:
+      - 'a) $1+2+1+b=0\Rightarrow b=-4$.'
+      - 'b) $|A|=-2(a+3)(b-1)$: invertível $\iff a\neq-3\wedge b\neq1$.'
+      - 'c) $B^{-1}=\begin{bmatrix}\frac12&0&0\\0&0&1\\-1&1&-1\end{bmatrix}$. i) $X=2(B^{-1}-I)=\begin{bmatrix}-1&0&0\\0&-2&2\\-2&2&-4\end{bmatrix}$.'
+      - 'ii) $C=2B^{-1}B^T=\begin{bmatrix}2&2&0\\0&2&0\\-4&-4&2\end{bmatrix}$.'
+    answer: 'a) $b=-4$; b) $a\neq-3$, $b\neq1$; c) $X=\begin{bmatrix}-1&0&0\\0&-2&2\\-2&2&-4\end{bmatrix}$'
+  - id: f2-12
+    level: 2
+    source: 'Ficha 2, Ex. 12'
+    statement: 'Sejam $A=\begin{bmatrix}a+1&0&0\\0&b+2&0\\0&0&c+3\end{bmatrix}$ e $B=\begin{bmatrix}a&b&c\\2a&2b&2c\\3a&3b&3c\end{bmatrix}$. a) Quando é $A$ ortogonal? b) $B$ pode ser invertível? c) Com $a=0,b=-1,c=-2$, determine $X$ tal que $AX=2I_3+B$.'
+    hint1: 'Diagonal: $AA^T=\operatorname{diag}((a+1)^2,(b+2)^2,(c+3)^2)$.'
+    hint2: 'As linhas de $B$ são múltiplas umas das outras.'
+    solution:
+      - 'a) Cada entrada da diagonal $=\pm1$: $a\in\{0,-2\}$, $b\in\{-1,-3\}$, $c\in\{-2,-4\}$ (8 soluções).'
+      - 'b) $r(B)\leq1<3$: **nunca** é invertível.'
+      - 'c) Aí $A=I$, logo $X=2I+B=\begin{bmatrix}2&-1&-2\\0&0&-4\\0&-3&-4\end{bmatrix}$.'
+    answer: 'a) $a\in\{0,-2\},b\in\{-1,-3\},c\in\{-2,-4\}$; b) nunca; c) $X=\begin{bmatrix}2&-1&-2\\0&0&-4\\0&-3&-4\end{bmatrix}$'
+  - id: f2-13
+    level: 1
+    source: 'Ficha 2, Ex. 13 (Sebenta 1.3.67)'
+    statement: 'Sejam $A=\begin{bmatrix}-1&0&0\\1&2&0\\1&1&1\end{bmatrix}$ e $H=\begin{bmatrix}2a&2b\\6a&6b\end{bmatrix}$. V ou F: a) $H$ é invertível; b) $A$ é ortogonal; c) $AA^T$ é invertível.'
+    hint1: 'A 2.ª linha de $H$ é 3 vezes a 1.ª.'
+    hint2: '$A$ é triangular: $|A|=-1\cdot2\cdot1$.'
+    solution:
+      - 'a) $L_2=3L_1$: $r(H)\leq1$, **F** (para quaisquer $a,b$).'
+      - 'b) $(AA^T)_{22}=1+4=5\neq1$: **F**.'
+      - 'c) $|AA^T|=|A|^2=4\neq0$: **V**.'
+    answer: 'F, F, V.'
+  - id: f2-14
+    level: 2
+    source: 'Ficha 2, Ex. 14 (desafio)'
+    statement: 'Seja $A=\begin{bmatrix}1&3&0\\-1&1&-2\\2&5&1\end{bmatrix}$ e $B$ a triangular inferior obtida anulando os elementos de $A$ acima da diagonal. a) $A^{-1}$. b) $B$ é invertível? c) V/F: $A$ é ortogonal; $\operatorname{tr}(B)A=\begin{bmatrix}3&9&0\\-3&3&-6\\6&15&3\end{bmatrix}$. d) Resolva $(XB)^T-2B^TA^{-1}=O_3$.'
+    hint1: '$B=\begin{bmatrix}1&0&0\\-1&1&0\\2&5&1\end{bmatrix}$, diagonal sem zeros.'
+    hint2: 'd) $(XB)^T=B^TX^T$; como $B^T$ é invertível, corta-se.'
+    solution:
+      - 'a) $A^{-1}=\begin{bmatrix}\frac{11}2&-\frac32&-3\\-\frac32&\frac12&1\\-\frac72&\frac12&2\end{bmatrix}$ ($|A|=2$).'
+      - 'b) Sim: triangular com diagonal $1,1,1$, $r(B)=3$.'
+      - 'c) $A^{-1}\neq A^T$: F. $\operatorname{tr}(B)=3$ e $3A$ é a matriz dada: V.'
+      - 'd) $B^TX^T=2B^TA^{-1}\Rightarrow X^T=2A^{-1}\Rightarrow X=2(A^{-1})^T=\begin{bmatrix}11&-3&-7\\-3&1&1\\-6&2&4\end{bmatrix}$.'
+    answer: '$X=2(A^{-1})^T=\begin{bmatrix}11&-3&-7\\-3&1&1\\-6&2&4\end{bmatrix}$'
+  - id: f2-15
+    level: 3
+    source: 'Ficha 2, Ex. 15'
+    statement: 'Sejam $A=\begin{bmatrix}1&2&1\\0&1&1\\1&c&d\end{bmatrix}$, $B=\begin{bmatrix}1&5\\2&-2\\-2&2\end{bmatrix}$, $M=[m_{ij}]_{3\times3}$ com $m_{ij}=i-j$ se $i\neq j$, $1$ se $i=j$ e $j$ não é primo, $0$ se $i=j$ e $j$ é primo, e $N=[n_{ij}]_{3\times2}$ com $n_{ij}=3$ se $i$ ímpar, $0$ se par. a) i) $c,d$ com $AB-N=O$; ii) $c,d$ com $r(A)=\operatorname{tr}(A)=2$. b) Com $c=d=2$, $A^{-1}$. c) Sendo $D$ ortogonal, resolva $\left(D^TX\right)^{-1}=3M^{-1}AD$.'
+    hint1: '$N=\begin{bmatrix}3&3\\0&0\\3&3\end{bmatrix}$; $M=\begin{bmatrix}1&-1&-2\\1&0&-1\\2&1&0\end{bmatrix}$ (2 e 3 são primos).'
+    hint2: 'c) $(D^TX)^{-1}=X^{-1}(D^T)^{-1}=X^{-1}D$.'
+    solution:
+      - 'a) i) As duas primeiras linhas de $AB$ já dão $(3,3)$ e $(0,0)$; a 3.ª dá $(1+2c-2d,\ 5-2c+2d)=(3,3)\iff c-d=1$.'
+      - 'ii) $\operatorname{tr}=2+d=2\Rightarrow d=0$; $|A|=d-c+1=0\Rightarrow c=1$. Logo $c=1,d=0$.'
+      - 'b) $A^{-1}=\begin{bmatrix}0&-2&1\\1&1&-1\\-1&0&1\end{bmatrix}$.'
+      - 'c) $X^{-1}D=3M^{-1}AD\Rightarrow X^{-1}=3M^{-1}A\Rightarrow X=\frac13A^{-1}M=\begin{bmatrix}0&\frac13&\frac23\\0&-\frac23&-1\\\frac13&\frac23&\frac23\end{bmatrix}$ (com $c=d=2$).'
+    answer: 'a) i) $c-d=1$; ii) $c=1,d=0$; c) $X=\frac13A^{-1}M$.'

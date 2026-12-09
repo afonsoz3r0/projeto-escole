@@ -204,3 +204,92 @@ exercises:
       - '$L_2\to L_2-2L_1$ dá $[\,0\ 0\ 0\,|\,1\,]$, ou seja, $0=1$.'
       - 'Logo o sistema é impossível (não vale a pena continuar).'
     answer: 'Sistema impossível'
+  - id: f4-1
+    level: 1
+    source: 'Ficha 4, Ex. 1 (Sebenta 1.3.3)'
+    statement: 'Seja $\begin{cases}2x+y=5\\3x+6y+z=2\\5x+7y+z=7\end{cases}$. a) $(2,1,-10)$ é solução? b) Escreva a matriz dos coeficientes, a dos termos independentes e a ampliada. c) Escreva $AX=B$ e indique os tipos.'
+    hint1: 'Substitui nas três equações.'
+    hint2: '$A$ é $3\times3$, $X$ e $B$ são $3\times1$.'
+    solution:
+      - 'a) $4+1=5$ ✓; $6+6-10=2$ ✓; $10+7-10=7$ ✓. É solução, logo o sistema é **possível** (mas isto não diz se é determinado).'
+      - 'b) $A=\begin{bmatrix}2&1&0\\3&6&1\\5&7&1\end{bmatrix}$, $B=\begin{bmatrix}5\\2\\7\end{bmatrix}$, $[A|B]=\left[\begin{array}{ccc|c}2&1&0&5\\3&6&1&2\\5&7&1&7\end{array}\right]$.'
+      - 'c) $\begin{bmatrix}2&1&0\\3&6&1\\5&7&1\end{bmatrix}\begin{bmatrix}x\\y\\z\end{bmatrix}=\begin{bmatrix}5\\2\\7\end{bmatrix}$: $A$ $3\times3$, $X$ $3\times1$, $B$ $3\times1$.'
+    answer: 'Sim, é solução; o sistema é possível.'
+  - id: f4-2
+    level: 1
+    source: 'Ficha 4, Ex. 2'
+    statement: 'Classifique e resolva por Gauss: a) $\begin{cases}x+y-z=0\\2x+y=2\\x-y=1\end{cases}$ b) $\begin{cases}2x_1+x_2=2\\-x_1+3x_2+x_3=2\\x_1-x_2=1\end{cases}$ c) $\begin{cases}x_1+2x_2+x_3=1\\2x_1-2x_2+x_3=0\\3x_1+2x_3=2\end{cases}$'
+    hint1: 'Em c), soma as duas primeiras equações e compara com a terceira.'
+    hint2: 'Em a) e b) as equações sem uma das incógnitas resolvem-se logo.'
+    solution:
+      - 'a) $2x+y=2$ e $x-y=1$ dão $x=1,y=0$; depois $z=x+y=1$. **SPD**: $(1,0,1)$.'
+      - 'b) $2x_1+x_2=2$ e $x_1-x_2=1$: $x_1=1,x_2=0$; $x_3=2+x_1-3x_2=3$. **SPD**: $(1,0,3)$.'
+      - 'c) $L_1+L_2$: $3x_1+2x_3=1$, mas a 3.ª diz $3x_1+2x_3=2$: $1=2$, **SI**.'
+    answer: 'a) $(1,0,1)$; b) $(1,0,3)$; c) impossível.'
+  - id: f4-3
+    level: 2
+    source: 'Ficha 4, Ex. 3'
+    statement: 'Resolva e classifique por Gauss-Jordan: a) $\begin{cases}x-z=1\\y+z=2\\-x+2y+2z=2\end{cases}$ b) $\begin{cases}x+4y+2z=0\\-\frac32x-6y-3z=0\end{cases}$ c) $\begin{cases}x+2y-z=2\\2x-3y-9z=4\\3x-y-10z=6\end{cases}$'
+    hint1: 'b) é homogéneo: nunca é impossível. As equações são proporcionais.'
+    hint2: 'c) $L_3=L_1+L_2$.'
+    solution:
+      - 'a) $L_3+L_1$: $2y+z=3$; com $y+z=2$: $y=1$, $z=1$, $x=2$. **SPD**: $(2,1,1)$.'
+      - 'b) $L_2=-\frac32L_1$: fica só $x=-4y-2z$. **SPI** com grau 2: $\{(-4s-2t,\,s,\,t):s,t\in\R\}$.'
+      - 'c) $L_3-L_1-L_2=0$; escada reduzida: $x-3z=2$, $y+z=0$. **SPI** grau 1: $(2+3z,\,-z,\,z)$.'
+    answer: 'a) $(2,1,1)$; b) $(-4s-2t,s,t)$; c) $(2+3z,-z,z)$.'
+  - id: f4-4
+    level: 2
+    source: 'Ficha 4, Ex. 4'
+    statement: 'Resolva, classifique e indique o grau de indeterminação: $\begin{cases}-x+y+z-2w=0\\x-y+w=3\\y+2z+w=1\end{cases}$'
+    hint1: '3 equações, 4 incógnitas: nunca é SPD.'
+    hint2: '$L_1+L_2$: $z-w=3$.'
+    solution:
+      - '$L_1+L_2$: $z-w=3\Rightarrow z=w+3$.'
+      - '$y=1-2z-w=1-2w-6-w=-3w-5$; da 2.ª equação, $x=3+y-w=-4w-2$.'
+      - '**SPI**, grau 1: $\{(-4w-2,\,-3w-5,\,w+3,\,w):w\in\R\}$.'
+    answer: '$(x,y,z,w)=(-2,-5,3,0)+w(-4,-3,1,1)$'
+  - id: f4-5
+    level: 2
+    source: 'Ficha 4, Ex. 5 (Sebenta 1.3.9)'
+    statement: 'O sistema em $x_1,\dots,x_4$ tem matriz ampliada $\left[\begin{array}{cccc|c}0&1&1&1&0\\-2&2&0&2&2\\-2&3&1&3&2\end{array}\right]$. a) Resolva o homogéneo associado. b) Verifique que $(0,1,-1,0)$ é solução. c) Escreva a solução geral como "particular + homogéneo".'
+    hint1: '$L_3-L_2=L_1$ (no homogéneo): uma linha desaparece.'
+    hint2: 'Do homogéneo: $x_2=-x_3-x_4$ e $x_1=x_2+x_4$.'
+    solution:
+      - 'a) $x_2=-x_3-x_4$, $x_1=x_2+x_4=-x_3$: $\{(-s,\,-s-t,\,s,\,t)\}$.'
+      - 'b) $1-1+0=0$ ✓; $2=2$ ✓; $3-1=2$ ✓.'
+      - 'c) $(0,1,-1,0)+(-s,-s-t,s,t)$, $s,t\in\R$.'
+    answer: '$X=(0,1,-1,0)+s(-1,-1,1,0)+t(0,-1,0,1)$'
+  - id: f4-6
+    level: 2
+    source: 'Ficha 4, Ex. 6'
+    statement: 'Seja $\begin{cases}x+y-z=-1\\x+2y+z=3\\y+z=2\end{cases}$. a) Escreva $AX=B$ e justifique que $A$ é invertível. b) Calcule $A^{-1}$ e $X=A^{-1}B$. c) Confirme por condensação.'
+    hint1: '$|A|=-1$.'
+    hint2: '$A^{-1}=\begin{bmatrix}-1&2&-3\\1&-1&2\\-1&1&-1\end{bmatrix}$.'
+    solution:
+      - 'a) $A=\begin{bmatrix}1&1&-1\\1&2&1\\0&1&1\end{bmatrix}$, $|A|=-1\neq0$: invertível.'
+      - 'b) $X=A^{-1}\begin{bmatrix}-1\\3\\2\end{bmatrix}=\begin{bmatrix}1+6-6\\-1-3+4\\1+3-2\end{bmatrix}=\begin{bmatrix}1\\0\\2\end{bmatrix}$.'
+      - 'c) Confirma: $1+0-2=-1$ ✓, $1+0+2=3$ ✓, $0+2=2$ ✓.'
+    answer: '$(x,y,z)=(1,0,2)$'
+  - id: f4-7
+    level: 2
+    source: 'Ficha 4, Ex. 7'
+    statement: 'Resolva, invertendo a matriz dos coeficientes: a) $\begin{cases}x+y=0\\2x+y+z=0\\x+2z=2\end{cases}$ b) $\begin{cases}2x+y-z=4\\-x+y+z=2\\y=3\end{cases}$'
+    hint1: 'a) Com $B=(0,0,2)$, $A^{-1}B$ é 2 vezes a 3.ª coluna de $A^{-1}$.'
+    hint2: 'Ambas têm $|A|=-1$.'
+    solution:
+      - 'a) $A^{-1}=\begin{bmatrix}-2&2&-1\\3&-2&1\\1&-1&1\end{bmatrix}$; $X=2\cdot(-1,1,1)=(-2,2,2)$.'
+      - 'b) $A^{-1}=\begin{bmatrix}1&1&-2\\0&0&1\\1&2&-3\end{bmatrix}$; $X=A^{-1}(4,2,3)=(0,3,-1)$.'
+      - 'Confirma b): $0+3+1=4$ ✓, $0+3-1=2$ ✓, $y=3$ ✓.'
+    answer: 'a) $(-2,2,2)$; b) $(0,3,-1)$.'
+  - id: f4-8
+    level: 3
+    source: 'Ficha 4, Ex. 8 (Sebenta 1.3.73)'
+    statement: 'Seja $\begin{cases}x+y+w=0\\x+2y+z=3\\az+w=b\\z+aw=-1\end{cases}$. a) Para que $a,b$ é impossível? b) Com $a=0$, $b=-2$: i) $A^{-1}$; ii) solução por $A^{-1}$; iii) $A$ é ortogonal?'
+    hint1: 'As duas últimas equações só têm $z,w$: determinante $a^2-1$.'
+    hint2: 'Se $a=1$: $z+w=b$ e $z+w=-1$.'
+    solution:
+      - 'a) $|A|=(a-1)(a+1)$. Se $a=1$: $z+w=b$ e $z+w=-1$, impossível se $b\neq-1$. Se $a=-1$: $-z+w=b$ e $z-w=-1$, impossível se $b\neq1$. **SI** $\iff(a=1\wedge b\neq-1)\vee(a=-1\wedge b\neq1)$.'
+      - 'b) i) $A^{-1}=\begin{bmatrix}2&-1&-2&1\\-1&1&1&-1\\0&0&0&1\\0&0&1&0\end{bmatrix}$.'
+      - 'ii) $X=A^{-1}(0,3,-2,-1)=(0,2,-1,-2)$.'
+      - 'iii) $(AA^T)_{11}=1+1+0+1=3\neq1$: não é ortogonal.'
+    answer: 'a) $a=1,b\neq-1$ ou $a=-1,b\neq1$; b) $(0,2,-1,-2)$, não ortogonal.'

@@ -163,3 +163,48 @@ exercises:
       - '$B$: pivots $2$ e $3$, a andar para a direita, linha nula no fim: **escada** (não reduzida, porque os pivots não são $1$).'
       - '$C$: o pivot da 2.ª linha está à **esquerda** do da 1.ª: **nenhuma** (bastava trocar as linhas).'
     answer: '$A$ reduzida; $B$ escada; $C$ nenhuma.'
+  - id: f2-1
+    level: 1
+    source: 'Ficha 2, Ex. 1'
+    statement: 'Obtenha uma matriz em escada equivalente, indicando cada operação: a) $\begin{bmatrix}1&2&1\\2&1&0\\-1&0&1\end{bmatrix}$; b) $\begin{bmatrix}2&4&-2&6&0\\4&8&-4&7&5\\-2&-4&2&-1&-5\end{bmatrix}$; c) $\begin{bmatrix}2&2&1\\-2&-2&1\\1&1&2\end{bmatrix}$.'
+    hint1: 'Usa o pivot da 1.ª linha para anular a 1.ª coluna por baixo.'
+    hint2: 'Em c) as duas primeiras colunas são iguais: a característica é no máximo 2.'
+    solution:
+      - 'a) $L_2-2L_1$, $L_3+L_1$: $\begin{bmatrix}1&2&1\\0&-3&-2\\0&2&2\end{bmatrix}$; $3L_3+2L_2$: $\begin{bmatrix}1&2&1\\0&-3&-2\\0&0&2\end{bmatrix}$. $r=3$.'
+      - 'b) $L_2-2L_1$, $L_3+L_1$: $\begin{bmatrix}2&4&-2&6&0\\0&0&0&-5&5\\0&0&0&5&-5\end{bmatrix}$; $L_3+L_2$: a 3.ª linha anula-se. $r=2$.'
+      - 'c) $L_2+L_1$, $2L_3-L_1$: $\begin{bmatrix}2&2&1\\0&0&2\\0&0&3\end{bmatrix}$; $2L_3-3L_2$: $\begin{bmatrix}2&2&1\\0&0&2\\0&0&0\end{bmatrix}$. $r=2$.'
+    answer: 'a) $r=3$; b) $r=2$; c) $r=2$.'
+  - id: f2-2
+    level: 2
+    source: 'Ficha 2, Ex. 2'
+    statement: 'Determine a característica: a) $A=\begin{bmatrix}0&0&1\\3&0&6\\5&-1&2\end{bmatrix}$; b) $B=\begin{bmatrix}0&1&0&1&1\\2&3&0&2&1\\-2&-1&0&1&-1\end{bmatrix}$; c) $C=\begin{bmatrix}2&1&0&1\\1&2&3&-1\\1&-1&1&0\end{bmatrix}$; d) $D=\begin{bmatrix}1&4&2\\2&3&1\\-1&1&1\end{bmatrix}$.'
+    hint1: 'Em a) e b), começa por trocar linhas para ter um pivot em $(1,1)$.'
+    hint2: 'Uma coluna de zeros nunca tem pivot. $r\leq\min(m,n)$.'
+    solution:
+      - 'a) $L_1\leftrightarrow L_2$, depois $L_3-\frac53L_1$: $\begin{bmatrix}3&0&6\\0&0&1\\0&-1&-8\end{bmatrix}$, troca $L_2\leftrightarrow L_3$: 3 pivots, $r(A)=3$.'
+      - 'b) $L_1\leftrightarrow L_2$, $L_3+L_1$, depois $L_3-2L_2$: $\begin{bmatrix}2&3&0&2&1\\0&1&0&1&1\\0&0&0&1&-2\end{bmatrix}$. $r(B)=3$.'
+      - 'c) $2L_2-L_1$, $2L_3-L_1$, depois $L_3+L_2$: $\begin{bmatrix}2&1&0&1\\0&3&6&-3\\0&0&8&-4\end{bmatrix}$. $r(C)=3$ ($=r(C^T)$).'
+      - 'd) $L_2-2L_1$, $L_3+L_1$: $\begin{bmatrix}1&4&2\\0&-5&-3\\0&5&3\end{bmatrix}$; $L_3+L_2$ anula. $r(D)=2$.'
+    answer: '$r(A)=3$, $r(B)=3$, $r(C)=3$, $r(D)=2$.'
+  - id: f2-3
+    level: 2
+    source: 'Ficha 2, Ex. 3'
+    statement: 'Discuta, em função de $\alpha,\beta\in\R$, a característica de $B=\begin{bmatrix}0&0&\alpha\\0&\beta&2\\3&0&1\end{bmatrix}$.'
+    hint1: 'Troca $L_1\leftrightarrow L_3$: fica triangular superior.'
+    hint2: 'Diagonal $3,\beta,\alpha$. Quando $\beta=0$ ou $\alpha=0$ ainda sobra o $2$.'
+    solution:
+      - '$L_1\leftrightarrow L_3$: $\begin{bmatrix}3&0&1\\0&\beta&2\\0&0&\alpha\end{bmatrix}$.'
+      - 'Se $\alpha\neq0$ e $\beta\neq0$: 3 pivots, $r=3$.'
+      - 'Se $\alpha=0$ ou $\beta=0$: as linhas $(0,\beta,2)$ e $(0,0,\alpha)$ dão só um pivot novo (a entrada $2$ ou $\alpha$ garante uma linha não nula, e são proporcionais), logo $r=2$. Nunca $r\leq1$.'
+    answer: '$r(B)=3$ se $\alpha\beta\neq0$; $r(B)=2$ se $\alpha=0$ ou $\beta=0$.'
+  - id: f2-4
+    level: 2
+    source: 'Ficha 2, Ex. 4'
+    statement: 'Seja $A=\begin{bmatrix}a&1&2\\0&1&0\\-1&0&1\end{bmatrix}$. a) $r(A)$ em função de $a$. b) Com $a=1$, determine $X$ tal que $\left(3X^T-A^T\right)^T=r(A)\,I_3$. c) Com $a=1$, $A$ é invertível?'
+    hint1: 'Troca $L_1\leftrightarrow L_3$ e usa o pivot $-1$.'
+    hint2: 'b) $(3X^T-A^T)^T=3X-A$.'
+    solution:
+      - 'a) $L_1\leftrightarrow L_3$, $L_3+aL_1$, depois $L_3-L_2$: $\begin{bmatrix}-1&0&1\\0&1&0\\0&0&a+2\end{bmatrix}$. $r=3$ se $a\neq-2$; $r=2$ se $a=-2$.'
+      - 'b) $3X-A=3I\Rightarrow X=I+\frac13A=\begin{bmatrix}\frac43&\frac13&\frac23\\0&\frac43&0\\-\frac13&0&\frac43\end{bmatrix}$.'
+      - 'c) $r(A)=3=n$: **verdadeiro**, é invertível.'
+    answer: 'a) $r=3$ se $a\neq-2$, $r=2$ se $a=-2$; b) $X=I+\frac13A$; c) sim.'

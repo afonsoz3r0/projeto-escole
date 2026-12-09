@@ -151,3 +151,72 @@ exercises:
       - 'Lado direito: $2^3\cdot|A|^2=8\cdot4=32$.'
       - '$6|X|=32\iff|X|=\frac{16}3$.'
     answer: '$|X|=\frac{16}{3}$'
+  - id: f5-10
+    level: 3
+    source: 'Ficha 5, Ex. 10'
+    statement: 'Seja $A=\begin{bmatrix}1&1&1&1\\1&0&2&1\\3&\alpha&\beta&1\\1&1&2&1\end{bmatrix}$, $B$ obtida trocando $L_1\leftrightarrow L_2$, $C$ a escada reduzida de $A$, $c_{33}$ o complemento algébrico de $a_{33}$. a) $|A|$ (não depende de $\alpha,\beta$). b) 3.ª coluna de $A^{-1}$. c) $\left|\operatorname{adj}(A)^T+c_{33}BC\right|$. d) Resolva $\left((X\operatorname{adj}A)^T\right)^{-1}=\frac12(A^{-1})^T$ e calcule $|X|$.'
+    hint1: 'a) $L_4-L_1=(0,0,1,0)$: Laplace por essa linha.'
+    hint2: 'b) A 3.ª coluna de $\operatorname{adj}A$ são os complementos da 3.ª **linha** de $A$, que não envolvem $\alpha,\beta$.'
+    solution:
+      - 'a) $|A|=-2$ (Laplace pela linha $(0,0,1,0)$ depois de $L_4-L_1$).'
+      - 'b) $\frac1{-2}(C_{31},C_{32},C_{33},C_{34})=\left(\frac12,0,0,-\frac12\right)$.'
+      - 'c) $c_{33}=0$, logo é $|\operatorname{adj}A|=|A|^{3}=-8$.'
+      - 'd) $X\operatorname{adj}A=2A\Rightarrow X|A|A^{-1}=2A\Rightarrow X=\frac2{|A|}A^2=-A^2$; $|X|=|A|^2=4$.'
+    answer: 'a) $-2$; b) $(\frac12,0,0,-\frac12)^T$; c) $-8$; d) $X=-A^2$, $|X|=4$.'
+  - id: f5-11
+    level: 2
+    source: 'Ficha 5, Ex. 11'
+    statement: '$A$ de ordem 3 com $|A|=8$, $C=\begin{bmatrix}1&-1&0\\3&0&-2\\1&1&-1\end{bmatrix}$, $B$ escalar de ordem 3 com $b_{11}=M_{12}$ (menor de $c_{12}$). a) $M_{12}$, $C_{12}$, $B$. b) $|2A^{-1}|+|A^T|+|B|$. c) $|5A^2A^{-1}B|$; é invertível? d) $|C|\,C^{-1}$ sem inverter. e) $X$ com $(BC)X=I_3$. f) $|X|$ sem $X$.'
+    hint1: '$M_{12}=\begin{vmatrix}3&-2\\1&-1\end{vmatrix}=-1$, logo $B=-I$.'
+    hint2: 'd) $|C|C^{-1}=\operatorname{adj}C$.'
+    solution:
+      - 'a) $M_{12}=-1$, $C_{12}=(-1)^3(-1)=1$, $B=-I_3$.'
+      - 'b) $8\cdot\frac18+8+(-1)=8$. c) $5A^2A^{-1}B=-5A$: $|-5A|=-125\cdot8=-1000\neq0$, invertível.'
+      - 'd) $\operatorname{adj}C=\begin{bmatrix}2&-1&2\\1&-1&2\\3&-2&3\end{bmatrix}$ ($|C|=1$).'
+      - 'e) $X=(BC)^{-1}=-C^{-1}=\begin{bmatrix}-2&1&-2\\-1&1&-2\\-3&2&-3\end{bmatrix}$. f) $|X|=\frac1{|B||C|}=-1$.'
+    answer: 'b) $8$; c) $-1000$; f) $|X|=-1$.'
+  - id: f5-12
+    level: 1
+    source: 'Ficha 5, Ex. 12 (Sebenta 2.3.21)'
+    statement: 'Prove que $\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\frac1\Delta\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$, com $\Delta=ad-bc\neq0$.'
+    hint1: 'Calcula os 4 complementos algébricos.'
+    hint2: '$A^{-1}=\frac1{|A|}\operatorname{adj}A$, e a adjunta é a transposta dos complementos.'
+    solution:
+      - '$C_{11}=d$, $C_{12}=-c$, $C_{21}=-b$, $C_{22}=a$.'
+      - '$\operatorname{adj}A=\begin{bmatrix}C_{11}&C_{21}\\C_{12}&C_{22}\end{bmatrix}=\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$ e $|A|=\Delta$.'
+      - 'Regra: troca a diagonal principal e muda o sinal dos outros dois.'
+    answer: 'Provado.'
+  - id: f5-13
+    level: 2
+    source: 'Ficha 5, Ex. 13 (Sebenta 2.3.22 e 2.3.26)'
+    statement: 'a) $\operatorname{adj}B$ com $B=\begin{bmatrix}1&0&0\\1&2&0\\1&2&3\end{bmatrix}$. b) Inversa pela adjunta: i) $\begin{bmatrix}2&-1&0\\-1&2&-1\\0&-1&1\end{bmatrix}$; ii) $\begin{bmatrix}1&1&1\\0&1&1\\0&0&1\end{bmatrix}$.'
+    hint1: 'a) A adjunta de uma triangular inferior é triangular inferior.'
+    hint2: 'b) i) é simétrica: a inversa também; ii) é triangular superior: a inversa também. Ambas têm determinante 1.'
+    solution:
+      - 'a) $\operatorname{adj}B=\begin{bmatrix}6&0&0\\-3&3&0\\0&-2&2\end{bmatrix}$ ($|B|=6$).'
+      - 'b) i) $\begin{bmatrix}1&1&1\\1&2&2\\1&2&3\end{bmatrix}$; ii) $\begin{bmatrix}1&-1&0\\0&1&-1\\0&0&1\end{bmatrix}$.'
+    answer: 'Ver resolução.'
+  - id: f5-14
+    level: 2
+    source: 'Ficha 5, Ex. 14 (Sebenta 2.3.29)'
+    statement: 'Seja $I=\left[(AX)^T+DF\right]^{-1}$ com $A=\begin{bmatrix}1&2\\0&1\end{bmatrix}$, $D=\begin{bmatrix}1\\1\end{bmatrix}$, $F=\begin{bmatrix}2&3\end{bmatrix}$. a) Determine $X$. b) Sem contas, qual é $\left|(AX)^T+DF\right|$?'
+    hint1: 'A única matriz cuja inversa é $I$ é a própria $I$.'
+    hint2: '$AX=(I-DF)^T$.'
+    solution:
+      - '$(AX)^T+DF=I\Rightarrow AX=(I-DF)^T$, com $DF=\begin{bmatrix}2&3\\2&3\end{bmatrix}$.'
+      - '$X=A^{-1}(I-DF)^T=\begin{bmatrix}1&-2\\0&1\end{bmatrix}\begin{bmatrix}-1&-2\\-3&-2\end{bmatrix}=\begin{bmatrix}5&2\\-3&-2\end{bmatrix}$.'
+      - 'b) É a identidade: determinante $1$.'
+    answer: '$X=\begin{bmatrix}5&2\\-3&-2\end{bmatrix}$; $1$.'
+  - id: f5-15
+    level: 3
+    source: 'Ficha 5, Ex. 15'
+    statement: 'Sejam $A=\begin{bmatrix}\alpha&1&\alpha+1\\0&\alpha&-1\\\alpha&1&2\end{bmatrix}$, $B=\begin{bmatrix}M_{11}&M_{31}&M_{32}\end{bmatrix}$ (menores de $A$) e $M=\begin{bmatrix}1&0&0\\0&0&1\\0&1&0\end{bmatrix}$. a) Quando é $A$ invertível? b) Com $\alpha=-1$, $\operatorname{adj}A$. c) Com $\alpha=-1$, $B^TBA-r(A)|A|A^{-1}$. d) $M$ é ortogonal? $\operatorname{adj}M$ sem contas. e) Com $\alpha=-1$, resolva $\left(X^{-1}A^{-1}\right)^{-1}+2I_3=AM^{-1}$.'
+    hint1: '$|A|=-\alpha^2(\alpha-1)$.'
+    hint2: 'c) $r(A)|A|A^{-1}=3\operatorname{adj}A$. e) $(X^{-1}A^{-1})^{-1}=AX$.'
+    solution:
+      - 'a) $\alpha\neq0$ e $\alpha\neq1$.'
+      - 'b) $|A|=2$, $\operatorname{adj}A=\begin{bmatrix}-1&-2&-1\\1&-2&-1\\-1&0&1\end{bmatrix}$.'
+      - 'c) $B=\begin{bmatrix}-1&-1&1\end{bmatrix}$; $B^TBA-3\operatorname{adj}A=\begin{bmatrix}3&5&0\\-3&5&0\\3&1&0\end{bmatrix}$.'
+      - 'd) $MM^T=I$: ortogonal. $|M|=-1$, $\operatorname{adj}M=|M|M^{-1}=-M^T=\begin{bmatrix}-1&0&0\\0&0&-1\\0&-1&0\end{bmatrix}$.'
+      - 'e) $AX+2I=AM^T\Rightarrow X=M^T-2A^{-1}=\begin{bmatrix}2&2&1\\-1&2&2\\1&1&-1\end{bmatrix}$.'
+    answer: 'a) $\alpha\notin\{0,1\}$; e) $X=\begin{bmatrix}2&2&1\\-1&2&2\\1&1&-1\end{bmatrix}$'

@@ -125,7 +125,7 @@ exercises:
     answer: '$3$'
   - id: dt-2
     level: 1
-    source: 'Sebenta 2.3.2'
+    source: 'Ficha 5, Ex. 3 (Sebenta 2.3.2)'
     statement: 'Determine os valores de $x$ para os quais $\begin{vmatrix}x&1&1\\1&x&1\\1&1&x\end{vmatrix}=0$.'
     hint1: 'Sarrus dá $x^3+1+1-x-x-x$.'
     hint2: '$x^3-3x+2=(x-1)^2(x+2)$. Confirma que $x=1$ é raiz e usa Ruffini.'
@@ -178,3 +178,91 @@ exercises:
       - 'Laplace pela 3.ª linha: $1\cdot(-1)^{3+1}\begin{vmatrix}1&1&1\\1&0&2\\2&-2&1\end{vmatrix}$.'
       - 'Sarrus: para baixo $0+4-2=2$; para cima $0-4+1=-3$; $2-(-3)=5$.'
     answer: '$5$'
+  - id: f5-1
+    level: 1
+    source: 'Ficha 5, Ex. 1'
+    statement: 'Calcule com a técnica mais adequada: a) $\begin{vmatrix}1&2\\-4&1\end{vmatrix}$; b) $\begin{vmatrix}1&1&1\\3&4&1\\2&5&3\end{vmatrix}$; c) $\begin{vmatrix}3&-9\\-1&3\end{vmatrix}$; d) $\begin{vmatrix}1&0&0\\0&1&2\\0&2&-2\end{vmatrix}$; e) $\begin{vmatrix}2&2&4&1\\1&2&-1&3\\0&4&1&2\\1&0&5&1\end{vmatrix}$. Quais das matrizes são invertíveis?'
+    hint1: 'd) Laplace pela 1.ª linha. e) Usa o $1$ na posição $(2,1)$ ou $(4,1)$ como pivot para anular a 1.ª coluna.'
+    hint2: 'c) As colunas são proporcionais.'
+    solution:
+      - 'a) $1+8=9$. b) Sarrus: $12+2+15-8-5-9=7$. c) $9-9=0$. d) $1\cdot(-2-4)=-6$.'
+      - 'e) $L_1-2L_4$, $L_2-L_4$: a 1.ª coluna fica $(0,0,0,1)$; Laplace por ela dá $-\begin{vmatrix}2&-6&-1\\2&-6&2\\4&1&2\end{vmatrix}=-(-78)=78$.'
+      - 'Invertíveis: todas menos c) (determinante $\neq0$). As transpostas também, porque $|A^T|=|A|$.'
+    answer: '$9,\ 7,\ 0,\ -6,\ 78$; só c) não é invertível.'
+  - id: f5-2
+    level: 2
+    source: 'Ficha 5, Ex. 2'
+    statement: 'Com $A=\begin{bmatrix}2&0&1\\1&3&-1\\4&1&2\end{bmatrix}$, $B=\begin{bmatrix}3&2&0\\1&-1&4\\3&1&2\end{bmatrix}$, $C=\begin{bmatrix}3&1&-2\\1&2&0\\3&1&-2\end{bmatrix}$: a) $|A|$; b) $|C|$ sem contas; c) compare $|A^T|$ e $|A|$; $|A+B|$ e $|A|+|B|$; $|AB|$ e $|A||B|$; $|B-C|$ e $|B|-|C|$; $|A|$ e $|-A|$.'
+    hint1: 'b) $C$ tem duas linhas iguais.'
+    hint2: '$|B|=2$.'
+    solution:
+      - 'a) $|A|=12+0+1-12+2-0=3$. b) $L_1=L_3$: $|C|=0$.'
+      - '$|A^T|=|A|=3$. $|A+B|=26\neq|A|+|B|=5$ (não há regra para a soma). $|AB|=6=|A||B|$.'
+      - '$|B-C|=0\neq|B|-|C|=2$. $|-A|=(-1)^3|A|=-3$.'
+      - 'Regra: $|-A|=(-1)^n|A|$ (cada uma das $n$ linhas multiplicada por $-1$).'
+    answer: '$|A|=3$, $|C|=0$, $|AB|=|A||B|$, $|-A|=(-1)^n|A|$.'
+  - id: f5-4
+    level: 2
+    source: 'Ficha 5, Ex. 4 (Sebenta 2.3.7)'
+    statement: 'Sabendo que $\begin{vmatrix}4&5&13\\9&9&10\\1&1&1\end{vmatrix}=1$, resolva $\begin{vmatrix}x+1&x+1&x+1\\4&5&13\\9&9&10\end{vmatrix}=0$.'
+    hint1: 'Põe $x+1$ em evidência na 1.ª linha.'
+    hint2: 'Fica a linha $(1,1,1)$ em cima: duas trocas a levam para baixo.'
+    solution:
+      - '$\begin{vmatrix}x+1&x+1&x+1\\4&5&13\\9&9&10\end{vmatrix}=(x+1)\begin{vmatrix}1&1&1\\4&5&13\\9&9&10\end{vmatrix}$.'
+      - '$L_1\leftrightarrow L_2$ e depois $L_2\leftrightarrow L_3$ dão a matriz dada: duas trocas, o sinal não muda: vale $1$.'
+      - '$(x+1)\cdot1=0\iff x=-1$.'
+    answer: '$x=-1$'
+  - id: f5-5
+    level: 2
+    source: 'Ficha 5, Ex. 5 (Sebenta 2.3.24)'
+    statement: 'Seja $A=\begin{bmatrix}1&1&a\\1&1&b\\a&b&1\end{bmatrix}$. a) $M_{33}$ e $C_{33}$. b) $|A|$ por Laplace na 1.ª coluna; mostre que $A$ é invertível $\iff a\neq b$.'
+    hint1: '$M_{33}=\begin{vmatrix}1&1\\1&1\end{vmatrix}$.'
+    hint2: '$|A|=1\cdot C_{11}+1\cdot C_{21}+a\cdot C_{31}$.'
+    solution:
+      - 'a) $M_{33}=0$, $C_{33}=(-1)^6\cdot0=0$.'
+      - 'b) $C_{11}=1-b^2$, $C_{21}=-(1-ab)$, $C_{31}=b-a$.'
+      - '$|A|=1-b^2-1+ab+a(b-a)=-a^2+2ab-b^2=-(a-b)^2$. Logo $|A|\neq0\iff a\neq b$.'
+    answer: '$M_{33}=C_{33}=0$; $|A|=-(a-b)^2$.'
+  - id: f5-6
+    level: 3
+    source: 'Ficha 5, Ex. 6'
+    statement: 'Sejam $A=\begin{bmatrix}1&0&0&-2\\2&1&1&0\\3&-2&1&0\\0&2&3&2\end{bmatrix}$, $B=\begin{bmatrix}1&-1&0&-2\end{bmatrix}$ e $N=[n_{ij}]_{4\times4}$ com $n_{ii}=0$ e $n_{ij}=i-j$ se $i\neq j$. a) Escreva e classifique $N$. b) Calcule $|A|$. c) Resolva $A^{-1}X-\left(BN^T\right)^T=O$ e indique o tipo de $X$.'
+    hint1: 'b) Laplace pela 1.ª linha (só dois elementos não nulos).'
+    hint2: 'c) $X=A(BN^T)^T=A\,N\,B^T$.'
+    solution:
+      - 'a) $N=\begin{bmatrix}0&-1&-2&-3\\1&0&-1&-2\\2&1&0&-1\\3&2&1&0\end{bmatrix}$: $N^T=-N$, **antissimétrica**.'
+      - 'b) $|A|=1\cdot\begin{vmatrix}1&1&0\\-2&1&0\\2&3&2\end{vmatrix}+(-2)\cdot(-1)^{1+4}\begin{vmatrix}2&1&1\\3&-2&1\\0&2&3\end{vmatrix}=6+(-2)(-1)(-19)=6-38=-32$.'
+      - 'c) $X=A(BN^T)^T=ANB^T$, tipo $4\times1$: $X=\begin{bmatrix}5\\22\\14\\21\end{bmatrix}$.'
+    answer: '$|A|=-32$; $X=(5,22,14,21)^T$.'
+  - id: f5-7
+    level: 2
+    source: 'Ficha 5, Ex. 7'
+    statement: 'Seja $A$ de ordem 3 com $a_{ij}=(i-j)^2$ se $|i-j|\in\{0,1\}$ e $a_{ij}=\alpha$ se $|i-j|=2$, e $D=\begin{bmatrix}2&1&0\\1&1&1\\0&1&1\end{bmatrix}$. a) Escreva $A$. b) $|A|$. c) Quando está definida $A^{-1}D$? d) Com $\alpha=\frac12$, calcule $|-DD^T|+|-r(A)A^{-1}|$.'
+    hint1: '$A=\begin{bmatrix}0&1&\alpha\\1&0&1\\\alpha&1&0\end{bmatrix}$.'
+    hint2: '$|D|=-1$; $|-M|=(-1)^3|M|$ em ordem 3.'
+    solution:
+      - 'b) Sarrus: $0+\alpha+\alpha-0-0-0=2\alpha$.'
+      - 'c) Quando $A$ é invertível: $\alpha\neq0$.'
+      - 'd) $|A|=1$, $r(A)=3$. $|-DD^T|=-|D|^2=-1$. $|-3A^{-1}|=(-3)^3\cdot\frac1{|A|}=-27$. Total: $-28$.'
+    answer: 'b) $2\alpha$; c) $\alpha\neq0$; d) $-28$.'
+  - id: f5-8
+    level: 1
+    source: 'Ficha 5, Ex. 8 (Sebenta 2.3.8 e 2.3.11)'
+    statement: 'a) $A$ de ordem 3 com $|A|=-2$ e $P$ invertível: calcule $|-A|$, $|A^TA^{-1}|$, $|3A^{-1}|$, $|P^{-1}AP|$. b) $|A|=8$, $|B|=3$: calcule $\left|\left((AB)^{-1}\right)^T\right|$.'
+    hint1: '$|\lambda A|=\lambda^n|A|$ e $|A^{-1}|=\frac1{|A|}$.'
+    hint2: '$|P^{-1}||P|=1$.'
+    solution:
+      - '$|-A|=(-1)^3(-2)=2$; $|A^TA^{-1}|=|A|\cdot\frac1{|A|}=1$.'
+      - '$|3A^{-1}|=27\cdot\frac1{-2}=-\frac{27}2$; $|P^{-1}AP|=\frac1{|P|}|A||P|=-2$.'
+      - 'b) $\frac1{|A||B|}=\frac1{24}$.'
+    answer: '$2,\ 1,\ -\frac{27}2,\ -2$; b) $\frac1{24}$.'
+  - id: f5-9
+    level: 2
+    source: 'Ficha 5, Ex. 9 (Sebenta 2.3.4)'
+    statement: 'Mostre, com propriedades, que: a) $\begin{vmatrix}a&2\\b&3\end{vmatrix}+\begin{vmatrix}b&3\\a&2\end{vmatrix}=0$; b) $\begin{vmatrix}a&2\\b&3\end{vmatrix}+\begin{vmatrix}3&b\\2&a\end{vmatrix}=\begin{vmatrix}2a&4\\b&3\end{vmatrix}$.'
+    hint1: 'a) A 2.ª é a 1.ª com as linhas trocadas.'
+    hint2: 'b) $\begin{vmatrix}3&b\\2&a\end{vmatrix}$ é a transposta da 1.ª com linhas e colunas trocadas.'
+    solution:
+      - 'a) Trocar as linhas muda o sinal: o 2.º determinante é o simétrico do 1.º. Soma $0$.'
+      - 'b) Transpondo e trocando as duas linhas e as duas colunas (dois sinais), $\begin{vmatrix}3&b\\2&a\end{vmatrix}=\begin{vmatrix}a&2\\b&3\end{vmatrix}$. A soma é $2\begin{vmatrix}a&2\\b&3\end{vmatrix}=\begin{vmatrix}2a&4\\b&3\end{vmatrix}$ (multiplicar só uma linha por 2).'
+    answer: 'Provado (ambos valem $6a-4b$ em b).'

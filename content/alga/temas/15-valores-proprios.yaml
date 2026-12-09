@@ -91,7 +91,7 @@ quiz:
 exercises:
   - id: vp-1
     level: 1
-    source: 'Ficha 11, Ex. 5 (Sebenta 4.6.18)'
+    source: 'Ficha 11, Ex. 5 b) (Sebenta 4.6.18)'
     statement: 'Verifique se $v=(2,-1,1)$ é vetor próprio de $A=\begin{bmatrix}1&1&0\\2&0&1\\0&3&1\end{bmatrix}$.'
     hint1: 'Calcula $Av$.'
     hint2: 'Compara com $v$: é múltiplo?'
@@ -113,7 +113,7 @@ exercises:
     answer: '$\lambda=2$: $\langle(1,1)\rangle$; $\lambda=4$: $\langle(1,-1)\rangle$.'
   - id: vp-3
     level: 2
-    source: 'Ficha 11, Ex. 8 (Sebenta 4.6.19)'
+    source: 'Ficha 11, Ex. 8, aplicação f (Sebenta 4.6.19)'
     statement: '$f(x,y)=(3x+2y,\ x+2y)$. Valores e vetores próprios, e uma matriz diagonalizante.'
     hint1: 'Matriz $\begin{bmatrix}3&2\\1&2\end{bmatrix}$; $\lambda^2-5\lambda+4=0$.'
     hint2: '$\lambda=1$ e $\lambda=4$.'
@@ -124,7 +124,7 @@ exercises:
     answer: '$\lambda=1$: $\langle(1,-1)\rangle$; $\lambda=4$: $\langle(2,1)\rangle$; $D=\operatorname{diag}(1,4)$.'
   - id: vp-4
     level: 3
-    source: 'Ficha 11, Ex. 10 (Sebenta 4.6.29)'
+    source: 'Ficha 11, Ex. 10 a) a d); Ficha 10, Ex. 13 (Sebenta 4.6.29)'
     statement: '$T(x,y,z)=(x,\ 3y+3z,\ y+z)$. a) Matriz na base canónica. b) Geradores do núcleo. c) $\dim\operatorname{Im}T$ sem a calcular. d) Uma matriz diagonal que represente $T$.'
     hint1: 'Laplace pela 1.ª linha em $|A-\lambda I|$: $(1-\lambda)\big[(3-\lambda)(1-\lambda)-3\big]$.'
     hint2: '$(3-\lambda)(1-\lambda)-3=\lambda^2-4\lambda=\lambda(\lambda-4)$.'
@@ -136,7 +136,7 @@ exercises:
     answer: '$\operatorname{Nuc}T=\langle(0,-1,1)\rangle$; $\dim\operatorname{Im}T=2$; $D=\begin{bmatrix}0&0&0\\0&1&0\\0&0&4\end{bmatrix}$.'
   - id: vp-5
     level: 3
-    source: 'Ficha 11, Ex. 9'
+    source: 'Ficha 11, Ex. 9 d) e)'
     statement: 'Valores e vetores próprios de $A=\begin{bmatrix}1&3&-2\\3&1&-2\\0&0&2\end{bmatrix}$. $A$ é diagonalizável?'
     hint1: 'A 3.ª linha tem dois zeros: Laplace por ela dá $(2-\lambda)\big[(1-\lambda)^2-9\big]$.'
     hint2: '$(1-\lambda)^2=9\iff\lambda=4\vee\lambda=-2$.'
@@ -145,3 +145,45 @@ exercises:
       - '$\lambda=-2$: $\langle(-1,1,0)\rangle$; $\lambda=2$: $\langle(1,1,1)\rangle$; $\lambda=4$: $\langle(1,1,0)\rangle$.'
       - 'Três valores próprios distintos: 3 vetores l.i., logo é diagonalizável, $D=\operatorname{diag}(-2,2,4)$.'
     answer: '$\lambda=-2,2,4$; diagonalizável.'
+  - id: f11-5
+    level: 1
+    source: 'Ficha 11, Ex. 5 a) (Sebenta 4.6.18)'
+    statement: 'Verifique se $v=(1,1)$ é vetor próprio de $A=\begin{bmatrix}5&-1\\2&2\end{bmatrix}$. E $2v$, $-v$ e $\vec0$?'
+    hint1: 'Calcula $Av$.'
+    hint2: '$A(2v)=2Av$.'
+    solution:
+      - '$Av=(4,4)=4v$: sim, $\lambda=4$.'
+      - '$A(2v)=8v=4(2v)$ e $A(-v)=4(-v)$: também, com $\lambda=4$. O $\vec0$ nunca é vetor próprio (por definição).'
+    answer: 'Sim, $\lambda=4$.'
+  - id: f11-8
+    level: 3
+    source: 'Ficha 11, Ex. 8, aplicação g (Sebenta 4.6.19)'
+    statement: '$g(x,y,z)=(2x+y+z,\ 3y+z,\ 2y+2z)$. Valores e vetores próprios e matriz diagonalizante.'
+    hint1: 'Laplace pela 1.ª coluna: $(2-\lambda)\big[(3-\lambda)(2-\lambda)-2\big]$.'
+    hint2: '$(3-\lambda)(2-\lambda)-2=\lambda^2-5\lambda+4=(\lambda-1)(\lambda-4)$.'
+    solution:
+      - '$\lambda\in\{1,2,4\}$ (soma 7 = traço ✓).'
+      - '$\lambda=1$: $\langle(-1,-1,2)\rangle$; $\lambda=2$: $\langle(1,0,0)\rangle$; $\lambda=4$: $\langle(1,1,1)\rangle$.'
+      - '$P=\begin{bmatrix}-1&1&1\\-1&0&1\\2&0&1\end{bmatrix}$, $P^{-1}BP=\operatorname{diag}(1,2,4)$.'
+    answer: '$\lambda=1,2,4$; $D=\operatorname{diag}(1,2,4)$.'
+  - id: f11-9
+    level: 2
+    source: 'Ficha 11, Ex. 9 a) b) c)'
+    statement: '$[f]=\begin{bmatrix}1&3&-2\\3&1&-2\\0&0&2\end{bmatrix}$. a) $f(x,y,z)$. b) Geradores de $\operatorname{Im}f$; prove que é sobrejetiva. c) Há dois vetores distintos com a mesma imagem?'
+    hint1: 'b) $|[f]|=-16\neq0$.'
+    hint2: 'c) Teorema da dimensão: $3=\dim\operatorname{Nuc}+3$.'
+    solution:
+      - 'a) $f(x,y,z)=(x+3y-2z,\ 3x+y-2z,\ 2z)$.'
+      - 'b) $\operatorname{Im}f=\langle(1,3,0),(3,1,0),(-2,-2,2)\rangle$; determinante $-16\neq0$: $\dim=3$, sobrejetiva.'
+      - 'c) $\dim\operatorname{Nuc}=0$: injetiva. Não há.'
+    answer: 'Sobrejetiva e injetiva (bijetiva).'
+  - id: f11-10
+    level: 2
+    source: 'Ficha 11, Ex. 10 e)'
+    statement: 'Para $T(x,y,z)=(x,\ 3y+3z,\ y+z)$ (exercício vp-4), calcule as coordenadas de $T(1,2,0)$ na base de vetores próprios $\{(0,-1,1),(1,0,0),(0,3,1)\}$.'
+    hint1: '$T(1,2,0)=(1,6,2)$.'
+    hint2: 'Também: $(1,2,0)$ na base própria e multiplica cada coordenada pelo $\lambda$.'
+    solution:
+      - '$(1,6,2)=a(0,-1,1)+b(1,0,0)+c(0,3,1)$: $b=1$; $-a+3c=6$, $a+c=2\Rightarrow c=2$, $a=0$.'
+      - 'Coordenadas $(0,1,2)$. (Confirma: $(1,2,0)=-\frac12(0,-1,1)+(1,0,0)+\frac12(0,3,1)$; multiplicando por $\lambda=0,1,4$ dá $(0,1,2)$ ✓.)'
+    answer: '$(0,1,2)$'

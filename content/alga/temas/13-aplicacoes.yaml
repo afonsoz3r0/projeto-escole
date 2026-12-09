@@ -132,7 +132,7 @@ exercises:
     answer: '$T(x,y)=(2x+y,\,x-y,\,3y)$; $[T]_{BB''}=\begin{bmatrix}2&1\\\frac12&-\frac12\\0&1\end{bmatrix}$'
   - id: ap-5
     level: 3
-    source: 'Ficha 11, Ex. 3'
+    source: 'Ficha 11, Ex. 3 a)'
     statement: '$T:\R^3\to\R^2$ com $T(1,0,0)=(1,-1)$, $T(1,1,0)=(2,1)$, $T(1,1,1)=(3,0)$. Determine $T(x,y,z)$.'
     hint1: 'Escreve $(x,y,z)=a(1,0,0)+b(1,1,0)+c(1,1,1)$: sai $c=z$, $b=y-z$, $a=x-y$.'
     hint2: 'Depois $T(x,y,z)=aT(1,0,0)+bT(1,1,0)+cT(1,1,1)$.'
@@ -141,3 +141,69 @@ exercises:
       - '$T(x,y,z)=(x-y)(1,-1)+(y-z)(2,1)+z(3,0)$.'
       - '1.ª componente: $x-y+2y-2z+3z=x+y+z$. 2.ª: $-x+y+y-z=-x+2y-z$.'
     answer: '$T(x,y,z)=(x+y+z,\ -x+2y-z)$'
+  - id: f10-3
+    level: 2
+    source: 'Ficha 10, Ex. 3 (Sebenta 4.6.7)'
+    statement: '$T:\R^3\to\R^3$ linear com $T(e_3)=2e_1-e_2+3e_3$, $T(e_2+e_3)=e_1+e_3$, $T(e_1+e_2+e_3)=e_1+e_2$. a) Calcule $T(3e_1-e_2+2e_3)$. b) Matriz de $T$ na base canónica.'
+    hint1: '$T(e_2)=T(e_2+e_3)-T(e_3)$.'
+    hint2: '$T(e_1)=T(e_1+e_2+e_3)-T(e_2+e_3)$.'
+    solution:
+      - '$T(e_3)=(2,-1,3)$; $T(e_2)=(1,0,1)-(2,-1,3)=(-1,1,-2)$; $T(e_1)=(1,1,0)-(1,0,1)=(0,1,-1)$.'
+      - 'b) $[T]=\begin{bmatrix}0&-1&2\\1&1&-1\\-1&-2&3\end{bmatrix}$.'
+      - 'a) $3T(e_1)-T(e_2)+2T(e_3)=(0,3,-3)-(-1,1,-2)+(4,-2,6)=(5,0,5)$.'
+    answer: '$T(3e_1-e_2+2e_3)=(5,0,5)$'
+  - id: f10-4
+    level: 3
+    source: 'Ficha 10, Ex. 4 (Sebenta 4.6.6)'
+    statement: 'Com $B_1=\{(2,1),(1,0)\}$ e $B_2=\{(1,1,0),(1,0,1),(0,1,1)\}$, determine $T(x,y)$ sabendo que $[T]_{B_1B_2}=\begin{bmatrix}1&0\\2&-1\\0&3\end{bmatrix}$.'
+    hint1: 'A coluna 1 diz $T(2,1)=1(1,1,0)+2(1,0,1)+0(0,1,1)$.'
+    hint2: 'Depois escreve $(x,y)=y(2,1)+(x-2y)(1,0)$.'
+    solution:
+      - '$T(2,1)=(3,1,2)$; $T(1,0)=-(1,0,1)+3(0,1,1)=(-1,3,2)$.'
+      - '$(x,y)=y(2,1)+(x-2y)(1,0)$, logo $T(x,y)=y(3,1,2)+(x-2y)(-1,3,2)$.'
+      - '$T(x,y)=(-x+5y,\ 3x-5y,\ 2x-2y)$. Confirma: $T(2,1)=(3,1,2)$ ✓.'
+    answer: '$T(x,y)=(-x+5y,\,3x-5y,\,2x-2y)$'
+  - id: f10-5
+    level: 2
+    source: 'Ficha 10, Ex. 5'
+    statement: '$f(x,y)=(3x-y,\ y,\ x+y)$ e $B_1=\{(2,1),(0,1)\}$. a) Existe $(a,b)$ com $f(a,b)=(1,1,0)$? b) $[f]_{B_1B_c}$. c) Imagens de $(2,1)_{B_c}$ e de $(2,0)_{B_1}$.'
+    hint1: 'a) $b=1$ e $a+b=0$: então $a=-1$; testa na 1.ª.'
+    hint2: 'c) $(2,0)_{B_1}=2(2,1)=(4,2)$.'
+    solution:
+      - 'a) $b=1$, $a=-1$, mas $3a-b=-4\neq1$: **não existe**.'
+      - 'b) $f(2,1)=(5,1,3)$, $f(0,1)=(-1,1,1)$: $\begin{bmatrix}5&-1\\1&1\\3&1\end{bmatrix}$.'
+      - 'c) $f(2,1)=(5,1,3)$; $f(4,2)=(10,2,6)$.'
+    answer: 'a) Não; c) $(5,1,3)$ e $(10,2,6)$.'
+  - id: f10-6
+    level: 2
+    source: 'Ficha 10, Ex. 6'
+    statement: 'Represente $T(x,y,z)=(y,\ x+y-z)$ nas bases $B_1=\{(1,0,0),(2,1,0),(1,1,2)\}$ e $B_2=\{(2,1),(1,1)\}$.'
+    hint1: 'Imagens: $T(1,0,0)=(0,1)$, $T(2,1,0)=(1,3)$, $T(1,1,2)=(1,0)$.'
+    hint2: '$(p,q)=\alpha(2,1)+\beta(1,1)$: $\alpha=p-q$, $\beta=2q-p$.'
+    solution:
+      - '$(0,1)=(-1,2)_{B_2}$; $(1,3)=(-2,5)_{B_2}$; $(1,0)=(1,-1)_{B_2}$.'
+      - '$[T]_{B_1B_2}=\begin{bmatrix}-1&-2&1\\2&5&-1\end{bmatrix}$.'
+    answer: '$\begin{bmatrix}-1&-2&1\\2&5&-1\end{bmatrix}$'
+  - id: f10-12
+    level: 3
+    source: 'Ficha 10, Ex. 12 (Sebenta 4.6.14)'
+    statement: '$g:\R^3\to M_{2\times2}$ com $g(1,0,0)=\begin{bmatrix}1&0\\-1&0\end{bmatrix}$, $g(0,1,1)=\begin{bmatrix}0&1\\3&0\end{bmatrix}$, $g(0,0,1)=\begin{bmatrix}1&1\\2&0\end{bmatrix}$. a) $g(a,b,c)$. b) $\operatorname{Nuc}g$ e base. c) Base de $\R^3$ que a inclua. d) $\operatorname{Im}g$, base; é bijetiva? e) $[g]_{BB_2}$ com $B$ canónica e $B_2=\left\{\begin{bmatrix}1&0\\0&0\end{bmatrix},\begin{bmatrix}0&1\\1&0\end{bmatrix},\begin{bmatrix}0&0\\1&1\end{bmatrix},\begin{bmatrix}0&0\\0&1\end{bmatrix}\right\}$. f) $[g]_{B''B_2}$ com $B''=\{e_2,e_3,e_1\}$.'
+    hint1: '$g(0,1,0)=g(0,1,1)-g(0,0,1)=\begin{bmatrix}-1&0\\1&0\end{bmatrix}$.'
+    hint2: 'Repara que $g(0,1,0)=-g(1,0,0)$.'
+    solution:
+      - 'a) $g(a,b,c)=\begin{bmatrix}a-b+c&c\\-a+b+2c&0\end{bmatrix}$.'
+      - 'b) $c=0$ e $a=b$: $\operatorname{Nuc}g=\langle(1,1,0)\rangle$. c) $\{(1,1,0),(0,1,0),(0,0,1)\}$.'
+      - 'd) $\dim\operatorname{Im}=3-1=2$, base $\left\{\begin{bmatrix}1&0\\-1&0\end{bmatrix},\begin{bmatrix}1&1\\2&0\end{bmatrix}\right\}$. Não é bijetiva (nem injetiva nem sobrejetiva).'
+      - 'e) $[g]_{BB_2}=\begin{bmatrix}1&-1&1\\0&0&1\\-1&1&1\\1&-1&-1\end{bmatrix}$. f) As mesmas colunas por outra ordem: $\begin{bmatrix}-1&1&1\\0&1&0\\1&1&-1\\-1&-1&1\end{bmatrix}$.'
+    answer: '$\operatorname{Nuc}g=\langle(1,1,0)\rangle$, $\dim\operatorname{Im}g=2$.'
+  - id: f11-3
+    level: 2
+    source: 'Ficha 11, Ex. 3 b) a e)'
+    statement: 'Com $T(x,y,z)=(x+y+z,\ -x+2y-z)$ (exercício ap-5), $B=\{(1,0,0),(1,1,0),(1,1,1)\}$ e $B_2=\{(1,1),(0,1)\}$: b) núcleo e dimensão; injetiva? c) geradores da imagem; sobrejetiva? d) $[T]_{BB_2}$. e) Imagem do vetor com $[\cdot]_B=(1,-1,2)$, em $B_2$ e na canónica.'
+    hint1: 'd) As imagens dos vetores de $B$ são dadas: $(1,-1)$, $(2,1)$, $(3,0)$.'
+    hint2: '$(p,q)=p(1,1)+(q-p)(0,1)$.'
+    solution:
+      - 'b) $\operatorname{Nuc}T=\langle(-1,0,1)\rangle$, dim 1: não injetiva. c) $\dim\operatorname{Im}=2$: $\operatorname{Im}T=\R^2$, sobrejetiva.'
+      - 'd) $[T]_{BB_2}=\begin{bmatrix}1&2&3\\-2&-1&-3\end{bmatrix}$.'
+      - 'e) $[T]_{BB_2}(1,-1,2)=(5,-7)_{B_2}$; na canónica: $5(1,1)-7(0,1)=(5,-2)$.'
+    answer: 'd) $\begin{bmatrix}1&2&3\\-2&-1&-3\end{bmatrix}$; e) $(5,-7)_{B_2}=(5,-2)$.'

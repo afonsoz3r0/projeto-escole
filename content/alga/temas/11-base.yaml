@@ -105,7 +105,7 @@ quiz:
 exercises:
   - id: bs-1
     level: 1
-    source: 'Ficha 8, Ex. 1'
+    source: 'Ficha 8, Ex. 1 (1), (3), (4), (5)'
     statement: 'Sem contas, justifique: a) $\{(0,0),(1,0),(0,1)\}$ é l.i.? b) $(1,2)$ e $(2,1)$ formam uma base de $\R^2$? c) $(1,0,0),(0,1,0),(0,0,1),(1,1,1)$ são l.i.? d) $(1,0,1)$ e $(0,1,1)$ geram $\R^3$?'
     hint1: 'Vetor nulo, múltiplos, e "mais/menos vetores do que a dimensão".'
     hint2: 'Em $\R^m$: mais de $m$ vetores são l.d.; menos de $m$ não geram.'
@@ -168,3 +168,183 @@ exercises:
       - '$\begin{vmatrix}1&1&1&0\\1&0&1&1\\1&0&0&0\\0&1&0&0\end{vmatrix}$: Laplace pela 3.ª linha ($1$ na posição $(3,1)$): $+\begin{vmatrix}1&1&0\\0&1&1\\1&0&0\end{vmatrix}=1\cdot(0-0)-1\cdot(0-1)+0=1$.'
       - 'Determinante $1\neq0$: são l.i., e 4 l.i. em $\dim M_2=4$ formam base.'
     answer: 'Sim, formam uma base de $M_2$.'
+  - id: f8-1
+    level: 1
+    source: 'Ficha 8, Ex. 1 (2), (6), (7), (8)'
+    statement: 'Sem contas, justifique: (2) $(1,2)$ e $(3,6)$ são l.i.? (6) $\{(5,0)\}$ é l.i.? É base de $\R^2$? (7) Com $w=2v$, $\{v,w\}$ é base de $\R^2$? (8) Se $v,u$ são l.i. em $\R^2$ e $w$ é qualquer, $\{v,u,w\}$ gera $\R^2$? E $\{v,w\}$?'
+    hint1: 'Um vetor não nulo sozinho é sempre l.i.'
+    hint2: 'Dois vetores l.i. de $\R^2$ já são uma base.'
+    solution:
+      - '(2) Não: $(3,6)=3(1,2)$. (6) É l.i. (um vetor não nulo), mas 1 vetor não gera $\R^2$: não é base.'
+      - '(7) Não: $w=2v$, são l.d.'
+      - '(8) $\{v,u,w\}$ gera (já $\{v,u\}$ é base). $\{v,w\}$ depende de $w$: só gera se $w$ não for múltiplo de $v$.'
+    answer: '(2) Não; (6) l.i., não é base; (7) não; (8) sim / depende de $w$.'
+  - id: f8-2
+    level: 1
+    source: 'Ficha 8, Ex. 2'
+    statement: 'Com $u=(1,1,0)$, $v=(0,1,1)$, $w=(1,2,1)$, $t=(0,0,1)$, $s=(2,1,0)$: para $\{u\}$, $\{u,v\}$, $\{u,v,w\}$, $\{u,v,t\}$, $\{u,v,t,s\}$ indique $r(A)$, se é l.i., se gera $\R^3$ e se é base. Escreva $w$ com $u,v$ e calcule $[s]_B$ com $B=\{u,v,t\}$.'
+    hint1: 'l.i. $\iff r=$ n.º de vetores; gera $\iff r=3$.'
+    hint2: '$w=u+v$.'
+    solution:
+      - '$\{u\}$: $r=1$, l.i., não gera. $\{u,v\}$: $r=2$, l.i., não gera. $\{u,v,w\}$: $r=2$, l.d. ($w=u+v$), não gera.'
+      - '$\{u,v,t\}$: $r=3$, l.i., gera: **base**. $\{u,v,t,s\}$: $r=3$, l.d., gera.'
+      - '$\dim\R^3=3$. $s=2u-v+t$: $[s]_B=(2,-1,1)$.'
+    answer: 'Só $\{u,v,t\}$ é base; $[s]_B=(2,-1,1)$.'
+  - id: f8-5
+    level: 2
+    source: 'Ficha 8, Ex. 5 (Sebenta 3.3.10)'
+    statement: 'Em $M_2$, as matrizes são l.d.? a) $A=\begin{bmatrix}1&1\\0&1\end{bmatrix}$, $B=\begin{bmatrix}1&0\\1&0\end{bmatrix}$, $C=\begin{bmatrix}0&1\\1&1\end{bmatrix}$; b) $A=\begin{bmatrix}1&1\\2&1\end{bmatrix}$, $B=\begin{bmatrix}3&0\\1&2\end{bmatrix}$, $C=\begin{bmatrix}1&-2\\-3&0\end{bmatrix}$.'
+    hint1: 'Escreve cada matriz como vetor de $\R^4$ e calcula a característica.'
+    hint2: 'b) Tenta $C=\alpha A+\beta B$.'
+    solution:
+      - 'a) $r=3$ = n.º de matrizes: **l.i.**'
+      - 'b) $r=2$: **l.d.**, com $C=-2A+B$ (confirma: $-2\begin{bmatrix}1&1\\2&1\end{bmatrix}+\begin{bmatrix}3&0\\1&2\end{bmatrix}=\begin{bmatrix}1&-2\\-3&0\end{bmatrix}$ ✓).'
+    answer: 'a) l.i.; b) l.d. ($C=B-2A$).'
+  - id: f8-6
+    level: 2
+    source: 'Ficha 8, Ex. 6 (Sebenta 3.3.14)'
+    statement: 'Sejam $u,v,w$ l.i. Mostre que $u+w$, $v-w$ e $u+v+w$ são l.i.'
+    hint1: 'Escreve $\alpha(u+w)+\beta(v-w)+\gamma(u+v+w)=\vec0$ e agrupa.'
+    hint2: 'Como $u,v,w$ são l.i., cada coeficiente tem de ser $0$.'
+    solution:
+      - '$(\alpha+\gamma)u+(\beta+\gamma)v+(\alpha-\beta+\gamma)w=\vec0$.'
+      - '$u,v,w$ l.i.: $\alpha+\gamma=0$, $\beta+\gamma=0$, $\alpha-\beta+\gamma=0$.'
+      - 'Determinante $\begin{vmatrix}1&0&1\\0&1&1\\1&-1&1\end{vmatrix}=1\neq0$: só $\alpha=\beta=\gamma=0$. São l.i.'
+    answer: 'Provado.'
+  - id: f8-7
+    level: 2
+    source: 'Ficha 8, Ex. 7'
+    statement: '$\{u,v,w\}$ é base de $\R^3$. Sem contas: a) $\{u,v\}$ é l.i.? Gera $\R^3$? $\dim\langle u,v\rangle$? b) $\{u,v,w,u+w\}$ gera? É l.i.? c) $\{u,v,\vec0\}$ é l.i.? d) $\{u,u+v,u+v+w\}$ é base? e) $\{u-v,v-w,w-u\}$ é base?'
+    hint1: 'Subconjunto de l.i. é l.i.; com o $\vec0$ é sempre l.d.'
+    hint2: 'e) Soma os três vetores.'
+    solution:
+      - 'a) l.i., não gera, $\dim=2$. b) Gera, mas é l.d. (4 vetores em $\R^3$). c) l.d.'
+      - 'd) Sim: a partir deles recuperas $u$, $v=(u+v)-u$, $w=(u+v+w)-(u+v)$; 3 geradores em dimensão 3.'
+      - 'e) Não: $(u-v)+(v-w)+(w-u)=\vec0$, são l.d.'
+    answer: 'a) l.i., não gera, dim 2; b) gera, l.d.; c) l.d.; d) sim; e) não.'
+  - id: f8-8
+    level: 2
+    source: 'Ficha 8, Ex. 8 (Sebenta 3.3.17)'
+    statement: 'Mostre que $U=\langle(1,1,0),(0,1,1),(1,2,1)\rangle$ e $V=\langle(1,0,-1),(2,3,1)\rangle$ são iguais.'
+    hint1: 'Escreve cada um por uma condição.'
+    hint2: 'Ambos devem dar $x-y+z=0$.'
+    solution:
+      - '$U$: Gauss com $(x,y,z)$ deixa a linha $[0\ 0\ 0\,|\,x-y+z]$: $U=\{x-y+z=0\}$.'
+      - '$V$: Gauss deixa $[0\ 0\,|\,3x-3y+3z]$: $V=\{x-y+z=0\}$.'
+      - 'Mesma condição: $U=V$ (um plano que passa na origem).'
+    answer: '$U=V=\{(x,y,z):x-y+z=0\}$'
+  - id: f8-10
+    level: 2
+    source: 'Ficha 8, Ex. 10 (Sebenta 3.3.21)'
+    statement: 'V ou F (contraexemplo nas falsas): a) $V=\langle v_1,v_2,v_3\rangle\Rightarrow\dim V=3$. b) Se $\{v_1,v_2,v_3\}$ é base, $\vec0$ só se escreve com escalares nulos. c) $\dim V=3$ e $v_1,v_2,v_3$ l.i. $\Rightarrow$ base. d) $V=\langle v_1,v_2,v_3\rangle\Rightarrow$ base. e) Base $\{v_1,v_2,v_3\}\Rightarrow\{v_1,v_2,v_3+2v_1\}$ base. f) $\dim V=3\Rightarrow$ quaisquer 2 vetores são l.i. g) $\dim V=3\Rightarrow$ quaisquer 4 são l.d.'
+    hint1: 'Gerar não garante l.i.'
+    hint2: 'f) Pensa em $v$ e $2v$.'
+    solution:
+      - 'a) F: $\langle(1,0),(0,1),(1,1)\rangle=\R^2$ tem dimensão 2. b) V (é a independência linear).'
+      - 'c) V. d) F (mesmo contraexemplo de a). e) V: $v_3=(v_3+2v_1)-2v_1$, continua a gerar com 3 vetores.'
+      - 'f) F: $(1,0,0)$ e $(2,0,0)$. g) V.'
+    answer: 'F, V, V, F, V, F, V'
+  - id: f8-11
+    level: 2
+    source: 'Ficha 8, Ex. 11'
+    statement: 'Com $u_1=(1,0,2)$, $u_2=(0,1,1)$, $u_3=(1,2,3)$, $x=(1,5,5)$: a) $B=\{u_1,u_2,u_3\}$ é base? b) $x$ escreve-se de forma única? c) $[u_2]_B$ sem contas. d) $M_{BB_c}$ e $M_{B_cB}$. e) $[x]_B$. f) $[y]_B=(1,-1,2)$: $y$ na canónica.'
+    hint1: '$|u_1\ u_2\ u_3|=-1$.'
+    hint2: '$[x]_B=M_{B_cB}\,x$ e $y=M_{BB_c}[y]_B$.'
+    solution:
+      - 'a) Determinante $-1\neq0$: base. b) Sim, as coordenadas numa base são únicas. c) $(0,1,0)$.'
+      - 'd) $M_{BB_c}=\begin{bmatrix}1&0&1\\0&1&2\\2&1&3\end{bmatrix}$, $M_{B_cB}=\begin{bmatrix}-1&-1&1\\-4&-1&2\\2&1&-1\end{bmatrix}$.'
+      - 'e) $[x]_B=(-1,1,2)$ (confirma: $-u_1+u_2+2u_3=(1,5,5)$ ✓). f) $y=u_1-u_2+2u_3=(3,3,7)$.'
+    answer: '$[x]_B=(-1,1,2)$; $y=(3,3,7)$.'
+  - id: f8-12
+    level: 2
+    source: 'Ficha 8, Ex. 12'
+    statement: '$M_{B_cB}=\begin{bmatrix}1&-1&0\\0&1&-1\\0&0&1\end{bmatrix}$. a) Calcule $M_{BB_c}$ e os vetores de $B$. b) $[x]_B$ para $x=(4,1,3)$.'
+    hint1: '$M_{BB_c}=(M_{B_cB})^{-1}$; as suas colunas são os vetores de $B$.'
+    hint2: '$[x]_B=M_{B_cB}\,x$.'
+    solution:
+      - 'a) $M_{BB_c}=\begin{bmatrix}1&1&1\\0&1&1\\0&0&1\end{bmatrix}$: $B=\{(1,0,0),(1,1,0),(1,1,1)\}$.'
+      - 'b) $[x]_B=(4-1,\,1-3,\,3)=(3,-2,3)$. Verifica: $3(1,0,0)-2(1,1,0)+3(1,1,1)=(4,1,3)$ ✓.'
+    answer: '$B=\{(1,0,0),(1,1,0),(1,1,1)\}$; $[x]_B=(3,-2,3)$.'
+  - id: f8-13
+    level: 2
+    source: 'Ficha 8, Ex. 13 (Sebenta 3.3.25)'
+    statement: 'Em $\R^2$, $u_1=(1,2)_{B_1}=(1,0)_{B_2}$ e $u_2=(3,1)_{B_1}=(1,1)_{B_2}$. Escreva os vetores de $B_2=\{b_1,b_2\}$ na base $B_1$.'
+    hint1: '$(1,0)_{B_2}$ significa $u_1=1b_1+0b_2$.'
+    hint2: '$u_2=b_1+b_2$.'
+    solution:
+      - '$b_1=u_1=(1,2)_{B_1}$.'
+      - '$b_2=u_2-b_1=(3,1)_{B_1}-(1,2)_{B_1}=(2,-1)_{B_1}$.'
+    answer: '$b_1=(1,2)_{B_1}$, $b_2=(2,-1)_{B_1}$.'
+  - id: f8-14
+    level: 2
+    source: 'Ficha 8, Ex. 14 (Sebenta 3.3.26)'
+    statement: 'Com $M_{BB''}=\begin{bmatrix}2&1&0\\1&1&0\\0&1&1\end{bmatrix}$, calcule as componentes de $v=(5,4,5)_{B''}$ na base $B$.'
+    hint1: '$[v]_{B''}=M_{BB''}[v]_B$: resolve o sistema.'
+    hint2: '$2a+b=5$, $a+b=4$.'
+    solution:
+      - '$2a+b=5$ e $a+b=4$: $a=1$, $b=3$; $b+c=5\Rightarrow c=2$.'
+    answer: '$[v]_B=(1,3,2)$'
+  - id: f8-15
+    level: 2
+    source: 'Ficha 8, Ex. 15'
+    statement: 'Seja $B=\{v_1,v_2,v_3\}$ base e $[x]_B=(2,-1,3)$. Sem contas: a) escreva $x$; b) $[x]_{B''}$ com $B''=\{v_2,v_3,v_1\}$; c) $[x]_{B''''}$ com $B''''=\{2v_1,v_2,-v_3\}$; d) $M_{BB''}$; e) se $M_{BB''}=I$, o que conclui?'
+    hint1: 'Reordenar a base reordena as coordenadas.'
+    hint2: 'Se o vetor da base é $2v_1$, a coordenada divide por 2.'
+    solution:
+      - 'a) $x=2v_1-v_2+3v_3$. b) $(-1,3,2)$. c) $(1,-1,-3)$.'
+      - 'd) $v_1=(0,0,1)_{B''}$, $v_2=(1,0,0)_{B''}$, $v_3=(0,1,0)_{B''}$: $M_{BB''}=\begin{bmatrix}0&1&0\\0&0&1\\1&0&0\end{bmatrix}$, e $M_{BB''}(2,-1,3)=(-1,3,2)$ ✓.'
+      - 'e) As bases são iguais (os mesmos vetores pela mesma ordem).'
+    answer: 'b) $(-1,3,2)$; c) $(1,-1,-3)$.'
+  - id: f8-16
+    level: 2
+    source: 'Ficha 8, Ex. 16'
+    statement: '$S=\{v_1,v_2,v_3,v_4\}$ com $v_1=(1,0,-1)$, $v_2=(0,1,2)$, $v_3=(1,1,2)$, $v_4=2v_1+v_3$. a) $S$ é l.i.? b) Gera $\R^3$? c) Base de $\R^3$ com vetores de $S$. d) Há base com $v_4$? e) $M_{BB_c}$, $M_{B_cB}$ para $B=\{v_1,v_2,v_3\}$. f) $[u]_B$ para $u=(3,3,5)$; $[v_4]_B$.'
+    hint1: 'a) 4 vetores em $\R^3$.'
+    hint2: '$|v_1\ v_2\ v_3|=1$.'
+    solution:
+      - 'a) l.d. (sem contas). b) $v_1,v_2,v_3$ têm determinante $1$: geram $\R^3$. c) $\{v_1,v_2,v_3\}$.'
+      - 'd) Sim, por exemplo $\{v_1,v_2,v_4\}$: $|v_1\ v_2\ v_4|=|v_1\ v_2\ v_3|=1$.'
+      - 'e) $M_{BB_c}=\begin{bmatrix}1&0&1\\0&1&1\\-1&2&2\end{bmatrix}$, $M_{B_cB}=\begin{bmatrix}0&2&-1\\-1&3&-1\\1&-2&1\end{bmatrix}$.'
+      - 'f) $[u]_B=(1,1,2)$; $[v_4]_B=(2,0,1)$.'
+    answer: '$[u]_B=(1,1,2)$, $[v_4]_B=(2,0,1)$.'
+  - id: f8-17
+    level: 2
+    source: 'Ficha 8, Ex. 17'
+    statement: 'Agora com $v_3=(1,1,1)$ (e $v_1=(1,0,-1)$, $v_2=(0,1,2)$, $v_4=2v_1+v_3$): a) $S$ é l.i.? b) Gera $\R^3$? Condição e dimensão de $\langle S\rangle$. c) Base de $\langle S\rangle$. d) Complete-a para base de $\R^3$.'
+    hint1: '$v_3=v_1+v_2$.'
+    hint2: 'Gauss com $(x,y,z)$ deixa a condição $x-2y+z=0$.'
+    solution:
+      - 'a) l.d. b) $r=2$: não gera. $\langle S\rangle=\{x-2y+z=0\}$, $\dim=2$.'
+      - 'c) $\{v_1,v_2\}$. d) Junta $(0,0,1)$ (não cumpre a condição: $1\neq0$): $\{v_1,v_2,(0,0,1)\}$ é base.'
+    answer: '$\langle S\rangle=\{x-2y+z=0\}$, base $\{v_1,v_2\}$.'
+  - id: f8-18
+    level: 2
+    source: 'Ficha 8, Ex. 18'
+    statement: 'Com $v_1=(1,2)$, $v_2=(a-1,2)$, $v_3=(-2,-4)$: a) para que $a$ é $(0,1)$ combinação linear? b) quando geram $\R^2$? c) quando é $\{v_1,v_2\}$ l.i.? d) com $a=2$, base de $\R^2$ com um dos vetores.'
+    hint1: '$v_3=-2v_1$. Tudo depende de $\begin{vmatrix}1&a-1\\2&2\end{vmatrix}=4-2a$.'
+    hint2: 'Com $a=2$, todos estão na reta $y=2x$.'
+    solution:
+      - 'a), b), c): $a\neq2$ (se $a=2$, todos estão em $y=2x$ e $(0,1)$ não está).'
+      - 'd) $\{(1,2),(0,1)\}$ (determinante $1\neq0$).'
+    answer: '$a\neq2$; d) $\{(1,2),(0,1)\}$.'
+  - id: f8-19
+    level: 3
+    source: 'Ficha 8, Ex. 19'
+    statement: 'Com $u=(1,1,1)$, $v=(1,a,1)$, $w=(1,1,a^2)$: a) quando é l.i.? b) quando gera $\R^3$? É base? c) Nos outros casos, defina o subespaço gerado.'
+    hint1: '$|u\ v\ w|=(a-1)^2(a+1)$.'
+    hint2: '$a=1$: os três são iguais. $a=-1$: $w=u$.'
+    solution:
+      - 'a) e b) $a\neq\pm1$; aí são 3 l.i. em $\R^3$: base.'
+      - 'c) $a=1$: $\langle(1,1,1)\rangle=\{x=y=z\}$, uma reta. $a=-1$: $\langle(1,1,1),(1,-1,1)\rangle=\{x=z\}$, um plano.'
+    answer: 'Base se $a\neq\pm1$; $a=1$: reta $x=y=z$; $a=-1$: plano $x=z$.'
+  - id: f8-20
+    level: 2
+    source: 'Ficha 8, Ex. 20'
+    statement: '$B=\{(1,0,1),(0,1,a),(1,1,2)\}$. a) Quando é base? No outro caso, escreva um vetor com os outros. b) Com $a=0$: $M_{BB_c}$ e $M_{B_cB}$. c) Com $a=0$: $[(0,3,1)]_B$ e, sem contas, $[(1,1,2)]_B$.'
+    hint1: 'Determinante $1-a$.'
+    hint2: '$(1,1,2)$ é o 3.º vetor da base.'
+    solution:
+      - 'a) Base $\iff a\neq1$. Se $a=1$: $(1,1,2)=(1,0,1)+(0,1,1)$.'
+      - 'b) $M_{BB_c}=\begin{bmatrix}1&0&1\\0&1&1\\1&0&2\end{bmatrix}$, $M_{B_cB}=\begin{bmatrix}2&0&-1\\1&1&-1\\-1&0&1\end{bmatrix}$.'
+      - 'c) $[(0,3,1)]_B=(-1,2,1)$; $[(1,1,2)]_B=(0,0,1)$.'
+    answer: '$a\neq1$; $[(0,3,1)]_B=(-1,2,1)$.'

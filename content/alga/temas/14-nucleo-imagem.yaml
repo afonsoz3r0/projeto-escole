@@ -150,3 +150,46 @@ exercises:
       - '$a=x$, $b=y-x$, $c=z-b=x-y+z$.'
       - '$f(x,y,z)=a\cdot\vec0+b\cdot\vec0+c(1,0,2)=(x-y+z)(1,0,2)$.'
     answer: '$f(x,y,z)=(x-y+z,\ 0,\ 2x-2y+2z)$'
+  - id: f10-7
+    level: 1
+    source: 'Ficha 10, Ex. 7'
+    statement: 'Determine $\dim\operatorname{Nuc}f$: a) $f:\R^6\to\R^9$ com $\dim\operatorname{Im}f=5$; b) $f:\R^8\to\R^3$ sobrejetiva; c) $f:M_{3\times3}\to M_{3\times3}$ sobrejetiva.'
+    hint1: 'Teorema da dimensão: $\dim E=\dim\operatorname{Nuc}+\dim\operatorname{Im}$.'
+    hint2: 'Sobrejetiva: $\dim\operatorname{Im}=\dim F$.'
+    solution:
+      - 'a) $6-5=1$. b) $8-3=5$. c) $9-9=0$, logo $f$ também é injetiva.'
+      - '(Uma $f:\R^6\to\R^9$ nunca é sobrejetiva: $\dim\operatorname{Im}\leq6<9$.)'
+    answer: 'a) 1; b) 5; c) 0.'
+  - id: f11-1
+    level: 2
+    source: 'Ficha 11, Ex. 1'
+    statement: '$g(x,y,z)=(x-y+2z,\ 2x+y+z)$ e $B_1=\{(2,1),(1,1)\}$. a) Núcleo; injetiva? b) Base da imagem; sobrejetiva? c) Coordenadas de $g(1,1,-1)$ em $B_1$.'
+    hint1: 'Soma as duas equações: $3x+3z=0$.'
+    hint2: 'c) $g(1,1,-1)=(-2,2)$; $(p,q)=(p-q)(2,1)+(2q-p)(1,1)$.'
+    solution:
+      - 'a) $x=-z$, $y=x+2z=z$: $\operatorname{Nuc}g=\langle(-1,1,1)\rangle$, não injetiva.'
+      - 'b) $\dim\operatorname{Im}=2$: $\operatorname{Im}g=\R^2$, base $\{(1,2),(-1,1)\}$; sobrejetiva.'
+      - 'c) $(-2,2)=-4(2,1)+6(1,1)$: $(-4,6)_{B_1}$.'
+    answer: 'c) $(-4,6)_{B_1}$'
+  - id: f11-2
+    level: 2
+    source: 'Ficha 11, Ex. 2'
+    statement: '$f:M_2\to\R^2$, $f\begin{bmatrix}x&y\\z&w\end{bmatrix}=(x+y+z,\ 2x+2y+w)$, $B_1=\{(1,1),(2,-1)\}$. a) Núcleo; injetiva? b) Geradores da imagem; sobrejetiva? c) Coordenadas de $f\begin{bmatrix}1&0\\1&3\end{bmatrix}$ em $B_1$.'
+    hint1: 'Núcleo: $z=-x-y$, $w=-2x-2y$.'
+    hint2: 'c) $f=(2,5)$.'
+    solution:
+      - 'a) $\begin{bmatrix}x&y\\-x-y&-2x-2y\end{bmatrix}=x\begin{bmatrix}1&0\\-1&-2\end{bmatrix}+y\begin{bmatrix}0&1\\-1&-2\end{bmatrix}$: dim 2, não injetiva.'
+      - 'b) $\operatorname{Im}f=\langle(1,2),(1,2),(1,0),(0,1)\rangle=\R^2$: sobrejetiva ($4=2+2$ ✓).'
+      - 'c) $(2,5)=4(1,1)-(2,-1)$: $(4,-1)_{B_1}$.'
+    answer: 'Nuc de dim 2; sobrejetiva; $(4,-1)_{B_1}$.'
+  - id: f11-4
+    level: 2
+    source: 'Ficha 11, Ex. 4'
+    statement: '$T(x,y)=(2x+y,\ 2x+y,\ 0)$. a) Núcleo; injetiva? b) Algum vetor tem imagem $(3,3,1)$? c) É sobrejetiva? d) Com $B=\{(1,-1),(2,1)\}$: i) $[T]_{BB_c}$; ii) $[v]_B$ para $v=(5,-2)$ e $T(v)$.'
+    hint1: 'A 3.ª componente é sempre 0.'
+    hint2: '$T(1,-1)=(1,1,0)$, $T(2,1)=(5,5,0)$.'
+    solution:
+      - 'a) $y=-2x$: $\operatorname{Nuc}T=\langle(1,-2)\rangle$, dim 1, não injetiva.'
+      - 'b) Não: a 3.ª componente de $T$ é sempre $0\neq1$. c) Logo não é sobrejetiva.'
+      - 'd) i) $\begin{bmatrix}1&5\\1&5\\0&0\end{bmatrix}$ (colunas proporcionais porque $\dim\operatorname{Im}=1$). ii) $(5,-2)=3(1,-1)+(2,1)$: $[v]_B=(3,1)$; $T(v)=3(1,1,0)+(5,5,0)=(8,8,0)$.'
+    answer: 'd) $[v]_B=(3,1)$, $T(v)=(8,8,0)$.'

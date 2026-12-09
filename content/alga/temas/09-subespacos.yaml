@@ -143,7 +143,7 @@ exercises:
     answer: 'Não é subespaço.'
   - id: se-5
     level: 2
-    source: 'Ficha 9, Ex. 3 (Sebenta 3.3.35)'
+    source: 'Ficha 9, Ex. 3 b) (Sebenta 3.3.35)'
     statement: 'Mostre que $M=\left\{\begin{bmatrix}a&b\\c&d\end{bmatrix}\in M_2:a+d=0\right\}$ (matrizes de traço nulo) é subespaço de $M_2$.'
     hint1: 'Genérico: $\begin{bmatrix}a&b\\c&-a\end{bmatrix}$.'
     hint2: 'Soma dois genéricos e multiplica um por $\alpha$: o elemento $(2,2)$ continua a ser o simétrico do $(1,1)$?'

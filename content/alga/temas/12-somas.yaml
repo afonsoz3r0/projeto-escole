@@ -126,7 +126,7 @@ exercises:
     answer: 'a) Sim. b) 2. c) $\{(1,-1,1)\}$. d) Não ($U\subseteq V$).'
   - id: sm-4
     level: 3
-    source: 'Ficha 9, Ex. 10'
+    source: 'Ficha 9, Ex. 10 e) f) g)'
     statement: 'Sejam $F=\{(x,y,z):x=y+2z\}$ e $G=\langle(1,0,1),(2,-3,2),(1,-1,1)\rangle$. Defina $G$ por condições, determine $F\cap G$ e $\dim(F+G)$. $\R^3=F\oplus G$?'
     hint1: 'Gauss em $G$: as linhas 1 e 3 dos geradores são iguais.'
     hint2: 'Deve sair $G=\{x=z\}$.'
@@ -145,3 +145,113 @@ exercises:
       - '$(1,0)\in U$ e $(0,2)\in W$, mas $(1,0)+(0,2)=(1,2)$ não está em nenhum eixo: $U\cup W$ não é fechado para a soma.'
       - '$(a,0)+(0,b)=(a,b)$, com $a,b$ quaisquer: $U+W=\R^2$. Como $U\cap W=\{(0,0)\}$, até é $\R^2=U\oplus W$.'
     answer: '$U\cup W$ não é subespaço; $U+W=U\oplus W=\R^2$.'
+  - id: f9-1
+    level: 1
+    source: 'Ficha 9, Ex. 1'
+    statement: 'Seja $F=\{(a,b,c)\in\R^3:a-c=0\}$. a) Indique $u\in F$ e $v\notin F$. b) Um conjunto gerador de F. c) $\dim F$.'
+    hint1: 'Em $F$, a 1.ª e a 3.ª coordenadas são iguais.'
+    hint2: 'Genérico: $(a,b,a)$.'
+    solution:
+      - 'a) $u=(1,0,1)\in F$; $v=(1,0,0)\notin F$.'
+      - 'b) $(a,b,a)=a(1,0,1)+b(0,1,0)$: $F=\langle(1,0,1),(0,1,0)\rangle$.'
+      - 'c) Os dois geradores são l.i.: $\dim F=2$.'
+    answer: '$F=\langle(1,0,1),(0,1,0)\rangle$, $\dim F=2$.'
+  - id: f9-3
+    level: 1
+    source: 'Ficha 9, Ex. 3 (Sebenta 3.3.35)'
+    statement: 'Geradores de: a) $M_1=\left\{\begin{bmatrix}a&b\\c&d\end{bmatrix}:d=0\right\}$; b) $M_2=\left\{\begin{bmatrix}a&b\\c&d\end{bmatrix}:a+d=0\right\}$.'
+    hint1: 'Separa a matriz genérica pelas variáveis livres.'
+    hint2: 'b) Genérico $\begin{bmatrix}a&b\\c&-a\end{bmatrix}$.'
+    solution:
+      - 'a) $\begin{bmatrix}a&b\\c&0\end{bmatrix}=a\begin{bmatrix}1&0\\0&0\end{bmatrix}+b\begin{bmatrix}0&1\\0&0\end{bmatrix}+c\begin{bmatrix}0&0\\1&0\end{bmatrix}$ (dim 3).'
+      - 'b) $\begin{bmatrix}a&b\\c&-a\end{bmatrix}=a\begin{bmatrix}1&0\\0&-1\end{bmatrix}+b\begin{bmatrix}0&1\\0&0\end{bmatrix}+c\begin{bmatrix}0&0\\1&0\end{bmatrix}$ (dim 3).'
+    answer: 'Três geradores em cada caso (ver resolução).'
+  - id: f9-4
+    level: 2
+    source: 'Ficha 9, Ex. 4'
+    statement: 'Seja $F=\langle(1,0,2),(1,1,2),(2,0,4)\rangle$. a) $a=(3,-1,6)$ e $b=(1,2,1)$ pertencem a $F$? b) Base e $\dim F$. c) Condições de $F$. d) $k$ para $(k,1,4)\in F$.'
+    hint1: 'Faz Gauss uma vez com $(x,y,z)$ na última coluna: serve para tudo.'
+    hint2: 'A última linha fica $[0\ 0\ 0\,|\,z-2x]$.'
+    solution:
+      - 'c) $F=\{(x,y,z):z=2x\}$. b) Pivots nas colunas 1 e 2: base $\{(1,0,2),(1,1,2)\}$, $\dim F=2$ (o 3.º é $2\times$ o 1.º).'
+      - 'a) $a$: $6=2\cdot3$ ✓, pertence. $b$: $1\neq2$, não pertence.'
+      - 'd) $4=2k\Rightarrow k=2$.'
+    answer: '$F=\{z=2x\}$, dim 2; $a\in F$, $b\notin F$; $k=2$.'
+  - id: f9-6
+    level: 2
+    source: 'Ficha 9, Ex. 6 (Sebenta 3.3.36)'
+    statement: 'Seja $U=\langle(1,1,0),(1,2,1),(0,1,1),(2,1,-1)\rangle$ e $x=(-1,-3,-2)$. a) Escreva $x$ com os geradores. b) Base de $U$. c) $x$ com a base. d) $\alpha$ para $(\alpha,1,3)\in U$.'
+    hint1: 'Gauss deixa a condição $x-y+z=0$ e pivots nas colunas 1 e 2.'
+    hint2: 'Com 4 geradores e característica 2, há infinitas maneiras.'
+    solution:
+      - 'a) Infinitas: $(1+s-3t)(1,1,0)+(-2-s+t)(1,2,1)+s(0,1,1)+t(2,1,-1)$; por ex. $s=t=0$.'
+      - 'b) $U=\{x-y+z=0\}$, base $\{(1,1,0),(1,2,1)\}$, dim 2.'
+      - 'c) $x=1\cdot(1,1,0)-2\cdot(1,2,1)$ (única).'
+      - 'd) $\alpha-1+3=0\Rightarrow\alpha=-2$.'
+    answer: 'c) $x=(1,1,0)-2(1,2,1)$; d) $\alpha=-2$.'
+  - id: f9-7
+    level: 2
+    source: 'Ficha 9, Ex. 7'
+    statement: 'Em $M_2$: $F=\left\{\begin{bmatrix}a&b\\c&d\end{bmatrix}:a=d\wedge c=0\right\}$ e $H=\left\langle\begin{bmatrix}1&0\\1&0\end{bmatrix},\begin{bmatrix}2&-3\\2&0\end{bmatrix},\begin{bmatrix}1&-1\\1&0\end{bmatrix}\right\rangle$. a) Base e dim de $F$. b) Condições de $H$. c) $\dim H$.'
+    hint1: 'F: genérico $\begin{bmatrix}a&b\\0&a\end{bmatrix}$.'
+    hint2: 'H: como vetores $(a,b,c,d)$; Gauss deixa $c-a=0$ e $d=0$.'
+    solution:
+      - 'a) $\begin{bmatrix}a&b\\0&a\end{bmatrix}=a\begin{bmatrix}1&0\\0&1\end{bmatrix}+b\begin{bmatrix}0&1\\0&0\end{bmatrix}$: base com estas duas, $\dim F=2$.'
+      - 'b) $H=\left\{\begin{bmatrix}a&b\\c&d\end{bmatrix}:c=a\wedge d=0\right\}$.'
+      - 'c) $\dim H=4-2=2$ (o 3.º gerador é combinação dos outros).'
+    answer: '$\dim F=\dim H=2$; $H=\{c=a\wedge d=0\}$.'
+  - id: f9-8
+    level: 2
+    source: 'Ficha 9, Ex. 8 d) e)'
+    statement: 'Com $U=\{x-2y+z=0\}$ e $W=\{-x+y+z=0\}$ (ver exemplo do tema): d) $a=(0,1,2)$, $b=(1,1,0)$, $c=(-3,-2,-1)$ pertencem a $U$? E a $W$? e) $U\cup W$ é subespaço?'
+    hint1: 'Substitui nas condições.'
+    hint2: 'e) Testa $a+b$.'
+    solution:
+      - 'd) $a$: $U$ ✓ ($0-2+2=0$), $W$ ✗ ($3$). $b$: $U$ ✗ ($-1$), $W$ ✓. $c$: está nos dois.'
+      - 'e) $a,b\in U\cup W$, mas $a+b=(1,2,2)$: $U$ dá $-1$, $W$ dá $3$; não está em nenhum. Não é subespaço.'
+    answer: 'e) Não ($a+b\notin U\cup W$).'
+  - id: f9-9
+    level: 2
+    source: 'Ficha 9, Ex. 9'
+    statement: '$X=\{(1,1,-1),(0,1,1),(a,b,b)\}$, $W=\langle(2,1,0)\rangle$, $F=\{x+y-z=0\}$. a) $a,b$ para $X$ ser base. b) Condições de $W$; $(4,2,1)\in W$? c) Base e dim de $F$.'
+    hint1: '$|X|=2a$.'
+    hint2: 'W: $(x,y,z)=\lambda(2,1,0)$.'
+    solution:
+      - 'a) Base $\iff a\neq0$ ($b$ qualquer).'
+      - 'b) $W=\{x=2y\wedge z=0\}$; $(4,2,1)$ tem $z=1$: não pertence.'
+      - 'c) $z=x+y$: $(x,y,x+y)=x(1,0,1)+y(0,1,1)$. Base $\{(1,0,1),(0,1,1)\}$, $\dim F=2$.'
+    answer: 'a) $a\neq0$; b) não; c) dim 2.'
+  - id: f9-10
+    level: 2
+    source: 'Ficha 9, Ex. 10 a) b) c) d)'
+    statement: 'Com $u=(1,-1,1)$, $v=(0,0,1)$, $w=(-1,1,0)$, $p=(3,k,2)$, $F=\{x=y+2z\}$, $G=\langle(1,0,1),(2,-3,2),(1,-1,1)\rangle$: a) $w$ com $u,v$. b) $k$ para $\{u,v,p\}$ ser base. c) Base e dim de $F$. d) Os geradores de $G$ formam base?'
+    hint1: '$|u\ v\ p|=-k-3$.'
+    hint2: 'd) A 1.ª e a 3.ª coordenadas de todos os geradores são iguais.'
+    solution:
+      - 'a) $w=-u+v$. b) $k\neq-3$.'
+      - 'c) $(y+2z,y,z)=y(1,1,0)+z(2,0,1)$: base $\{(1,1,0),(2,0,1)\}$, dim 2.'
+      - 'd) Não: a característica é 2 (estão todos no plano $x=z$), logo são l.d.'
+    answer: 'a) $w=v-u$; b) $k\neq-3$; d) não.'
+  - id: f9-12
+    level: 3
+    source: 'Ficha 9, Ex. 12 (Sebenta 3.3.55)'
+    statement: 'Em $\R^4$: $F=\{y=w\wedge x+y-z=0\}$, $G=\langle(1,0,1,1),(0,0,0,1)\rangle$. a) $(1,2,3,2)\in F$? $\in G$? b) Base de $F$. c) $\dim(F\cap G)$. d) $\dim(F+G)$ sem base. e) Geradores de $F+G$; são l.i.?'
+    hint1: '$G=\{(a,0,a,a+b)\}=\{y=0\wedge z=x\}$.'
+    hint2: '$F\cap G$: junta as 4 condições.'
+    solution:
+      - 'a) $F$: $2=2$ e $1+2-3=0$ ✓. $G$: $y=2\neq0$ ✗.'
+      - 'b) $(x,y,x+y,y)=x(1,0,1,0)+y(0,1,1,1)$: base $\{(1,0,1,0),(0,1,1,1)\}$.'
+      - 'c) $y=0$, $w=0$, $z=x$: $F\cap G=\langle(1,0,1,0)\rangle$, dim 1.'
+      - 'd) $2+2-1=3$. e) Os 4 geradores juntos; como $\dim=3$, são l.d.'
+    answer: 'c) 1; d) 3; e) l.d.'
+  - id: f9-13
+    level: 2
+    source: 'Ficha 9, Ex. 13 (Sebenta 3.3.53)'
+    statement: '$F=\{x+2y-z=0\}$, $G=\{x-2y=0\wedge x+z=0\}$. a) Base de $F+G$. b) Daí, $\dim(F\cap G)$.'
+    hint1: 'F: $z=x+2y$; G: $(2y,y,-2y)$.'
+    hint2: 'Junta os geradores e calcula a característica.'
+    solution:
+      - '$F=\langle(1,0,1),(0,1,2)\rangle$, $G=\langle(2,1,-2)\rangle$.'
+      - 'a) $\begin{vmatrix}1&0&2\\0&1&1\\1&2&-2\end{vmatrix}\neq0$: $F+G=\R^3$, base $\{(1,0,1),(0,1,2),(2,1,-2)\}$.'
+      - 'b) $3=2+1-\dim(F\cap G)\Rightarrow\dim(F\cap G)=0$ (logo $\R^3=F\oplus G$).'
+    answer: '$F+G=\R^3$; $\dim(F\cap G)=0$.'
