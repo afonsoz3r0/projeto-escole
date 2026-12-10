@@ -245,3 +245,40 @@ exercises:
       - 'Pelo teorema de Kuratowski, $G$ **não é planar**.'
       - '(Cor. 3 não chega: $v=7$, $e=10$, $10\leq10$.)'
     answer: 'Não é planar.'
+  - id: pc-11
+    level: 1
+    source: 'Parte II, slide 87'
+    statement: 'Mostre que o cubo $Q_3$ é planar e confirme a fórmula de Euler.'
+    diagram:
+      type: graph
+      nodes: [{id: '000', x: 0, y: 0}, {id: '100', x: 100, y: 0}, {id: '110', x: 100, y: 100}, {id: '010', x: 0, y: 100}, {id: '001', x: 30, y: 30}, {id: '101', x: 70, y: 30}, {id: '111', x: 70, y: 70}, {id: '011', x: 30, y: 70}]
+      edges: [['000', '100'], ['100', '110'], ['110', '010'], ['010', '000'], ['001', '101'], ['101', '111'], ['111', '011'], ['011', '001'], ['000', '001'], ['100', '101'], ['110', '111'], ['010', '011']]
+    hint1: 'Desenha um quadrado dentro de outro e liga os cantos correspondentes.'
+    hint2: '$v=8$, $e=12$.'
+    solution:
+      - 'O desenho "quadrado dentro de quadrado" não tem cruzamentos: $Q_3$ é planar.'
+      - 'Regiões: o quadrado interior, 4 trapézios e a região exterior: $r=6$.'
+      - 'Euler: $r=e-v+2=12-8+2=6$ ✓.'
+    answer: '$r=6$.'
+  - id: pc-12
+    level: 2
+    source: 'Parte II, slide 88'
+    statement: 'A roda $W_n$ ($n\geq3$) é planar. Quantas regiões tem uma representação planar? Confirme com $W_5$.'
+    hint1: '$W_n$: ciclo $C_n$ mais um vértice central ligado a todos.'
+    hint2: '$v=n+1$, $e=2n$.'
+    solution:
+      - 'Desenha-se o ciclo e o centro dentro: sem cruzamentos.'
+      - '$r=e-v+2=2n-(n+1)+2=n+1$ ($n$ "fatias" mais a região exterior).'
+      - '$W_5$: $v=6$, $e=10$, $r=6$.'
+    answer: '$r=n+1$.'
+  - id: pc-13
+    level: 2
+    source: 'Parte II, slide 91 (Figura 12)'
+    statement: 'Na Figura 12, (c) é uma "cruz" com centro e 4 pontas; (a) e (b) obtêm-se de (c) acrescentando vértices de grau 2 sobre os braços. Porque é que (a) e (b) não são isomorfos mas são homeomórficos?'
+    hint1: 'Não isomorfos: compara o número de vértices ou a distribuição pelos braços.'
+    hint2: 'Homeomórficos: ambos vêm de (c) por subdivisões elementares.'
+    solution:
+      - 'Uma subdivisão elementar troca a aresta $\{u,v\}$ por $\{u,w\},\{w,v\}$ com $w$ novo (grau 2).'
+      - '(a) e (b) têm vértices de grau 2 em braços/quantidades diferentes, logo diferem em número de vértices ou nos comprimentos dos braços: não há bijecção que preserve as adjacências.'
+      - 'Ambos se obtêm de (c) por subdivisões elementares, logo são homeomórficos. (É assim que se usa Kuratowski: um grafo não é planar se tiver um subgrafo homeomórfico a $K_5$ ou $K_{3,3}$.)'
+    answer: 'Mesma "forma" depois de apagar os vértices de grau 2.'

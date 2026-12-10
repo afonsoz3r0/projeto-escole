@@ -219,3 +219,32 @@ exercises:
       - 'Com pesos todos diferentes, a árvore geradora mínima é **única**; como os dois algoritmos dão sempre uma árvore mínima, têm de dar a mesma.'
       - 'Prim (de $A$): $AB$ (1), $BC$ (2), $CD$ (4). Kruskal: $AB$ (1), $BC$ (2), $AC$ (3) rejeitada, $CD$ (4). Mesma árvore, peso 7.'
     answer: 'Árvore $AB,BC,CD$ (peso 7).'
+  - id: ag-9
+    level: 2
+    source: 'Parte II, slides 114–115 (Figura 22)'
+    statement: 'Construa uma árvore geradora por DFS com raiz $f$ no grafo com arestas $ac,bc,ce,de,df,ef,fg,fh,gh,hi,hk,jk$, escolhendo primeiro $g$ a partir de $f$ (como na figura).'
+    diagram:
+      type: graph
+      nodes: [{id: a, x: 0, y: 100}, {id: b, x: 0, y: 0}, {id: c, x: 20, y: 50}, {id: d, x: 40, y: 100}, {id: e, x: 40, y: 50}, {id: f, x: 60, y: 50}, {id: g, x: 60, y: 0}, {id: i, x: 80, y: 100}, {id: h, x: 80, y: 50}, {id: j, x: 100, y: 100}, {id: k, x: 100, y: 50}]
+      edges: [[a, c], [b, c], [c, e], [d, e], [d, f], [e, f], [f, g], [f, h], [g, h], [h, i], [h, k], [j, k]]
+    hint1: 'Vai o mais fundo possível; só recua quando não houver vizinhos por visitar.'
+    hint2: '$f,g,h,k,j$; recua a $h$...'
+    solution:
+      - '$f\to g\to h\to k\to j$ (caminho mais longo possível).'
+      - 'Recua a $k$, depois a $h$: $h\to i$.'
+      - 'Recua até $f$: $f\to d\to e\to c\to a$.'
+      - 'Recua a $c$: $c\to b$. Todos visitados.'
+      - 'Árvore: $fg,gh,hk,kj,hi,fd,de,ec,ca,cb$ (10 arestas = 11 vértices − 1).'
+    answer: '$fg,gh,hk,kj,hi,fd,de,ec,ca,cb$'
+  - id: ag-10
+    level: 2
+    source: 'Parte II, slides 117–118 (Figura 23)'
+    statement: 'Construa uma árvore geradora por BFS com raiz $e$ no grafo com arestas $ab,bc,be,cf,de,dh,ef,ei,fg,fj,gj,gl,hi,hk,ij,ik,km$ (ordem alfabética).'
+    hint1: 'Nível 1: todos os vizinhos de $e$.'
+    hint2: 'Depois os vizinhos ainda não visitados de cada vértice do nível 1, por ordem.'
+    solution:
+      - 'Nível 1: $b,d,f,i$.'
+      - 'Nível 2: de $b$: $a,c$; de $d$: $h$; de $f$: $g,j$; de $i$: $k$.'
+      - 'Nível 3: de $g$: $l$; de $k$: $m$.'
+      - 'Árvore: $eb,ed,ef,ei,ba,bc,dh,fg,fj,ik,gl,km$ (12 arestas, 13 vértices).'
+    answer: 'Níveis: $\{b,d,f,i\}$, $\{a,c,h,g,j,k\}$, $\{l,m\}$.'

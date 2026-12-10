@@ -275,3 +275,25 @@ exercises:
       - '$\equiv(\exists x)\big(e(x)\wedge(\forall y)(\neg a(x,y)\vee\neg p(y))\big)$.'
       - '"Há um estudante tal que nenhum dos seus amigos tem portátil."'
     answer: '$(\exists x)(e(x)\wedge(\forall y)(\neg a(x,y)\vee\neg p(y)))$'
+  - id: pred-11
+    level: 1
+    source: 'Parte II, slide 6'
+    statement: 'Com o predicado $p(x,y)$ = "$x$ é menor do que $y$" e a função $f(x,y)=x+y$, leia o átomo $p(f(x,y),z)$. Quantos argumentos é preciso concretizar para obter um valor lógico? Calcule-o com $x=1$, $y=2$, $z=5$.'
+    hint1: 'Substitui o 1.º argumento de $p$ por $f(x,y)$.'
+    hint2: '$f(1,2)=3$.'
+    solution:
+      - 'Lê-se: "$x+y$ é menor do que $z$".'
+      - 'O valor lógico depende dos **três** argumentos $x$, $y$, $z$.'
+      - 'Com $x=1$, $y=2$, $z=5$: $f(1,2)=3$ e $3<5$, logo V.'
+    answer: '"$x+y<z$"; 3 argumentos; V.'
+  - id: pred-12
+    level: 2
+    source: 'Parte II, slides 11–13'
+    statement: 'Para a fórmula $E$ dos slides 10–13, $E=(\forall x)(\exists y)\big((\forall z)p(x,y,w,z)\to(\forall y)q(z,y,x,z_1)\big)$: a) identifique as variáveis livres e ligadas; b) os símbolos livres; c) os fechos universal e existencial. (É o exercício proposto nos slides 11, 12 e 13.)'
+    hint1: 'A abrangência de $(\forall z)$ é só $p(x,y,w,z)$.'
+    hint2: 'Símbolos livres = variáveis livres + funções + predicados.'
+    solution:
+      - 'a) Livres: $w$, $z$ (a ocorrência em $q$), $z_1$. Ligadas: $x$, $y$, $z$ (a ocorrência em $p$).'
+      - 'b) Símbolos livres: $w$, $z$, $z_1$, $p$, $q$.'
+      - 'c) $(\forall w)(\forall z)(\forall z_1)E$ e $(\exists w)(\exists z)(\exists z_1)E$.'
+    answer: 'Livres $w,z,z_1$; ligadas $x,y,z$.'

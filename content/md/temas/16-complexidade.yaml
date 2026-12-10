@@ -258,3 +258,36 @@ exercises:
       - 'a) $\Theta(n^3)$: polinomial. b) $\Theta(2^n)$: exponencial.'
       - 'c) $\Theta(1)$: constante. d) $\Theta(\log n)$: logarítmica.'
     answer: 'polinomial, exponencial, constante, logarítmica.'
+  - id: cx-11
+    level: 1
+    source: 'Parte II, slide 32'
+    statement: 'Mostre que $5x\in O(x^2)$ e explique porque se pode dispensar o módulo.'
+    hint1: 'Multiplica $x>5$ por $x$ (que é positivo).'
+    hint2: 'Para $x>5$, tanto $5x$ como $x^2$ são positivos.'
+    solution:
+      - 'Para $x>5$: multiplicando por $x>0$, $5x<x\cdot x=x^2$.'
+      - 'Testemunhas $C=1$, $k=5$.'
+      - 'Módulo: para $x>5$, $5x>0$ e $x^2>0$, logo $|5x|=5x$ e $|x^2|=x^2$; a desigualdade sem módulos é a mesma.'
+    answer: '$C=1$, $k=5$.'
+  - id: cx-12
+    level: 2
+    source: 'Parte II, slide 29'
+    statement: 'O algoritmo 1 usa $100n^2+17n+4$ operações e o algoritmo 2 usa $n^3$. Compare para $n=10$ e $n=1000$. Qual é melhor para $n$ grande? Justifique com Big-O.'
+    hint1: 'Calcula os dois valores em cada caso.'
+    hint2: '$100n^2+17n+4\in O(n^2)$ e $n^3\notin O(n^2)$.'
+    solution:
+      - '$n=10$: $10\,174$ contra $1000$: o 2.º faz menos operações.'
+      - '$n=1000$: $100\,017\,004$ contra $10^9$: o 1.º faz cerca de 10 vezes menos.'
+      - 'O 1.º é $O(n^2)$ e o 2.º é $\Theta(n^3)$: para $n$ grande o algoritmo 1 é melhor (a partir de $n=101$, $n^3>100n^2+17n+4$).'
+    answer: 'Algoritmo 1 para $n$ grande.'
+  - id: cx-13
+    level: 2
+    source: 'Parte II, slide 36'
+    statement: 'Mostre que $f(x)=3x^2+8x\log x$ é $\Theta(x^2)$ (da ordem de $x^2$), com $\log$ na base 2.'
+    hint1: 'Limite inferior: para $x>1$, $3x^2\leq f(x)$.'
+    hint2: 'Limite superior: $\log x\leq x$, logo $8x\log x\leq8x^2$.'
+    solution:
+      - 'Para $x>1$: $\log x>0$, logo $f(x)\geq3x^2$: $C_1=3$.'
+      - 'Como $\log x<x$, $8x\log x<8x^2$, logo $f(x)<11x^2$: $C_2=11$.'
+      - '$3|x^2|\leq|f(x)|\leq11|x^2|$ para $x>1$: $f\in\Theta(x^2)$.'
+    answer: '$C_1=3$, $C_2=11$, $k=1$.'

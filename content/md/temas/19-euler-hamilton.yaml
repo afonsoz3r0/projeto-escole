@@ -246,6 +246,7 @@ exercises:
     answer: 'Não se aplicam, mas tem circuito.'
   - id: eh-9
     level: 2
+    source: 'Parte II, slide 84 (grafo H)'
     statement: 'Mostre que o grafo com arestas $ab,bc,ca,cd,de,ec$ (dois triângulos com o vértice $c$ comum) tem circuito Euleriano mas não tem circuito Hamiltoniano.'
     hint1: 'Graus: $c$ tem 4, os outros 2.'
     hint2: '$c$ é vértice de corte.'
@@ -261,3 +262,58 @@ exercises:
     solution:
       - 'Graus: $n$ (lado de $m$ vértices) e $m$ (lado de $n$). Circuito Euleriano sse $m$ e $n$ são **ambos pares**.'
     answer: '$m$ e $n$ pares.'
+  - id: eh-11
+    level: 1
+    source: 'Parte II, slides 75–76 (Figura 6)'
+    statement: 'Quais têm circuito ou caminho Euleriano? $G_1$: $ab,ae,be,ce,de,cd$. $G_2$: $ab,ad,bc,cd,ae,be,ce,de$. $G_3$: $ab,ac,ad,bd,be,cd,de$.'
+    hint1: 'Calcula os graus de cada um.'
+    hint2: '0 ímpares → circuito; 2 ímpares → caminho.'
+    solution:
+      - '$G_1$: graus $2,2,2,2,4$, todos pares. Circuito: $a,e,c,d,e,b,a$.'
+      - '$G_2$: $a,b,c,d$ têm grau 3 (4 ímpares): nem circuito nem caminho.'
+      - '$G_3$: graus $a3,b3,c2,d4,e2$: dois ímpares, há caminho de $a$ para $b$: $a,c,d,e,b,d,a,b$.'
+    answer: '$G_1$ circuito; $G_2$ nada; $G_3$ caminho.'
+  - id: eh-12
+    level: 1
+    source: 'Parte II, slides 75–76 (Figura 7)'
+    statement: 'Nos grafos orientados da Figura 7, os slides concluem: $H_2$ tem o circuito Euleriano $a,g,c,b,g,e,d,f,a$; $H_1$ e $H_3$ não têm circuito; $H_3$ tem o caminho $c,a,b,c,d,b$. Qual é a condição que, em grafos orientados, faz o papel de "grau par"?'
+    hint1: 'Num circuito orientado, cada vez que entras num vértice tens de sair.'
+    hint2: 'Compara $\deg^-$ e $\deg^+$.'
+    solution:
+      - 'Num grafo orientado (fracamente) conexo há circuito Euleriano sse $\deg^-(v)=\deg^+(v)$ para todo o $v$.'
+      - 'Há caminho (não circuito) sse um vértice tem $\deg^+=\deg^-+1$ (o início), outro tem $\deg^-=\deg^++1$ (o fim) e os restantes têm $\deg^-=\deg^+$. Em $H_3$ o início é $c$ e o fim é $b$.'
+    answer: '$\deg^-(v)=\deg^+(v)$ para todos.'
+  - id: eh-13
+    level: 2
+    source: 'Parte II, slide 78'
+    statement: 'O grafo com arestas $ab,ag,bc,bg,cd,cf,cg,de,df,ef,fg$ (Rosen, p. 579) tem circuito ou caminho Euleriano?'
+    diagram:
+      type: graph
+      nodes: [{id: a, x: 0, y: 100}, {id: g, x: 33, y: 100}, {id: f, x: 66, y: 100}, {id: e, x: 100, y: 100}, {id: b, x: 0, y: 0}, {id: c, x: 33, y: 0}, {id: d, x: 66, y: 0}]
+      edges: [[a, g], [g, f], [f, e], [a, b], [b, g], [g, c], [b, c], [c, f], [f, d], [c, d], [d, e]]
+    hint1: 'Graus: $a2,b3,c4,d3,e2,f4,g4$.'
+    hint2: 'Os dois ímpares são o início e o fim.'
+    solution:
+      - 'Há dois vértices de grau ímpar ($b$ e $d$): não há circuito, mas há caminho de $b$ para $d$.'
+      - 'Caminho: $b,a,g,f,e,d,c,g,b,c,f,d$ (11 arestas, todas diferentes).'
+    answer: '$b,a,g,f,e,d,c,g,b,c,f,d$'
+  - id: eh-14
+    level: 1
+    source: 'Parte II, slide 83'
+    statement: 'Em $K_5$ ou em $K_6$ podemos encontrar circuitos ou caminhos Hamiltonianos?'
+    hint1: 'Em $K_n$ qualquer ordem dos vértices serve.'
+    hint2: 'Dirac: $\deg=n-1\geq n/2$.'
+    solution:
+      - 'Em $K_n$ todos os vértices são adjacentes: $v_1,v_2,\dots,v_n,v_1$ é circuito Hamiltoniano (e tirando a última aresta, caminho).'
+      - '$K_5$: $a,b,c,d,e,a$. $K_6$: $a,b,c,d,e,f,a$. (Dirac confirma: $4\geq2{,}5$ e $5\geq3$.)'
+    answer: 'Sim, nos dois.'
+  - id: eh-15
+    level: 2
+    source: 'Parte II, slide 84 (grafo G)'
+    statement: 'Mostre que o grafo com arestas $ab,ad,bc,cd,de$ não tem circuito Hamiltoniano. Tem caminho Hamiltoniano?'
+    hint1: '$e$ tem grau 1.'
+    hint2: 'Um caminho pode começar num vértice de grau 1.'
+    solution:
+      - '$\deg(e)=1$: num circuito, $e$ teria de usar duas arestas. Não há circuito Hamiltoniano.'
+      - 'Caminho Hamiltoniano: $e,d,a,b,c$ (ou $e,d,c,b,a$).'
+    answer: 'Sem circuito; caminho $e,d,a,b,c$.'

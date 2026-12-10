@@ -246,10 +246,75 @@ exercises:
   - id: gr-9
     level: 2
     source: 'Parte II, slide 54'
-    statement: 'Esboce $K_{2,3}$ e $K_{3,3}$ e indique o número de arestas e o grau de cada vértice.'
+    statement: 'Esboce os grafos $K_{3,5}$ e $K_{3,3}$ e indique o número de arestas e o grau de cada vértice.'
     hint1: 'Dois grupos; cada vértice de um grupo liga a todos do outro.'
-    hint2: 'Em $K_{m,n}$, os vértices do lado $m$ têm grau $n$.'
+    hint2: 'Em $K_{m,n}$, os vértices do lado com $m$ vértices têm grau $n$.'
     solution:
-      - '$K_{2,3}$: lados $\{a_1,a_2\}$ e $\{b_1,b_2,b_3\}$; $2\cdot3=6$ arestas; $\deg(a_i)=3$, $\deg(b_j)=2$.'
+      - '$K_{3,5}$: lados $\{a_1,a_2,a_3\}$ e $\{b_1,\dots,b_5\}$; $3\cdot5=15$ arestas; $\deg(a_i)=5$, $\deg(b_j)=3$. Confere: $3\cdot5+5\cdot3=30=2\cdot15$.'
       - '$K_{3,3}$: $9$ arestas; todos os vértices de grau 3.'
-    answer: '$K_{2,3}$: 6 arestas; $K_{3,3}$: 9 arestas.'
+    answer: '$K_{3,5}$: 15 arestas; $K_{3,3}$: 9 arestas.'
+  - id: gr-10
+    level: 1
+    source: 'Parte II, slides 43, 47, 50'
+    statement: 'Determine o grau de cada vértice do grafo não orientado da Figura 3 (arestas $ab,ac,ae,cd,ce,de$) e confirme o teorema do aperto de mão e o corolário.'
+    diagram:
+      type: graph
+      nodes: [{id: a, x: 10, y: 65}, {id: b, x: 45, y: 100}, {id: c, x: 90, y: 65}, {id: d, x: 70, y: 0}, {id: e, x: 30, y: 0}]
+      edges: [[a, b], [a, c], [a, e], [c, e], [c, d], [d, e]]
+    hint1: '$b$ só está ligado a $a$.'
+    hint2: 'Conta quantos vértices têm grau ímpar.'
+    solution:
+      - '$\deg(a)=3$, $\deg(b)=1$ (pendente), $\deg(c)=3$, $\deg(d)=2$, $\deg(e)=3$.'
+      - 'Soma $12=2\cdot6$ arestas ✓.'
+      - 'Grau ímpar: $a,b,c,e$, ou seja 4 vértices, um número par ✓ (corolário do slide 50).'
+    answer: 'Graus 3, 1, 3, 2, 3; 6 arestas.'
+  - id: gr-11
+    level: 1
+    source: 'Parte II, slides 43, 51'
+    statement: 'No grafo orientado da Figura 3 (arcos $(a,b),(a,d),(b,b),(b,c),(c,b),(c,c),(c,d)$, tal como se lêem as setas da figura), calcule $\deg^-$ e $\deg^+$ de cada vértice e confirme o teorema do slide 51.'
+    diagram:
+      type: graph
+      directed: true
+      nodes: [{id: a, x: 0, y: 100}, {id: b, x: 100, y: 100}, {id: c, x: 0, y: 0}, {id: d, x: 100, y: 0}]
+      edges: [[a, b], [a, d], [b, b], [b, c], [c, b], [c, c], [c, d]]
+    hint1: 'Cada lacete conta 1 para $\deg^-$ e 1 para $\deg^+$.'
+    hint2: '$d$ só recebe setas.'
+    solution:
+      - '$\deg^+$: $a$ 2, $b$ 2, $c$ 3, $d$ 0. Soma 7.'
+      - '$\deg^-$: $a$ 0, $b$ 3, $c$ 2, $d$ 2. Soma 7.'
+      - '$|E|=7=\sum\deg^-=\sum\deg^+$ ✓.'
+    answer: 'Ambas as somas dão 7.'
+  - id: gr-12
+    level: 2
+    source: 'Parte II, slide 53'
+    statement: 'São bipartidos (Rosen, p. 656)? $G$: arestas $ag,af,ae,ac,bf,be,bc,gd,fd,ed,cd$. $H$: arestas $ab,af,ae,bf,be,bd,bc,fc,fe,fd,ed,dc$.'
+    diagram:
+      type: graph
+      nodes: [{id: a, x: 30, y: 100}, {id: b, x: 70, y: 100}, {id: c, x: 100, y: 60}, {id: g, x: 0, y: 70}, {id: f, x: 0, y: 25}, {id: e, x: 30, y: 0}, {id: d, x: 70, y: 0}]
+      edges: [[a, g], [a, f], [a, e], [a, c], [b, f], [b, e], [b, c], [g, d], [f, d], [e, d], [c, d]]
+    hint1: 'Em $G$ tenta $V_1=\{a,b,d\}$.'
+    hint2: 'Um triângulo impede a bipartição.'
+    solution:
+      - '$G$ é bipartido: com $V_1=\{a,b,d\}$ e $V_2=\{c,e,f,g\}$, todas as arestas ligam um vértice de $V_1$ a um de $V_2$.'
+      - '$H$ não é bipartido: $a,b,f$ formam um triângulo; se $a\in V_1$, então $b,f\in V_2$, mas $b$ e $f$ são adjacentes.'
+    answer: '$G$ sim; $H$ não.'
+  - id: gr-13
+    level: 1
+    source: 'Parte II, slide 55'
+    statement: 'Defina o grafo união de $G_1$ (arestas $ae,be,ce,de$) com $G_2$ (arestas $ad,bc$). Justifique ainda que $K_4$ é subgrafo de $K_5$.'
+    hint1: '$V=V_1\cup V_2$, $E=E_1\cup E_2$.'
+    hint2: 'Tira um vértice de $K_5$ e as suas arestas.'
+    solution:
+      - '$G_1\cup G_2$: $V=\{a,b,c,d,e\}$, $E=\{ae,be,ce,de,ad,bc\}$.'
+      - 'Em $K_5$ com vértices $1,\dots,5$, tomando $\tilde V=\{1,2,3,4\}$ e as 6 arestas entre eles, $\tilde V\subseteq V$, $\tilde E\subseteq E$ e obtém-se $K_4$.'
+    answer: '6 arestas: $ae,be,ce,de,ad,bc$.'
+  - id: gr-14
+    level: 1
+    source: 'Parte II, slides 69–70'
+    statement: 'a) Esboce dois grafos com 6 vértices não orientados, $G$ conexo e $H$ não conexo. b) Esboce um grafo não conexo com 3 componentes conexas, uma delas um vértice isolado.'
+    hint1: 'O mais simples conexo é um caminho $v_1,\dots,v_6$.'
+    hint2: 'Para 3 componentes: um triângulo, uma aresta e um vértice sozinho.'
+    solution:
+      - 'a) $G$: caminho $v_1v_2,v_2v_3,v_3v_4,v_4v_5,v_5v_6$ (conexo). $H$: dois triângulos $v_1v_2v_3$ e $v_4v_5v_6$ (não conexo).'
+      - 'b) Triângulo $a,b,c$; aresta $de$; vértice isolado $f$: 3 componentes.'
+    answer: 'Por exemplo os da resolução.'

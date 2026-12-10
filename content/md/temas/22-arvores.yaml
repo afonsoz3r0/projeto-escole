@@ -245,3 +245,42 @@ exercises:
       - 'Não completa: raiz com 3 filhos, um deles com só 2 filhos.'
       - 'Completa com 2 internos: raiz com 3 filhos, um dos quais tem 3 filhos. Total: $1+3+3=7$ vértices (5 folhas).'
     answer: '7 vértices.'
+  - id: ar-10
+    level: 1
+    source: 'Parte II, slide 106 (Figura 16)'
+    statement: 'A árvore $T$ tem arestas $ab,ac,ad,bf,bg,ce$. Desenhe-a com raiz $a$ e com raiz $c$, indicando os filhos de cada vértice.'
+    diagram:
+      type: graph
+      nodes: [{id: a, x: 50, y: 100}, {id: b, x: 15, y: 50}, {id: c, x: 50, y: 50}, {id: d, x: 85, y: 50}, {id: f, x: 0, y: 0}, {id: g, x: 30, y: 0}, {id: e, x: 50, y: 0}]
+      edges: [[a, b], [a, c], [a, d], [b, f], [b, g], [c, e]]
+      caption: 'Raiz a'
+    hint1: 'A raiz fica em cima; cada aresta aponta para longe da raiz.'
+    hint2: 'Com raiz $c$, $a$ passa a filho de $c$.'
+    solution:
+      - 'Raiz $a$: filhos de $a$ são $b,c,d$; de $b$: $f,g$; de $c$: $e$. Folhas $d,e,f,g$; altura 2.'
+      - 'Raiz $c$: filhos de $c$ são $a,e$; de $a$: $b,d$; de $b$: $f,g$. Folhas $d,e,f,g$; altura 3.'
+      - 'A mesma árvore com raízes diferentes dá árvores com raiz diferentes: a escolha da raiz fixa as direcções.'
+    answer: 'Altura 2 (raiz $a$) e 3 (raiz $c$).'
+  - id: ar-11
+    level: 2
+    source: 'Parte II, slide 108 (Figura 18)'
+    statement: 'Na árvore $T$ com raiz $a$: $a\to b,f,g$; $b\to c$; $c\to d,e$; $g\to h,i,j$; $h\to k$; $j\to l,m$. Indique: pai de $c$, filhos de $g$, ascendentes de $e$, descendentes de $b$, folhas, vértices internos, altura e a sub-árvore com raiz $g$.'
+    hint1: 'Folha = sem filhos.'
+    hint2: 'A sub-árvore com raiz $g$ tem $g$ e todos os seus descendentes.'
+    solution:
+      - 'Pai de $c$: $b$. Filhos de $g$: $h,i,j$.'
+      - 'Ascendentes de $e$: $c,b,a$. Descendentes de $b$: $c,d,e$.'
+      - 'Folhas: $d,e,f,i,k,l,m$. Internos: $a,b,c,g,h,j$.'
+      - 'Altura 3 (por exemplo $a,b,c,d$).'
+      - 'Sub-árvore com raiz $g$: vértices $g,h,i,j,k,l,m$ e arestas $gh,gi,gj,hk,jl,jm$.'
+    answer: 'Ver resolução.'
+  - id: ar-12
+    level: 1
+    source: 'Parte II, slide 107 (Figura 17)'
+    statement: 'No Universal Address System, a raiz é 0 e os filhos de um vértice com endereço $A$ são $A.1, A.2,\dots$ da esquerda para a direita. Ordene lexicograficamente: $3.1.2$, $2$, $3.1$, $1.3$, $5.1.1$, $3.2$, $0$, $3.1.2.4$.'
+    hint1: 'Compara o 1.º número; se for igual, o seguinte.'
+    hint2: 'Um prefixo vem antes: $3.1<3.1.2$.'
+    solution:
+      - 'Ordem: $0<1.3<2<3.1<3.1.2<3.1.2.4<3.2<5.1.1$.'
+      - 'Esta é exactamente a ordem do percurso em pré-ordem (preorder) da árvore ordenada.'
+    answer: '$0,1.3,2,3.1,3.1.2,3.1.2.4,3.2,5.1.1$'
